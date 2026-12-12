@@ -49,7 +49,7 @@
 - 新开档 `S.started = 0`：选店长、看完指南直接进装修模式；第一次「开始营业」要在 `mStart` 里确认。确认前时间停住（不生成客人、菜园 `t0` 和进货 `S.del` 跟着往后推、人气不变、离线不结算），员工照常走到岗位。
 - 食材三档：`S.ing` 普通、`S.ingR` 稀有、`S.ingS` 超稀有；升级菜谱按 `ingHave()`（稀有算 3、超稀有算 10）判断，`ingUse()` 先用普通的；收成 `ingRoll()` 有 10% 稀有、2% 超稀有。
 - 支线任务 `S.tasks` 同时 3 个（`fillTasks()`），每天最多领 `TQMAX` = 10 个（`S.tq` 记日期和今天已领数，`tqLeft()`，0 点在 `tick1s()` 里补新的），进度 = 累计计数（`TASKK[k].c`）减去发放时的 `t.b`，领完补新的；签到 `S.sign`（`n` 已签次数、`last` 日期），7 天一轮不重置（`SIGN`）。
-- 餐厅风格 `STYLES`（`cn / we / jp / kr / th / it / us / in`：中、西、日、韩、泰、意、美式快餐、印度，顺序 `SORDER`）：每道菜有风格 `d.s`，新菜和风格家具还有章节 `ch`，`dishOpen()` / `itemOpen()` 判断解锁，`shown()` 只显示已开始的风格的东西，`lockTxt()` 写锁住原因；风格食材 `nw: 1` 由 `ingOpen()` 决定是否出现在市场、种子、奖励里（`ingPool()`）。
+- 餐厅风格 `STYLES`（`cn / we / jp / kr / th / it / us / in`：中、西、日、韩、泰、意、美式快餐、印度，顺序 `SORDER`）：每道菜有风格 `d.s`，新菜和风格家具还有章节 `ch`，`dishOpen()` / `itemOpen()` 判断解锁（都经过 `openCh()`：开发者模式下所有风格算全开，主线进度不变），`shown()` 只显示已开始的风格的东西，`lockTxt()` 写锁住原因；风格食材 `nw: 1` 由 `ingOpen()` 决定是否出现在市场、种子、奖励里（`ingPool()`）。
 - 主线先是序章 3 章（`S.pro`、`PRO` / `PRONAME`：招待客人、升级菜和装修分、餐厅到 Lv5），序章做完才弹 `mStyle` 选风格，序章也算进 `chT()`；已选风格或已到 Lv5 的旧存档由 `proMig()` 跳过序章。
 - 主线：`S.sty` 当前风格，`S.chap[s]` 已完成章数（`stCh()` = 正在做的章），`CHG` 每章目标，`S.cq` 本章起点，`S.sold[s]` 各风格累计卖出；`claimChap()` 领奖并解锁下一章；每章目标由 `chapGoals()` 给出：序章 `PRO`、第一个风格 `CHG`，之后每做完一个风格，卖菜和招待数量再 ×1.5、等级目标 +6（最高 `MAXLV` = 30）；6 章做完弹 `mStyle` 选下一个。主线总章数 `chT()` 决定扩建（`expNeed()`）和员工名额（`chapCap()`，和等级取小）；旧存档由 `styleMig()` 折算 `S.legCh`。员工制服 `UNI` 在第 3 章开放。
 - 存档在 localStorage 键 `ose.restaurant.v1`。新字段先加进 `fresh()` 的默认值；`load()` 会用默认值补齐旧存档缺的字段。

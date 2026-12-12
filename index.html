@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v43（2026-12-13）：开发者模式打开时，8 个风格的菜、食材、家具和员工制服全部能用（openCh()），主线进度不变；关掉开发者模式就回到主线进度。
    v42（2026-12-13）：新加 4 个餐厅风格：泰式、意式、美式快餐、印度，各有 8 道菜（按主线第 1–5 章解锁）、自己的家具（桌椅、门、地板、墙纸、4 件摆件、2 件墙饰，加上风格灶台、收银台、冰箱、洗碗台、长桌、大桌）和员工制服；新食材 11 种（椰浆、辣椒、芒果、罗勒、橄榄油、香肠、鸡肉、枫糖浆、香料、酸奶、鹰嘴豆，辣椒、芒果、罗勒能种）；后面风格的等级目标最高 Lv30（以前第 4 个风格会要 Lv33，达不到）；章节进度不会显示负数；新菜的锅里颜色用 col。
    v41（2026-12-12）：家具加了 63 件：每个风格各 12 件（风格灶台、收银台、冰箱、洗碗台、长桌、大桌、第二款椅子、地板、墙纸、2 件摆件、1 件墙饰，按主线第 1–6 章解锁），另有 11 件不分风格（桌椅、花瓶、仙人掌、地板、墙纸）；风格厨房家具和普通款功能一样（风格灶台和专业灶台一样快），冰箱、洗碗台按 fam 判断；收银台只能有一个，商店里点「换上」直接换掉旧的，旧的按半价卖回；装修时门上的标签和几处提示的「门口」改成「门」。
    v40（2026-12-12）：露台单独扩建：建好是 10 × 3，之后跟店一样的价钱、等级和主线要求，一共 16 步扩到 30 × 30（pexp、S.pw 露台宽、S.pex 步数）；露台可以比店宽，格子网按 GW() 算，店和露台以外的草地挡住（onLot）；画面一直以店为中心，露台再大也不会把店推出屏幕；旧存档的露台保留原来的宽度（patioMig）。
@@ -340,10 +341,11 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var PRO = [[['serve', 30]], [['dlvAny', 2], ['decor', 25], ['serve', 80]], [['lv', 5], ['serve', 150]]], PRONAME = ['开门迎客', '小有名气', '准备转型'];   // the prologue before any style: three chapters, the last one opens the style choice at Lv5
   function stCh(s) { return S.chap[s] == null ? 0 : S.chap[s] + 1; }   // the chapter reached in a style: 0 not started, 1..6 working on it, 7 all done
   function chT() { var t = Math.max(0, S.legCh) + Math.max(0, S.pro); for (var k in S.chap) t += S.chap[k]; return t; }   // chapters done in all styles: room expansions and staff places follow it
-  function dishOpen(d) { return S.lv >= d.lv && (!d.ch || stCh(d.s) >= d.ch); }
-  function itemOpen(t) { return S.lv >= t.lv && (!t.ch || stCh(t.s) >= t.ch); }
-  function shown(x) { return !x.ch || stCh(x.s) > 0; }   // a style's own things appear once that style is started
-  function lockTxt(x) { return x.ch && stCh(x.s) < x.ch ? STYLES[x.s].nm + '主线第 ' + x.ch + ' 章解锁' : '餐厅 Lv' + x.lv + ' 解锁'; }
+  function openCh(s) { return S.dev ? 7 : stCh(s); }   // what a style has opened: developer mode opens every style's dishes, furniture and uniforms; the main quest itself is untouched
+  function dishOpen(d) { return S.lv >= d.lv && (!d.ch || openCh(d.s) >= d.ch); }
+  function itemOpen(t) { return S.lv >= t.lv && (!t.ch || openCh(t.s) >= t.ch); }
+  function shown(x) { return !x.ch || openCh(x.s) > 0; }   // a style's own things appear once that style is started
+  function lockTxt(x) { return x.ch && openCh(x.s) < x.ch ? STYLES[x.s].nm + '主线第 ' + x.ch + ' 章解锁' : '餐厅 Lv' + x.lv + ' 解锁'; }
   function ingOpen(i) { return !i.nw || DISHES.some(function (d) { return dishOpen(d) && d.ing.indexOf(i.k) >= 0; }); }
   function ingPool() { return INGS.filter(function (i) { return (!i.g || S.lv >= i.g[3]) && ingOpen(i); }); }
   function expNeed(k) { return Math.ceil(k * 0.75); }   // room expansion k needs this many chapters done
@@ -2372,7 +2374,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (n === 'staff') { var role = tab, R = ROLES[role], have = roleCount(role), cap = roleCap(role), hc = hireCost(role), byCh = chapCap(role) < R.cap(S.lv);
       ex = R.nm + ' ' + have + '/' + cap + (cap < R.max ? '（最多 ' + R.max + '）' : '');
       var note2 = role === 'manager' ? '经理在店里四处走动，看到举手的客人、又没有离得更近的空闲服务员，就过去点单；全店员工快 10%，每位客人满意度 +5。Lv' + ROLES.manager.at[0] + ' 起可以雇 1 位。' : role === 'chef' ? '一位厨师管一个灶台（现在有 ' + itemsOf('stove').length + ' 个灶台）。' : role === 'waiter' ? '服务员给举手的客人点单、从灶台端菜上桌，离得最近的空闲服务员先去；没有清洁工时顺手收拾。至少要留一位。你是店长，守在收银台。' : '清洁工收拾座位、捡垃圾，还会提着水桶把地上的污渍拖干净（Lv4 起地上会变脏）。Lv' + ROLES.janitor.at[0] + ' 起可以雇。';
-      var unis = role === 'chef' || role === 'waiter' ? SORDER.filter(function (s2) { return stCh(s2) >= 3; }).map(function (s2) { return btn('uni', s2 + ':' + role, '全员换上' + STYLES[s2].nm + '制服', 'w'); }).join(' ') : '';
+      var unis = role === 'chef' || role === 'waiter' ? SORDER.filter(function (s2) { return openCh(s2) >= 3; }).map(function (s2) { return btn('uni', s2 + ':' + role, '全员换上' + STYLES[s2].nm + '制服', 'w'); }).join(' ') : '';
       h = '<p class="note">' + note2 + ' 点画面里的员工也能直接换装。</p>' + (unis ? '<p class="note">' + unis + '</p>' : '') + '<div class="grid">' +
         S.staff.filter(function (s) { return s.role === role; }).map(function (s) { var w = staffRT[s.id], en = w && w.en != null ? w.en : 100, uc = upCost(s), mx = s.lv >= MAXSLV;
           var st3 = role === 'manager' ? '' : '<p class="stars">速度 ' + starH(s.spd) + ' 手艺 ' + starH(s.skl) + ' 体力 ' + starH(s.sta) + '</p><div class="bar en"><i style="width:' + Math.round(en) + '%"></i></div><p>' + (w && w.rest > 0 ? '正在休息' : en < 25 ? '累了，动作变慢' : '体力 ' + Math.round(en)) + '</p>';
@@ -2471,7 +2473,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       if (w && w.job) { if (w.job.tr) w.job.tr.by = null; if (w.job.sp) w.job.sp.by = null; if (w.job.t) rt(w.job.t.uid).claim = null; if (w.job.uid != null && rt(w.job.uid).claim === w) rt(w.job.uid).claim = null; }
       var at0 = S.staff.indexOf(s); S.staff.splice(at0, 1); rebuildStaff(); save(); dirtyUI();
       offerUndo(s.nm + '（' + ROLES[s.role].nm + ' Lv' + s.lv + '）离开了', function () { S.staff.splice(Math.min(at0, S.staff.length), 0, s); rebuildStaff(); note(s.nm + ' 回来上班了'); return true; }); }   /* letting someone go keeps their level for 10 seconds */
-    else if (a === 'uni') { var uq = v.split(':'), U = UNI[uq[0]] && UNI[uq[0]][uq[1]]; if (!U || stCh(uq[0]) < 3) return; S.staff.forEach(function (x) { if (x.role === uq[1]) Object.assign(x.look, U); }); note((uq[1] === 'chef' ? '厨师' : '服务员') + '都换上了' + STYLES[uq[0]].nm + '制服'); save(); dirtyUI(); }
+    else if (a === 'uni') { var uq = v.split(':'), U = UNI[uq[0]] && UNI[uq[0]][uq[1]]; if (!U || openCh(uq[0]) < 3) return; S.staff.forEach(function (x) { if (x.role === uq[1]) Object.assign(x.look, U); }); note((uq[1] === 'chef' ? '厨师' : '服务员') + '都换上了' + STYLES[uq[0]].nm + '制服'); save(); dirtyUI(); }
     else if (a === 'dress') openDress(v);
     else if (a === 'sign') { doSign(); }
     else if (a === 'chap') { claimChap(); }
@@ -2645,7 +2647,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function growRoom() { var h0 = RH(); S.ex++; var dH = RH() - h0; if (S.patio && dH) S.items.forEach(function (o) { if (o.y >= h0) o.y += dH; }); garden(); }
   function devBtns() { $('zDev').style.display = S.dev ? '' : 'none'; if (!S.dev) { $('devP').classList.remove('on'); $('zDev').setAttribute('aria-expanded', 'false'); } $('devFps').classList.toggle('on', !!(S.dev && DEV.show.fps)); }
   function devUI() { var b = function (a, v, t, on) { return '<button class="btn w" data-dev="' + a + '" data-v="' + v + '"' + (on == null ? '' : ' aria-pressed="' + !!on + '"') + '>' + t + '</button>'; };
-    $('devP').innerHTML = '<h3>数值</h3><div class="row">' + b('coins', 1000, '+1000 金币') + b('coins', 1e5, '+10 万') + b('coins', 1e6, '+100 万') + b('gem', 50, '+50 钻石') + '</div>' +
+    $('devP').innerHTML = '<p class="note" style="margin:0 0 6px">开发者模式下 8 个风格的菜、家具和制服全部能用，主线进度不变；关掉就回到主线进度。</p><h3>数值</h3><div class="row">' + b('coins', 1000, '+1000 金币') + b('coins', 1e5, '+10 万') + b('coins', 1e6, '+100 万') + b('gem', 50, '+50 钻石') + '</div>' +
       '<div class="row" style="margin-top:4px">' + b('xp', 100, '+100 经验') + b('lv', -1, '等级 −1') + b('lv', 1, '等级 +1') + b('lv', 99, '满级') + '</div>' +
       '<div class="row" style="margin-top:4px">' + b('pop', 10, '人气 +10') + b('pop', 999, '人气满') + b('unlock', 0, '解锁全部服装、地板、墙纸') + '</div>' +
       '<div class="row" style="margin-top:4px">' + b('grow', 1, '扩建一级（免费）') + b('grow', 99, '扩建到最大') + '<span style="align-self:center;font-size:12px">现在 ' + room()[0] + ' × ' + room()[1] + '</span></div>' +
@@ -2665,12 +2667,12 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'ripe') { var n = 0; S.garden.forEach(function (p) { if (p) { p.t0 = 0; n++; } }); note(n ? '开发者：菜园全部成熟' : '菜园里还没种东西'); }
     else if (a === 'day') { var D = day(); S.hist = (S.hist || []).concat([D]).slice(-6); S.day = newDay(dayKey()); S.tasks = []; S.tq = { d: dayKey(), n: 0 }; fillTasks(); S.sign.last = ''; note('开发者：新的一天，支线换了一批，可以再签到'); }
     else if (a === 'show') DEV.show[v] = !DEV.show[v];
-    else if (a === 'off') { S.dev = 0; DEV.spd = 1; note('开发者模式已关闭（连点等级 7 次可以再打开）'); }
+    else if (a === 'off') { S.dev = 0; DEV.spd = 1; dirtyUI(); note('开发者模式已关闭，风格的东西回到主线进度（连点等级 7 次可以再打开）'); }
     save(); devBtns(); devUI(); dirtyUI(); }
   $('devP').addEventListener('click', function (e) { var b = e.target.closest('[data-dev]'); if (b) devAct(b.dataset.dev, b.dataset.v); });
   $('zDev').onclick = function () { var on = $('devP').classList.toggle('on'); $('zDev').setAttribute('aria-expanded', String(on)); if (on) devUI(); };
   $('hLvRow').addEventListener('click', function () { var t = performance.now(); DEV.taps = DEV.taps.filter(function (x) { return t - x < 3000; }).concat([t]);
-    if (DEV.taps.length >= 7) { DEV.taps = []; if (!S.dev) { S.dev = 1; save(); note('开发者模式已打开，点左边的「DEV」', true); } devBtns(); $('devP').classList.add('on'); $('zDev').setAttribute('aria-expanded', 'true'); devUI(); } });
+    if (DEV.taps.length >= 7) { DEV.taps = []; if (!S.dev) { S.dev = 1; save(); dirtyUI(); note('开发者模式已打开：8 个风格的菜、家具和制服全部能用，点左边的「DEV」', true); } devBtns(); $('devP').classList.add('on'); $('zDev').setAttribute('aria-expanded', 'true'); devUI(); } });
   devBtns();   /* after DEV exists: show the button if this save has developer mode on */
   function devOverlay(now) {   // drawn over the room while developer mode shows it
     if (!S.dev) return; var sh = DEV.show, w = GW(), h = GH(), x, y;
@@ -2781,7 +2783,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   $('bSet').onclick = openSet;
   $('stBody').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.set) { var k = b.dataset.set, v = b.dataset.v; S[k] = +v;
-      if (k === 'dev') { if (!S.dev) DEV.spd = 1; devBtns(); } save(); rpUI(); renderSet(); return; }
+      if (k === 'dev') { if (!S.dev) DEV.spd = 1; devBtns(); dirtyUI(); } save(); rpUI(); renderSet(); return; }
     if (b.id === 'stNameOk') { var n = $('stName').value.replace(/\s+/g, ' ').trim().slice(0, 8); if (!n) { note('名字不能是空的'); return; } S.rname = n; save(); note('餐厅改名叫「' + n + '」'); renderSet(); return; }
     if (b.id === 'stResetNo') { RESET = 0; renderSet(); $('stReset').focus(); return; }
     if (b.id === 'stReset') { if (!RESET) { RESET = 1; renderSet(); $('stResetNo').focus(); return; } RESETTING = 1; try { localStorage.removeItem(KEY); } catch (e2) {} location.reload(); } });
