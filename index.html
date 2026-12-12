@@ -122,8 +122,9 @@ img{image-rendering:pixelated}
 .btn.y{background:#ffd35a}.btn.r{background:#ff9a8a}.btn.w{background:#fff}
 .btn[disabled]{opacity:.45;cursor:default}
 .btn:focus-visible,.tab:focus-visible,.tb:focus-visible,.rb:focus-visible,.opt:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+.gemp{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.gemp::before{content:"";width:11px;height:11px;background:#5ab4f0;transform:rotate(45deg);box-shadow:inset -2px -2px 0 #2f7fc0}
 .coin{display:inline-flex;align-items:center;gap:3px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}.coin::before{content:"";width:13px;height:13px;border-radius:0;background:var(--gold);box-shadow:inset -2px -2px 0 #c9921c}
-.ings{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px}.ings span{display:inline-flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums}.ings img{width:20px;height:20px}.ings .no{color:#c0392b;font-weight:400}
+.ings{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px}.ings span{display:inline-flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums}.ings img{width:20px;height:20px}.ings i{font-style:normal;font-size:11px;margin-left:3px;padding:0 3px;color:#fff}.ings i.tr1{background:#3878c8}.ings i.tr2{background:#a050c8}.ings .no{color:#c0392b;font-weight:400}
 .rep{grid-auto-columns:minmax(190px,230px)}.rep .cd{gap:2px}.rl{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.5}.rl span{opacity:.8}.rl b{white-space:nowrap}.rl.up b,.wk .up{color:#2e8b42}.rl.dn b,.wk .dn{color:#c63b2f}
 .mini{width:20px;height:16px;vertical-align:-3px;margin-right:4px}.satbar{display:flex;height:9px;border-radius:0;overflow:hidden;background:#f0e2c8;margin:3px 0}.satbar .h{background:#5ac46b}.satbar .m{background:#e0c04e}.satbar .l{background:#e0473b}
 .hrs{display:flex;align-items:flex-end;gap:1px;height:84px;border-bottom:2px solid #d0d8e8}.hrs i{flex:1;background:#e0a92e;border-radius:0}.hrs i.now{background:#e0473b}.hrl{display:flex;justify-content:space-between;font-size:12px;opacity:.7}
@@ -250,6 +251,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v30（2026-12-12）：食材分普通 / 稀有 / 超稀有，升级菜谱时稀有算 3 个、超稀有算 10 个，先用普通的；菜园收成有 10% 出稀有、2% 出超稀有。每日任务改成支线任务：随时 3 个，领完马上补新的，奖励金币、经验、2 钻石和食材（有机会稀有、超稀有）。「任务」里加签到：7 天一轮，第 7 天 10 钻石和超稀有食材，漏签不会重来。菜园从 2 × 2 起步，在「菜园」里扩建，每次加一列或一行，一共 16 次到 10 × 10；前 10 次用金币，后 6 次用钻石，每次要到一定等级；已经种的地扩建后位置不变；旧存档按原来的地块数给够大小。双人长桌 2 × 1、四人大餐桌 2 × 2，椅子放在桌子四周朝着桌子就能坐；旧存档里放不下的大桌自动换个方向，还放不下就收进仓库并提示。
    v29（2026-12-12）：经理也帮忙点单：在店里走动时看到举手的客人、附近没有更近的空闲服务员，就过去点单（一样一趟点整桌和旁边桌）；全店员工快 10%、客人满意度 +5 照旧。
    v28（2026-12-12）：服务员也负责点单：客人看完菜单头上冒「!」，服务员走过去点单（一趟点整桌），单子才进厨房，旁边桌举手的也顺便点；等点单时耐心按一半速度减；没有服务员时照旧直接下单。服务员轮流分工：离得最近的空闲服务员去端菜、点单，一样近时先派闲得最久的。GBA 调色改在显卡上做（WebGL 画布盖在画面上，不再每帧把整张图读回 CPU），缩小画面后不再卡顿；没有 WebGL 时照旧用 CPU。菜园搬到右边那面墙后面的草地上（画面上在墙的上方），两排，解锁的新地块沿着墙往右加；离墙够远，墙不会挡住。
    v27（2026-12-12）：开局的店从 7 × 6 改成 10 × 10，送 3 套桌椅；新开档看完指南直接进装修，第一次「开始营业」要确认，在那之前时间停住（不来客人、菜园不长、进货不倒数）；装修只能在休息中，营业时点「装修」会问要不要先暂停营业；底部功能栏全部改成屏幕中间的弹窗（手机铺满），装修时选了家具弹窗先让开，摆好再回来，关掉弹窗后画面上有「装修中」条可以继续拖动家具或完成装修；人气上限每升 1 级 +2，最高 100；扩建还是 16 次、同样的等级和价钱，每次从 10 × 10 平均长到 30 × 30；旧存档的店按同一级变大，家具不动，露台上的东西跟着往前挪。
@@ -323,8 +325,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     tbl: { nm: '木餐桌', k: 'table', c: 100, ap: 1, lv: 1, top: '#d39a5e', a: '#a8703f', b: '#8f5d33' },
     tbl2: { nm: '格子布圆桌', k: 'table', c: 450, ap: 3, lv: 4, round: 1, sat: 3 },
     tbl3: { nm: '大理石桌', k: 'table', c: 1600, ap: 6, lv: 9, sat: 6, top: '#eef0f2', a: '#b9c1c8', b: '#9aa3ab' },
-    tbl4: { nm: '双人方桌', k: 'table', c: 500, ap: 2, lv: 2, cap: 2, sat: 1, top: '#e6b980', a: '#b07a46', b: '#93633a' },
-    tbl5: { nm: '四人大餐桌', k: 'table', c: 2200, ap: 5, lv: 5, cap: 4, sat: 3, big: 1, cloth: '#f4ecd8', top: '#a86a3c', a: '#7f4f2b', b: '#6a4123' },
+    tbl4: { nm: '双人长桌', k: 'table', c: 500, ap: 2, lv: 2, cap: 2, w: 2, sat: 1, top: '#e6b980', a: '#b07a46', b: '#93633a' },
+    tbl5: { nm: '四人大餐桌', k: 'table', c: 2200, ap: 5, lv: 5, cap: 4, w: 2, h: 2, sat: 3, big: 1, cloth: '#f4ecd8', top: '#a86a3c', a: '#7f4f2b', b: '#6a4123' },
     ch: { nm: '木椅', k: 'chair', c: 80, ap: 1, lv: 1, col: '#d9a066' },
     ch2: { nm: '红软椅', k: 'chair', c: 350, ap: 3, lv: 4, col: '#c9524a', cush: 1, sat: 4 },
     ch3: { nm: '白色餐椅', k: 'chair', c: 1300, ap: 6, lv: 9, col: '#f4efe6', sat: 8 },
@@ -411,7 +413,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], mn: ['noodle'], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, doorW: 4, sz: 1, started: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
     add('st', 1, 1); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
@@ -420,7 +422,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     s.bossC = 0; return s;
   }
   function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.started == null) o.started = 1; /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } }); return o; } } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.started == null) o.started = 1; if (o.tbl2 == null) o.tbl2 = -1; if (o.gex == null) o.gex = -1; /* saves from before the expandable garden: gardenGrow() keeps at least the plots they had */ /* saves from before the 2-tile and 4-tile tables: tableGrow() makes room */ /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } }); return o; } } catch (e) {}
     return fresh();
   }
   var S = load();
@@ -430,7 +432,11 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function needXp(l) { return Math.round(30 * Math.pow(l, 1.6)); }
   function room() { return EXP[S.ex]; }
   function slots(l) { l = l || S.lv; return l >= 18 ? 4 : l >= 10 ? 3 : l >= 4 ? 2 : 1; }
-  function plots() { return Math.min(10, 4 + (S.lv >= 4 ? 2 : 0) + (S.lv >= 8 ? 2 : 0) + (S.lv >= 12 ? 2 : 0)); }
+  var GEXP = [null, [2, 300], [3, 800], [5, 1500], [7, 3000], [9, 5000], [11, 8000], [13, 12000], [15, 18000], [17, 26000], [19, 36000],
+    [21, 0, 20], [23, 0, 30], [25, 0, 40], [27, 0, 50], [29, 0, 60], [30, 0, 80]];   // garden expansions: [level, coins, diamonds]; 2 x 2 grows a column, then a row, ... to 10 x 10
+  function gSize(n) { var w = 2, h = 2; for (var k = 0; k < n; k++) { if (w <= h) w++; else h++; } return [w, h]; }
+  var GORDER = (function () { var o = [[0, 0], [1, 0], [0, 1], [1, 1]], w = 2, h = 2, y, x; while (w < 10 || h < 10) { if (w <= h) { for (y = 0; y < h; y++) o.push([w, y]); w++; } else { for (x = 0; x < w; x++) o.push([x, h]); h++; } } return o; })();   // plot i keeps its place as the bed grows
+  function plots() { var z = gSize(Math.max(0, S.gex)); return z[0] * z[1]; }
   function dLv(d) { return S.dl[d.id] || 1; }
   // ---- daily ledger: every coin in or out goes through earn()/spend(), so the report can break it down
   var SPC = [['deco', '装修家具'], ['expand', '扩建'], ['staff', '员工（雇用和升级）'], ['dress', '服装'], ['seed', '种子'], ['market', '市场买食材']];
@@ -438,28 +444,49 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function dayKey(t) { var d = t ? new Date(t) : new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function newDay(k) { var sp = {}; SPC.forEach(function (c) { sp[c[0]] = 0; }); var hr = []; for (var i = 0; i < 24; i++) hr.push(0);
     return { d: k, sales: 0, tips: 0, other: 0, cust: 0, lost: 0, angry: 0, h: 0, m: 0, l: 0, sat: 0, sp: sp, dish: {}, hr: hr }; }
-  function day() { var k = dayKey(); if (!S.day || S.day.d !== k) { if (S.day && S.day.d) S.hist = (S.hist || []).concat([S.day]).slice(-6); S.day = newDay(k); newTasks(); } return S.day; }
+  function day() { var k = dayKey(); if (!S.day || S.day.d !== k) { if (S.day && S.day.d) S.hist = (S.hist || []).concat([S.day]).slice(-6); S.day = newDay(k); } return S.day; }
   function earn(v, cat, tip) { S.coins += v; var D = day(); if (cat === 'sales') { D.sales += v - (tip || 0); D.tips += tip || 0; } else D.other += v; D.hr[new Date().getHours()] += v; }
   function spend(v, cat) { S.coins -= v; var D = day(); D.sp[cat] = (D.sp[cat] || 0) + v; }
   function spentOf(D) { var t = 0; for (var k in D.sp) t += D.sp[k]; return t; }
   function nice(n) { var m = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 1)); return Math.max(10, Math.round(n / m) * m); }
-  // ---- daily tasks: three per calendar day; progress is read from today's stats (or from a counter's value when the task was handed out)
+  // ---- side quests: always three; claim one and a new one comes. Progress counts from the moment it was handed out
   var TASKK = {
-    cust: { t: '招待 {n} 位客人', g: function () { return nice(15 + S.lv * 3); }, v: function (t, D) { return D.cust; } },
-    h: { t: '让 {n} 位客人满意（满意度 75 以上）', g: function () { return Math.max(4, Math.round(5 + S.lv)); }, v: function (t, D) { return D.g || 0; } },
-    inc: { t: '今天营业收入 {n} 金币', g: function () { return nice(Math.max(300, rateEst().c * 900)); }, v: function (t, D) { return D.sales + D.tips; } },
-    dish: { t: '卖出 {n} 份{d}', g: function () { return 4 + Math.floor(S.lv / 3); }, v: function (t, D) { return D.dish[t.dish] || 0; } },
-    harvest: { t: '菜园收成 {n} 次', g: function () { return 3 + Math.floor(S.lv / 6); }, v: function (t) { return S.st.harvest - t.b; }, ok: function () { return plots() > 0; }, b: function () { return S.st.harvest; } },
-    trash: { t: '亲手清理 {n} 处垃圾或污渍', g: function () { return 5; }, v: function (t) { return S.st.trash - t.b; }, b: function () { return S.st.trash; } } };
-  function newTasks() { var ks = Object.keys(TASKK).filter(function (k) { return !TASKK[k].ok || TASKK[k].ok(); }), out = [];
-    while (out.length < 3 && ks.length) { var k = ks.splice(Math.floor(Math.random() * ks.length), 1)[0], T0 = TASKK[k], t = { k: k, n: T0.g(), cl: 0 };
+    cust: { t: '招待 {n} 位客人', g: function () { return nice(15 + S.lv * 3); }, c: function () { return S.st.served; } },
+    h: { t: '让 {n} 位客人满意（满意度 75 以上）', g: function () { return Math.max(4, Math.round(5 + S.lv)); }, c: function () { return S.st.good || 0; } },
+    inc: { t: '营业收入 {n} 金币', g: function () { return nice(Math.max(300, rateEst().c * 900)); }, c: function () { return S.st.earned; } },
+    dish: { t: '卖出 {n} 份{d}', g: function () { return 4 + Math.floor(S.lv / 3); }, c: function (t) { return (S.st.dish || {})[t.dish] || 0; } },
+    harvest: { t: '菜园收成 {n} 次', g: function () { return 3 + Math.floor(S.lv / 6); }, c: function () { return S.st.harvest; } },
+    trash: { t: '亲手清理 {n} 处垃圾或污渍', g: function () { return 5; }, c: function () { return S.st.trash; } },
+    up: { t: '升级菜谱 {n} 次', g: function () { return 1; }, c: function () { return S.st.dishup; } } };
+  function newTask() { var have = S.tasks.map(function (t) { return t.k; }), ks = Object.keys(TASKK).filter(function (k) { return have.indexOf(k) < 0; });
+    for (var tries = 0; tries < 20 && ks.length; tries++) { var k = rnd(ks), T0 = TASKK[k], t = { k: k, n: T0.g(), side: 1 };
       if (k === 'dish') { var ml = menuList(); if (!ml.length) continue; t.dish = rnd(ml).id; }
-      if (T0.b) t.b = T0.b(); t.coin = nice(Math.max(150, rateEst().c * 300) * (k === 'inc' ? 1.5 : 1)); t.xp = 15 + S.lv * 4; out.push(t); }
-    S.tasks = out; }
-  function taskV(t) { return Math.max(0, Math.min(t.n, TASKK[t.k].v(t, day()))); }
+      t.b = T0.c(t); t.coin = nice(Math.max(150, rateEst().c * 300) * (k === 'inc' ? 1.5 : 1)); t.xp = 15 + S.lv * 4;
+      var pool = INGS.filter(function (i) { return !i.g || S.lv >= i.g[3]; }); t.ing = { k: rnd(pool).k, n: 3 + Math.floor(Math.random() * 4), r: Math.random() < 0.35 ? 1 + Math.floor(Math.random() * 2) : 0, s: Math.random() < 0.08 ? 1 : 0 };   // ingredients: sometimes rare, now and then super-rare
+      return t; } return null; }
+  function fillTasks() { if (S.tasks.some(function (t) { return !t.side; })) S.tasks = []; while (S.tasks.length < 3) { var t = newTask(); if (!t) break; S.tasks.push(t); } }   // old daily tasks (no .side) give way to side quests
+  function taskV(t) { return Math.max(0, Math.min(t.n, TASKK[t.k].c(t) - t.b)); }
+  function rewardTxt(t) { var g = t.ing, a = [coinT(t.coin), t.xp + ' 经验', '2 钻石', IG[g.k].nm + ' ×' + g.n]; if (g.r) a.push('稀有' + IG[g.k].nm + ' ×' + g.r); if (g.s) a.push('超稀有' + IG[g.k].nm + ' ×' + g.s); return a.join('、'); }
+  // ---- daily sign-in: one cell a day, seven to a round; a missed day does not reset the round
+  var SIGN = [{ c: 300 }, { q: 10, t: 0 }, { c: 600 }, { q: 3, t: 1 }, { g: 3 }, { c: 1000, q: 5, t: 1 }, { g: 10, q: 2, t: 2 }];
+  function signC(c) { return nice(c * (1 + (S.lv - 1) * 0.15)); }
+  function canSign() { return S.sign.last !== dayKey(); }
+  function signTxt(r) { var a = []; if (r.c) a.push(coinT(signC(r.c))); if (r.g) a.push(r.g + ' 钻石'); if (r.q) a.push((r.t ? TIERN[r.t] : '') + '食材 ×' + r.q); return a.join('<br>'); }
+  function doSign() { if (!canSign()) return; var r = SIGN[S.sign.n % 7], got = [], pool = INGS.filter(function (i) { return !i.g || S.lv >= i.g[3]; });
+    if (r.c) { earn(signC(r.c), 'other'); got.push(fmt(signC(r.c)) + ' 金币'); } if (r.g) { S.gem += r.g; renderGem(); got.push(r.g + ' 钻石'); }
+    if (r.q) { var k = rnd(pool).k; ingAdd(k, r.q, r.t); got.push((r.t ? TIERN[r.t] : '') + IG[k].nm + ' ×' + r.q); }
+    S.sign.n++; S.sign.last = dayKey(); note('签到第 ' + (((S.sign.n - 1) % 7) + 1) + ' 天：' + got.join('、'), true); save(); dirtyUI(); }
   function taskTxt(t) { return TASKK[t.k].t.replace('{n}', fmt(t.n)).replace('{d}', t.dish != null && DM[t.dish] ? DM[t.dish].nm : ''); }
   function price(d, l) { return Math.round(d.p * (1 + 0.2 * ((l || dLv(d)) - 1))); }
   function ingNeed(L) { return Math.ceil(2 * Math.pow(L, 1.5)); }   // each ingredient, to go from Lv L to L+1
+  var TIERN = ['', '稀有', '超稀有'], TIERV = [1, 3, 10];   // ingredient grades: a rare one counts as 3 ordinary ones toward a recipe upgrade, a super-rare one as 10
+  function ingMap(t) { return t === 2 ? S.ingS : t === 1 ? S.ingR : S.ing; }
+  function ingHave(k) { return (S.ing[k] || 0) + 3 * (S.ingR[k] || 0) + 10 * (S.ingS[k] || 0); }
+  function ingAdd(k, n, t) { var m = ingMap(t || 0); m[k] = (m[k] || 0) + n; }
+  function ingUse(k, q) { var n = Math.min(S.ing[k] || 0, q); S.ing[k] = (S.ing[k] || 0) - n; q -= n;   // ordinary first, then rare, super-rare last
+    while (q > 0 && (S.ingR[k] || 0) > 0) { S.ingR[k]--; q -= 3; } while (q > 0 && (S.ingS[k] || 0) > 0) { S.ingS[k]--; q -= 10; } }
+  function ingCnt(k) { var a = [(S.ing[k] || 0) + ' 个']; if (S.ingR[k]) a.push('稀有 ' + S.ingR[k]); if (S.ingS[k]) a.push('超稀有 ' + S.ingS[k]); return a.join(' · '); }
+  function ingRoll(k, n) { var g = [0, 0, 0]; for (var i = 0; i < n; i++) { var r = Math.random(); g[r < 0.02 ? 2 : r < 0.12 ? 1 : 0]++; } g.forEach(function (c, t) { if (c) ingAdd(k, c, t); }); return g; }   // a harvest: each one may come out rare (10%) or super-rare (2%)
   function menuList() { var a = []; CATS.forEach(function (c) { (S.menu[c[0]] || []).forEach(function (id) { if (DM[id] && DM[id].lv <= S.lv) a.push(DM[id]); }); }); return a; }
   function itemsOf(k) { return S.items.filter(function (o) { return IT[o.t].k === k; }); }
   function decor() { var a = IT[S.floor].ap + IT[S.wallp].ap + (IT[S.doorT] || IT.door_wood).ap; S.items.forEach(function (o) { a += IT[o.t].ap; }); S.wall.forEach(function (o) { a += IT[o.t].ap; }); return a; }
@@ -762,7 +789,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (y < 0 || y >= RH()) return false; if (y === door()[1]) return true; if (itemAt(0, y) || !wallDoorFree(y)) return false;
     if (!itemsOf('cash').every(function (co) { return clearOfDoor(co, co.x, co.y, [0, y]); })) return false;
     var keep = S.doorW; S.doorW = y; var ok = layoutOk(); S.doorW = keep; return ok; }
-  function plotXY(i) { return [2 + Math.floor(i / 2), -5 - (i % 2)]; }   // the bed lies on the grass behind the back right wall (above it on screen), two rows deep and far enough back that the wall hides none of it; it stays put when the room grows, new plots extend it along the wall
+  function plotXY(i) { return [2 + GORDER[i][0], -5 - GORDER[i][1]]; }   // the bed lies on the grass behind the back right wall (above it on screen), two rows deep and far enough back that the wall hides none of it; it stays put when the room grows, new plots extend it along the wall
   function plotBox() { var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (var i = 0; i < plots(); i++) { var q = plotXY(i); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0] + 1); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1] + 1); } return [x0, y0, x1, y1]; }
   var layoutVer = 0, RT = {};
   function rt(uid) { return RT[uid] || (RT[uid] = {}); }
@@ -963,7 +990,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (c.kind === 'star') note(tier === 'h' ? '网红很满意，发了好评，人气大涨！' : tier === 'l' ? '网红不满意，发了差评，人气下跌' : '网红觉得还行', tier !== 'm');
     if (tier === 'h' && c.kind !== 'reg' && !c.vip && S.regulars < 40 && Math.random() < 0.15) { S.regulars++; note('有位客人很喜欢这里，成了老顾客'); }
     var D = day(), base = Math.round(price(d) * (c.vip ? 5 : 1)); earn(v, 'sales', Math.max(0, v - base)); S.st.earned += v; S.st.served++; coinFx(q[0], q[1], v, c.tip);
-    D.cust++; D[tier]++; if (c.sat >= 75) D.g = (D.g || 0) + 1; D.sat += c.sat; D.dish[d.id] = (D.dish[d.id] || 0) + 1;
+    D.cust++; D[tier]++; if (c.sat >= 75) { D.g = (D.g || 0) + 1; S.st.good = (S.st.good || 0) + 1; } S.st.dish = S.st.dish || {}; S.st.dish[d.id] = (S.st.dish[d.id] || 0) + 1; D.sat += c.sat; D.dish[d.id] = (D.dish[d.id] || 0) + 1;
     addXp(c.vip ? 15 : 2 + Math.floor(dLv(d) / 3));
     if (c.vip) { if (tier !== 'l') { S.st.critic++; S.pop = Math.min(100, S.pop + 5); note('评论家给了好评！+' + fmt(v) + ' 金币', true); } else { S.pop = Math.max(0, S.pop - 5); note('评论家不太满意，写了差评，人气 -5', true); } }
   }
@@ -1132,13 +1159,13 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   /* ================= garden, market, deliveries ================= */
   function plotState(i) { var p = S.garden[i]; if (!p) return { s: 'empty' }; var g = IG[p.k].g, left = g[0] - (Date.now() - p.t0) / 1000; return left <= 0 ? { s: 'ready', k: p.k } : { s: 'grow', k: p.k, left: left, f: 1 - left / g[0] }; }
   function plant(i, k) { k = k || S.seed; var g = IG[k].g; if (i >= plots() || S.garden[i] || S.lv < g[3]) return false; if (S.coins < g[1]) { note('金币不够买种子'); return false; } spend(g[1], 'seed'); S.garden[i] = { k: k, t0: Date.now() }; dirtyUI(); return true; }
-  function harvest(i) { var st = plotState(i); if (st.s !== 'ready') return false; var n = IG[st.k].g[2] + Math.floor(S.lv / 6); S.ing[st.k] = (S.ing[st.k] || 0) + n; S.garden[i] = null; S.st.harvest++;
+  function harvest(i) { var st = plotState(i); if (st.s !== 'ready') return false; var n = IG[st.k].g[2] + Math.floor(S.lv / 6), gr = ingRoll(st.k, n); S.garden[i] = null; S.st.harvest++; if (gr[2]) note('收到超稀有' + IG[st.k].nm + ' ×' + gr[2] + '！', true); else if (gr[1]) note('收到稀有' + IG[st.k].nm + ' ×' + gr[1]);
     var p = plotXY(i), q = P(p[0] + 0.5, p[1] + 0.5, 14); pops.push({ k: 'ing', ing: st.k, x: q[0] - 6, y: q[1] - 10, a: 1.4 }); pops.push({ k: 'txt', x: q[0], y: q[1] - 14, t: '+' + n, a: 1.2 }); dirtyUI(); return true; }
   function deliver(n, quiet) { var pool = INGS.filter(function (i) { return !i.g || S.lv >= i.g[3]; }), got = {};
     for (var i = 0; i < n; i++) { var k = rnd(pool).k; S.ing[k] = (S.ing[k] || 0) + 1; got[k] = (got[k] || 0) + 1; }
     if (!quiet) note('进货到了：' + Object.keys(got).map(function (k) { return IG[k].nm + '×' + got[k]; }).join(' ')); dirtyUI(); }
-  function canLevel(d) { var L = dLv(d), q = ingNeed(L); return L < DMAX && d.ing.every(function (k) { return (S.ing[k] || 0) >= q; }); }
-  function levelDish(d) { if (!canLevel(d)) return; var q = ingNeed(dLv(d)); d.ing.forEach(function (k) { S.ing[k] -= q; }); S.dl[d.id] = dLv(d) + 1; S.st.dishup++; note(d.nm + ' 升到 Lv' + dLv(d) + '，售价 ' + price(d) + ' 金币', true); dirtyUI(); }
+  function canLevel(d) { var L = dLv(d), q = ingNeed(L); return L < DMAX && d.ing.every(function (k) { return ingHave(k) >= q; }); }
+  function levelDish(d) { if (!canLevel(d)) return; var q = ingNeed(dLv(d)); d.ing.forEach(function (k) { ingUse(k, q); }); S.dl[d.id] = dLv(d) + 1; S.st.dishup++; note(d.nm + ' 升到 Lv' + dLv(d) + '，售价 ' + price(d) + ' 金币', true); dirtyUI(); }
 
   /* ================= rendering ================= */
   var cvT = document.getElementById('cvT'), tctx = cvT.getContext('2d'), PSZ = 2, RES = 0.5;   // PSZ: screen points per game pixel
@@ -1156,25 +1183,26 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function onWall(wall, pt, fn) { ctx.save(); ctx.translate(pt[0], pt[1]); ctx.transform(1, wall === 'A' ? 0.5 : -0.5, 0, 1, 0, 0); fn(); ctx.restore(); }
   var dragG = null;   // { o, x, y, ok } while an item is moved or placed
   function posOf(o) { return dragG && dragG.o === o ? [dragG.x, dragG.y] : [o.x, o.y]; }
-  function tableNb(o, x, y, dx, dy) { var n = itemAt(x + dx, y + dy, 'table', o); if (n && dragG && dragG.o === n) n = null; return n && n.t === o.t && IT[o.t].top ? n : null; }
+  function tableNb(o, x, y, dx, dy) { if (IT[o.t].w > 1 || IT[o.t].h > 1) return null; /* only single-tile tables join up into long tables */ var n = itemAt(x + dx, y + dy, 'table', o); if (n && dragG && dragG.o === n) n = null; return n && n.t === o.t && IT[o.t].top ? n : null; }
   function drawTable(o, x, y, prev, part) {   // part: 'body' (no plates) or 'plates' (plates only); default both
     var t = IT[o.t];
     if (part === 'plates') { /* skip the table itself */ }
     else if (t.round) { var c = P(x + 0.5, y + 0.5, 0); line(c, [c[0], c[1] - 13], '#7b5230', 2.2); ell(c[0], c[1], 5, 2, '#7b5230'); ell(c[0], c[1] - 14, 13, 6.6, '#e0645a', OLC); ell(c[0], c[1] - 14.6, 12, 6, '#fff');
       for (var i = 0; i < 4; i++) ell(c[0] - 6 + i * 4, c[1] - 14.6, 1.4, 0.8, '#f4b0a6'); }
     else { var px = prev ? null : tableNb(o, x, y, 1, 0), nx = prev ? null : tableNb(o, x, y, -1, 0), py = prev ? null : tableNb(o, x, y, 0, 1), ny = prev ? null : tableNb(o, x, y, 0, -1), i0 = t.big ? 0.03 : 0.08;
-      var x0 = x + (nx ? 0 : i0), x1 = x + 1 - (px ? 0 : i0), y0 = y + (ny ? 0 : i0), y1 = y + 1 - (py ? 0 : i0), L = 0.16;
+      var fw = FW(o), fh = FH(o), x0 = x + (nx ? 0 : i0), x1 = x + fw - (px ? 0 : i0), y0 = y + (ny ? 0 : i0), y1 = y + fh - (py ? 0 : i0), L = 0.16;
       [[x0, y0, !nx && !ny], [x1, y0, !px && !ny], [x0, y1, !nx && !py], [x1, y1, !px && !py]].forEach(function (cc) {
         if (cc[2]) { var a = cc[0] + (cc[0] === x0 ? 0.04 : -L), b = cc[1] + (cc[1] === y0 ? 0.04 : -L); box3(a, b, a + L - 0.04, b + L - 0.04, 0, 12, t.b, t.a, t.b); } });
       if (!py) poly([P(x0, y1, 12), P(x1, y1, 12), P(x1, y1, 15), P(x0, y1, 15)], t.a);
       if (!px) poly([P(x1, y0, 12), P(x1, y1, 12), P(x1, y1, 15), P(x1, y0, 15)], t.b);
       poly([P(x0, y0, 15), P(x1, y0, 15), P(x1, y1, 15), P(x0, y1, 15)], t.top);
-      if (t.cloth) { var cm = 0.16; poly([P(x + cm, y + cm, 15), P(x + 1 - cm, y + cm, 15), P(x + 1 - cm, y + 1 - cm, 15), P(x + cm, y + 1 - cm, 15)], t.cloth); line(P(x + cm, y + 0.5, 15), P(x + 1 - cm, y + 0.5, 15), '#d0433a', 1); }
-      else if (t.cap === 2) line(P(x + 0.5, y0 + 0.06, 15), P(x + 0.5, y1 - 0.06, 15), shade(t.top, 0.88), 1);
+      if (t.cloth) { var cm = 0.22; poly([P(x + cm, y + cm, 15), P(x + fw - cm, y + cm, 15), P(x + fw - cm, y + fh - cm, 15), P(x + cm, y + fh - cm, 15)], t.cloth); line(P(x + cm, y + fh / 2, 15), P(x + fw - cm, y + fh / 2, 15), '#d0433a', 1); line(P(x + fw / 2, y + cm, 15), P(x + fw / 2, y + fh - cm, 15), '#d0433a', 1); }   // a cloth with a red cross stripe
+      else if (t.cap === 2 && fw === 2) line(P(x + 1, y0 + 0.06, 15), P(x + 1, y1 - 0.06, 15), shade(t.top, 0.88), 1);   // the seam between the two halves
+      else if (t.cap === 2 && fh === 2) line(P(x0 + 0.06, y + 1, 15), P(x1 - 0.06, y + 1, 15), shade(t.top, 0.88), 1);
       [[!ny, P(x0, y0, 15), P(x1, y0, 15)], [!px, P(x1, y0, 15), P(x1, y1, 15)], [!py, P(x1, y1, 15), P(x0, y1, 15)], [!nx, P(x0, y1, 15), P(x0, y0, 15)]].forEach(function (e) { if (e[0]) line(e[1], e[2], OLC, 0.8); }); }
     if (prev || part === 'body') return;
     var pr = pairs();   // the plate of the guest at this table
-    itemsOf('chair').forEach(function (ch) { var p = pr[ch.uid]; if (!p || p.t !== o) return; var r = rt(ch.uid), c = r.c, q = P(x + 0.5 - p.dx * 0.18, y + 0.5 - p.dy * 0.18, 15);
+    itemsOf('chair').forEach(function (ch) { var p = pr[ch.uid]; if (!p || p.t !== o) return; var r = rt(ch.uid), c = r.c, q = P(ch.x + p.dx + 0.5 - p.dx * 0.18, ch.y + p.dy + 0.5 - p.dy * 0.18, 15);   // on the table tile the chair faces
       if (c && c.st === 'eat') { var k = Math.max(0.35, c.e / EAT); ctx.save(); ctx.translate(q[0], q[1]); ctx.scale(0.8, 0.8 * k + 0.2); DSPR[DISHES[c.dish].id](0, -1); ctx.restore(); }
       else if (r.dirty || (c && c.st === 'done')) { ell(q[0], q[1], 5.2, 2.2, '#f4f4f4', '#c9c2b5'); circ(q[0] - 1.5, q[1] - 0.2, 0.9, '#c97a2a'); circ(q[0] + 1.6, q[1] + 0.3, 0.7, '#a86f3a'); } });
   }
@@ -1295,7 +1323,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var t = IT[o.t], r = o.r || 0;
     if (t.k === 'stove' || t.k === 'cash' || LIVE[o.t]) return null;
     if (t.k === 'chair') { if (rt(o.uid).c) return null; return 'C|' + o.t + '|' + r + '|' + (pairs()[o.uid] ? 1 : 0); }
-    if (t.k === 'table') return t.round ? 'T|' + o.t : 'T|' + o.t + '|' + [[1, 0], [-1, 0], [0, 1], [0, -1]].map(function (d) { return tableNb(o, x, y, d[0], d[1]) ? 1 : 0; }).join('');
+    if (t.k === 'table') return t.round ? 'T|' + o.t : 'T|' + o.t + '|' + FW(o) + 'x' + FH(o) + '|' + [[1, 0], [-1, 0], [0, 1], [0, -1]].map(function (d) { return tableNb(o, x, y, d[0], d[1]) ? 1 : 0; }).join('');
     if (o.t === 'slamp') { var hr = new Date().getHours(); return 'D|slamp|' + (hr >= 17 || hr < 7 ? 1 : 0); }
     return 'D|' + o.t + '|' + r; }
   function drawObjC(o, x, y, now) { var key = objKey(o, x, y); if (!key) { drawObj(o, x, y, now); return; }
@@ -1767,9 +1795,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function cleanTrash() { var g = grid(), w = RW(), ok = function (t) { return t.x < w && t.y < GH() && g[t.x + t.y * w] < Infinity; }; trash = trash.filter(ok); spills = spills.filter(ok); }
   var selbar = document.getElementById('selbar');
   function screenOf(o) { var t = IT[o.t], p = t.k === 'wall' ? wp(o.wall, o.p + t.w / 2, 46) : P(o.x + FW(o) / 2, o.y + FH(o) / 2, (HT[t.k] || HT[o.t] || 20) + 8); return [view.ox + p[0] * view.sc, view.oy + p[1] * view.sc]; }
-  function autoFace(o, x, y) { if (IT[o.t].k !== 'chair') return; var pr = pairs(), taken = {}; itemsOf('chair').forEach(function (c) { if (c !== o && pr[c.uid]) taken[pr[c.uid].t.uid] = 1; });
-    for (var k = 0; k < 4; k++) { var t = itemAt(x + TURN[k][0], y + TURN[k][1], 'table'); if (t && !taken[t.uid]) { o.r = k; return; } } }
-  function turnable(o) { var k = IT[o.t].k; return k !== 'wall' && k !== 'table'; }   // square tables look the same every way
+  function autoFace(o, x, y) { if (IT[o.t].k !== 'chair') return; var pr = pairs(), used = {}; itemsOf('chair').forEach(function (c) { if (c !== o && pr[c.uid]) used[pr[c.uid].t.uid] = (used[pr[c.uid].t.uid] || 0) + 1; });   // face a table that still has a free seat
+    for (var k = 0; k < 4; k++) { var t = itemAt(x + TURN[k][0], y + TURN[k][1], 'table'); if (t && (used[t.uid] || 0) < capOf(t)) { o.r = k; return; } } }
+  function turnable(o) { var t = IT[o.t]; return t.k !== 'wall' && (t.k !== 'table' || t.w !== t.h); }   // square tables look the same every way; the long table turns
   function turnSel() {   // turn the item being placed, or the selected one, a quarter to the right
     var g = dragG; if (g && g.newItem && !g.wall) { var o = g.o; o.r = ((o.r || 0) + 1) % 4; g.userRot = 1; g.x = Math.max(0, Math.min(RW() - FW(o), g.x)); g.y = Math.max(0, Math.min(GH() - FH(o), g.y)); g.ok = canPut(o, g.x, g.y); return; }
     var o2 = sel; if (!o2 || !editing || !turnable(o2)) return; if (busy(o2)) { note('有客人在用、正在做菜或有人排队结账，等一下再转'); return; }
@@ -1852,8 +1880,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function decoBarUI() { setT('dbT', S.started ? '装修中：拖动家具换位置，点一下可以旋转、收进仓库或卖出' : '新店装修中：摆好后点「开始营业」'); setT('dbDone', S.started ? '完成装修' : '开始营业'); }
   $('dbShop').onclick = function () { openSheet('deco'); };
   $('dbDone').onclick = function () { if (S.started) exitDeco(); else $('bOpen').onclick(); };
-  var TABS = { deco: SHOPTABS, menu: CATS, garden: [['plots', '菜地'], ['seeds', '种子']], market: [['buy', '买食材']], staff: [['chef', '厨师'], ['waiter', '服务员'], ['janitor', '清洁工'], ['manager', '经理']], task: [['today', '今天']], report: [['today', '今天'], ['week', '近 7 天']], awards: [['all', '全部奖杯']] };
-  var TITLE = { deco: '装修', menu: '菜单', garden: '菜园', market: '市场', staff: '员工', task: '每日任务', report: '经营报表', awards: '奖杯' };
+  var TABS = { deco: SHOPTABS, menu: CATS, garden: [['plots', '菜地'], ['seeds', '种子']], market: [['buy', '买食材']], staff: [['chef', '厨师'], ['waiter', '服务员'], ['janitor', '清洁工'], ['manager', '经理']], task: [['side', '支线'], ['sign', '签到']], report: [['today', '今天'], ['week', '近 7 天']], awards: [['all', '全部奖杯']] };
+  var TITLE = { deco: '装修', menu: '菜单', garden: '菜园', market: '市场', staff: '员工', task: '任务', report: '经营报表', awards: '奖杯' };
   $('shTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b) return; sheet.tab[sheet.on] = b.dataset.tab; cancelPlace(); renderSheet(true); });
   $('shBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (!b || b.disabled) return; act(b.dataset.act, b.dataset.v); });
   function cardH(o) { return '<div class="cd' + (o.lock ? ' lock' : '') + (o.sel ? ' sel' : '') + '">' + (o.img ? '<img class="ic" alt="" src="' + o.img + '">' : '') + '<h3>' + o.h + (o.tag ? '<em>' + o.tag + '</em>' : '') + '</h3>' + (o.p ? '<p>' + o.p + '</p>' : '') + (o.x || '') + '<div class="row">' + (o.f || '') + '</div></div>'; }
@@ -1864,12 +1892,12 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function icn(id) { return ICC[id] || (ICC[id] = itemIcon(id)); }
   var IIMG = {}; INGS.forEach(function (i) { IIMG[i.k] = toURL(12, 12, 3, function () { ISPR[i.k](1, 1); }); });
   var DIMG = DISHES.map(function (d) { return toURL(20, 16, 3, function () { DSPR[d.id](10, 11); }); });
-  function ingsH(d) { var q = ingNeed(dLv(d)); return '<div class="ings">' + d.ing.map(function (k) { var n = S.ing[k] || 0; return '<span class="' + (n < q ? 'no' : '') + '"><img alt="" src="' + IIMG[k] + '">' + IG[k].nm + ' ' + n + '/' + q + '</span>'; }).join('') + '</div>'; }
+  function ingsH(d) { var q = ingNeed(dLv(d)); return '<div class="ings">' + d.ing.map(function (k) { var n = ingHave(k), rr2 = (S.ingR[k] ? '<i class="tr1">稀' + S.ingR[k] + '</i>' : '') + (S.ingS[k] ? '<i class="tr2">超' + S.ingS[k] + '</i>' : ''); return '<span class="' + (n < q ? 'no' : '') + '" title="稀有算 3 个，超稀有算 10 个"><img alt="" src="' + IIMG[k] + '">' + IG[k].nm + ' ' + n + '/' + q + rr2 + '</span>'; }).join('') + '</div>'; }   // n counts rare ones as 3 and super-rare as 10
   var sheetPress = false;
   $('sheet').addEventListener('pointerdown', function () { sheetPress = true; }); window.addEventListener('pointerup', function () { setTimeout(function () { sheetPress = false; }, 0); });
   function renderSheet(force) {
     var n = sheet.on; if (!n) return; if (!force && (!uiDirty || sheetPress)) return; uiDirty = false;
-    var fe = document.activeElement, fk = fe && fe.dataset && (fe.dataset.act ? 'act:' + fe.dataset.act + ':' + fe.dataset.v : fe.dataset.tab ? 'tab:' + fe.dataset.tab : null), sx = $('shBody').scrollLeft, sg = $('shBody').querySelector('.grid'), gx = sg ? sg.scrollLeft : 0;
+    var fe = document.activeElement, fk = fe && fe.dataset && (fe.dataset.act ? 'act:' + fe.dataset.act + ':' + fe.dataset.v : fe.dataset.tab ? 'tab:' + fe.dataset.tab : null), sy = $('shBody').scrollTop;   /* the dialog body scrolls up and down */
     var tabs = TABS[n], tab = sheet.tab[n] || tabs[0][0]; sheet.tab[n] = tab;
     $('shT').textContent = TITLE[n];
     $('shTabs').innerHTML = tabs.map(function (t) { return '<button class="tab" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === tab) + '"' + (t[0] === tab ? ' data-autofocus' : '') + '>' + t[1] + '</button>'; }).join('');
@@ -1895,13 +1923,17 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (n === 'garden') { ex = '种子：<b>' + IG[S.seed].nm + '</b>';
       if (tab === 'seeds') h = '<p class="note">选好种子，再点画面里的空菜地或下面的「种下」。</p><div class="grid">' + INGS.filter(function (i) { return i.g; }).map(function (i) { var lk = S.lv < i.g[3];
           return cardH({ img: IIMG[i.k], h: i.nm, sel: S.seed === i.k, lock: lk, p: lk ? '餐厅 Lv' + i.g[3] + ' 解锁' : '成熟 ' + dur(i.g[0]) + ' · 收成 ' + (i.g[2] + Math.floor(S.lv / 6)) + ' 个', f: lk ? '' : coinT(i.g[1]) + (S.seed === i.k ? '<span>✓ 已选</span>' : btn('seed', i.k, '选这个', 'w')) }); }).join('') + '</div>';
-      else { h = '<p class="note">' + btn('plantAll', '', '空地全种「' + IG[S.seed].nm + '」', 'y') + ' ' + btn('harvestAll', '', '全部收成') + ' 菜地 ' + plots() + ' 块，Lv4 / 8 / 12 各多 2 块。</p><div class="grid">';
-        for (var i = 0; i < plots(); i++) { var st = plotState(i);
-          h += cardH({ img: st.k ? IIMG[st.k] : '', h: '菜地 ' + (i + 1), p: st.s === 'empty' ? '空着' : st.s === 'ready' ? IG[st.k].nm + ' 成熟了' : IG[st.k].nm + ' · 还要 ' + dur(st.left),
-            x: st.s === 'grow' ? '<div class="bar"><i style="width:' + Math.round(st.f * 100) + '%"></i></div>' : '', f: st.s === 'empty' ? btn('plant', i, '种下', '', S.coins < IG[S.seed].g[1]) : st.s === 'ready' ? btn('harvest', i, '收成', 'y') : '' }); }
-        h += '</div>'; } }
+      else { var cnt = { empty: 0, grow: 0, ready: 0 }, soon = 1e9; for (var i = 0; i < plots(); i++) { var st = plotState(i); cnt[st.s]++; if (st.s === 'grow') soon = Math.min(soon, st.left); }
+        var z = gSize(S.gex), k1 = S.gex + 1, e = GEXP[k1], z1 = e ? gSize(k1) : null, short = e && (e[1] ? S.coins < e[1] : S.gem < e[2]);
+        h = '<p class="note">点画面里的空菜地种下选好的种子，成熟了点一下收成。</p><div class="grid">'
+          + cardH({ img: IIMG[S.seed], h: '菜园 ' + z[0] + ' × ' + z[1], p: plots() + ' 块地：空着 ' + cnt.empty + ' · 在长 ' + cnt.grow + ' · 成熟 ' + cnt.ready + (cnt.grow ? '<br>最快 ' + dur(soon) + ' 后成熟' : ''),
+            f: btn('plantAll', '', '空地全种「' + IG[S.seed].nm + '」', 'y', !cnt.empty || S.coins < IG[S.seed].g[1]) + btn('harvestAll', '', '全部收成', '', !cnt.ready) })
+          + (e ? cardH({ h: '扩建到 ' + z1[0] + ' × ' + z1[1], lock: S.lv < e[0], p: '多 ' + (z1[0] * z1[1] - plots()) + ' 块地' + (S.lv < e[0] ? '<br>餐厅 Lv' + e[0] + ' 解锁' : ''),
+              f: S.lv < e[0] ? '' : (e[1] ? priceT(e[1]) : '<span class="gemp">' + e[2] + ' 钻石</span>' + (S.gem < e[2] ? '<small class="short">还差 ' + (e[2] - S.gem) + '</small>' : '')) + btn('gardenUp', '', '扩建菜园', 'y', short) })
+            : cardH({ h: '菜园已经最大', p: '10 × 10，一共 100 块地' }))
+          + '</div>'; } }
     else if (n === 'market') { ex = '下次进货 ' + dur(Math.max(0, (S.del - Date.now()) / 1000));
-      h = '<p class="note">菜园种不出的食材在这里买。每 10 分钟会自动进一批货。</p><div class="grid">' + INGS.map(function (i) { return cardH({ img: IIMG[i.k], h: i.nm, tag: '有 ' + (S.ing[i.k] || 0), p: '用于：' + DISHES.filter(function (d) { return d.ing.indexOf(i.k) >= 0; }).map(function (d) { return d.nm; }).slice(0, 3).join('、'), f: priceT(i.p) + btn('mk', i.k + ':1', '买 1', 'w', S.coins < i.p) + btn('mk', i.k + ':5', '买 5', 'y', S.coins < i.p * 5) }); }).join('') + '</div>'; }
+      h = '<p class="note">菜园种不出的食材在这里买。每 10 分钟会自动进一批货。</p><div class="grid">' + INGS.map(function (i) { return cardH({ img: IIMG[i.k], h: i.nm, tag: '有 ' + ingCnt(i.k), p: '用于：' + DISHES.filter(function (d) { return d.ing.indexOf(i.k) >= 0; }).map(function (d) { return d.nm; }).slice(0, 3).join('、'), f: priceT(i.p) + btn('mk', i.k + ':1', '买 1', 'w', S.coins < i.p) + btn('mk', i.k + ':5', '买 5', 'y', S.coins < i.p * 5) }); }).join('') + '</div>'; }
     else if (n === 'staff') { var role = tab, R = ROLES[role], have = roleCount(role), cap = R.cap(S.lv), hc = hireCost(role);
       ex = R.nm + ' ' + have + '/' + cap + (cap < R.max ? '（最多 ' + R.max + '）' : '');
       var note2 = role === 'manager' ? '经理在店里四处走动，看到举手的客人、又没有离得更近的空闲服务员，就过去点单；全店员工快 10%，每位客人满意度 +5。Lv' + ROLES.manager.at[0] + ' 起可以雇 1 位。' : role === 'chef' ? '一位厨师管一个灶台（现在有 ' + itemsOf('stove').length + ' 个灶台）。' : role === 'waiter' ? '服务员给举手的客人点单、从灶台端菜上桌，离得最近的空闲服务员先去；没有清洁工时顺手收拾。至少要留一位。你是店长，守在收银台。' : '清洁工收拾座位、捡垃圾，还会提着水桶把地上的污渍拖干净（Lv4 起地上会变脏）。Lv' + ROLES.janitor.at[0] + ' 起可以雇。';
@@ -1911,10 +1943,13 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
           return cardH({ img: portrait(s.look, true), h: esc(s.nm), tag: role === 'manager' ? '' : 'Lv ' + s.lv, p: role === 'manager' ? R.nm : R.nm + (s.lv > 1 ? ' · 速度和手艺 +' + (s.lv - 1) * 5 + '%' : ''), x: st3,
             f: btn('dress', s.id, '换装', 'w') + (role === 'manager' ? '' : mx ? '<span>已满级</span>' : btn('sup', s.id, '升级 ' + fmt(uc), 'y', S.coins < uc)) + btn('fire', s.id, '解雇', 'r') }); }).join('') +
         cardH({ h: '雇一位' + R.nm, p: (have >= cap ? (cap >= R.max ? '已经满员' : '餐厅 Lv' + R.next(S.lv) + ' 可以多雇一位') : '还能雇 ' + (cap - have) + ' 位') + '（最多 ' + R.max + ' 位）', lock: have >= cap, f: have >= cap ? '' : priceT(hc) + btn('hire', role, '雇用', 'y', S.coins < hc) }) + '</div>'; }
-    else if (n === 'task') { var dn = S.tasks.filter(function (t) { return t.cl; }).length; ex = '已完成 <b>' + dn + '/' + S.tasks.length + '</b>';
-      h = '<p class="note">每天 0 点换 3 个新任务，完成后记得领奖励。</p><div class="grid">' + S.tasks.map(function (t, i) { var v = taskV(t), ok = v >= t.n;
-        return cardH({ img: t.k === 'dish' && DM[t.dish] ? DIMG[DM[t.dish].i] : null, h: taskTxt(t), sel: ok && !t.cl, p: fmt(v) + ' / ' + fmt(t.n), x: '<div class="bar"><i style="width:' + Math.round(v / t.n * 100) + '%"></i></div><p>奖励 ' + coinT(t.coin) + ' + ' + t.xp + ' 经验</p>',
-          f: t.cl ? '<span>已领取</span>' : btn('tclaim', i, ok ? '领取' : '未完成', 'y', !ok) }); }).join('') + '</div>'; }
+    else if (n === 'task' && tab === 'sign') { var cur = S.sign.n % 7, can = canSign(); ex = can ? '今天还没签到' : '今天签过了';
+      h = '<p class="note">每天签到一次，7 天一轮，第 7 天有大奖；漏签不会从头开始。</p><div class="grid">' + SIGN.map(function (r, i) { var done = i < cur, today = i === cur;
+        return cardH({ h: '第 ' + (i + 1) + ' 天', sel: today && can, tag: done ? '✓ 已领' : '', p: signTxt(r), f: today ? (can ? btn('sign', '', '签到领取', 'y') : '<span>明天再来</span>') : '' }); }).join('') + '</div>'; }
+    else if (n === 'task') { ex = '完成 3 个里的任意一个，马上来新的';
+      h = '<p class="note">支线任务随时有 3 个，领完奖励马上补一个新的。奖励里有食材，有时是稀有或超稀有的。</p><div class="grid">' + S.tasks.map(function (t, i) { var v = taskV(t), ok = v >= t.n;
+        return cardH({ img: t.k === 'dish' && DM[t.dish] ? DIMG[DM[t.dish].i] : IIMG[t.ing.k], h: taskTxt(t), sel: ok, p: fmt(v) + ' / ' + fmt(t.n), x: '<div class="bar"><i style="width:' + Math.round(v / t.n * 100) + '%"></i></div><p>奖励 ' + rewardTxt(t) + '</p>',
+          f: btn('tclaim', i, ok ? '领取奖励' : '还没完成', 'y', !ok) }); }).join('') + '</div>'; }
     else if (n === 'report') { var D = day();
       if (tab === 'today') { var inc = D.sales + D.tips + D.other, out = spentOf(D), net = inc - out, avg = D.cust ? D.sat / D.cust : 0, mx = Math.max.apply(null, D.hr.concat([1])), nowH = new Date().getHours();
         var top = Object.keys(D.dish).filter(function (k) { return DM[k]; }).sort(function (a, b) { return D.dish[b] - D.dish[a]; }).slice(0, 5);
@@ -1936,7 +1971,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
         return '<div class="award"><img alt="" src="' + (r ? TROPHY[r - 1] : TGREY) + '"><div><h3>' + a.nm + (r ? '（' + AWN[r - 1] + '）' : '') + '</h3><p>' + a.d + ' ' + fmt(v) + (r < 3 ? ' / ' + fmt(nextT) : ' · 全部完成') + '</p><div class="bar"><i style="width:' + Math.min(100, v / nextT * 100).toFixed(0) + '%"></i></div></div>' +
           (cl < r ? btn('claim', a.id, '领 ' + fmt(AWR[cl]), 'y') : '<span></span>') + '</div>'; }).join('') + '</div>'; }
     $('shExtra').innerHTML = ex; $('shBody').innerHTML = h;
-    var ng = $('shBody').querySelector('.grid'); if (ng && sheet.last === n + tab) ng.scrollLeft = gx; sheet.last = n + tab; $('shBody').scrollLeft = sx;
+    if (sheet.last === n + tab) $('shBody').scrollTop = sy; sheet.last = n + tab;   // a refresh keeps the scroll place; a new tab starts at the top
     if (fk) { var m = fk.split(':'), el = m[0] === 'act' ? $('shBody').querySelector('[data-act="' + m[1] + '"][data-v="' + m.slice(2).join(':') + '"]') : $('shTabs').querySelector('[data-tab="' + m[1] + '"]'); if (el) el.focus({ preventScroll: true }); }
   }
   function patioCard() { var lk = S.lv < PATIO[0];
@@ -1958,6 +1993,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'lvl') { levelDish(DM[v]); save(); }
     else if (a === 'seed') { S.seed = v; dirtyUI(); }
     else if (a === 'plant') { plant(+v); save(); }
+    else if (a === 'gardenUp') { gardenUp(); }
     else if (a === 'plantAll') { var n = 0; for (var i = 0; i < plots(); i++) if (!S.garden[i] && plant(i)) n++; if (n) note('种下了 ' + n + ' 块' + IG[S.seed].nm); save(); }
     else if (a === 'harvest') { harvest(+v); save(); }
     else if (a === 'harvestAll') { var h2 = 0; for (i = 0; i < plots(); i++) if (harvest(i)) h2++; note(h2 ? '收成了 ' + h2 + ' 块地' : '还没有成熟的'); save(); }
@@ -1973,7 +2009,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       var at0 = S.staff.indexOf(s); S.staff.splice(at0, 1); rebuildStaff(); save(); dirtyUI();
       offerUndo(s.nm + '（' + ROLES[s.role].nm + ' Lv' + s.lv + '）离开了', function () { S.staff.splice(Math.min(at0, S.staff.length), 0, s); rebuildStaff(); note(s.nm + ' 回来上班了'); return true; }); }   /* letting someone go keeps their level for 10 seconds */
     else if (a === 'dress') openDress(v);
-    else if (a === 'tclaim') { var tk = S.tasks[+v]; if (!tk || tk.cl || taskV(tk) < tk.n) return; tk.cl = 1; earn(tk.coin, 'other'); S.gem += 2; addXp(tk.xp); note('任务完成！+' + fmt(tk.coin) + ' 金币 +' + tk.xp + ' 经验 +2 钻石', true); save(); dirtyUI(); }
+    else if (a === 'sign') { doSign(); }
+    else if (a === 'tclaim') { var tk = S.tasks[+v]; if (!tk || taskV(tk) < tk.n) return; S.tasks.splice(+v, 1); earn(tk.coin, 'other'); S.gem += 2; addXp(tk.xp); var ig = tk.ing; ingAdd(ig.k, ig.n, 0); if (ig.r) ingAdd(ig.k, ig.r, 1); if (ig.s) ingAdd(ig.k, ig.s, 2); fillTasks();
+      note('支线完成！' + rewardTxt(tk).replace(/<[^>]+>/g, '') + ' 金币', true); save(); dirtyUI(); }
     else if (a === 'claim') { var aw = AW.filter(function (x) { return x.id === v; })[0], cl = S.aw[v] || 0; if (cl >= reached(aw)) return; earn(AWR[cl], 'other'); S.gem += AWG[cl]; S.aw[v] = cl + 1; note('领到奖杯奖励 +' + fmt(AWR[cl]) + ' 金币 +' + AWG[cl] + ' 钻石', true); save(); dirtyUI(); }
     renderSheet(true);
   }
@@ -2038,7 +2076,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     $('msgDot').classList.toggle('on', !!(S.inbox[0] && S.inbox[0].ts > S.msgSeen));
     var un = 0; AW.forEach(function (a) { un += Math.max(0, reached(a) - (S.aw[a.id] || 0)); }); var d = document.querySelector('[data-dot=awards]'); d.textContent = un; d.classList.toggle('on', un > 0);
     var ready = 0; for (var i = 0; i < plots(); i++) if (plotState(i).s === 'ready') ready++; var g = document.querySelector('[data-dot=garden]'); g.textContent = ready; g.classList.toggle('on', ready > 0);
-    var tdn = S.tasks.filter(function (t) { return !t.cl && taskV(t) >= t.n; }).length, td = document.querySelector('[data-dot=task]'); td.textContent = tdn; td.classList.toggle('on', tdn > 0);
+    var tdn = S.tasks.filter(function (t) { return taskV(t) >= t.n; }).length + (canSign() && S.started ? 1 : 0), td = document.querySelector('[data-dot=task]'); td.textContent = tdn; td.classList.toggle('on', tdn > 0);
     var ups = DISHES.filter(function (x) { return x.lv <= S.lv && canLevel(x); }).length, m = document.querySelector('[data-dot=menu]'); m.textContent = ups; m.classList.toggle('on', ups > 0);
   }
   var lastCoins = -1;
@@ -2079,6 +2117,20 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     S.wall.slice().forEach(function (q) { if (!wallDoorFree(pick) && q.wall === 'B' && pick < q.p + IT[q.t].w && pick + 1 > q.p) { S.wall.splice(S.wall.indexOf(q), 1); S.inv[q.t] = (S.inv[q.t] || 0) + 1; moved++; } });   // a picture where the door goes moves to storage
     var co = itemsOf('cash')[0]; if (co && !clearOfDoor(co, co.x, co.y)) counterSpot(co);
     bump(); save(); if (S.st.served > 0) note('门装到了左边那面墙上，客人从马路直接进门' + (moved ? '；那里的墙饰收进了仓库' : ''), true); }
+  function gardenGrow() {   // saves from before v30 had 4 to 10 plots by level: start the bed big enough to keep them all
+    if (S.gex !== -1) return; var had = Math.min(10, 4 + (S.lv >= 4 ? 2 : 0) + (S.lv >= 8 ? 2 : 0) + (S.lv >= 12 ? 2 : 0)), k = 0; while (gSize(k)[0] * gSize(k)[1] < had) k++;
+    var old = S.garden.slice(0, had); S.gex = k; S.garden = []; garden(); old.forEach(function (p, i) { S.garden[i] = p; }); save(); }
+  function gardenUp() { var k = S.gex + 1, e = GEXP[k]; if (!e) return; var z = gSize(k);
+    if (S.lv < e[0]) { note('餐厅 Lv' + e[0] + ' 才能扩建菜园'); return; }
+    if (e[1] && S.coins < e[1]) { note('金币不够，还差 ' + fmt(e[1] - S.coins)); return; } if (e[2] && S.gem < e[2]) { note('钻石不够，还差 ' + (e[2] - S.gem)); return; }
+    if (e[1]) spend(e[1], 'other'); if (e[2]) { S.gem -= e[2]; renderGem(); } S.gex = k; garden(); note('菜园扩建到 ' + z[0] + ' × ' + z[1] + '，多了 ' + (plots() - gSize(k - 1)[0] * gSize(k - 1)[1]) + ' 块地', true); save(); dirtyUI(); }
+  function tableGrow() {   // saves from before v30: the two-seat table is now 2 x 1 and the four-seat one 2 x 2; turn one to fit, or put it in storage
+    if (S.tbl2 !== -1) return; S.tbl2 = 1; var gone = [];
+    S.items.filter(function (o) { return o.t === 'tbl4' || o.t === 'tbl5'; }).forEach(function (o) { var r0 = o.r || 0;
+      for (var k = 0; k < 4; k++) { o.r = (r0 + k) % 4; bump(); if (canPut(o, o.x, o.y)) return; }
+      o.r = r0; S.items.splice(S.items.indexOf(o), 1); S.inv[o.t] = (S.inv[o.t] || 0) + 1; gone.push(IT[o.t].nm); bump(); });
+    if (gone.length) setTimeout(function () { note(gone.join('、') + ' 变大了，原地放不下，收进了仓库：点「装修」→ 仓库摆回去', true); }, 1200);
+    save(); }
   function roomGrow() {   // saves from before v27: the same expansion step is now bigger, so things on the patio move forward with the room's front edge
     if (S.sz !== -1) return; S.sz = 1; var h0 = EXP0H[Math.min(S.ex, EXP0H.length - 1)], dH = RH() - h0;
     if (S.patio && dH > 0) S.items.forEach(function (o) { if (o.y >= h0) o.y += dH; }); garden(); bump(); save(); }
@@ -2109,7 +2161,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var used = {}, n = 0; itemsOf('chair').sort(function (a, b) { return a.uid - b.uid; }).forEach(function (ch) { if (ch.r != null) return; n++; ch.r = 0;
       FD.some(function (d) { var t = itemAt(ch.x + d[0], ch.y + d[1], 'table'); if (t && !used[t.uid]) { used[t.uid] = 1; ch.r = TURN.findIndex(function (q) { return q[0] === d[0] && q[1] === d[1]; }); return true; } }); });   // same search order the old rule used
     if (n) { bump(); save(); } }
-  roomGrow(); chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
+  roomGrow(); tableGrow(); gardenGrow(); fillTasks(); chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
   if (!S.started && S.bossG && S.guided) enterDeco();   /* reloaded before the first opening: still decorating */
   if (!S.st.served && !S.tip) { S.tip = 1; setTimeout(function () { note('欢迎来到你的小餐厅！点「装修」买桌椅，点「菜单」选菜', true); }, 600); }
   /* ================= developer mode: tap the level 7 times ================= */
@@ -2136,7 +2188,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'grow') { var n0 = S.ex; while (S.ex < EXP.length - 1 && (S.ex === n0 || +v === 99)) growRoom(); if (S.ex > n0) bump(); var r = room(); note(S.ex > n0 ? '开发者：扩建到 ' + r[0] + ' × ' + r[1] : '已经扩建到最大了'); }
     else if (a === 'spd') DEV.spd = +v;
     else if (a === 'ripe') { var n = 0; S.garden.forEach(function (p) { if (p) { p.t0 = 0; n++; } }); note(n ? '开发者：菜园全部成熟' : '菜园里还没种东西'); }
-    else if (a === 'day') { var D = day(); S.hist = (S.hist || []).concat([D]).slice(-6); S.day = newDay(dayKey()); newTasks(); note('开发者：新的一天，任务换了'); }
+    else if (a === 'day') { var D = day(); S.hist = (S.hist || []).concat([D]).slice(-6); S.day = newDay(dayKey()); S.tasks = []; fillTasks(); S.sign.last = ''; note('开发者：新的一天，支线换了一批，可以再签到'); }
     else if (a === 'show') DEV.show[v] = !DEV.show[v];
     else if (a === 'off') { S.dev = 0; DEV.spd = 1; note('开发者模式已关闭（连点等级 7 次可以再打开）'); }
     save(); devBtns(); devUI(); dirtyUI(); }
@@ -2218,7 +2270,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   $('bHire').onclick = function () { openSheet('staff'); };
   $('bAllMsg').onclick = function () { openMsgs(); };
   $('hAva').onclick = function () { openDress('me'); };
-  $('pCoin').onclick = function () { openSheet('task'); note('完成任务能拿金币和钻石；升级菜品也能卖得更贵'); };
+  $('pCoin').onclick = function () { openSheet('task'); note('完成支线、每天签到能拿金币和钻石；升级菜品也能卖得更贵'); };
   $('pGem').onclick = function () { openGem(); };
   /* ---- message centre ---- */
   function hm(ts) { var d = new Date(ts), p = function (n) { return ('0' + n).slice(-2); }; return (new Date().toDateString() === d.toDateString() ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ') + p(d.getHours()) + ':' + p(d.getMinutes()); }
@@ -2229,10 +2281,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var GUIDE = [
     ['欢迎来到你的餐厅', 'staff', ['你是店长，守在收银台收钱。', '新店先装修：摆好桌椅后点「开始营业」并确认，时间才开始走，客人才会上门。', '营业中要装修，先「暂停营业」：不再来新客人，店里的客人吃完再走。']],
     ['客人和订单', 'menu', ['客人进门找空桌坐下，看完菜单举手，服务员过去点单；厨师在灶台做，服务员端过去。', '客人可能 1~4 人结伴来，会坐同一张桌，吃完由一人一起结账。', '等太久客人会生气走掉，「今日经营」的客人订单里能看到每张单做到哪一步，还有客人的耐心。']],
-    ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种，或者去「市场」买，也会定时送货。']],
+    ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种，或者去「市场」买，也会定时送货。菜园从 2 × 2 开始，在「菜园」里扩建，最大 10 × 10。', '食材分普通、稀有、超稀有：升级时稀有算 3 个、超稀有算 10 个。收成、支线和签到都有机会拿到。']], ['任务和签到', 'task', ['「任务」里随时有 3 个支线，完成领奖励马上补新的。', '每天在「任务」→「签到」领一次奖励，7 天一轮，漏签不会重来。']],
     ['员工', 'staff', ['「员工」里雇厨师、服务员、清洁工，等级越高能雇越多。', '一个灶台配一位厨师；员工累了会休息一下。']],
     ['装修', 'deco', ['「装修」里买桌椅、厨房用品和装饰，点画面摆放，可以拖动，按「旋转」或 R 键转方向。', '双人方桌、四人大餐桌给结伴的客人坐；冰箱让旁边的灶台出菜更快。装修只能在休息中做。装修分越高、等级越高，人气上限越高（最高 100）。']],
-    ['钻石', 'gem', ['升级 +5、完成任务 +2、领奖杯 +3/5/10 钻石。', '点钻石旁的「+」可以加速：菜园立刻成熟、立刻进货、员工体力回满、客人耐心回满。']],
+    ['钻石', 'gem', ['升级 +5、完成支线 +2、签到第 5 / 7 天 +3 / +10、领奖杯 +3/5/10 钻石；后期扩建菜园要用钻石。', '点钻石旁的「+」可以加速：菜园立刻成熟、立刻进货、员工体力回满、客人耐心回满。']],
     ['画面和设置', 'gear', ['左边的按钮可以放大、缩小、回到餐厅；拖动画面可以看别处。', '右上角：信封是消息中心，问号是这份指南，齿轮是设置（改餐厅名字、画面、开发者模式、重新开始）。']]];
   var GP = 0;
   function openGuide(i) { GP = i || 0; renderGuide(); $('mGuide').classList.add('on'); }
@@ -2266,7 +2318,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ['stock', '立刻进货', '马上送来 6 份食材', function () { return 3; }, function () { deliver(6, true); return '进货到了：6 份食材'; }],
     ['rest', '员工体力回满', '大家马上精神起来', function () { return WK.some(function (w) { return w.en != null && w.en < 99 || w.rest > 0; }) ? 2 : 0; }, function () { WK.forEach(function (w) { if (w.en != null) w.en = 100; w.rest = 0; }); return '员工体力回满了'; }],
     ['calm', '客人耐心回满', '等菜的和门外排队的客人', function () { return custs.some(function (c) { return c.st === 'wait' || c.st === 'think' || c.st === 'entq'; }) ? 3 : 0; }, function () { custs.forEach(function (c) { if (c.st === 'wait' || c.st === 'think') c.pat = c.patMax; if (c.st === 'entq') c.qp = c.kind === 'rush' ? 18 : 30; }); return '客人们又有耐心了'; }]];
-  function renderGem() { $('gmBody').innerHTML = '<p class="note">你有 <b>' + fmt(S.gem) + '</b> 钻石。升级 +5、完成任务 +2、领奖杯 +3/5/10。</p>' + GEMOPS.map(function (g) { var c = g[3]();
+  function renderGem() { $('gmBody').innerHTML = '<p class="note">你有 <b>' + fmt(S.gem) + '</b> 钻石。升级 +5、完成支线 +2、签到第 5 / 7 天 +3 / +10、领奖杯 +3/5/10。</p>' + GEMOPS.map(function (g) { var c = g[3]();
       return '<div class="gemop"><span>' + g[1] + '<small>' + (c ? g[2] : '现在用不上') + '</small></span>' + (c ? '<button class="btn y" data-gem="' + g[0] + '"' + (S.gem < c ? ' disabled' : '') + '>' + c + ' 钻</button>' : '<button class="btn" disabled>—</button>') + '</div>'; }).join(''); }
   function openGem() { renderGem(); $('mGem').classList.add('on'); }
   $('gmBody').addEventListener('click', function (e) { var b = e.target.closest('[data-gem]'); if (!b) return; var g = GEMOPS.filter(function (x) { return x[0] === b.dataset.gem; })[0], c = g && g[3](); if (!c || S.gem < c) return;

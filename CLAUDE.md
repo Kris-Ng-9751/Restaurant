@@ -33,15 +33,18 @@
 - 客人状态机：`arrive → (entq) → enter → in → think → wait → eat → (done 等同伴) → queue → paying → out → exit`，生气 `angry`。结伴的一组用 `c.g` 共享，最后吃完的人 `finishMeal()` 替整组结账。
 - 客人看完菜单 `c.call = 1`（头上「!」），等服务员来点单才进 `wait` 并放进 `orders`；没有服务员时直接下单。
 - 员工状态机：厨师（去灶台、做菜）、服务员（`idle / topick / serve / toord / ord / tocl / cl / totr / back`，端菜优先，其次点单；`bestW()` 让离得最近、闲得最久的空闲服务员去，回去路上有活就接 `hasJob()`）、清洁工（`go / work / back`）、经理（四处走动 `walk / idle`，看到举手的客人且没有更近的空闲服务员就 `toord / ord` 去点单，`takeOrder()` 和服务员共用；全员快 10%、客人满意度 +5）、店长守收银台；体力用 `tired()`。
-- 菜园在右边那面墙（`y = 0`）后面的草地上：`plotXY(i)` = `[2 + floor(i / 2), -5 - i % 2]`，两排，新地块沿墙往右加，离墙够远不被墙挡；`plotBox()` 给出整块范围。
+- 菜园在右边那面墙（`y = 0`）后面的草地上：从 2 × 2 起，`S.gex` 记扩建次数（`GEXP` 每次的等级、金币/钻石），`gSize(n)` 先加一列再加一行，到 10 × 10；`GORDER` 让第 i 块地扩建后位置不变，`plotXY(i)` = `[2 + gx, -5 - gy]`，`plotBox()` 给出整块范围。
+- 双人长桌 `tbl4` 2 × 1、四人大餐桌 `tbl5` 2 × 2：多格桌子不和邻桌拼接，盘子画在椅子朝向的那一格；方桌不能转，长桌能转。
 - 门在左墙上：`door()` 返回门里那格 `[0, S.doorW]`；客人路线用 `routeIn / routeTo / routeOut`，门外排队点 `entSpot()`。
 
 ## 4. 存档与迁移
 
 - 开局的店 10 × 10（`EXP` 第一级），送灶台、收银台、3 套桌椅；扩建 16 次到 30 × 30。
 - 新开档 `S.started = 0`：选店长、看完指南直接进装修模式；第一次「开始营业」要在 `mStart` 里确认。确认前时间停住（不生成客人、菜园 `t0` 和进货 `S.del` 跟着往后推、人气不变、离线不结算），员工照常走到岗位。
+- 食材三档：`S.ing` 普通、`S.ingR` 稀有、`S.ingS` 超稀有；升级菜谱按 `ingHave()`（稀有算 3、超稀有算 10）判断，`ingUse()` 先用普通的；收成 `ingRoll()` 有 10% 稀有、2% 超稀有。
+- 支线任务 `S.tasks` 随时 3 个（`fillTasks()`），进度 = 累计计数（`TASKK[k].c`）减去发放时的 `t.b`，领完马上补新的；签到 `S.sign`（`n` 已签次数、`last` 日期），7 天一轮不重置（`SIGN`）。
 - 存档在 localStorage 键 `ose.restaurant.v1`。新字段先加进 `fresh()` 的默认值；`load()` 会用默认值补齐旧存档缺的字段。
-- 需要「旧存档做一次处理」时，在 `load()` 里先把字段标成特殊值（例如 `doorW = -1`），再在启动时的迁移函数里处理（参考 `doorMove()`、`doorFix()`、`bossCounter()`、`roomGrow()`），不要依赖 `fresh()` 的默认值去判断是不是旧存档。
+- 需要「旧存档做一次处理」时，在 `load()` 里先把字段标成特殊值（例如 `doorW = -1`），再在启动时的迁移函数里处理（参考 `doorMove()`、`doorFix()`、`bossCounter()`、`roomGrow()`、`tableGrow()`、`gardenGrow()`），不要依赖 `fresh()` 的默认值去判断是不是旧存档。
 - 任何改动都要用上一版存的档案实测一次读档。
 
 ## 5. 界面与交互
