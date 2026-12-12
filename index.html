@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v32（2026-12-12）：人气永远不超过人气上限（满意客人、评论家、捡垃圾加的人气都封顶，上限降低时人气马上跟着降）。选餐厅风格改成主线的一步：新开档先做序章 3 章（招待客人、升级菜和装修、餐厅到 Lv5），做完弹出选风格；序章也算主线章数。已经选了风格或已到 Lv5 的存档跳过序章。
    v31（2026-12-12）：餐厅风格和主线任务：中式、西式、日式、韩式四种风格，各有 6 章主线；每种风格有专属的菜（新做 25 道）和食材（新加 13 种）、桌椅、摆件、墙饰、门、地板、墙纸和员工制服，跟着主线一章一章解锁；店面扩建和员工名额也要主线完成一定章数；一个风格做完可以选下一个，旧的全部保留。新开档选完店长先选风格；旧存档读档时选一次，并按现有的店面和员工折算已完成的章数，不会锁住已经有的东西。
    v30（2026-12-12）：食材分普通 / 稀有 / 超稀有，升级菜谱时稀有算 3 个、超稀有算 10 个，先用普通的；菜园收成有 10% 出稀有、2% 出超稀有。每日任务改成支线任务：随时 3 个，领完马上补新的，奖励金币、经验、2 钻石和食材（有机会稀有、超稀有）。「任务」里加签到：7 天一轮，第 7 天 10 钻石和超稀有食材，漏签不会重来。菜园从 2 × 2 起步，在「菜园」里扩建，每次加一列或一行，一共 16 次到 10 × 10；前 10 次用金币，后 6 次用钻石，每次要到一定等级；已经种的地扩建后位置不变；旧存档按原来的地块数给够大小。双人长桌 2 × 1、四人大餐桌 2 × 2，椅子放在桌子四周朝着桌子就能坐；旧存档里放不下的大桌自动换个方向，还放不下就收进仓库并提示。
    v29（2026-12-12）：经理也帮忙点单：在店里走动时看到举手的客人、附近没有更近的空闲服务员，就过去点单（一样一趟点整桌和旁边桌）；全店员工快 10%、客人满意度 +5 照旧。
@@ -316,8 +317,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var CHG = [null, [['menu', 1], ['sell', 5]], [['sell', 20], ['item', 1], ['lv', 3]], [['sell', 50], ['menu', 2], ['lv', 6]],
     [['sell', 100], ['item', 3], ['dlv', 3], ['lv', 9]], [['sell', 180], ['item', 5], ['serve', 150], ['lv', 12]], [['sell', 300], ['dlv', 5], ['lv', 15]]];
   var CHNAME = [null, '开张', '站稳脚跟', '招牌菜', '口碑', '名店', '大师'];
+  var PRO = [[['serve', 10]], [['dlvAny', 2], ['decor', 20]], [['lv', 5]]], PRONAME = ['开门迎客', '小有名气', '准备转型'];   // the prologue before any style: three chapters, the last one opens the style choice at Lv5
   function stCh(s) { return S.chap[s] == null ? 0 : S.chap[s] + 1; }   // the chapter reached in a style: 0 not started, 1..6 working on it, 7 all done
-  function chT() { var t = Math.max(0, S.legCh); for (var k in S.chap) t += S.chap[k]; return t; }   // chapters done in all styles: room expansions and staff places follow it
+  function chT() { var t = Math.max(0, S.legCh) + Math.max(0, S.pro); for (var k in S.chap) t += S.chap[k]; return t; }   // chapters done in all styles: room expansions and staff places follow it
   function dishOpen(d) { return S.lv >= d.lv && (!d.ch || stCh(d.s) >= d.ch); }
   function itemOpen(t) { return S.lv >= t.lv && (!t.ch || stCh(t.s) >= t.ch); }
   function shown(x) { return !x.ch || stCh(x.s) > 0; }   // a style's own things appear once that style is started
@@ -332,18 +334,23 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function goalV(g) { var s = S.sty;
     if (g[0] === 'sell') return (S.sold[s] || 0) - S.cq.sold; if (g[0] === 'serve') return S.st.served - S.cq.served;
     if (g[0] === 'menu') return menuList().filter(function (d) { return d.s === s; }).length; if (g[0] === 'item') return S.items.filter(function (o) { return IT[o.t].s === s; }).length;
-    if (g[0] === 'lv') return S.lv; return Math.max.apply(null, [0].concat(DISHES.filter(function (d) { return d.s === s && dishOpen(d); }).map(dLv))); }
-  function goalTxt(g) { var nm = STYLES[S.sty].nm; return { sell: '卖出 {n} 份' + nm + '菜', serve: '招待 {n} 位客人', menu: '菜单上架 {n} 道' + nm + '菜', item: '摆放 {n} 件' + nm + '家具', lv: '餐厅达到 Lv{n}', dlv: '任意一道' + nm + '菜升到 Lv{n}' }[g[0]].replace('{n}', g[1]); }
-  function chapGoals() { return S.sty && S.chap[S.sty] < 6 ? CHG[S.chap[S.sty] + 1] : null; }
+    if (g[0] === 'lv') return S.lv; if (g[0] === 'decor') return decor(); if (g[0] === 'dlvAny') return Math.max.apply(null, DISHES.filter(dishOpen).map(dLv)); return Math.max.apply(null, [0].concat(DISHES.filter(function (d) { return d.s === s && dishOpen(d); }).map(dLv))); }
+  function goalTxt(g) { var nm = S.sty ? STYLES[S.sty].nm : ''; return { decor: '装修分达到 {n}', dlvAny: '任意一道菜升到 Lv{n}', sell: '卖出 {n} 份' + nm + '菜', serve: '招待 {n} 位客人', menu: '菜单上架 {n} 道' + nm + '菜', item: '摆放 {n} 件' + nm + '家具', lv: '餐厅达到 Lv{n}', dlv: '任意一道' + nm + '菜升到 Lv{n}' }[g[0]].replace('{n}', g[1]); }
+  function chapGoals() { return S.pro < 3 ? PRO[S.pro] : S.sty && S.chap[S.sty] < 6 ? CHG[S.chap[S.sty] + 1] : null; }
   function chapDone() { var g = chapGoals(); return !!g && g.every(function (q) { return goalV(q) >= q[1]; }); }
   function chapReward(k) { var done = SORDER.filter(function (s2) { return S.chap[s2] >= 6; }).length; return { c: nice(400 * k * (1 + 0.5 * done)), g: 3 + k }; }
   function chapUnlocks(s2, k) { return DISHES.filter(function (d) { return d.s === s2 && d.ch === k; }).map(function (d) { return d.nm; }).concat(Object.keys(IT).filter(function (i) { return IT[i].s === s2 && IT[i].ch === k; }).map(function (i) { return IT[i].nm; })).concat(k === 3 ? [STYLES[s2].nm + '员工制服'] : []); }
-  function claimChap() { if (!chapDone()) return; var s2 = S.sty, k = S.chap[s2] + 1, rw = chapReward(k), nx = chapUnlocks(s2, k + 1);
+  function claimChap() { if (!chapDone()) return;
+    if (S.pro < 3) { var pk = ++S.pro, pc = nice(200 * pk); S.cq = { sold: 0, served: S.st.served }; earn(pc, 'other'); S.gem += 2 + pk; renderGem();
+      note('序章第 ' + pk + ' 章「' + PRONAME[pk - 1] + '」完成！+' + fmt(pc) + ' 金币 +' + (2 + pk) + ' 钻石' + (pk === 3 ? '。现在可以选餐厅风格了' : ''), true);
+      if (pk === 3) { closeSheet(); setTimeout(function () { openStyle(); }, 800); } save(); dirtyUI(); return; }
+    var s2 = S.sty, k = S.chap[s2] + 1, rw = chapReward(k), nx = chapUnlocks(s2, k + 1);
     S.chap[s2] = k; S.cq = { sold: S.sold[s2] || 0, served: S.st.served }; earn(rw.c, 'other'); S.gem += rw.g; renderGem();
     note(STYLES[s2].nm + '主线第 ' + k + ' 章「' + CHNAME[k] + '」完成！+' + fmt(rw.c) + ' 金币 +' + rw.g + ' 钻石' + (k < 6 && nx.length ? '。解锁：' + nx.join('、') : ''), true);
     if (k >= 6) { closeSheet(); setTimeout(function () { openStyle(); }, 800); } save(); dirtyUI(); }   // the style is done: close the task dialog and offer the next style
-  function pickStyle(s2) { if (S.sty && S.chap[S.sty] < 6) return; S.sty = s2; if (S.chap[s2] == null) S.chap[s2] = 0; S.cq = { sold: S.sold[s2] || 0, served: S.st.served };
+  function pickStyle(s2) { if (S.pro < 3 || (S.sty && S.chap[S.sty] < 6)) return; S.sty = s2; if (S.chap[s2] == null) S.chap[s2] = 0; S.cq = { sold: S.sold[s2] || 0, served: S.st.served };
     note('餐厅风格：' + STYLES[s2].nm + '。去「任务」→「主线」看第 1 章要做什么', true); save(); dirtyUI(); }
+  function proMig() { if (S.pro !== -1) return; S.pro = S.sty || S.lv >= 5 ? 3 : 0; S.cq = S.cq || { sold: 0, served: S.st.served }; save(); }   // a style already chosen, or past Lv5: the prologue is behind them
   function styleMig() {   // a save from before styles: count chapters for the room and staff it already has, so nothing gets locked
     if (S.legCh !== -1) return; var need = 0; for (var k = 1; k <= S.ex; k++) need = Math.max(need, expNeed(k));
     ['chef', 'waiter', 'janitor', 'manager'].forEach(function (r) { var n = S.staff.filter(function (x) { return x.role === r; }).length; if (n) need = Math.max(need, chapFor(r, n)); });
@@ -498,7 +505,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], mn: ['noodle'], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: null, legCh: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
     add('st', 1, 1); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
@@ -507,7 +514,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     s.bossC = 0; return s;
   }
   function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.started == null) o.started = 1; if (o.tbl2 == null) o.tbl2 = -1; if (o.gex == null) o.gex = -1; if (o.chap == null) o.legCh = -1; /* saves from before styles: styleMig() credits chapters for what they already have */ /* saves from before the expandable garden: gardenGrow() keeps at least the plots they had */ /* saves from before the 2-tile and 4-tile tables: tableGrow() makes room */ /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } }); return o; } } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.started == null) o.started = 1; if (o.tbl2 == null) o.tbl2 = -1; if (o.gex == null) o.gex = -1; if (o.chap == null) o.legCh = -1; if (o.pro == null) o.pro = -1; /* saves from before the prologue: proMig() decides whether it is already behind them */ /* saves from before styles: styleMig() credits chapters for what they already have */ /* saves from before the expandable garden: gardenGrow() keeps at least the plots they had */ /* saves from before the 2-tile and 4-tile tables: tableGrow() makes room */ /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } }); return o; } } catch (e) {}
     return fresh();
   }
   var S = load();
@@ -1110,7 +1117,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (c.kind === 'reg') tm *= 1.2; if (co) tm *= 1 + cashTip(); c.tip = tm > 1.001;
     var d = DISHES[c.dish], v = Math.round(price(d) * (c.vip ? 5 : 1) * tm), q = co ? P(co.x + 1, co.y + 0.5, 30) : P(c.x, c.y, 30);
     c.face = tier; c.faceT = 2.4; S.st[tier === 'h' ? 'happy' : tier === 'm' ? 'okay' : 'unhappy'] = (S.st[tier === 'h' ? 'happy' : tier === 'm' ? 'okay' : 'unhappy'] || 0) + 1;
-    var pm = c.kind === 'star' ? 3 : 1; S.pop = Math.max(0, Math.min(100, S.pop + (tier === 'h' ? 0.8 : tier === 'm' ? 0.25 : -1.2) * pm));
+    var pm = c.kind === 'star' ? 3 : 1; S.pop = Math.max(0, Math.min(popMax(), S.pop + (tier === 'h' ? 0.8 : tier === 'm' ? 0.25 : -1.2) * pm));
     if (tier === 'l') pops.push({ k: 'txt', x: q[0], y: q[1] - 16, t: '差评', a: 1.4, bad: 1 });
     if (co && tier === 'h') bossEmote('happy'); else if (tier === 'l') bossEmote('sad');
     if (c.kind === 'star') note(tier === 'h' ? '网红很满意，发了好评，人气大涨！' : tier === 'l' ? '网红不满意，发了差评，人气下跌' : '网红觉得还行', tier !== 'm');
@@ -1118,7 +1125,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var D = day(), base = Math.round(price(d) * (c.vip ? 5 : 1)); earn(v, 'sales', Math.max(0, v - base)); S.st.earned += v; S.st.served++; coinFx(q[0], q[1], v, c.tip);
     D.cust++; D[tier]++; if (c.sat >= 75) { D.g = (D.g || 0) + 1; S.st.good = (S.st.good || 0) + 1; } S.st.dish = S.st.dish || {}; S.st.dish[d.id] = (S.st.dish[d.id] || 0) + 1; S.sold[d.s] = (S.sold[d.s] || 0) + 1; D.sat += c.sat; D.dish[d.id] = (D.dish[d.id] || 0) + 1;
     addXp(c.vip ? 15 : 2 + Math.floor(dLv(d) / 3));
-    if (c.vip) { if (tier !== 'l') { S.st.critic++; S.pop = Math.min(100, S.pop + 5); note('评论家给了好评！+' + fmt(v) + ' 金币', true); } else { S.pop = Math.max(0, S.pop - 5); note('评论家不太满意，写了差评，人气 -5', true); } }
+    if (c.vip) { if (tier !== 'l') { S.st.critic++; S.pop = Math.min(popMax(), S.pop + 5); note('评论家给了好评！+' + fmt(v) + ' 金币', true); } else { S.pop = Math.max(0, S.pop - 5); note('评论家不太满意，写了差评，人气 -5', true); } }
   }
   function finishMeal(c) {   // the last one at the table to finish: everyone gets up, and this one pays for the whole party
     var party = c.g ? c.g.m.filter(function (o) { return o === c || o.st === 'done'; }) : [c], co = pickCounter();
@@ -1268,7 +1275,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       else if (j.st === 'back') { if (follow(j, jsp, dt)) j.st = 'idle'; }
     });
     // popularity drifts toward what the room's decor deserves; trash drags it down
-    if (S.started) S.pop = Math.max(0, Math.min(100, S.pop + (popMax() - S.pop) * 0.004 * dt - Math.min(5, trash.length + spills.length) * 0.03 * dt));
+    if (S.started) S.pop = Math.max(0, S.pop + (popMax() - S.pop) * 0.004 * dt - Math.min(5, trash.length + spills.length) * 0.03 * dt);
+    S.pop = Math.min(S.pop, popMax());   // never above the cap, also right after the cap drops (furniture sold, an old save)
     pops.forEach(function (p) { p.a -= dt; if (!RM()) p.y -= (p.k === 'sp' ? 6 : 16) * dt; }); pops = pops.filter(function (p) { return p.a > 0; });
     coinsP.forEach(function (p) { p.a -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 220 * dt; }); coinsP = coinsP.filter(function (p) { return p.a > 0; });
     steam.forEach(function (p) { p.a -= dt * 0.9; p.y -= 18 * dt; }); steam = steam.filter(function (p) { return p.a > 0; });
@@ -1918,8 +1926,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var o = null, pr = pairs(); for (var j = hitList.length - 1; j >= 0; j--) if (inPoly(w, hitList[j].ps)) { o = hitList[j].o; break; } if (!o) return null; if (IT[o.t].k === 'chair' && rt(o.uid).dirty) return o;
     if (IT[o.t].k === 'table') { var a = itemsOf('chair'); for (var i = 0; i < a.length; i++) if (pr[a[i].uid] && pr[a[i].uid].t === o && rt(a[i].uid).dirty) return a[i]; } return null; }
   function tap(w) {
-    var i = hitTrash(w); if (i >= 0) { var t = trash.splice(i, 1)[0], q = P(t.x + 0.5 + t.jx, t.y + 0.5 + t.jy); fx(q[0], q[1] - 4); S.pop = Math.min(100, S.pop + 0.5); S.st.trash++; note('捡起了垃圾，人气 +0.5'); return; }
-    var si = hitSpill(w); if (si >= 0) { var q2 = spills.splice(si, 1)[0], qp = P(q2.x + 0.5, q2.y + 0.5); if (q2.by && q2.by.job) { q2.by.job = null; q2.by.st = 'idle'; } fx(qp[0], qp[1]); S.pop = Math.min(100, S.pop + 0.3); S.st.trash++; note('擦干净了一块污渍，人气 +0.3'); return; }
+    var i = hitTrash(w); if (i >= 0) { var t = trash.splice(i, 1)[0], q = P(t.x + 0.5 + t.jx, t.y + 0.5 + t.jy); fx(q[0], q[1] - 4); S.pop = Math.min(popMax(), S.pop + 0.5); S.st.trash++; note('捡起了垃圾，人气 +0.5'); return; }
+    var si = hitSpill(w); if (si >= 0) { var q2 = spills.splice(si, 1)[0], qp = P(q2.x + 0.5, q2.y + 0.5); if (q2.by && q2.by.job) { q2.by.job = null; q2.by.st = 'idle'; } fx(qp[0], qp[1]); S.pop = Math.min(popMax(), S.pop + 0.3); S.st.trash++; note('擦干净了一块污渍，人气 +0.3'); return; }
     var dch = hitDirty(w); if (dch) { cleanSeat(dch); note('收拾好了一桌'); return; }
     var pl = hitPlot(w); if (pl >= 0) { var st = plotState(pl); if (st.s === 'ready') harvest(pl); else if (st.s === 'empty') { if (!plant(pl)) openSheet('garden'); } else note(IG[st.k].nm + ' 还要 ' + Math.ceil(st.left) + ' 秒成熟'); return; }
     var wk = hitWorker(w); if (wk) { openDress(wk.id); return; }
@@ -2096,9 +2104,15 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
           return cardH({ img: portrait(s.look, true), h: esc(s.nm), tag: role === 'manager' ? '' : 'Lv ' + s.lv, p: role === 'manager' ? R.nm : R.nm + (s.lv > 1 ? ' · 速度和手艺 +' + (s.lv - 1) * 5 + '%' : ''), x: st3,
             f: btn('dress', s.id, '换装', 'w') + (role === 'manager' ? '' : mx ? '<span>已满级</span>' : btn('sup', s.id, '升级 ' + fmt(uc), 'y', S.coins < uc)) + btn('fire', s.id, '解雇', 'r') }); }).join('') +
         cardH({ h: '雇一位' + R.nm, p: (have >= cap ? (cap >= R.max ? '已经满员' : byCh ? '主线再完成 ' + (chapFor(role, have + 1) - chT()) + ' 章可以多雇一位' : '餐厅 Lv' + R.next(S.lv) + ' 可以多雇一位') : '还能雇 ' + (cap - have) + ' 位') + '（最多 ' + R.max + ' 位）', lock: have >= cap, f: have >= cap ? '' : priceT(hc) + btn('hire', role, '雇用', 'y', S.coins < hc) }) + '</div>'; }
+    else if (n === 'task' && tab === 'main' && S.pro < 3) { var pg2 = PRO[S.pro], pall = pg2.every(function (q) { return goalV(q) >= q[1]; });
+      ex = '序章 · 第 ' + (S.pro + 1) + ' / 3 章';
+      h = '<p class="note">序章 3 章做完（餐厅到 Lv5）就能选餐厅风格：中式、西式、日式或韩式。序章也算主线章数，扩建和员工名额跟着开放。</p><div class="grid">'
+        + cardH({ h: '序章第 ' + (S.pro + 1) + ' 章「' + PRONAME[S.pro] + '」', sel: pall, x: pg2.map(function (q) { var v2 = Math.min(q[1], goalV(q)); return '<p>' + (v2 >= q[1] ? '✓ ' : '') + goalTxt(q) + '　' + v2 + ' / ' + q[1] + '</p><div class="bar"><i style="width:' + Math.round(v2 / q[1] * 100) + '%"></i></div>'; }).join('') + '<p>奖励 ' + coinT(nice(200 * (S.pro + 1))) + '、' + (3 + S.pro) + ' 钻石</p>',
+            f: btn('chap', '', pall ? '完成本章' : '还没完成', 'y', !pall) })
+        + cardH({ h: '序章', x: PRONAME.map(function (nm, i) { return '<p>' + (i < S.pro ? '✓ ' : i === S.pro ? '▶ ' : '　 ') + '第 ' + (i + 1) + ' 章 ' + nm + '</p>'; }).join('') + '<p>　 Lv5：选择餐厅风格</p>' }) + '</div>'; }
     else if (n === 'task' && tab === 'main') { var sty = S.sty, ck = sty ? S.chap[sty] : 0, gl = chapGoals(), left = SORDER.filter(function (s2) { return !(S.chap[s2] >= 6); });
       ex = sty ? STYLES[sty].nm + ' · ' + (ck >= 6 ? '全部完成' : '第 ' + (ck + 1) + ' / 6 章') : '还没选风格';
-      if (!sty || ck >= 6) h = '<p class="note">' + (!sty ? '先选一个餐厅风格，主线就会朝这个方向推进。' : left.length ? STYLES[sty].nm + '主线全部完成！选下一个风格继续，已经解锁的菜和家具都会保留。' : '四种风格的主线全部完成，你的餐厅是真正的名店了！') + '</p>' + (left.length ? '<p class="note">' + btn('styleOpen', '', !sty ? '选择风格' : '选下一个风格', 'y') + '</p>' : '');
+      if (!sty || ck >= 6) h = '<p class="note">' + (!sty ? '序章完成了！选一个餐厅风格，主线就会朝这个方向推进。' : left.length ? STYLES[sty].nm + '主线全部完成！选下一个风格继续，已经解锁的菜和家具都会保留。' : '四种风格的主线全部完成，你的餐厅是真正的名店了！') + '</p>' + (left.length ? '<p class="note">' + btn('styleOpen', '', !sty ? '选择风格' : '选下一个风格', 'y') + '</p>' : '');
       else { var all = gl.every(function (q) { return goalV(q) >= q[1]; }), rw = chapReward(ck + 1), now2 = chapUnlocks(sty, ck + 1), nx = chapUnlocks(sty, ck + 2);
         h = '<p class="note">做完这一章的目标就能领奖励、解锁下一批菜和家具。主线一共完成 ' + chT() + ' 章：扩建和员工名额也跟着主线开放。</p><div class="grid">'
           + cardH({ h: '第 ' + (ck + 1) + ' 章「' + CHNAME[ck + 1] + '」', sel: all, x: gl.map(function (q) { var v2 = Math.min(q[1], goalV(q)); return '<p>' + (v2 >= q[1] ? '✓ ' : '') + goalTxt(q) + '　' + v2 + ' / ' + q[1] + '</p><div class="bar"><i style="width:' + Math.round(v2 / q[1] * 100) + '%"></i></div>'; }).join('') + '<p>奖励 ' + coinT(rw.c) + '、' + rw.g + ' 钻石</p>',
@@ -2224,15 +2238,14 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   $('dL').onclick = function () { dr.ang -= Math.PI / 2; renderDress(); }; $('dR').onclick = function () { dr.ang += Math.PI / 2; renderDress(); };   /* people face 4 diagonals */
   document.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { b.closest('.modal').classList.remove('on'); askBoss(); }; });
   $('bPick').addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (!b) return; S.bossG = b.dataset.g; save(); $('mBoss').classList.remove('on'); AVA = null; note('欢迎，' + (S.bossG === 'm' ? '男' : '女') + '店长！');
-    if (!S.sty) openStyle(); else if (!S.guided) { S.guided = 1; save(); openGuide(0); } });   /* a new game: the style first, then the guide once */
-  function openStyle() { var cur = S.sty, left = SORDER.filter(function (s2) { return !(S.chap[s2] >= 6); }); if (!left.length) return;
-    setT('syD', !cur ? '选一个风格开始主线：主线一章一章解锁这个风格的菜、家具和员工制服。6 章做完可以换下一个风格，已经解锁的东西都会保留。' : STYLES[cur].nm + '主线全部完成！选下一个风格继续。');
+    if (!S.guided) { S.guided = 1; save(); openGuide(0); } });   /* a new game: show the guide once; the style comes at Lv5, through the main quest */
+  function openStyle() { var cur = S.sty, left = SORDER.filter(function (s2) { return !(S.chap[s2] >= 6); }); if (!left.length || S.pro < 3) return;
+    setT('syD', !cur ? '序章完成！选一个风格继续主线：主线一章一章解锁这个风格的菜、家具和员工制服。6 章做完可以换下一个风格，已经解锁的东西都会保留。' : STYLES[cur].nm + '主线全部完成！选下一个风格继续。');
     $('syBody').innerHTML = SORDER.map(function (s2) { var done = S.chap[s2] >= 6, d0 = DISHES.filter(function (d) { return d.s === s2 && d.ch === 1; })[0];
       return cardH({ img: DIMG[d0.i], h: STYLES[s2].nm, tag: done ? '✓ 已完成' : '', p: STYLES[s2].d, lock: done, f: done ? '' : btn('pickSty', s2, '选' + STYLES[s2].nm, 'y') }); }).join('');
-    $('syLater').style.display = cur ? '' : 'none'; $('mStyle').classList.add('on'); }
-  $('syBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act=pickSty]'); if (!b) return; $('mStyle').classList.remove('on'); pickStyle(b.dataset.v);
-    if (!S.guided) { S.guided = 1; save(); openGuide(0); } });
-  $('syLater').onclick = function () { $('mStyle').classList.remove('on'); note('想好了去「任务」→「主线」选下一个风格'); };
+    $('syLater').style.display = ''; $('mStyle').classList.add('on'); }
+  $('syBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act=pickSty]'); if (!b) return; $('mStyle').classList.remove('on'); pickStyle(b.dataset.v); });
+  $('syLater').onclick = function () { $('mStyle').classList.remove('on'); note('想好了去「任务」→「主线」选风格'); };
   document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
 
   /* ================= HUD, trophies, deliveries ================= */
@@ -2335,9 +2348,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var used = {}, n = 0; itemsOf('chair').sort(function (a, b) { return a.uid - b.uid; }).forEach(function (ch) { if (ch.r != null) return; n++; ch.r = 0;
       FD.some(function (d) { var t = itemAt(ch.x + d[0], ch.y + d[1], 'table'); if (t && !used[t.uid]) { used[t.uid] = 1; ch.r = TURN.findIndex(function (q) { return q[0] === d[0] && q[1] === d[1]; }); return true; } }); });   // same search order the old rule used
     if (n) { bump(); save(); } }
-  roomGrow(); tableGrow(); gardenGrow(); styleMig(); fillTasks(); chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
+  roomGrow(); tableGrow(); gardenGrow(); styleMig(); proMig(); fillTasks(); chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
   if (!S.started && S.bossG && S.guided) enterDeco();   /* reloaded before the first opening: still decorating */
-  if (S.bossG && !S.sty) setTimeout(openStyle, 300);   /* a save from before styles, or a new game closed before choosing: choose now */
+  if (S.bossG && !S.sty && S.pro >= 3) setTimeout(openStyle, 300);   /* past the prologue but no style yet (an old save, or one that chose later): choose now */
   if (!S.st.served && !S.tip) { S.tip = 1; setTimeout(function () { note('欢迎来到你的小餐厅！点「装修」买桌椅，点「菜单」选菜', true); }, 600); }
   /* ================= developer mode: tap the level 7 times ================= */
   var AWG = [3, 5, 10];   // diamonds for a trophy's bronze, silver, gold
@@ -2456,7 +2469,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var GUIDE = [
     ['欢迎来到你的餐厅', 'staff', ['你是店长，守在收银台收钱。', '新店先装修：摆好桌椅后点「开始营业」并确认，时间才开始走，客人才会上门。', '营业中要装修，先「暂停营业」：不再来新客人，店里的客人吃完再走。']],
     ['客人和订单', 'menu', ['客人进门找空桌坐下，看完菜单举手，服务员过去点单；厨师在灶台做，服务员端过去。', '客人可能 1~4 人结伴来，会坐同一张桌，吃完由一人一起结账。', '等太久客人会生气走掉，「今日经营」的客人订单里能看到每张单做到哪一步，还有客人的耐心。']],
-    ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种，或者去「市场」买，也会定时送货。菜园从 2 × 2 开始，在「菜园」里扩建，最大 10 × 10。', '食材分普通、稀有、超稀有：升级时稀有算 3 个、超稀有算 10 个。收成、支线和签到都有机会拿到。']], ['风格和主线', 'task', ['选一个餐厅风格（中式、西式、日式、韩式），「任务」→「主线」一章一章推进，解锁这个风格的菜、食材、家具和员工制服。', '主线完成的章数越多，能扩建的次数、能雇的员工越多；6 章做完可以换下一个风格，旧的全部保留。']], ['任务和签到', 'task', ['「任务」里随时有 3 个支线，完成领奖励马上补新的。', '每天在「任务」→「签到」领一次奖励，7 天一轮，漏签不会重来。']],
+    ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种，或者去「市场」买，也会定时送货。菜园从 2 × 2 开始，在「菜园」里扩建，最大 10 × 10。', '食材分普通、稀有、超稀有：升级时稀有算 3 个、超稀有算 10 个。收成、支线和签到都有机会拿到。']], ['风格和主线', 'task', ['「任务」→「主线」先做序章 3 章，餐厅到 Lv5 就能选风格（中式、西式、日式、韩式），之后一章一章解锁这个风格的菜、食材、家具和员工制服。', '主线完成的章数越多，能扩建的次数、能雇的员工越多；6 章做完可以换下一个风格，旧的全部保留。']], ['任务和签到', 'task', ['「任务」里随时有 3 个支线，完成领奖励马上补新的。', '每天在「任务」→「签到」领一次奖励，7 天一轮，漏签不会重来。']],
     ['员工', 'staff', ['「员工」里雇厨师、服务员、清洁工，等级越高能雇越多。', '一个灶台配一位厨师；员工累了会休息一下。']],
     ['装修', 'deco', ['「装修」里买桌椅、厨房用品和装饰，点画面摆放，可以拖动，按「旋转」或 R 键转方向。', '双人方桌、四人大餐桌给结伴的客人坐；冰箱让旁边的灶台出菜更快。装修只能在休息中做。装修分越高、等级越高，人气上限越高（最高 100）。']],
     ['钻石', 'gem', ['升级 +5、完成支线 +2、签到第 5 / 7 天 +3 / +10、领奖杯 +3/5/10 钻石；后期扩建菜园要用钻石。', '点钻石旁的「+」可以加速：菜园立刻成熟、立刻进货、员工体力回满、客人耐心回满。']],
