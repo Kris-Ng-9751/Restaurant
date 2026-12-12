@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v34（2026-12-12）：支线完成的提示改成「420 金币、19 经验……」，不再把「金币」放在最后；走路更顺：客人和员工的位置对齐到 1/8 格，每一步都是横 2 像素、竖 1 像素，斜着走不再一顿一顿、抖动。
    v33（2026-12-12）：界面是盖在餐厅上的一层，收起或展开经营面板不再移动餐厅画面；菜园先画后面的篱笆、再按远近画作物、最后画前面的篱笆，成熟的作物按原大小画在叶子上方，不再被篱笆挡住或叠成一团；窗户一直是白天的景色。
    v32（2026-12-12）：人气永远不超过人气上限（满意客人、评论家、捡垃圾加的人气都封顶，上限降低时人气马上跟着降）。选餐厅风格改成主线的一步：新开档先做序章 3 章（招待客人、升级菜和装修、餐厅到 Lv5），做完弹出选风格；序章也算主线章数。已经选了风格或已到 Lv5 的存档跳过序章。
    v31（2026-12-12）：餐厅风格和主线任务：中式、西式、日式、韩式四种风格，各有 6 章主线；每种风格有专属的菜（新做 25 道）和食材（新加 13 种）、桌椅、摆件、墙饰、门、地板、墙纸和员工制服，跟着主线一章一章解锁；店面扩建和员工名额也要主线完成一定章数；一个风格做完可以选下一个，旧的全部保留。新开档选完店长先选风格；旧存档读档时选一次，并按现有的店面和员工折算已完成的章数，不会锁住已经有的东西。
@@ -872,7 +873,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else { img = pxPerson(o.angry ? Object.assign({}, L, { sk: '#f2a08f', angry: 1 }) : L, v.F ? 'F' : 'B', pose, fr, o.sit, mv, { beret: o.beret }); PCACHE.set(key, img); if (PCACHE.size > PC_MAX) PCACHE.delete(PCACHE.keys().next().value); }
     return { img: img, flip: v.flip }; }
   var PREWALL = null;
-  function custDraw(c) { var s = P(c.x, c.y); drawPersonC(s[0], s[1], c.L, { ang: c.ang, mv: c.mv, walk: c.walk, a: c.a, angry: c.st === 'angry', beret: c.vip }); }
+  function PP(o, z) { return P(Math.round(o.x * 8) / 8, Math.round(o.y * 8) / 8, z || 0); }   // where a walking person is drawn: on the 1/8-tile grid, so every step is a clean 2 px across and 1 px down (no wobble from rounding x and y apart)
+  function custDraw(c) { var s = PP(c); drawPersonC(s[0], s[1], c.L, { ang: c.ang, mv: c.mv, walk: c.walk, a: c.a, angry: c.st === 'angry', beret: c.vip }); }
   function drawPersonC(x0, y0, L, o) {
     var sp = personSprite(L, o), a = o.a == null ? 1 : Math.max(0, Math.min(1, o.a)); if (a <= 0) return;
     if (!o.sit && !o.flat) ell(x0, y0, 7, 2.5, 'rgba(0,0,0,.16)');   /* flat: no shadow (the statue stands on its plinth) */
@@ -1794,15 +1796,15 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       items.push({ x0: -0.01, x1: Math.max(0.02, ex + 0.02), y0: hy - 0.02, y1: Math.max(hy, ey) + 0.02, lay: 0, f: function () { doorLeaf(dy, o); } }); })();
     function addP(q, fn) { items.push({ x0: q.x - 0.2, x1: q.x + 0.2, y0: q.y - 0.2, y1: q.y + 0.2, lay: 1, f: fn }); }
     custs.forEach(function (c) { if (!seated(c) && c.x >= 0) addP(c, function () { custDraw(c); }); });   /* guests still outside the left wall were drawn before it */
-    WK.forEach(function (w2) { addP(w2, function () { var s = P(w2.x, w2.y), role = w2.s.role, st = role === 'chef' ? stoveOf(w2) : null, cooking = st && rt(st.uid).cook && at(w2, standOf(st)), arms = 'swing';
+    WK.forEach(function (w2) { addP(w2, function () { var s = PP(w2), role = w2.s.role, st = role === 'chef' ? stoveOf(w2) : null, cooking = st && rt(st.uid).cook && at(w2, standOf(st)), arms = 'swing';
       if (w2.carry) arms = 'carry'; else if (cooking) arms = 'cook';
       else if (role === 'janitor') arms = w2.st === 'work' ? (w2.job && w2.job.sp ? 'mop' : 'wipe') : 'jan';
       else if (role === 'boss') { var co2 = counterOf(w2); if (co2 && rt(co2.uid).busy > 0 && at(w2, standOf(co2))) arms = 'cash'; }
       else if (w2.st === 'cl') arms = 'wipe';
       if (role === 'boss') drawBoss(s[0], s[1], w2, arms === 'cash', now); else drawPersonC(s[0], s[1], w2.s.look, { ang: w2.ang, mv: w2.mv, walk: w2.walk, arms: arms, carry: w2.carry ? w2.carry.dish : null });
-      if (w2.rest > 0) { var zq = P(w2.x, w2.y, 50), zt = RM() ? 0 : (now * 0.8) % 1; ctx.globalAlpha = 1 - zt * 0.6; T('Z', zq[0] + 4 + zt * 4, zq[1] - zt * 8, '#4a6fb0', 'bold 9px system-ui'); T('z', zq[0] + 10 + zt * 4, zq[1] - 7 - zt * 8, '#4a6fb0', 'bold 7px system-ui'); ctx.globalAlpha = 1; }
-      else if (w2.en < 25) { var sw = P(w2.x, w2.y, 42); ell(sw[0] + 8, sw[1], 1.6, 2.4, '#7fc4e8', OLC); }
-      if (w2.s.role === 'boss') { var q = P(w2.x, w2.y, 52); poly([[q[0] - 3, q[1] - 4], [q[0] + 3, q[1] - 4], [q[0], q[1]]], '#ffd35a', OLC); } }); });
+      if (w2.rest > 0) { var zq = PP(w2, 50), zt = RM() ? 0 : (now * 0.8) % 1; ctx.globalAlpha = 1 - zt * 0.6; T('Z', zq[0] + 4 + zt * 4, zq[1] - zt * 8, '#4a6fb0', 'bold 9px system-ui'); T('z', zq[0] + 10 + zt * 4, zq[1] - 7 - zt * 8, '#4a6fb0', 'bold 7px system-ui'); ctx.globalAlpha = 1; }
+      else if (w2.en < 25) { var sw = PP(w2, 42); ell(sw[0] + 8, sw[1], 1.6, 2.4, '#7fc4e8', OLC); }
+      if (w2.s.role === 'boss') { var q = PP(w2, 52); poly([[q[0] - 3, q[1] - 4], [q[0] + 3, q[1] - 4], [q[0], q[1]]], '#ffd35a', OLC); } }); });
     trash.forEach(function (t) { var tx = t.x + 0.5 + t.jx, ty = t.y + 0.5 + t.jy; items.push({ x0: tx - 0.1, x1: tx + 0.1, y0: ty - 0.1, y1: ty + 0.1, lay: -1, f: function () { var q = P(tx, ty);
       if (t.k === 0) ell(q[0], q[1] - 1, 3.6, 2.2, '#f2f2f2', OLC); else if (t.k === 1) { ell(q[0], q[1] - 0.6, 4.4, 1.6, '#f2d24a', OLC); circ(q[0] - 3.6, q[1] - 0.8, 1.2, '#8a6a2a'); } else { rr(q[0] - 2, q[1] - 6, 4, 6, 1, '#d9533f', OLC); ell(q[0], q[1] - 6, 2, 0.8, '#ddd'); } } }); });
     isoSort(items).forEach(function (it) { it.f(); if (it.o && !(placing && it.o === dragG.o)) { var p = posOf(it.o); hitList.push({ o: it.o, ps: outline(it.o, p[0], p[1]) }); } });
@@ -1810,7 +1812,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (editing) { var lq = P(dv[0] + 0.5, dv[1] + 0.5, 6); rr(lq[0] - 13, lq[1] - 14, 26, 12, 5, '#fff8e8', OLC); T('门口', lq[0] - 9, lq[1] - 4.6, '#6b4a2a', 'bold 9px system-ui'); }
     devOverlay(now);
     // floating bubbles
-    custs.forEach(function (c) { var sit = seated(c), s = P(c.x, c.y, sit ? 41 : 45);
+    custs.forEach(function (c) { var sit = seated(c), s = PP(c, sit ? 41 : 45);   /* bubbles move with the person they belong to */
       if (c.vip && c.st !== 'exit') { var sy = s[1] - (c.st === 'wait' || c.st === 'think' ? 20 : 4); ctx.beginPath(); for (var k = 0; k < 10; k++) { var rad = k % 2 ? 1.6 : 3.8, an = -Math.PI / 2 + k * Math.PI / 5; ctx.lineTo(s[0] + Math.cos(an) * rad, sy + Math.sin(an) * rad); } ctx.closePath(); fs('#f2c14e', OLC); }
       if (c.st === 'think' || c.st === 'wait' || c.st === 'angry') { var col = c.st === 'angry' ? '#e0473b' : '#fff'; rr(s[0] - 10, s[1] - 15, 20, 15, 5, col, OLC); poly([[s[0] - 2, s[1] - 0.5], [s[0] + 2, s[1] - 0.5], [s[0], s[1] + 3]], col);
         if (c.st === 'think' && c.call) { rr(s[0] - 1, s[1] - 12, 2, 5, 0, '#e07a2e'); rr(s[0] - 1, s[1] - 5, 2, 2, 0, '#e07a2e'); }   // "!": ready to order, waiting for a waiter
@@ -2192,7 +2194,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'chap') { claimChap(); }
     else if (a === 'styleOpen') { closeSheet(); openStyle(); }
     else if (a === 'tclaim') { var tk = S.tasks[+v]; if (!tk || taskV(tk) < tk.n) return; S.tasks.splice(+v, 1); earn(tk.coin, 'other'); S.gem += 2; addXp(tk.xp); var ig = tk.ing; ingAdd(ig.k, ig.n, 0); if (ig.r) ingAdd(ig.k, ig.r, 1); if (ig.s) ingAdd(ig.k, ig.s, 2); fillTasks();
-      note('支线完成！' + rewardTxt(tk).replace(/<[^>]+>/g, '') + ' 金币', true); save(); dirtyUI(); }
+      note('支线完成！' + rewardTxt(tk).replace(/<span class="coin">([^<]*)<\/span>/, '$1 金币').replace(/<[^>]+>/g, ''), true); save(); dirtyUI(); }
     else if (a === 'claim') { var aw = AW.filter(function (x) { return x.id === v; })[0], cl = S.aw[v] || 0; if (cl >= reached(aw)) return; earn(AWR[cl], 'other'); S.gem += AWG[cl]; S.aw[v] = cl + 1; note('领到奖杯奖励 +' + fmt(AWR[cl]) + ' 金币 +' + AWG[cl] + ' 钻石', true); save(); dirtyUI(); }
     renderSheet(true);
   }
