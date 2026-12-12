@@ -96,7 +96,8 @@ img{image-rendering:pixelated}
 .tb.on{background:#ffe08a}.tb:active{transform:translateY(2px)}
 .dot{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:0;background:#e0473b;color:#fff;font-size:12px;font-weight:400;display:none;place-items:center;padding:0 5px;border:2px solid #fff}.dot.on{display:grid}
 .toast{position:fixed;left:calc((100vw - var(--dockR,0px)) / 2);top:calc(max(10px,env(safe-area-inset-top)) + var(--toastT,80px));transform:translate(-50%,-8px);opacity:0;transition:transform .25s,opacity .25s;background:var(--cream);border:3px solid var(--edge);border-radius:0;padding:6px 16px;font-weight:400;z-index:40;max-width:min(560px,calc(100vw - var(--dockR,0px) - 40px));text-align:center;pointer-events:none}
-.toast.on{transform:translate(-50%,0);opacity:1}.toast.big{background:#ffe08a}
+.toast.on{transform:translate(-50%,0);opacity:1}
+body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:50%}   /* a dialog is open: notes show below it instead of over its title */.toast.big{background:#ffe08a}
 .modal .sheet{display:flex;flex-direction:column;width:min(100%,880px);height:min(100%,620px);padding:0;overflow:hidden}
 @media(max-width:560px){#mSheet{padding:0}#mSheet .sheet{width:100%;height:100%;max-height:none}}
 .decobar{position:fixed;left:calc((100vw - var(--dockR,0px)) / 2);bottom:calc(var(--toolsH,72px) + 8px);transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);padding:6px 8px}
@@ -246,11 +247,13 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <div class="modal" id="mGuide" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="box" style="width:min(100%,480px)"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="gdT">新手指南</h2><button class="rb" data-close aria-label="关闭新手指南" style="margin-left:auto">×</button></div><div class="gpage" id="gdPage"></div><div class="gdots" id="gdDots"></div><div class="gnav"><button class="btn" id="gdPrev">上一页</button><button class="btn y" id="gdNext" data-autofocus>下一页</button></div></div></div>
 <div class="modal" id="mSet" role="dialog" aria-modal="true" aria-labelledby="stT"><div class="box" style="width:min(100%,480px)"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="stT">设置</h2><button class="rb" data-close aria-label="关闭设置" style="margin-left:auto">×</button></div><div id="stBody"></div></div></div>
 <div class="modal" id="mGem" role="dialog" aria-modal="true" aria-labelledby="gmT"><div class="box" style="width:min(100%,440px)"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="gmT">钻石加速</h2><button class="rb" data-close aria-label="关闭钻石加速" style="margin-left:auto">×</button></div><div id="gmBody"></div></div></div>
+<div class="modal" id="mStyle" role="dialog" aria-modal="true" aria-labelledby="syT" aria-describedby="syD"><div class="box" style="width:min(100%,660px)"><h2 class="fun" id="syT">选择餐厅风格</h2><p class="note" id="syD"></p><div class="grid" id="syBody"></div><div class="gnav"><button class="btn" id="syLater">以后再选</button></div></div></div>
 <div class="modal" id="mBoss" role="dialog" aria-modal="true" aria-labelledby="bT"><div class="box" style="width:min(100%,420px);text-align:center"><h2 class="fun" id="bT">选择你的店长</h2><div class="bpick" id="bPick"></div><p class="note">之后也可以在「服装」里改。</p></div></div>
 <div class="modal" id="mOff" role="dialog" aria-modal="true" aria-labelledby="oT"><div class="box off" style="width:min(100%,380px);text-align:center"><h2 class="fun" id="oT">欢迎回来</h2><div id="oTxt"></div><h3 class="fun" id="oCoins"></h3><p id="oMore" class="note"></p><p class="note">离开期间按一半效率结算，最多算 8 小时；菜园照常生长。</p><button class="btn y" data-close>收下</button></div></div>
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v31（2026-12-12）：餐厅风格和主线任务：中式、西式、日式、韩式四种风格，各有 6 章主线；每种风格有专属的菜（新做 25 道）和食材（新加 13 种）、桌椅、摆件、墙饰、门、地板、墙纸和员工制服，跟着主线一章一章解锁；店面扩建和员工名额也要主线完成一定章数；一个风格做完可以选下一个，旧的全部保留。新开档选完店长先选风格；旧存档读档时选一次，并按现有的店面和员工折算已完成的章数，不会锁住已经有的东西。
    v30（2026-12-12）：食材分普通 / 稀有 / 超稀有，升级菜谱时稀有算 3 个、超稀有算 10 个，先用普通的；菜园收成有 10% 出稀有、2% 出超稀有。每日任务改成支线任务：随时 3 个，领完马上补新的，奖励金币、经验、2 钻石和食材（有机会稀有、超稀有）。「任务」里加签到：7 天一轮，第 7 天 10 钻石和超稀有食材，漏签不会重来。菜园从 2 × 2 起步，在「菜园」里扩建，每次加一列或一行，一共 16 次到 10 × 10；前 10 次用金币，后 6 次用钻石，每次要到一定等级；已经种的地扩建后位置不变；旧存档按原来的地块数给够大小。双人长桌 2 × 1、四人大餐桌 2 × 2，椅子放在桌子四周朝着桌子就能坐；旧存档里放不下的大桌自动换个方向，还放不下就收进仓库并提示。
    v29（2026-12-12）：经理也帮忙点单：在店里走动时看到举手的客人、附近没有更近的空闲服务员，就过去点单（一样一趟点整桌和旁边桌）；全店员工快 10%、客人满意度 +5 照旧。
    v28（2026-12-12）：服务员也负责点单：客人看完菜单头上冒「!」，服务员走过去点单（一趟点整桌），单子才进厨房，旁边桌举手的也顺便点；等点单时耐心按一半速度减；没有服务员时照旧直接下单。服务员轮流分工：离得最近的空闲服务员去端菜、点单，一样近时先派闲得最久的。GBA 调色改在显卡上做（WebGL 画布盖在画面上，不再每帧把整张图读回 CPU），缩小画面后不再卡顿；没有 WebGL 时照旧用 CPU。菜园搬到右边那面墙后面的草地上（画面上在墙的上方），两排，解锁的新地块沿着墙往右加；离墙够远，墙不会挡住。
@@ -294,10 +297,57 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     { k: 'tomato', nm: '番茄', g: [60, 5, 3, 1], p: 12 }, { k: 'lettuce', nm: '生菜', g: [45, 4, 3, 1], p: 10 }, { k: 'carrot', nm: '胡萝卜', g: [90, 8, 3, 2], p: 16 },
     { k: 'corn', nm: '玉米', g: [120, 10, 4, 3], p: 18 }, { k: 'potato', nm: '土豆', g: [150, 12, 4, 5], p: 20 }, { k: 'strawberry', nm: '草莓', g: [240, 20, 4, 6], p: 30 },
     { k: 'lemon', nm: '柠檬', g: [300, 25, 4, 8], p: 34 }, { k: 'egg', nm: '鸡蛋', p: 10 }, { k: 'flour', nm: '面粉', p: 8 }, { k: 'milk', nm: '牛奶', p: 12 },
-    { k: 'cheese', nm: '芝士', p: 22 }, { k: 'rice', nm: '大米', p: 10 }, { k: 'beef', nm: '牛肉', p: 30 }, { k: 'fish', nm: '鲜鱼', p: 32 }, { k: 'coffee', nm: '咖啡豆', p: 26 }
+    { k: 'cheese', nm: '芝士', p: 22 }, { k: 'rice', nm: '大米', p: 10 }, { k: 'beef', nm: '牛肉', p: 30 }, { k: 'fish', nm: '鲜鱼', p: 32 }, { k: 'coffee', nm: '咖啡豆', p: 26 },
+    // style ingredients (nw): they show up once a dish that uses them is open
+    { k: 'tofu', nm: '豆腐', p: 14, nw: 1 }, { k: 'pork', nm: '猪肉', p: 26, nw: 1 }, { k: 'scallion', nm: '葱', g: [50, 4, 3, 1], p: 8, nw: 1 }, { k: 'soy', nm: '酱油', p: 12, nw: 1 }, { k: 'shrimp', nm: '鲜虾', p: 30, nw: 1 },
+    { k: 'miso', nm: '味噌', p: 16, nw: 1 }, { k: 'nori', nm: '海苔', p: 14, nw: 1 }, { k: 'udon', nm: '乌冬面', p: 14, nw: 1 }, { k: 'matcha', nm: '抹茶粉', p: 28, nw: 1 },
+    { k: 'cabbage', nm: '白菜', g: [80, 6, 3, 1], p: 10, nw: 1 }, { k: 'gochu', nm: '辣酱', p: 16, nw: 1 }, { k: 'ricecake', nm: '年糕', p: 14, nw: 1 }, { k: 'pasta', nm: '意面', p: 12, nw: 1 }
   ];
   var IG = {}; INGS.forEach(function (i) { IG[i.k] = i; });
   var CATS = [['st', '前菜'], ['mn', '主菜'], ['ds', '甜点'], ['dk', '饮料']];
+  var STYLES = { cn: { nm: '中式', d: '红灯笼、八仙桌，麻婆豆腐和红烧肉' }, we: { nm: '西式', d: '白桌布、烛台，意面、披萨和牛排' },
+                 jp: { nm: '日式', d: '榻榻米、行灯，乌冬、饭团和抹茶' }, kr: { nm: '韩式', d: '泡菜缸、纱灯，石锅拌饭和韩式烤肉' } };
+  var SORDER = ['cn', 'we', 'jp', 'kr'];
+  var UNI = { cn: { chef: { hat: 'chef', top: 'chef', bot: 'pants', bc: '#b02a2a' }, waiter: { hat: '', top: 'vest', tc: '#b02a2a', bot: 'pants', bc: '#2b2b33' } },   // style uniforms, open from chapter 3
+              we: { chef: { hat: 'chef', top: 'chef', bot: 'pants', bc: '#2b2b33' }, waiter: { hat: '', top: 'vest', tc: '#2b2b33', bot: 'pants', bc: '#2b2b33' } },
+              jp: { chef: { hat: '', top: 'apron', ac: '#2a3a6a', bot: 'pants', bc: '#2a3a6a' }, waiter: { hat: '', top: 'apron', ac: '#2a3a6a', bot: 'pants', bc: '#2b2b33' } },
+              kr: { chef: { hat: 'chef', top: 'chef', bot: 'pants', bc: '#3a6ab0' }, waiter: { hat: '', top: 'shirt', tc: '#e86a9a', bot: 'pants', bc: '#3a6ab0' } } };
+  // ---- main quest: six chapters per style; each chapter's goals, its name
+  var CHG = [null, [['menu', 1], ['sell', 5]], [['sell', 20], ['item', 1], ['lv', 3]], [['sell', 50], ['menu', 2], ['lv', 6]],
+    [['sell', 100], ['item', 3], ['dlv', 3], ['lv', 9]], [['sell', 180], ['item', 5], ['serve', 150], ['lv', 12]], [['sell', 300], ['dlv', 5], ['lv', 15]]];
+  var CHNAME = [null, '开张', '站稳脚跟', '招牌菜', '口碑', '名店', '大师'];
+  function stCh(s) { return S.chap[s] == null ? 0 : S.chap[s] + 1; }   // the chapter reached in a style: 0 not started, 1..6 working on it, 7 all done
+  function chT() { var t = Math.max(0, S.legCh); for (var k in S.chap) t += S.chap[k]; return t; }   // chapters done in all styles: room expansions and staff places follow it
+  function dishOpen(d) { return S.lv >= d.lv && (!d.ch || stCh(d.s) >= d.ch); }
+  function itemOpen(t) { return S.lv >= t.lv && (!t.ch || stCh(t.s) >= t.ch); }
+  function shown(x) { return !x.ch || stCh(x.s) > 0; }   // a style's own things appear once that style is started
+  function lockTxt(x) { return x.ch && stCh(x.s) < x.ch ? STYLES[x.s].nm + '主线第 ' + x.ch + ' 章解锁' : '餐厅 Lv' + x.lv + ' 解锁'; }
+  function ingOpen(i) { return !i.nw || DISHES.some(function (d) { return dishOpen(d) && d.ing.indexOf(i.k) >= 0; }); }
+  function ingPool() { return INGS.filter(function (i) { return (!i.g || S.lv >= i.g[3]) && ingOpen(i); }); }
+  function expNeed(k) { return Math.ceil(k * 0.75); }   // room expansion k needs this many chapters done
+  function capAt(role, T) { return role === 'manager' ? (T >= 4 ? 1 : 0) : role === 'janitor' ? (T >= 1 ? 1 + Math.floor((T - 1) / 3) : 0) : 1 + Math.floor(T / 2); }   // staff places by chapters done
+  function chapCap(role) { return capAt(role, chT()); }
+  function chapFor(role, n) { for (var T = 0; T < 60; T++) { if (capAt(role, T) >= n) return T; } return 99; }   // chapters needed to have n of a role
+  function roleCap(role) { return Math.min(ROLES[role].cap(S.lv), chapCap(role)); }
+  function goalV(g) { var s = S.sty;
+    if (g[0] === 'sell') return (S.sold[s] || 0) - S.cq.sold; if (g[0] === 'serve') return S.st.served - S.cq.served;
+    if (g[0] === 'menu') return menuList().filter(function (d) { return d.s === s; }).length; if (g[0] === 'item') return S.items.filter(function (o) { return IT[o.t].s === s; }).length;
+    if (g[0] === 'lv') return S.lv; return Math.max.apply(null, [0].concat(DISHES.filter(function (d) { return d.s === s && dishOpen(d); }).map(dLv))); }
+  function goalTxt(g) { var nm = STYLES[S.sty].nm; return { sell: '卖出 {n} 份' + nm + '菜', serve: '招待 {n} 位客人', menu: '菜单上架 {n} 道' + nm + '菜', item: '摆放 {n} 件' + nm + '家具', lv: '餐厅达到 Lv{n}', dlv: '任意一道' + nm + '菜升到 Lv{n}' }[g[0]].replace('{n}', g[1]); }
+  function chapGoals() { return S.sty && S.chap[S.sty] < 6 ? CHG[S.chap[S.sty] + 1] : null; }
+  function chapDone() { var g = chapGoals(); return !!g && g.every(function (q) { return goalV(q) >= q[1]; }); }
+  function chapReward(k) { var done = SORDER.filter(function (s2) { return S.chap[s2] >= 6; }).length; return { c: nice(400 * k * (1 + 0.5 * done)), g: 3 + k }; }
+  function chapUnlocks(s2, k) { return DISHES.filter(function (d) { return d.s === s2 && d.ch === k; }).map(function (d) { return d.nm; }).concat(Object.keys(IT).filter(function (i) { return IT[i].s === s2 && IT[i].ch === k; }).map(function (i) { return IT[i].nm; })).concat(k === 3 ? [STYLES[s2].nm + '员工制服'] : []); }
+  function claimChap() { if (!chapDone()) return; var s2 = S.sty, k = S.chap[s2] + 1, rw = chapReward(k), nx = chapUnlocks(s2, k + 1);
+    S.chap[s2] = k; S.cq = { sold: S.sold[s2] || 0, served: S.st.served }; earn(rw.c, 'other'); S.gem += rw.g; renderGem();
+    note(STYLES[s2].nm + '主线第 ' + k + ' 章「' + CHNAME[k] + '」完成！+' + fmt(rw.c) + ' 金币 +' + rw.g + ' 钻石' + (k < 6 && nx.length ? '。解锁：' + nx.join('、') : ''), true);
+    if (k >= 6) { closeSheet(); setTimeout(function () { openStyle(); }, 800); } save(); dirtyUI(); }   // the style is done: close the task dialog and offer the next style
+  function pickStyle(s2) { if (S.sty && S.chap[S.sty] < 6) return; S.sty = s2; if (S.chap[s2] == null) S.chap[s2] = 0; S.cq = { sold: S.sold[s2] || 0, served: S.st.served };
+    note('餐厅风格：' + STYLES[s2].nm + '。去「任务」→「主线」看第 1 章要做什么', true); save(); dirtyUI(); }
+  function styleMig() {   // a save from before styles: count chapters for the room and staff it already has, so nothing gets locked
+    if (S.legCh !== -1) return; var need = 0; for (var k = 1; k <= S.ex; k++) need = Math.max(need, expNeed(k));
+    ['chef', 'waiter', 'janitor', 'manager'].forEach(function (r) { var n = S.staff.filter(function (x) { return x.role === r; }).length; if (n) need = Math.max(need, chapFor(r, n)); });
+    S.legCh = need; save(); }
   var DISHES = [   // p: base price; t: cooking seconds; lv: restaurant level that unlocks it
     { id: 'salad', c: 'st', nm: '田园沙拉', ing: ['lettuce', 'tomato', 'carrot'], lv: 1, p: 10, t: 3 },
     { id: 'corn', c: 'st', nm: '黄油玉米', ing: ['corn', 'milk', 'cheese'], lv: 3, p: 14, t: 3 },
@@ -316,8 +366,25 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     { id: 'lemonade', c: 'dk', nm: '柠檬水', ing: ['lemon', 'strawberry'], lv: 1, p: 6, t: 2 },
     { id: 'latte', c: 'dk', nm: '拿铁咖啡', ing: ['coffee', 'milk'], lv: 5, p: 10, t: 2 },
     { id: 'shake', c: 'dk', nm: '草莓奶昔', ing: ['strawberry', 'milk'], lv: 10, p: 14, t: 2 },
-    { id: 'juice', c: 'dk', nm: '番茄蔬果汁', ing: ['tomato', 'carrot', 'lemon'], lv: 13, p: 18, t: 2 }
+    { id: 'juice', c: 'dk', nm: '番茄蔬果汁', ing: ['tomato', 'carrot', 'lemon'], lv: 13, p: 18, t: 2 },
+    // style dishes, opened chapter by chapter in that style's main quest
+    { id: 'tofu', c: 'st', nm: '凉拌豆腐', ing: ['tofu', 'scallion', 'soy'], s: 'cn', ch: 1, lv: 1, p: 12, t: 3 }, { id: 'pancake', c: 'st', nm: '葱油饼', ing: ['flour', 'scallion', 'egg'], s: 'cn', ch: 2, lv: 1, p: 16, t: 3 },
+    { id: 'mapo', c: 'mn', nm: '麻婆豆腐', ing: ['tofu', 'pork', 'soy'], s: 'cn', ch: 1, lv: 1, p: 22, t: 5 }, { id: 'friedrice', c: 'mn', nm: '虾仁炒饭', ing: ['rice', 'shrimp', 'egg'], s: 'cn', ch: 3, lv: 1, p: 28, t: 5 },
+    { id: 'braise', c: 'mn', nm: '红烧肉', ing: ['pork', 'soy', 'scallion'], s: 'cn', ch: 5, lv: 1, p: 44, t: 7 }, { id: 'almond', c: 'ds', nm: '杏仁豆腐', ing: ['tofu', 'milk', 'strawberry'], s: 'cn', ch: 4, lv: 1, p: 22, t: 4 },
+    { id: 'soymilk', c: 'dk', nm: '豆浆', ing: ['tofu', 'milk'], s: 'cn', ch: 2, lv: 1, p: 8, t: 2 },
+    { id: 'pasta', c: 'mn', nm: '番茄意面', ing: ['pasta', 'tomato', 'cheese'], s: 'we', ch: 1, lv: 1, p: 22, t: 5 }, { id: 'pizza', c: 'mn', nm: '披萨', ing: ['flour', 'cheese', 'tomato'], s: 'we', ch: 2, lv: 1, p: 30, t: 6 },
+    { id: 'tiramisu', c: 'ds', nm: '提拉米苏', ing: ['coffee', 'milk', 'flour'], s: 'we', ch: 3, lv: 1, p: 26, t: 4 }, { id: 'steak', c: 'mn', nm: '牛排', ing: ['beef', 'potato', 'milk'], s: 'we', ch: 5, lv: 1, p: 50, t: 7 },
+    { id: 'miso', c: 'st', nm: '味噌汤', ing: ['miso', 'tofu', 'nori'], s: 'jp', ch: 1, lv: 1, p: 12, t: 3 }, { id: 'udon', c: 'mn', nm: '乌冬面', ing: ['udon', 'scallion', 'egg'], s: 'jp', ch: 1, lv: 1, p: 20, t: 5 },
+    { id: 'onigiri', c: 'mn', nm: '饭团', ing: ['rice', 'nori', 'fish'], s: 'jp', ch: 2, lv: 1, p: 16, t: 4 }, { id: 'matchalatte', c: 'dk', nm: '抹茶拿铁', ing: ['matcha', 'milk'], s: 'jp', ch: 2, lv: 1, p: 12, t: 2 },
+    { id: 'tempura', c: 'st', nm: '天妇罗', ing: ['shrimp', 'flour', 'egg'], s: 'jp', ch: 3, lv: 1, p: 24, t: 4 }, { id: 'matchaice', c: 'ds', nm: '抹茶冰淇淋', ing: ['matcha', 'milk', 'egg'], s: 'jp', ch: 3, lv: 1, p: 16, t: 3 },
+    { id: 'dorayaki', c: 'ds', nm: '铜锣烧', ing: ['flour', 'egg', 'milk'], s: 'jp', ch: 4, lv: 1, p: 24, t: 4 },
+    { id: 'kimchi', c: 'st', nm: '泡菜', ing: ['cabbage', 'gochu'], s: 'kr', ch: 1, lv: 1, p: 10, t: 2 }, { id: 'bibimbap', c: 'mn', nm: '石锅拌饭', ing: ['rice', 'egg', 'gochu'], s: 'kr', ch: 1, lv: 1, p: 22, t: 5 },
+    { id: 'gimbap', c: 'st', nm: '紫菜包饭', ing: ['rice', 'nori', 'egg'], s: 'kr', ch: 2, lv: 1, p: 16, t: 3 }, { id: 'tteok', c: 'mn', nm: '辣炒年糕', ing: ['ricecake', 'gochu', 'scallion'], s: 'kr', ch: 2, lv: 1, p: 18, t: 4 },
+    { id: 'injeolmi', c: 'ds', nm: '打糕', ing: ['ricecake', 'milk'], s: 'kr', ch: 3, lv: 1, p: 14, t: 3 }, { id: 'sikhye', c: 'dk', nm: '甜米露', ing: ['rice', 'lemon'], s: 'kr', ch: 3, lv: 1, p: 8, t: 2 },
+    { id: 'jjigae', c: 'mn', nm: '泡菜锅', ing: ['cabbage', 'pork', 'gochu'], s: 'kr', ch: 4, lv: 1, p: 34, t: 6 }, { id: 'bulgogi', c: 'mn', nm: '韩式烤肉', ing: ['beef', 'soy', 'scallion'], s: 'kr', ch: 5, lv: 1, p: 44, t: 7 }
   ];
+  ['noodle'].forEach(function (k) { DISHES.forEach(function (d) { if (d.id === k) d.s = 'cn'; }); }); ['sushi', 'curry'].forEach(function (k) { DISHES.forEach(function (d) { if (d.id === k) d.s = 'jp'; }); });
+  DISHES.forEach(function (d) { d.s = d.s || 'we'; });   // the first 18 dishes stay open by level as before; they still count for their style
   var DM = {}; DISHES.forEach(function (d, i) { d.i = i; DM[d.id] = d; });
   var DMAX = 10;   // highest dish level
   // furniture and decor. k: table / chair / stove / decor (floor, w×h tiles) / wall (hangs on a wall, w tiles wide) / floor / wallp
@@ -344,6 +411,24 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     win: { nm: '窗户', k: 'wall', c: 200, ap: 2, lv: 1, w: 2 }, paint: { nm: '风景画', k: 'wall', c: 500, ap: 4, lv: 2, w: 1 },
     clock: { nm: '挂钟', k: 'wall', c: 300, ap: 2, lv: 2, w: 1 }, menub: { nm: '菜单板', k: 'wall', c: 800, ap: 5, lv: 4, w: 1 },
     lampw: { nm: '黄铜壁灯', k: 'wall', c: 1200, ap: 5, lv: 5, w: 1 }, neon: { nm: '霓虹招牌', k: 'wall', c: 6000, ap: 12, lv: 11, w: 2 },
+    tbl_cn: { nm: '八仙桌', k: 'table', c: 900, ap: 4, lv: 1, s: 'cn', ch: 2, sat: 3, top: '#8a3020', a: '#6a2418', b: '#521c12' }, ch_cn: { nm: '红木圈椅', k: 'chair', c: 500, ap: 3, lv: 1, s: 'cn', ch: 2, col: '#8a3a22', sat: 3 },
+    lantern: { nm: '红灯笼', k: 'decor', c: 1200, ap: 6, lv: 1, s: 'cn', ch: 3 }, screen: { nm: '山水屏风', k: 'decor', c: 3000, ap: 10, lv: 1, s: 'cn', ch: 4, w: 2 },
+    knot: { nm: '中国结', k: 'wall', c: 800, ap: 4, lv: 1, s: 'cn', ch: 3, w: 1 },
+    tbl_we: { nm: '白布西餐桌', k: 'table', c: 900, ap: 4, lv: 1, s: 'we', ch: 2, sat: 3, top: '#f8f8f8', a: '#d0d0d0', b: '#b0b0b0' }, ch_we: { nm: '高背软椅', k: 'chair', c: 500, ap: 3, lv: 1, s: 'we', ch: 2, col: '#7a2a4a', cush: 1, sat: 3 },
+    candle: { nm: '烛台', k: 'decor', c: 1200, ap: 6, lv: 1, s: 'we', ch: 3 }, wine: { nm: '酒架', k: 'decor', c: 3000, ap: 10, lv: 1, s: 'we', ch: 4 },
+    oilp: { nm: '油画', k: 'wall', c: 800, ap: 4, lv: 1, s: 'we', ch: 3, w: 1 },
+    tbl_jp: { nm: '原木矮桌', k: 'table', c: 900, ap: 4, lv: 1, s: 'jp', ch: 2, sat: 3, top: '#e2c48e', a: '#bc986a', b: '#9c7c54' }, ch_jp: { nm: '坐垫凳', k: 'chair', c: 500, ap: 3, lv: 1, s: 'jp', ch: 2, col: '#3a5a8a', cush: 1, sat: 3 },
+    andon: { nm: '行灯', k: 'decor', c: 1200, ap: 6, lv: 1, s: 'jp', ch: 3 }, bonsai: { nm: '盆景', k: 'decor', c: 3000, ap: 10, lv: 1, s: 'jp', ch: 4 },
+    ukiyo: { nm: '浮世绘', k: 'wall', c: 800, ap: 4, lv: 1, s: 'jp', ch: 3, w: 1 },
+    tbl_kr: { nm: '烤肉桌', k: 'table', c: 900, ap: 4, lv: 1, s: 'kr', ch: 2, sat: 3, top: '#4a4a52', a: '#34343a', b: '#26262c' }, ch_kr: { nm: '原木凳', k: 'chair', c: 500, ap: 3, lv: 1, s: 'kr', ch: 2, col: '#c08850', sat: 3 },
+    jar: { nm: '泡菜缸', k: 'decor', c: 1200, ap: 6, lv: 1, s: 'kr', ch: 3 }, hanlamp: { nm: '纱灯', k: 'decor', c: 3000, ap: 10, lv: 1, s: 'kr', ch: 4 },
+    hanji: { nm: '韩式花窗', k: 'wall', c: 800, ap: 4, lv: 1, s: 'kr', ch: 3, w: 2 },
+    door_cn: { nm: '朱红大门', k: 'door', c: 3000, ap: 8, lv: 1, s: 'cn', ch: 5, fr: '#3a2010', lf: '#c0302a', pn: '#8a2020', stud: 1 }, door_we: { nm: '法式玻璃门', k: 'door', c: 3000, ap: 8, lv: 1, s: 'we', ch: 5, fr: '#2a2a30', lf: '#f4f4f4', gl: 1, gold: 1 },
+    door_jp: { nm: '障子门', k: 'door', c: 3000, ap: 8, lv: 1, s: 'jp', ch: 5, fr: '#6a4a2a', lf: '#f4ecd8', pn: '#c8b890' }, door_kr: { nm: '韩屋木门', k: 'door', c: 3000, ap: 8, lv: 1, s: 'kr', ch: 5, fr: '#5a3a1e', lf: '#a86a3a', pn: '#7a4a28' },
+    fl_cn: { nm: '青砖地', k: 'floor', c: 3000, ap: 8, lv: 1, s: 'cn', ch: 5, a: '#8e989f', b: '#7c868d' }, fl_we: { nm: '人字木地板', k: 'floor', c: 3000, ap: 8, lv: 1, s: 'we', ch: 5, a: '#b67c4a', b: '#a26a3c', wood: 1 },
+    fl_jp: { nm: '榻榻米', k: 'floor', c: 3000, ap: 8, lv: 1, s: 'jp', ch: 5, a: '#cdd38c', b: '#b9c27a', wood: 1 }, fl_kr: { nm: '油纸地', k: 'floor', c: 3000, ap: 8, lv: 1, s: 'kr', ch: 5, a: '#e8c274', b: '#d8b062' },
+    wp_cn: { nm: '朱红回纹墙', k: 'wallp', c: 4000, ap: 9, lv: 1, s: 'cn', ch: 6, a: '#ecd2a8', b: '#dcc298', stripe: '#c0302a' }, wp_we: { nm: '花纹墙纸', k: 'wallp', c: 4000, ap: 9, lv: 1, s: 'we', ch: 6, a: '#eadfd4', b: '#dccfc2', dots: '#b89888' },
+    wp_jp: { nm: '和纸墙', k: 'wallp', c: 4000, ap: 9, lv: 1, s: 'jp', ch: 6, a: '#f6eedf', b: '#eadfcb' }, wp_kr: { nm: '韩纸墙', k: 'wallp', c: 4000, ap: 9, lv: 1, s: 'kr', ch: 6, a: '#f8f0e0', b: '#ece0c8', stripe: '#a87848' },
     door_wood: { nm: '木门', k: 'door', c: 0, ap: 0, lv: 1, fr: '#784828', lf: '#b87848', pn: '#986038' }, door_glass: { nm: '玻璃门', k: 'door', c: 800, ap: 3, lv: 2, fr: '#505860', lf: '#b0b8c0', gl: 1 },
     door_red: { nm: '红色大门', k: 'door', c: 2500, ap: 6, lv: 6, fr: '#583820', lf: '#c83830', pn: '#902828', stud: 1 }, door_gold: { nm: '金边欧式门', k: 'door', c: 6000, ap: 10, lv: 12, fr: '#e89030', lf: '#f8f8f8', gl: 1, gold: 1 },
     fl_check: { nm: '白灰格子砖', k: 'floor', c: 0, ap: 0, lv: 1, a: '#f6f6f4', b: '#e6e9ec' }, fl_dark: { nm: '深灰石砖', k: 'floor', c: 800, ap: 3, lv: 2, a: '#55595e', b: '#474a4f' },
@@ -403,7 +488,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     { id: 'staff', nm: '团队壮大', d: '员工人数（不算你）', tiers: [4, 8, 14], f: function () { return S.staff.length; } },
     { id: 'seats', nm: '座无虚席', d: '可用座位', tiers: [8, 40, 120], f: function () { return seats().length; } },
     { id: 'level', nm: '步步高升', d: '餐厅等级', tiers: [5, 15, 30], f: function () { return S.lv; } },
-    { id: 'menu', nm: '满汉全席', d: '解锁的菜', tiers: [6, 12, 18], f: function () { return DISHES.filter(function (d) { return d.lv <= S.lv; }).length; } }
+    { id: 'menu', nm: '满汉全席', d: '解锁的菜', tiers: [6, 12, 18], f: function () { return DISHES.filter(dishOpen).length; } }
   ];
   var AWR = [300, 3000, 30000], AWC = ['#cd7f32', '#c0c6cc', '#f2c14e'], AWN = ['铜', '银', '金'];
 
@@ -413,7 +498,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], mn: ['noodle'], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: null, legCh: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
     add('st', 1, 1); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
@@ -422,7 +507,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     s.bossC = 0; return s;
   }
   function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.started == null) o.started = 1; if (o.tbl2 == null) o.tbl2 = -1; if (o.gex == null) o.gex = -1; /* saves from before the expandable garden: gardenGrow() keeps at least the plots they had */ /* saves from before the 2-tile and 4-tile tables: tableGrow() makes room */ /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } }); return o; } } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.started == null) o.started = 1; if (o.tbl2 == null) o.tbl2 = -1; if (o.gex == null) o.gex = -1; if (o.chap == null) o.legCh = -1; /* saves from before styles: styleMig() credits chapters for what they already have */ /* saves from before the expandable garden: gardenGrow() keeps at least the plots they had */ /* saves from before the 2-tile and 4-tile tables: tableGrow() makes room */ /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } }); return o; } } catch (e) {}
     return fresh();
   }
   var S = load();
@@ -462,7 +547,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     for (var tries = 0; tries < 20 && ks.length; tries++) { var k = rnd(ks), T0 = TASKK[k], t = { k: k, n: T0.g(), side: 1 };
       if (k === 'dish') { var ml = menuList(); if (!ml.length) continue; t.dish = rnd(ml).id; }
       t.b = T0.c(t); t.coin = nice(Math.max(150, rateEst().c * 300) * (k === 'inc' ? 1.5 : 1)); t.xp = 15 + S.lv * 4;
-      var pool = INGS.filter(function (i) { return !i.g || S.lv >= i.g[3]; }); t.ing = { k: rnd(pool).k, n: 3 + Math.floor(Math.random() * 4), r: Math.random() < 0.35 ? 1 + Math.floor(Math.random() * 2) : 0, s: Math.random() < 0.08 ? 1 : 0 };   // ingredients: sometimes rare, now and then super-rare
+      var pool = ingPool(); t.ing = { k: rnd(pool).k, n: 3 + Math.floor(Math.random() * 4), r: Math.random() < 0.35 ? 1 + Math.floor(Math.random() * 2) : 0, s: Math.random() < 0.08 ? 1 : 0 };   // ingredients: sometimes rare, now and then super-rare
       return t; } return null; }
   function fillTasks() { if (S.tasks.some(function (t) { return !t.side; })) S.tasks = []; while (S.tasks.length < 3) { var t = newTask(); if (!t) break; S.tasks.push(t); } }   // old daily tasks (no .side) give way to side quests
   function taskV(t) { return Math.max(0, Math.min(t.n, TASKK[t.k].c(t) - t.b)); }
@@ -472,7 +557,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function signC(c) { return nice(c * (1 + (S.lv - 1) * 0.15)); }
   function canSign() { return S.sign.last !== dayKey(); }
   function signTxt(r) { var a = []; if (r.c) a.push(coinT(signC(r.c))); if (r.g) a.push(r.g + ' 钻石'); if (r.q) a.push((r.t ? TIERN[r.t] : '') + '食材 ×' + r.q); return a.join('<br>'); }
-  function doSign() { if (!canSign()) return; var r = SIGN[S.sign.n % 7], got = [], pool = INGS.filter(function (i) { return !i.g || S.lv >= i.g[3]; });
+  function doSign() { if (!canSign()) return; var r = SIGN[S.sign.n % 7], got = [], pool = ingPool();
     if (r.c) { earn(signC(r.c), 'other'); got.push(fmt(signC(r.c)) + ' 金币'); } if (r.g) { S.gem += r.g; renderGem(); got.push(r.g + ' 钻石'); }
     if (r.q) { var k = rnd(pool).k; ingAdd(k, r.q, r.t); got.push((r.t ? TIERN[r.t] : '') + IG[k].nm + ' ×' + r.q); }
     S.sign.n++; S.sign.last = dayKey(); note('签到第 ' + (((S.sign.n - 1) % 7) + 1) + ' 天：' + got.join('、'), true); save(); dirtyUI(); }
@@ -487,7 +572,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     while (q > 0 && (S.ingR[k] || 0) > 0) { S.ingR[k]--; q -= 3; } while (q > 0 && (S.ingS[k] || 0) > 0) { S.ingS[k]--; q -= 10; } }
   function ingCnt(k) { var a = [(S.ing[k] || 0) + ' 个']; if (S.ingR[k]) a.push('稀有 ' + S.ingR[k]); if (S.ingS[k]) a.push('超稀有 ' + S.ingS[k]); return a.join(' · '); }
   function ingRoll(k, n) { var g = [0, 0, 0]; for (var i = 0; i < n; i++) { var r = Math.random(); g[r < 0.02 ? 2 : r < 0.12 ? 1 : 0]++; } g.forEach(function (c, t) { if (c) ingAdd(k, c, t); }); return g; }   // a harvest: each one may come out rare (10%) or super-rare (2%)
-  function menuList() { var a = []; CATS.forEach(function (c) { (S.menu[c[0]] || []).forEach(function (id) { if (DM[id] && DM[id].lv <= S.lv) a.push(DM[id]); }); }); return a; }
+  function menuList() { var a = []; CATS.forEach(function (c) { (S.menu[c[0]] || []).forEach(function (id) { if (DM[id] && dishOpen(DM[id])) a.push(DM[id]); }); }); return a; }
   function itemsOf(k) { return S.items.filter(function (o) { return IT[o.t].k === k; }); }
   function decor() { var a = IT[S.floor].ap + IT[S.wallp].ap + (IT[S.doorT] || IT.door_wood).ap; S.items.forEach(function (o) { a += IT[o.t].ap; }); S.wall.forEach(function (o) { a += IT[o.t].ap; }); return a; }
   function popMax() { return Math.min(100, 25 + decor() * 0.6 + popLv()); }
@@ -574,8 +659,22 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     rice: function (x, y) { ell(x + 5, y + 5.2, 3.9, 1.9, '#fffdf5', OLC); ctx.beginPath(); ctx.ellipse(x + 5, y + 5.6, 4.3, 3.4, 0, 0, Math.PI); fs('#4a7ab0', OLC); },
     beef: function (x, y) { rr(x + 1.2, y + 2.4, 7.6, 5.8, 2.6, '#c0504d', OLC); ell(x + 4.4, y + 4.8, 1.9, 1.1, '#f0d0c8'); ell(x + 6.6, y + 6.4, 1, 0.6, '#f0d0c8'); },
     fish: function (x, y) { poly([[x + 7.4, y + 5.4], [x + 9.7, y + 3.2], [x + 9.7, y + 7.6]], '#5b8fbd', OLC); ell(x + 4.6, y + 5.4, 3.7, 2.3, '#6fa8d6', OLC); circ(x + 2.6, y + 4.9, 0.6, '#222'); },
+    tofu: function (x, y) { box3s(x, y, '#fbf8ec', '#e8e2cc', '#d6cfb6'); },
+    pork: function (x, y) { rr(x + 1.2, y + 2.6, 7.6, 5.6, 2, '#f0a0a0', OLC); rr(x + 1.6, y + 4.6, 6.8, 1.2, 0.6, '#fff0f0'); rr(x + 1.6, y + 6.6, 6.8, 0.8, 0.4, '#fff0f0'); },
+    scallion: function (x, y) { line([x + 3, y + 9.4], [x + 7, y + 1], '#5aa53f', 1.8); line([x + 4.6, y + 9.4], [x + 8.4, y + 2.4], '#7cc65a', 1.4); rr(x + 2, y + 7.4, 3.6, 2.4, 1, '#fbfbf2', OLC); },
+    soy: function (x, y) { rr(x + 3, y + 3.6, 4, 6, 1.2, '#4a2a1a', OLC); rr(x + 3.8, y + 1.2, 2.4, 2.6, 0.6, '#d0433a', OLC); rr(x + 3.4, y + 5.6, 3.2, 2, 0.4, '#f4ecd8'); },
+    shrimp: function (x, y) { ctx.beginPath(); ctx.arc(x + 5, y + 5.4, 3.4, 0.3, 4.4); fs(null, '#f08a7a', 2.4); ell(x + 2.4, y + 7.6, 1.4, 1, '#e0604a'); circ(x + 7.6, y + 4, 0.5, '#222'); },
+    miso: function (x, y) { rr(x + 1.4, y + 4, 7.2, 5.4, 1.4, '#e8dcc0', OLC); ell(x + 5, y + 4.2, 3.4, 1.2, '#a8642a', OLC); },
+    nori: function (x, y) { rr(x + 1.6, y + 1.6, 6.8, 6.8, 0.6, '#1f3a2a', OLC); line([x + 2.4, y + 4], [x + 7.6, y + 4], '#3a5a40', 0.6); line([x + 2.4, y + 6.2], [x + 7.6, y + 6.2], '#3a5a40', 0.6); },
+    udon: function (x, y) { for (var k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(x + 5, y + 5.4, 1.2 + k * 0.9, 0, 6.2); fs(null, k % 2 ? '#f4ead0' : '#e8dcb4', 1); } },
+    matcha: function (x, y) { rr(x + 2.6, y + 3, 4.8, 6.4, 1, '#6a9a4a', OLC); rr(x + 2.4, y + 2, 5.2, 1.6, 0.6, '#3a5a2a', OLC); rr(x + 3.4, y + 5, 3.2, 2.2, 0.4, '#e8f0d0'); },
+    cabbage: function (x, y) { ell(x + 5, y + 5.8, 3.6, 3.8, '#d8ecb0', OLC); ell(x + 5, y + 4.6, 2.4, 2.6, '#a8d878'); line([x + 5, y + 2.4], [x + 5, y + 9], '#f4f8e0', 0.6); },
+    gochu: function (x, y) { rr(x + 1.6, y + 3.4, 6.8, 6, 1.4, '#c8302a', OLC); rr(x + 1.4, y + 2.2, 7.2, 1.8, 0.8, '#6a3a1e', OLC); rr(x + 3, y + 5.2, 4, 2, 0.4, '#f4ecd8'); },
+    ricecake: function (x, y) { [[2.4, 5.6], [5.6, 4.2], [4.4, 7.4]].forEach(function (q) { rr(x + q[0] - 1.6, y + q[1] - 1, 4.4, 2.2, 1, '#fbf8ec', OLC); }); },
+    pasta: function (x, y) { for (var k = 0; k < 5; k++) line([x + 2 + k * 1.4, y + 9.2], [x + 3 + k * 1.2, y + 1.2], k % 2 ? '#f2d27a' : '#e8c060', 0.9); rr(x + 2.6, y + 4.6, 5, 1.6, 0.6, '#c8302a'); },
     coffee: function (x, y) { ell(x + 3.6, y + 5, 2.2, 3, '#6b3b1f', OLC); ell(x + 6.6, y + 6, 2.2, 3, '#7a4426', OLC); line([x + 3.6, y + 2.4], [x + 3.6, y + 7.6], '#3a1f10', 0.6); line([x + 6.6, y + 3.4], [x + 6.6, y + 8.6], '#3a1f10', 0.6); }
   };
+  function box3s(x, y, top, side, front) { poly([[x + 5, y + 2], [x + 9, y + 4], [x + 5, y + 6], [x + 1, y + 4]], top, OLC); poly([[x + 1, y + 4], [x + 5, y + 6], [x + 5, y + 9.4], [x + 1, y + 7.4]], side, OLC); poly([[x + 5, y + 6], [x + 9, y + 4], [x + 9, y + 7.4], [x + 5, y + 9.4]], front, OLC); }   // a little cube, for tofu
   /* ---------- dish sprites, centred, about 14 × 10 ---------- */
   function plate(x, y) { ell(x, y + 1, 6.8, 2.8, '#fff', '#c9c2b5'); ell(x, y + 0.8, 4.6, 1.7, '#f3efe8'); }
   function bowl(x, y, c) { ctx.beginPath(); ctx.ellipse(x, y - 0.4, 5.4, 3.6, 0, 0, Math.PI); fs('#fff', OLC); ell(x, y - 0.4, 5.4, 1.8, c, OLC); }
@@ -600,7 +699,34 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     lemonade: function (x, y) { glass(x, y, '#f6dd4a'); circ(x - 3, y - 6, 1.6, '#f6dd4a', OLC); },
     latte: function (x, y) { glass(x, y, '#c98a5a', true); },
     shake: function (x, y) { glass(x, y, '#f6b8cc'); circ(x, y - 7.4, 1.6, '#fff', OLC); },
-    juice: function (x, y) { glass(x, y, '#e0573b'); }
+    juice: function (x, y) { glass(x, y, '#e0573b'); },
+    tofu: function (x, y) { plate(x, y); rr(x - 3.4, y - 3.4, 6.8, 3.6, 0.6, '#fbf8ec', OLC); rr(x - 3.4, y - 3.4, 6.8, 1.2, 0.4, '#8a4a22'); circ(x - 1.4, y - 3.8, 0.6, '#5aa53f'); circ(x + 1.6, y - 3.6, 0.6, '#5aa53f'); },
+    pancake: function (x, y) { plate(x, y); ell(x, y - 0.8, 5, 2.2, '#e8b860', OLC); ell(x - 0.6, y - 1.2, 3.4, 1.2, '#f2cc7a'); [-2.4, 0.4, 2.6].forEach(function (o, i) { circ(x + o, y - 0.6 - i % 2, 0.55, '#5aa53f'); }); },
+    mapo: function (x, y) { bowl(x, y, '#c8402a'); [[-2.2, -0.8], [0.8, -1.2], [2.6, -0.2], [-0.4, 0.2]].forEach(function (q) { rr(x + q[0] - 0.8, y + q[1] - 0.8, 1.6, 1.4, 0.2, '#fbf3e0'); }); circ(x + 1.6, y - 1.6, 0.5, '#5aa53f'); },
+    friedrice: function (x, y) { plate(x, y); ell(x, y - 1, 4.6, 2.3, '#f2d27a', OLC); circ(x - 2, y - 1.6, 0.9, '#f08a7a'); circ(x + 1.8, y - 1.2, 0.9, '#f08a7a'); circ(x + 0.2, y - 2.4, 0.5, '#5aa53f'); circ(x - 0.6, y - 0.6, 0.5, '#e0473b'); },
+    braise: function (x, y) { plate(x, y); [[-3.4, -2.8], [-0.6, -3.4], [2.2, -2.6]].forEach(function (q) { rr(x + q[0], y + q[1], 2.8, 2.6, 0.4, '#8a3a1e', OLC); rr(x + q[0], y + q[1], 2.8, 0.9, 0.3, '#c8683a'); }); circ(x + 4, y - 0.6, 0.6, '#5aa53f'); },
+    almond: function (x, y) { bowl(x, y, '#fffaf0'); rr(x - 2.2, y - 1.4, 1.8, 1.2, 0.2, '#fff'); rr(x + 0.6, y - 1, 1.8, 1.2, 0.2, '#fff'); circ(x + 2.6, y - 1.8, 1, '#e0475b', OLC); },
+    soymilk: function (x, y) { glass(x, y, '#f4ecd0', true); },
+    pasta: function (x, y) { plate(x, y); ell(x, y - 0.8, 4.8, 2.2, '#f2d27a', OLC); ctx.beginPath(); ctx.arc(x, y - 0.9, 2, 0, 5); fs(null, '#e0b450', 0.6); ell(x + 0.4, y - 1.6, 2.2, 1, '#d8402a'); circ(x - 2.4, y - 1.6, 0.6, '#5aa53f'); },
+    pizza: function (x, y) { plate(x, y); ell(x, y - 0.8, 5.4, 2.4, '#e8b860', OLC); ell(x, y - 1, 4.4, 1.8, '#d8402a'); [[-2.2, -1], [1.6, -1.6], [0.2, -0.2], [2.8, -0.4]].forEach(function (q, i) { circ(x + q[0], y + q[1], 0.8, i % 2 ? '#f6dd8a' : '#7a2a1a'); }); },
+    tiramisu: function (x, y) { plate(x, y); rr(x - 3.6, y - 4.2, 7.2, 4.4, 0.6, '#f4e6c8', OLC); rr(x - 3.6, y - 2.6, 7.2, 1, 0, '#8a5a3a'); rr(x - 3.6, y - 4.2, 7.2, 1, 0.4, '#6b3b1f'); },
+    steak: function (x, y) { plate(x, y); ell(x - 0.8, y - 0.9, 3.8, 2.1, '#7a3a1e', OLC); line([x - 3, y - 1.4], [x + 1.4, y - 0.4], '#5a2a12', 0.6); rr(x + 2.2, y - 2.4, 2.6, 1.8, 0.6, '#f2cc6a', OLC); circ(x + 3.6, y + 0.2, 0.6, '#5aa53f'); },
+    miso: function (x, y) { bowl(x, y, '#c89048'); rr(x - 1.8, y - 1.2, 1.4, 1, 0.2, '#fbf8ec'); rr(x + 1, y - 0.8, 1.4, 1, 0.2, '#fbf8ec'); circ(x + 0.2, y - 1.6, 0.5, '#5aa53f'); rr(x - 3.4, y - 1.2, 1.4, 0.8, 0, '#1f3a2a'); },
+    udon: function (x, y) { bowl(x, y, '#e8d8a8'); for (var k = -1; k <= 1; k++) line([x - 3.6, y - 0.6 + k * 0.6], [x + 3.6, y - 0.8 + k * 0.6], '#fbf4dc', 0.7); circ(x - 1.8, y - 1.2, 0.6, '#5aa53f'); ell(x + 1.8, y - 1, 1.2, 0.8, '#fff'); circ(x + 1.8, y - 1, 0.5, '#f2c14e'); },
+    onigiri: function (x, y) { plate(x, y); poly([[x - 3.6, y + 0.4], [x + 3.6, y + 0.4], [x, y - 5.6]], '#fbfbf2', OLC); rr(x - 2, y - 1.6, 4, 2, 0, '#1f3a2a'); },
+    matchalatte: function (x, y) { glass(x, y, '#9ac870', true); },
+    tempura: function (x, y) { plate(x, y); [[-1.4, -1.6, -0.4], [1.4, -0.8, 0.3]].forEach(function (q) { ctx.save(); ctx.translate(x + q[0], y + q[1]); ctx.rotate(q[2]); ell(0, 0, 3.6, 1.3, '#f0c060', OLC); ell(3.6, 0, 0.9, 0.8, '#e0604a'); ctx.restore(); }); },
+    matchaice: function (x, y) { poly([[x - 3, y - 2], [x + 3, y - 2], [x + 2, y + 1.4], [x - 2, y + 1.4]], '#fff', OLC); circ(x, y - 3.6, 2.8, '#8ac060', OLC); circ(x - 1, y - 4.4, 0.8, '#b0dc88'); },
+    dorayaki: function (x, y) { plate(x, y); ell(x, y - 1.2, 4.4, 1.8, '#c07838', OLC); ell(x, y - 2.4, 4.4, 1.8, '#d08a48', OLC); line([x - 4, y - 1.8], [x + 4, y - 1.8], '#6a2a1a', 0.8); },
+    kimchi: function (x, y) { plate(x, y); [[-2, -1, 2.6], [1.2, -1.6, 2.2], [0, -0.2, 2.4]].forEach(function (q) { ell(x + q[0], y + q[1], q[2], 1.3, '#e0603a', OLC); line([x + q[0] - 1.2, y + q[1]], [x + q[0] + 1.2, y + q[1]], '#f8d0b0', 0.5); }); },
+    bibimbap: function (x, y) { ctx.beginPath(); ctx.ellipse(x, y - 0.4, 5.4, 3.8, 0, 0, Math.PI); fs('#3a3a40', OLC); ell(x, y - 0.4, 5.4, 1.9, '#fbf8ec', OLC);
+      [['#5aa53f', -3, -0.6], ['#f08a3a', -1, -1.4], ['#c8302a', 1.6, -1.2], ['#7a4a28', 3, -0.4]].forEach(function (q) { ell(x + q[1], y + q[2], 1.2, 0.7, q[0]); }); circ(x + 0.2, y - 0.2, 1, '#f6d04a', OLC); },
+    gimbap: function (x, y) { plate(x, y); [-3, 0, 3].forEach(function (o) { circ(x + o, y - 1.2, 1.6, '#1f3a2a', OLC); circ(x + o, y - 1.2, 1.1, '#fbf8ec'); circ(x + o, y - 1.2, 0.5, o ? '#f08a3a' : '#5aa53f'); }); },
+    tteok: function (x, y) { plate(x, y); ell(x, y - 0.6, 4.6, 2, '#d8402a', OLC); [[-2, -1.2], [0.6, -1.8], [2.4, -0.8], [-0.4, -0.4]].forEach(function (q) { rr(x + q[0] - 1.2, y + q[1] - 0.5, 2.4, 1, 0.5, '#fbe8d8'); }); },
+    injeolmi: function (x, y) { plate(x, y); [[-2.6, -1.8], [0, -2.4], [2.6, -1.6], [-1, -0.6], [1.6, -0.4]].forEach(function (q) { rr(x + q[0] - 1.1, y + q[1] - 0.9, 2.2, 1.8, 0.3, '#e8d090', OLC); }); },
+    sikhye: function (x, y) { glass(x, y, '#f4ead0'); circ(x - 0.8, y - 2, 0.4, '#e8d8a8'); circ(x + 0.8, y - 0.6, 0.4, '#e8d8a8'); },
+    jjigae: function (x, y) { ctx.beginPath(); ctx.ellipse(x, y - 0.4, 5.6, 3.8, 0, 0, Math.PI); fs('#5a4a40', OLC); ell(x, y - 0.4, 5.6, 1.9, '#d84a2a', OLC); rr(x - 2.4, y - 1.2, 1.6, 1, 0.2, '#fbf3e0'); ell(x + 1.6, y - 0.8, 1.4, 0.6, '#f0a0a0'); circ(x + 0.2, y - 1.4, 0.5, '#5aa53f'); },
+    bulgogi: function (x, y) { plate(x, y); [[-2.6, -1.2, 0.3], [0, -1.8, -0.2], [2.4, -1, 0.4]].forEach(function (q) { ctx.save(); ctx.translate(x + q[0], y + q[1]); ctx.rotate(q[2]); ell(0, 0, 2.2, 0.9, '#8a4a28', OLC); ctx.restore(); }); circ(x - 0.6, y - 2.6, 0.5, '#5aa53f'); circ(x + 1.4, y - 0.2, 0.5, '#5aa53f'); }
   };
   function dish(i, x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); DSPR[DISHES[i].id](0, 0); ctx.restore(); }
 
@@ -990,7 +1116,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (c.kind === 'star') note(tier === 'h' ? '网红很满意，发了好评，人气大涨！' : tier === 'l' ? '网红不满意，发了差评，人气下跌' : '网红觉得还行', tier !== 'm');
     if (tier === 'h' && c.kind !== 'reg' && !c.vip && S.regulars < 40 && Math.random() < 0.15) { S.regulars++; note('有位客人很喜欢这里，成了老顾客'); }
     var D = day(), base = Math.round(price(d) * (c.vip ? 5 : 1)); earn(v, 'sales', Math.max(0, v - base)); S.st.earned += v; S.st.served++; coinFx(q[0], q[1], v, c.tip);
-    D.cust++; D[tier]++; if (c.sat >= 75) { D.g = (D.g || 0) + 1; S.st.good = (S.st.good || 0) + 1; } S.st.dish = S.st.dish || {}; S.st.dish[d.id] = (S.st.dish[d.id] || 0) + 1; D.sat += c.sat; D.dish[d.id] = (D.dish[d.id] || 0) + 1;
+    D.cust++; D[tier]++; if (c.sat >= 75) { D.g = (D.g || 0) + 1; S.st.good = (S.st.good || 0) + 1; } S.st.dish = S.st.dish || {}; S.st.dish[d.id] = (S.st.dish[d.id] || 0) + 1; S.sold[d.s] = (S.sold[d.s] || 0) + 1; D.sat += c.sat; D.dish[d.id] = (D.dish[d.id] || 0) + 1;
     addXp(c.vip ? 15 : 2 + Math.floor(dLv(d) / 3));
     if (c.vip) { if (tier !== 'l') { S.st.critic++; S.pop = Math.min(100, S.pop + 5); note('评论家给了好评！+' + fmt(v) + ' 金币', true); } else { S.pop = Math.max(0, S.pop - 5); note('评论家不太满意，写了差评，人气 -5', true); } }
   }
@@ -1161,7 +1287,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function plant(i, k) { k = k || S.seed; var g = IG[k].g; if (i >= plots() || S.garden[i] || S.lv < g[3]) return false; if (S.coins < g[1]) { note('金币不够买种子'); return false; } spend(g[1], 'seed'); S.garden[i] = { k: k, t0: Date.now() }; dirtyUI(); return true; }
   function harvest(i) { var st = plotState(i); if (st.s !== 'ready') return false; var n = IG[st.k].g[2] + Math.floor(S.lv / 6), gr = ingRoll(st.k, n); S.garden[i] = null; S.st.harvest++; if (gr[2]) note('收到超稀有' + IG[st.k].nm + ' ×' + gr[2] + '！', true); else if (gr[1]) note('收到稀有' + IG[st.k].nm + ' ×' + gr[1]);
     var p = plotXY(i), q = P(p[0] + 0.5, p[1] + 0.5, 14); pops.push({ k: 'ing', ing: st.k, x: q[0] - 6, y: q[1] - 10, a: 1.4 }); pops.push({ k: 'txt', x: q[0], y: q[1] - 14, t: '+' + n, a: 1.2 }); dirtyUI(); return true; }
-  function deliver(n, quiet) { var pool = INGS.filter(function (i) { return !i.g || S.lv >= i.g[3]; }), got = {};
+  function deliver(n, quiet) { var pool = ingPool(), got = {};
     for (var i = 0; i < n; i++) { var k = rnd(pool).k; S.ing[k] = (S.ing[k] || 0) + 1; got[k] = (got[k] || 0) + 1; }
     if (!quiet) note('进货到了：' + Object.keys(got).map(function (k) { return IG[k].nm + '×' + got[k]; }).join(' ')); dirtyUI(); }
   function canLevel(d) { var L = dLv(d), q = ingNeed(L); return L < DMAX && d.ing.every(function (k) { return ingHave(k) >= q; }); }
@@ -1288,6 +1414,25 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (id === 'slamp') { c = P(x + 0.5, y + 0.5, 0); var hr2 = new Date().getHours(), lit = hr2 >= 17 || hr2 < 7; ell(c[0], c[1], 4.5, 2, '#3a3a40', OLC); rr(c[0] - 1.3, c[1] - 44, 2.6, 44, 1, '#3a3a40', OLC);
       if (lit) { var lg = ctx.createRadialGradient(c[0], c[1] - 44, 1, c[0], c[1] - 30, 46); lg.addColorStop(0, 'rgba(255,220,140,.5)'); lg.addColorStop(1, 'rgba(255,220,140,0)'); ctx.fillStyle = lg; ctx.fillRect(c[0] - 50, c[1] - 90, 100, 110); }
       poly([[c[0] - 5, c[1] - 44], [c[0] + 5, c[1] - 44], [c[0] + 6.5, c[1] - 54], [c[0] - 6.5, c[1] - 54]], lit ? '#ffe9a8' : '#e8eef2', OLC); poly([[c[0] - 8, c[1] - 54], [c[0] + 8, c[1] - 54], [c[0], c[1] - 60]], '#3a3a40', OLC); }
+    else if (id === 'lantern') { c = P(x + 0.5, y + 0.5, 0); ell(c[0], c[1], 5, 2, '#3a2010', OLC); rr(c[0] - 1, c[1] - 42, 2, 42, 0.6, '#5a3018', OLC); line([c[0], c[1] - 40], [c[0] + 8, c[1] - 40], '#5a3018', 1.4);   // a red lantern on a stand
+      ell(c[0] + 8, c[1] - 28, 6.4, 7.6, '#d0302a', OLC); [-3, 0, 3].forEach(function (o) { line([c[0] + 8 + o, c[1] - 35], [c[0] + 8 + o * 1.3, c[1] - 21], '#a82020', 0.6); }); rr(c[0] + 4.6, c[1] - 37, 6.8, 2, 0.6, '#e0a92e', OLC); rr(c[0] + 4.6, c[1] - 21, 6.8, 2, 0.6, '#e0a92e', OLC); line([c[0] + 8, c[1] - 19], [c[0] + 8, c[1] - 14], '#e0a92e', 1); }
+    else if (id === 'screen') { for (var pn = 0; pn < 4; pn++) { var y0s = y + 0.35 + (pn % 2) * 0.12, xa = x + 0.1 + pn * 0.45, xb = xa + 0.45;   // a four-panel folding screen with a mountain painting
+        poly([P(xa, y0s, 2), P(xb, y0s + (pn % 2 ? -0.12 : 0.12), 2), P(xb, y0s + (pn % 2 ? -0.12 : 0.12), 32), P(xa, y0s, 32)], '#f4ecd8', OLC); }
+      poly([P(x + 0.2, y + 0.42, 12), P(x + 0.7, y + 0.5, 24), P(x + 1.2, y + 0.4, 14), P(x + 1.5, y + 0.5, 20), P(x + 1.8, y + 0.42, 12)], '#5a7a6a');
+      line(P(x + 0.1, y + 0.35, 32), P(x + 1.9, y + 0.47, 32), '#5a2a1a', 1.6); line(P(x + 0.1, y + 0.35, 2), P(x + 1.9, y + 0.47, 2), '#5a2a1a', 1.6); }
+    else if (id === 'andon') { box3(x + 0.3, y + 0.3, x + 0.7, y + 0.7, 0, 3, '#6a4a2a', '#5a3a1e', '#4a2e16', OLC); box3(x + 0.32, y + 0.32, x + 0.68, y + 0.68, 3, 24, '#fff4d0', '#f8e8b8', '#ecd8a0', OLC);   // a paper floor lamp
+      c = P(x + 0.5, y + 0.68, 13); line([c[0] - 4, c[1] - 9], [c[0] - 4, c[1] + 9], '#6a4a2a', 0.6); var ag = ctx.createRadialGradient(c[0], c[1] - 4, 1, c[0], c[1], 30); ag.addColorStop(0, 'rgba(255,220,140,.35)'); ag.addColorStop(1, 'rgba(255,220,140,0)'); ctx.fillStyle = ag; ctx.fillRect(c[0] - 34, c[1] - 34, 68, 68); }
+    else if (id === 'bonsai') { box3(x + 0.26, y + 0.3, x + 0.74, y + 0.7, 0, 6, '#3f6a8a', '#335a78', '#294a66', OLC); c = P(x + 0.5, y + 0.5, 6);   // a pine in a blue pot
+      line([c[0], c[1]], [c[0] - 3, c[1] - 9], '#6b4a2a', 2.2); line([c[0] - 3, c[1] - 9], [c[0] + 4, c[1] - 15], '#6b4a2a', 1.8); [[-6, -11, 5], [5, -17, 5.5], [-1, -21, 4.5]].forEach(function (b) { ell(c[0] + b[0], c[1] + b[1], b[2], b[2] * 0.55, '#3f7a4a', OLC); }); }
+    else if (id === 'jar') { c = P(x + 0.5, y + 0.5, 0); ctx.beginPath(); ctx.ellipse(c[0], c[1] - 8, 7, 8.6, 0, 0, Math.PI * 2); fs('#7a4a2a', OLC); ell(c[0] - 2.4, c[1] - 10, 1.4, 3.4, '#9a6a44');   // an earthenware kimchi jar
+      ell(c[0], c[1] - 16, 4.6, 1.8, '#5a3418', OLC); circ(c[0], c[1] - 17.4, 1.4, '#5a3418', OLC); }
+    else if (id === 'hanlamp') { c = P(x + 0.5, y + 0.5, 0); ell(c[0], c[1], 4.5, 2, '#5a3a1e', OLC); rr(c[0] - 1, c[1] - 40, 2, 40, 0.6, '#5a3a1e', OLC); line([c[0], c[1] - 38], [c[0] + 7, c[1] - 38], '#5a3a1e', 1.4);   // a silk lantern on a pole
+      poly([[c[0] + 2, c[1] - 33], [c[0] + 12, c[1] - 33], [c[0] + 13, c[1] - 22], [c[0] + 1, c[1] - 22]], '#3a6ab0', OLC); poly([[c[0] + 3, c[1] - 31], [c[0] + 11, c[1] - 31], [c[0] + 11.6, c[1] - 24], [c[0] + 2.4, c[1] - 24]], '#e04a5a');
+      rr(c[0] + 1, c[1] - 35, 12, 2, 0.4, '#5a3a1e', OLC); line([c[0] + 7, c[1] - 22], [c[0] + 7, c[1] - 16], '#e04a5a', 1); }
+    else if (id === 'candle') { c = P(x + 0.5, y + 0.5, 0); ell(c[0], c[1], 5, 2, '#c8962a', OLC); rr(c[0] - 1, c[1] - 18, 2, 18, 0.6, '#e0b040', OLC); line([c[0] - 7, c[1] - 18], [c[0] + 7, c[1] - 18], '#e0b040', 1.6);   // a three-candle stand
+      [-7, 0, 7].forEach(function (o) { rr(c[0] + o - 1.4, c[1] - (o ? 26 : 29), 2.8, o ? 8 : 11, 0.4, '#fbf4e0', OLC); var fl = RM() ? 0 : Math.sin(now * 9 + o) * 0.6; ell(c[0] + o + fl, c[1] - (o ? 28 : 31), 1.2, 2.2, '#ffb030'); }); }
+    else if (id === 'wine') { box3(x + 0.14, y + 0.24, x + 0.86, y + 0.76, 0, 34, '#7a4a28', '#643c1e', '#4e2e16', OLC);   // a wine rack: bottle ends on the front
+      for (var wr = 0; wr < 3; wr++) for (var wc = 0; wc < 3; wc++) { var wq2 = P(x + 0.86, y + 0.34 + wc * 0.16, 7 + wr * 9); circ(wq2[0], wq2[1], 2, ['#5a1a2a', '#2a4a2a', '#5a1a2a'][(wr + wc) % 3], OLC); } }
     else if (id === 'statue') { box3(x + 0.2, y + 0.2, x + 0.8, y + 0.8, 0, 8, '#e8e2d4', '#cfc7b4', '#b7ae99', OLC); c = P(x + 0.5, y + 0.5, 8);
       var sf = TURN[o.r || 0], kf = RF; RF = null; drawPersonC(c[0], c[1], STATUE, { ang: angOf(sf[0], sf[1]), flat: true }); RF = kf; }
   }
@@ -1310,10 +1455,17 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (o.t === 'lampw') { var lp = wp(wall, m, 34), g = ctx.createRadialGradient(lp[0], lp[1], 1, lp[0], lp[1] + 8, 44); g.addColorStop(0, 'rgba(255,214,130,.45)'); g.addColorStop(1, 'rgba(255,214,130,0)');
       ctx.fillStyle = g; ctx.fillRect(lp[0] - 50, lp[1] - 40, 100, 100); rr(lp[0] - 1, lp[1] - 2, 3, 6, 1, '#b8862a');
       ctx.beginPath(); ctx.moveTo(lp[0] - 5, lp[1] + 4); ctx.lineTo(lp[0] + 6, lp[1] + 4); ctx.lineTo(lp[0] + 3, lp[1] - 3); ctx.lineTo(lp[0] - 2, lp[1] - 3); ctx.closePath(); fs('#e8c25a', OLC); }
+    else if (o.t === 'knot') onWall(wall, wp(wall, m, 32), function () { poly([[0, -9], [6, -3], [0, 3], [-6, -3]], '#d0302a', OLC); poly([[0, -6], [3, -3], [0, 0], [-3, -3]], '#a82020'); line([0, -12], [0, -9], '#d0302a', 1); [-2, 0, 2].forEach(function (o2) { line([o2, 3], [o2 * 1.4, 12], '#d0302a', 1); }); });   // a red Chinese knot with tassels
+    else if (o.t === 'oilp') { poly(wq(wall, p + 0.08, p1 - 0.08, 18, 42), '#c8962a', OLC); poly(wq(wall, p + 0.18, p1 - 0.18, 21, 39), '#4a3a2a'); poly(wq(wall, p + 0.18, p1 - 0.18, 21, 28), '#6a7a4a');   // an oil painting in a gold frame
+      onWall(wall, wp(wall, m, 31), function () { ell(0, 0, 2.6, 3.4, '#e8c8a0'); ell(0, 4.6, 3.6, 2.6, '#7a2a3a'); }); }
+    else if (o.t === 'ukiyo') { poly(wq(wall, p + 0.12, p1 - 0.12, 18, 42), '#3a2a1a', OLC); poly(wq(wall, p + 0.2, p1 - 0.2, 20, 40), '#f4ecd8');   // a wave print
+      onWall(wall, wp(wall, m, 28), function () { ctx.beginPath(); ctx.arc(0, 2, 6, Math.PI, 0); fs('#2a4a7a', OLC); ctx.beginPath(); ctx.arc(2, 2, 3, Math.PI, 0); fs('#f4ecd8'); circ(4, -8, 2, '#d0302a'); }); }
+    else if (o.t === 'hanji') { poly(wq(wall, p + 0.1, p1 - 0.1, 16, 42), '#7a4a28', OLC); poly(wq(wall, p + 0.2, p1 - 0.2, 18, 40), '#f8f0dc');   // a lattice window with paper panes
+      for (var hj = 1; hj < 4; hj++) line(wp(wall, p + 0.2 + (t.w - 0.4) * hj / 4, 18), wp(wall, p + 0.2 + (t.w - 0.4) * hj / 4, 40), '#7a4a28', 1); for (var hz = 0; hz < 3; hz++) line(wp(wall, p + 0.2, 23 + hz * 6), wp(wall, p1 - 0.2, 23 + hz * 6), '#7a4a28', 1); }
     else if (o.t === 'neon') { var on = RM() || Math.sin(now * 6) > -0.9; poly(wq(wall, p + 0.05, p1 - 0.05, 30, 44), '#2c2440', OLC);
       onWall(wall, wp(wall, wall === 'A' ? p + 0.3 : p1 - 0.3, 33.5), function () { ctx.shadowColor = '#ff5fa2'; ctx.shadowBlur = on ? 8 : 0; T('好吃', 0, 0, on ? '#ff7ab8' : '#a35a7a', 'bold 12px system-ui'); ctx.shadowBlur = 0; }); }
   }
-  var MIRROR = { plant: 1, plant2: 1, lampf: 1, parasol: 1, tree: 1, slamp: 1 };   // round things: turning just mirrors them
+  var MIRROR = { plant: 1, plant2: 1, lampf: 1, parasol: 1, tree: 1, slamp: 1, lantern: 1, andon: 1, bonsai: 1, jar: 1, hanlamp: 1, candle: 1 };   // round things: turning just mirrors them
   function inFrame(o, x, y, fn) { var r = o.r || 0, t = IT[o.t];
     if (!r || t.k === 'table' || t.k === 'chair') { fn(); return; }
     if (MIRROR[o.t]) { if (r & 1) { var c = P(x + 0.5, y + 0.5, 0); ctx.save(); ctx.translate(c[0], 0); ctx.scale(-1, 1); ctx.translate(-c[0], 0); fn(); ctx.restore(); } else fn(); return; }
@@ -1334,7 +1486,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ctx.drawImage(img, Math.round(q[0] - ax), Math.round(q[1] - ay));
     if (IT[o.t].k === 'table') drawTable(o, x, y, false, 'plates'); }
   function drawObj(o, x, y, now) { var k = IT[o.t].k; inFrame(o, x, y, function () { if (k === 'table') drawTable(o, x, y); else if (k === 'chair') drawChair(o, x, y); else if (k === 'stove') drawStove(o, x, y, now); else if (k === 'cash') drawCash(o, x, y, now); else drawDecor(o, x, y, now); }); }
-  var HT = { fridge: 44, sink: 26, sofa: 24, table: 16, chair: 20, stove: 20, cash: 24, plant: 22, plant2: 36, lampf: 38, shelf: 36, juke: 30, aqua: 26, statue: 36, rug: 0, flowerbed: 12, parasol: 48, tree: 46, slamp: 58 };
+  var HT = { lantern: 44, screen: 34, andon: 26, bonsai: 28, jar: 20, hanlamp: 44, candle: 30, wine: 36, fridge: 44, sink: 26, sofa: 24, table: 16, chair: 20, stove: 20, cash: 24, plant: 22, plant2: 36, lampf: 38, shelf: 36, juke: 30, aqua: 26, statue: 36, rug: 0, flowerbed: 12, parasol: 48, tree: 46, slamp: 58 };
   function outline(o, x, y) { var t = IT[o.t], h = HT[o.t] != null ? HT[o.t] : HT[t.k] != null ? HT[t.k] : 20, fw = FW(o), fh = FH(o); return [P(x, y, h), P(x + fw, y, h), P(x + fw, y, 0), P(x + fw, y + fh, 0), P(x, y + fh, 0), P(x, y + t.h, h)]; }
   function inPoly(pt, ps) { var c = false; for (var i = 0, j = ps.length - 1; i < ps.length; j = i++) { var a = ps[i], b = ps[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
   function isoSort(a) {   // back to front; only things that overlap left-to-right on screen are compared, so a full 30 × 30 room stays quick
@@ -1880,7 +2032,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function decoBarUI() { setT('dbT', S.started ? '装修中：拖动家具换位置，点一下可以旋转、收进仓库或卖出' : '新店装修中：摆好后点「开始营业」'); setT('dbDone', S.started ? '完成装修' : '开始营业'); }
   $('dbShop').onclick = function () { openSheet('deco'); };
   $('dbDone').onclick = function () { if (S.started) exitDeco(); else $('bOpen').onclick(); };
-  var TABS = { deco: SHOPTABS, menu: CATS, garden: [['plots', '菜地'], ['seeds', '种子']], market: [['buy', '买食材']], staff: [['chef', '厨师'], ['waiter', '服务员'], ['janitor', '清洁工'], ['manager', '经理']], task: [['side', '支线'], ['sign', '签到']], report: [['today', '今天'], ['week', '近 7 天']], awards: [['all', '全部奖杯']] };
+  var TABS = { deco: SHOPTABS, menu: CATS, garden: [['plots', '菜地'], ['seeds', '种子']], market: [['buy', '买食材']], staff: [['chef', '厨师'], ['waiter', '服务员'], ['janitor', '清洁工'], ['manager', '经理']], task: [['main', '主线'], ['side', '支线'], ['sign', '签到']], report: [['today', '今天'], ['week', '近 7 天']], awards: [['all', '全部奖杯']] };
   var TITLE = { deco: '装修', menu: '菜单', garden: '菜园', market: '市场', staff: '员工', task: '任务', report: '经营报表', awards: '奖杯' };
   $('shTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b) return; sheet.tab[sheet.on] = b.dataset.tab; cancelPlace(); renderSheet(true); });
   $('shBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (!b || b.disabled) return; act(b.dataset.act, b.dataset.v); });
@@ -1907,21 +2059,21 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       if (tab === 'inv') { var ks = Object.keys(S.inv).filter(function (k) { return S.inv[k] > 0; });
         h = ks.length ? '<div class="grid">' + ks.map(function (k) { return cardH({ img: icn(k), h: IT[k].nm, tag: '×' + S.inv[k], f: IT[k].k === 'out' && !S.patio ? '<span>先建露台</span>' : btn('place', k, '摆放') }); }).join('') + '</div>' : '<p class="note">仓库是空的。在装修时点选画面里的东西，可以收进仓库。</p>'; }
       else if (tab === 'ex') { var cur = room(), nx = EXP[S.ex + 1];
-        h = '<p class="note">现在 ' + cur[0] + ' × ' + cur[1] + ' 格。最大 ' + EXP[EXP.length - 1][0] + ' × ' + EXP[EXP.length - 1][1] + ' 格。</p>' + (nx ? '<div class="grid">' + cardH({ h: '扩建到 ' + nx[0] + ' × ' + nx[1], p: '多出 ' + (nx[0] * nx[1] - cur[0] * cur[1]) + ' 格地方', lock: S.lv < nx[2], f: S.lv < nx[2] ? '<span>餐厅 Lv' + nx[2] + ' 解锁</span>' : priceT(nx[3]) + btn('expand', '', '扩建', 'y', S.coins < nx[3]) }) + patioCard() + '</div>' : '<p class="note"><b>室内已经扩建到最大了。</b></p><div class="grid">' + patioCard() + '</div>'); }
-      else { var list = Object.keys(IT).filter(function (k) { return IT[k].k === tab || (tab === 'stove' && IT[k].k === 'kit'); });
+        h = '<p class="note">现在 ' + cur[0] + ' × ' + cur[1] + ' 格。最大 ' + EXP[EXP.length - 1][0] + ' × ' + EXP[EXP.length - 1][1] + ' 格。</p>' + (nx ? '<div class="grid">' + cardH({ h: '扩建到 ' + nx[0] + ' × ' + nx[1], p: '多出 ' + (nx[0] * nx[1] - cur[0] * cur[1]) + ' 格地方', lock: S.lv < nx[2] || chT() < expNeed(S.ex + 1), f: S.lv < nx[2] ? '<span>餐厅 Lv' + nx[2] + ' 解锁</span>' : chT() < expNeed(S.ex + 1) ? '<span>主线再完成 ' + (expNeed(S.ex + 1) - chT()) + ' 章</span>' : priceT(nx[3]) + btn('expand', '', '扩建', 'y', S.coins < nx[3]) }) + patioCard() + '</div>' : '<p class="note"><b>室内已经扩建到最大了。</b></p><div class="grid">' + patioCard() + '</div>'); }
+      else { var list = Object.keys(IT).filter(function (k) { return (IT[k].k === tab || (tab === 'stove' && IT[k].k === 'kit')) && shown(IT[k]); });
         var cu = CASHUP[S.cashLv], cupH = tab === 'cash' ? cardH({ h: '收银台升级', tag: 'Lv ' + S.cashLv + '/5', p: '在收银台付钱的客人多给 ' + Math.round(cashTip() * 100) + '% 小费，结账快 ' + Math.round(12 * (S.cashLv - 1)) + '%' + (cu ? '。升级后小费 ' + Math.round(0.06 * cu[0] * 100) + '%，结账快 ' + 12 * (cu[0] - 1) + '%' : ''), lock: cu && S.lv < cu[2],
           f: !cu ? '<span>已满级</span>' : S.lv < cu[2] ? '<span>餐厅 Lv' + cu[2] + ' 解锁</span>' : priceT(cu[1]) + btn('cashUp', '', '升级', 'y', S.coins < cu[1]) }) : '';
-        h = '<p class="note">' + (tab === 'out' ? (S.patio ? '户外装饰只能摆在露台上。坐露台的客人，附近每有一件户外装饰，满意度再 +2。' : '户外装饰要摆在露台上，先去「扩建」里建露台（Lv' + PATIO[0] + '）。') : tab === 'table' ? '椅子要朝着桌子。普通桌坐 1 位，双人方桌坐 2 位，四人大餐桌坐 4 位；结伴来的客人会一起坐一张桌。更好的桌子让客人更满意。' : tab === 'chair' ? '更好的椅子让客人更满意。' : tab === 'cash' ? '店长（你）守在收银台，客人吃完排队付钱。只能有 1 个收银台，可以拖动换位置，前后都要留路。' : tab === 'stove' ? '一个灶台配一位厨师，去「员工」雇厨师。冰箱放在灶台 2 格内，那个灶台出菜快 15%；有洗碗台，收桌子快 30%。' : tab === 'door' ? '门就是入口，客人进出时会自己开关，休息时挂「休息中」牌。买下后点「换上」；装修时拖动门可以换位置。' : tab === 'floor' || tab === 'wallp' ? '买下后点「换上」就会铺满整间店。' : '买下后点画面摆放；装修时可以拖动、收进仓库或卖出。') + '</p><div class="grid">' + list.map(function (k) { var t = IT[k], lk = S.lv < t.lv, foot;
-          if (tab === 'floor' || tab === 'wallp' || tab === 'door') { var cur2 = tab === 'floor' ? S.floor : tab === 'wallp' ? S.wallp : S.doorT; foot = cur2 === k ? '<span>✓ 使用中</span>' : S.ownF[k] ? btn('use', k, '换上') : lk ? '<span>Lv' + t.lv + ' 解锁</span>' : priceT(t.c) + btn('buyF', k, '买下', 'y', S.coins < t.c); }
-          else foot = t.k === 'cash' && itemsOf('cash').length + (S.inv.cash || 0) >= 1 ? '<span>只能有 1 个</span>' : lk ? '<span>Lv' + t.lv + ' 解锁</span>' : t.k === 'out' && !S.patio ? '<span>先建露台</span>' : priceT(t.c) + btn('buy', k, '买', 'y', S.coins < t.c);
+        h = '<p class="note">' + (tab === 'out' ? (S.patio ? '户外装饰只能摆在露台上。坐露台的客人，附近每有一件户外装饰，满意度再 +2。' : '户外装饰要摆在露台上，先去「扩建」里建露台（Lv' + PATIO[0] + '）。') : tab === 'table' ? '椅子要朝着桌子。普通桌坐 1 位，双人长桌（2 × 1）坐 2 位，四人大餐桌（2 × 2）坐 4 位；结伴来的客人会一起坐一张桌。更好的桌子让客人更满意。' : tab === 'chair' ? '更好的椅子让客人更满意。' : tab === 'cash' ? '店长（你）守在收银台，客人吃完排队付钱。只能有 1 个收银台，可以拖动换位置，前后都要留路。' : tab === 'stove' ? '一个灶台配一位厨师，去「员工」雇厨师。冰箱放在灶台 2 格内，那个灶台出菜快 15%；有洗碗台，收桌子快 30%。' : tab === 'door' ? '门就是入口，客人进出时会自己开关，休息时挂「休息中」牌。买下后点「换上」；装修时拖动门可以换位置。' : tab === 'floor' || tab === 'wallp' ? '买下后点「换上」就会铺满整间店。' : '买下后点画面摆放；装修时可以拖动、收进仓库或卖出。') + '</p><div class="grid">' + list.map(function (k) { var t = IT[k], lk = !itemOpen(t), foot;
+          if (tab === 'floor' || tab === 'wallp' || tab === 'door') { var cur2 = tab === 'floor' ? S.floor : tab === 'wallp' ? S.wallp : S.doorT; foot = cur2 === k ? '<span>✓ 使用中</span>' : S.ownF[k] ? btn('use', k, '换上') : lk ? '<span>' + lockTxt(t) + '</span>' : priceT(t.c) + btn('buyF', k, '买下', 'y', S.coins < t.c); }
+          else foot = t.k === 'cash' && itemsOf('cash').length + (S.inv.cash || 0) >= 1 ? '<span>只能有 1 个</span>' : lk ? '<span>' + lockTxt(t) + '</span>' : t.k === 'out' && !S.patio ? '<span>先建露台</span>' : priceT(t.c) + btn('buy', k, '买', 'y', S.coins < t.c);
           return cardH({ img: icn(k), h: t.nm, tag: t.ap ? '装修 +' + t.ap : '', p: [t.k === 'stove' ? '出菜速度 ×' + (1 / t.sp).toFixed(2) : '', t.cap ? '坐 ' + t.cap + ' 位' : '', k === 'fridge' ? '旁边灶台出菜快 15%' : k === 'sink' ? '收桌子快 30%' : '', t.sat ? '客人满意度 +' + t.sat : '', S.inv[k] ? '仓库里有 ' + S.inv[k] + ' 个' : ''].filter(Boolean).join(' · '), lock: lk, f: foot }); }).join('') + cupH + '</div>'; } }
     else if (n === 'menu') { var cat = tab, picked = S.menu[cat] || [];
       ex = '已选 <b>' + picked.length + '/' + slots() + '</b>';
-      h = '<p class="note">每类最多上架 ' + slots() + ' 道（Lv4 / Lv10 / Lv18 增加名额）。凑够食材点「升级」，菜价跟着涨，最高 Lv' + DMAX + '。</p><div class="grid">' + DISHES.filter(function (d) { return d.c === cat; }).map(function (d) { var lk = S.lv < d.lv, on = picked.indexOf(d.id) >= 0, L = dLv(d);
-        return cardH({ img: DIMG[d.i], h: d.nm, tag: 'Lv ' + L, sel: on, lock: lk, p: lk ? '餐厅 Lv' + d.lv + ' 解锁' : '售价 ' + price(d) + ' 金币 · 做菜 ' + d.t + ' 秒', x: lk || L >= DMAX ? (L >= DMAX ? '<p>已满级</p>' : '') : ingsH(d),
+      h = '<p class="note">每类最多上架 ' + slots() + ' 道（Lv4 / Lv10 / Lv18 增加名额）。凑够食材点「升级」，菜价跟着涨，最高 Lv' + DMAX + '。</p><div class="grid">' + DISHES.filter(function (d) { return d.c === cat && shown(d); }).map(function (d) { var lk = !dishOpen(d), on = picked.indexOf(d.id) >= 0, L = dLv(d);
+        return cardH({ img: DIMG[d.i], h: d.nm + (d.ch ? ' · ' + STYLES[d.s].nm : ''), tag: 'Lv ' + L, sel: on, lock: lk, p: lk ? lockTxt(d) : '售价 ' + price(d) + ' 金币 · 做菜 ' + d.t + ' 秒', x: lk || L >= DMAX ? (L >= DMAX ? '<p>已满级</p>' : '') : ingsH(d),
           f: lk ? '' : (on ? btn('unpick', d.id, '下架', 'w') : btn('pick', d.id, '上架', '', picked.length >= slots())) + (L < DMAX ? btn('lvl', d.id, '升级', 'y', !canLevel(d)) : '') }); }).join('') + '</div>'; }
     else if (n === 'garden') { ex = '种子：<b>' + IG[S.seed].nm + '</b>';
-      if (tab === 'seeds') h = '<p class="note">选好种子，再点画面里的空菜地或下面的「种下」。</p><div class="grid">' + INGS.filter(function (i) { return i.g; }).map(function (i) { var lk = S.lv < i.g[3];
+      if (tab === 'seeds') h = '<p class="note">选好种子，再点画面里的空菜地或下面的「种下」。</p><div class="grid">' + INGS.filter(function (i) { return i.g && ingOpen(i); }).map(function (i) { var lk = S.lv < i.g[3];
           return cardH({ img: IIMG[i.k], h: i.nm, sel: S.seed === i.k, lock: lk, p: lk ? '餐厅 Lv' + i.g[3] + ' 解锁' : '成熟 ' + dur(i.g[0]) + ' · 收成 ' + (i.g[2] + Math.floor(S.lv / 6)) + ' 个', f: lk ? '' : coinT(i.g[1]) + (S.seed === i.k ? '<span>✓ 已选</span>' : btn('seed', i.k, '选这个', 'w')) }); }).join('') + '</div>';
       else { var cnt = { empty: 0, grow: 0, ready: 0 }, soon = 1e9; for (var i = 0; i < plots(); i++) { var st = plotState(i); cnt[st.s]++; if (st.s === 'grow') soon = Math.min(soon, st.left); }
         var z = gSize(S.gex), k1 = S.gex + 1, e = GEXP[k1], z1 = e ? gSize(k1) : null, short = e && (e[1] ? S.coins < e[1] : S.gem < e[2]);
@@ -1933,16 +2085,27 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
             : cardH({ h: '菜园已经最大', p: '10 × 10，一共 100 块地' }))
           + '</div>'; } }
     else if (n === 'market') { ex = '下次进货 ' + dur(Math.max(0, (S.del - Date.now()) / 1000));
-      h = '<p class="note">菜园种不出的食材在这里买。每 10 分钟会自动进一批货。</p><div class="grid">' + INGS.map(function (i) { return cardH({ img: IIMG[i.k], h: i.nm, tag: '有 ' + ingCnt(i.k), p: '用于：' + DISHES.filter(function (d) { return d.ing.indexOf(i.k) >= 0; }).map(function (d) { return d.nm; }).slice(0, 3).join('、'), f: priceT(i.p) + btn('mk', i.k + ':1', '买 1', 'w', S.coins < i.p) + btn('mk', i.k + ':5', '买 5', 'y', S.coins < i.p * 5) }); }).join('') + '</div>'; }
-    else if (n === 'staff') { var role = tab, R = ROLES[role], have = roleCount(role), cap = R.cap(S.lv), hc = hireCost(role);
+      h = '<p class="note">菜园种不出的食材在这里买。每 10 分钟会自动进一批货。</p><div class="grid">' + INGS.filter(ingOpen).map(function (i) { return cardH({ img: IIMG[i.k], h: i.nm, tag: '有 ' + ingCnt(i.k), p: '用于：' + DISHES.filter(function (d) { return d.ing.indexOf(i.k) >= 0; }).map(function (d) { return d.nm; }).slice(0, 3).join('、'), f: priceT(i.p) + btn('mk', i.k + ':1', '买 1', 'w', S.coins < i.p) + btn('mk', i.k + ':5', '买 5', 'y', S.coins < i.p * 5) }); }).join('') + '</div>'; }
+    else if (n === 'staff') { var role = tab, R = ROLES[role], have = roleCount(role), cap = roleCap(role), hc = hireCost(role), byCh = chapCap(role) < R.cap(S.lv);
       ex = R.nm + ' ' + have + '/' + cap + (cap < R.max ? '（最多 ' + R.max + '）' : '');
       var note2 = role === 'manager' ? '经理在店里四处走动，看到举手的客人、又没有离得更近的空闲服务员，就过去点单；全店员工快 10%，每位客人满意度 +5。Lv' + ROLES.manager.at[0] + ' 起可以雇 1 位。' : role === 'chef' ? '一位厨师管一个灶台（现在有 ' + itemsOf('stove').length + ' 个灶台）。' : role === 'waiter' ? '服务员给举手的客人点单、从灶台端菜上桌，离得最近的空闲服务员先去；没有清洁工时顺手收拾。至少要留一位。你是店长，守在收银台。' : '清洁工收拾座位、捡垃圾，还会提着水桶把地上的污渍拖干净（Lv4 起地上会变脏）。Lv' + ROLES.janitor.at[0] + ' 起可以雇。';
-      h = '<p class="note">' + note2 + ' 点画面里的员工也能直接换装。</p><div class="grid">' +
+      var unis = role === 'chef' || role === 'waiter' ? SORDER.filter(function (s2) { return stCh(s2) >= 3; }).map(function (s2) { return btn('uni', s2 + ':' + role, '全员换上' + STYLES[s2].nm + '制服', 'w'); }).join(' ') : '';
+      h = '<p class="note">' + note2 + ' 点画面里的员工也能直接换装。</p>' + (unis ? '<p class="note">' + unis + '</p>' : '') + '<div class="grid">' +
         S.staff.filter(function (s) { return s.role === role; }).map(function (s) { var w = staffRT[s.id], en = w && w.en != null ? w.en : 100, uc = upCost(s), mx = s.lv >= MAXSLV;
           var st3 = role === 'manager' ? '' : '<p class="stars">速度 ' + starH(s.spd) + ' 手艺 ' + starH(s.skl) + ' 体力 ' + starH(s.sta) + '</p><div class="bar en"><i style="width:' + Math.round(en) + '%"></i></div><p>' + (w && w.rest > 0 ? '正在休息' : en < 25 ? '累了，动作变慢' : '体力 ' + Math.round(en)) + '</p>';
           return cardH({ img: portrait(s.look, true), h: esc(s.nm), tag: role === 'manager' ? '' : 'Lv ' + s.lv, p: role === 'manager' ? R.nm : R.nm + (s.lv > 1 ? ' · 速度和手艺 +' + (s.lv - 1) * 5 + '%' : ''), x: st3,
             f: btn('dress', s.id, '换装', 'w') + (role === 'manager' ? '' : mx ? '<span>已满级</span>' : btn('sup', s.id, '升级 ' + fmt(uc), 'y', S.coins < uc)) + btn('fire', s.id, '解雇', 'r') }); }).join('') +
-        cardH({ h: '雇一位' + R.nm, p: (have >= cap ? (cap >= R.max ? '已经满员' : '餐厅 Lv' + R.next(S.lv) + ' 可以多雇一位') : '还能雇 ' + (cap - have) + ' 位') + '（最多 ' + R.max + ' 位）', lock: have >= cap, f: have >= cap ? '' : priceT(hc) + btn('hire', role, '雇用', 'y', S.coins < hc) }) + '</div>'; }
+        cardH({ h: '雇一位' + R.nm, p: (have >= cap ? (cap >= R.max ? '已经满员' : byCh ? '主线再完成 ' + (chapFor(role, have + 1) - chT()) + ' 章可以多雇一位' : '餐厅 Lv' + R.next(S.lv) + ' 可以多雇一位') : '还能雇 ' + (cap - have) + ' 位') + '（最多 ' + R.max + ' 位）', lock: have >= cap, f: have >= cap ? '' : priceT(hc) + btn('hire', role, '雇用', 'y', S.coins < hc) }) + '</div>'; }
+    else if (n === 'task' && tab === 'main') { var sty = S.sty, ck = sty ? S.chap[sty] : 0, gl = chapGoals(), left = SORDER.filter(function (s2) { return !(S.chap[s2] >= 6); });
+      ex = sty ? STYLES[sty].nm + ' · ' + (ck >= 6 ? '全部完成' : '第 ' + (ck + 1) + ' / 6 章') : '还没选风格';
+      if (!sty || ck >= 6) h = '<p class="note">' + (!sty ? '先选一个餐厅风格，主线就会朝这个方向推进。' : left.length ? STYLES[sty].nm + '主线全部完成！选下一个风格继续，已经解锁的菜和家具都会保留。' : '四种风格的主线全部完成，你的餐厅是真正的名店了！') + '</p>' + (left.length ? '<p class="note">' + btn('styleOpen', '', !sty ? '选择风格' : '选下一个风格', 'y') + '</p>' : '');
+      else { var all = gl.every(function (q) { return goalV(q) >= q[1]; }), rw = chapReward(ck + 1), now2 = chapUnlocks(sty, ck + 1), nx = chapUnlocks(sty, ck + 2);
+        h = '<p class="note">做完这一章的目标就能领奖励、解锁下一批菜和家具。主线一共完成 ' + chT() + ' 章：扩建和员工名额也跟着主线开放。</p><div class="grid">'
+          + cardH({ h: '第 ' + (ck + 1) + ' 章「' + CHNAME[ck + 1] + '」', sel: all, x: gl.map(function (q) { var v2 = Math.min(q[1], goalV(q)); return '<p>' + (v2 >= q[1] ? '✓ ' : '') + goalTxt(q) + '　' + v2 + ' / ' + q[1] + '</p><div class="bar"><i style="width:' + Math.round(v2 / q[1] * 100) + '%"></i></div>'; }).join('') + '<p>奖励 ' + coinT(rw.c) + '、' + rw.g + ' 钻石</p>',
+              f: btn('chap', '', all ? '完成本章' : '还没完成', 'y', !all) })
+          + cardH({ h: '现在可以用', p: now2.length ? now2.join('、') : '这一章没有新东西', x: nx.length && ck < 5 ? '<p>下一章解锁：' + nx.join('、') + '</p>' : '' })
+          + cardH({ h: STYLES[sty].nm + '主线', x: CHNAME.slice(1).map(function (nm, i) { return '<p>' + (i < ck ? '✓ ' : i === ck ? '▶ ' : '　 ') + '第 ' + (i + 1) + ' 章 ' + nm + '</p>'; }).join('') })
+          + '</div>'; } }
     else if (n === 'task' && tab === 'sign') { var cur = S.sign.n % 7, can = canSign(); ex = can ? '今天还没签到' : '今天签过了';
       h = '<p class="note">每天签到一次，7 天一轮，第 7 天有大奖；漏签不会从头开始。</p><div class="grid">' + SIGN.map(function (r, i) { var done = i < cur, today = i === cur;
         return cardH({ h: '第 ' + (i + 1) + ' 天', sel: today && can, tag: done ? '✓ 已领' : '', p: signTxt(r), f: today ? (can ? btn('sign', '', '签到领取', 'y') : '<span>明天再来</span>') : '' }); }).join('') + '</div>'; }
@@ -1981,14 +2144,14 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function reached(a) { var v = a.f(), r = 0; a.tiers.forEach(function (t) { if (v >= t) r++; }); return r; }
   function dur(s) { s = Math.ceil(s); return s >= 3600 ? Math.floor(s / 3600) + ' 小时 ' + Math.round(s % 3600 / 60) + ' 分' : s >= 60 ? Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒' : s + ' 秒'; }
   function act(a, v) {
-    if (a === 'buy') { var t = IT[v]; if (S.coins < t.c || S.lv < t.lv || (t.k === 'out' && !S.patio) || (t.k === 'cash' && itemsOf('cash').length + (S.inv.cash || 0) >= 1)) return; spend(t.c, 'deco'); S.inv[v] = (S.inv[v] || 0) + 1; save(); dirtyUI(); renderSheet(true); startPlace(v); note('买下了 ' + t.nm); }
+    if (a === 'buy') { var t = IT[v]; if (S.coins < t.c || !itemOpen(t) || (t.k === 'out' && !S.patio) || (t.k === 'cash' && itemsOf('cash').length + (S.inv.cash || 0) >= 1)) return; spend(t.c, 'deco'); S.inv[v] = (S.inv[v] || 0) + 1; save(); dirtyUI(); renderSheet(true); startPlace(v); note('买下了 ' + t.nm); }
     else if (a === 'place') startPlace(v);
-    else if (a === 'buyF') { var tf = IT[v]; if (S.coins < tf.c || S.lv < tf.lv) return; spend(tf.c, 'deco'); S.ownF[v] = 1; useLook(v); note('换上了 ' + tf.nm); save(); dirtyUI(); }
+    else if (a === 'buyF') { var tf = IT[v]; if (S.coins < tf.c || !itemOpen(tf)) return; spend(tf.c, 'deco'); S.ownF[v] = 1; useLook(v); note('换上了 ' + tf.nm); save(); dirtyUI(); }
     else if (a === 'use') { useLook(v); save(); dirtyUI(); }
     else if (a === 'cashUp') { var cu2 = CASHUP[S.cashLv]; if (!cu2 || S.lv < cu2[2] || S.coins < cu2[1]) return; spend(cu2[1], 'deco'); S.cashLv = cu2[0]; note('收银台升到 Lv' + S.cashLv + '，小费 +' + Math.round(cashTip() * 100) + '%', true); save(); dirtyUI(); }
     else if (a === 'patio') { if (S.patio || S.lv < PATIO[0] || S.coins < PATIO[1]) return; spend(PATIO[1], 'expand'); S.patio = 3; bump(); note('露台建好了！去「装修 → 户外」摆点东西吧', true); save(); dirtyUI(); }
-    else if (a === 'expand') { var nx = EXP[S.ex + 1]; if (!nx || S.lv < nx[2] || S.coins < nx[3]) return; spend(nx[3], 'expand'); growRoom(); bump(); note('餐厅扩建到 ' + nx[0] + ' × ' + nx[1] + '！', true); save(); dirtyUI(); }
-    else if (a === 'pick') { var d = DM[v], m = S.menu[d.c]; if (m.length < slots() && m.indexOf(v) < 0) m.push(v); save(); dirtyUI(); }
+    else if (a === 'expand') { var nx = EXP[S.ex + 1]; if (!nx || S.lv < nx[2] || chT() < expNeed(S.ex + 1) || S.coins < nx[3]) return; spend(nx[3], 'expand'); growRoom(); bump(); note('餐厅扩建到 ' + nx[0] + ' × ' + nx[1] + '！', true); save(); dirtyUI(); }
+    else if (a === 'pick') { var d = DM[v], m = S.menu[d.c]; if (dishOpen(d) && m.length < slots() && m.indexOf(v) < 0) m.push(v); save(); dirtyUI(); }
     else if (a === 'unpick') { var dd = DM[v], mm = S.menu[dd.c]; mm.splice(mm.indexOf(v), 1); if (!menuList().length) { mm.push(v); note('菜单上至少要留一道菜'); } save(); dirtyUI(); }
     else if (a === 'lvl') { levelDish(DM[v]); save(); }
     else if (a === 'seed') { S.seed = v; dirtyUI(); }
@@ -1998,7 +2161,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'harvest') { harvest(+v); save(); }
     else if (a === 'harvestAll') { var h2 = 0; for (i = 0; i < plots(); i++) if (harvest(i)) h2++; note(h2 ? '收成了 ' + h2 + ' 块地' : '还没有成熟的'); save(); }
     else if (a === 'mk') { var p = v.split(':'), ig = IG[p[0]], q = +p[1]; if (S.coins < ig.p * q) return; spend(ig.p * q, 'market'); S.ing[p[0]] = (S.ing[p[0]] || 0) + q; note('买了 ' + ig.nm + '×' + q); save(); dirtyUI(); }
-    else if (a === 'hire') { var R = ROLES[v], c = hireCost(v); if (roleCount(v) >= R.cap(S.lv) || S.coins < c) return; spend(c, 'staff');
+    else if (a === 'hire') { var R = ROLES[v], c = hireCost(v); if (roleCount(v) >= roleCap(v) || S.coins < c) return; spend(c, 'staff');
       var used = {}; S.staff.forEach(function (s) { used[s.nm] = 1; }); var nm = NAMES.filter(function (x) { return !used[x]; })[0] || ('员工' + S.uid);
       var look = defLook(v); if (v !== 'chef') { look.sk = rnd(SKINS.slice(0, 9)); look.hr = rnd(HAIRS); look.hs = Math.floor(Math.random() * 3); }
       var r3 = function () { return 1 + Math.floor(Math.random() * 3); }, ns = { id: 's' + S.uid++, role: v, nm: nm, look: look, lv: 1, spd: r3(), skl: r3(), sta: r3() };
@@ -2008,8 +2171,11 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       if (w && w.job) { if (w.job.tr) w.job.tr.by = null; if (w.job.sp) w.job.sp.by = null; if (w.job.t) rt(w.job.t.uid).claim = null; if (w.job.uid != null && rt(w.job.uid).claim === w) rt(w.job.uid).claim = null; }
       var at0 = S.staff.indexOf(s); S.staff.splice(at0, 1); rebuildStaff(); save(); dirtyUI();
       offerUndo(s.nm + '（' + ROLES[s.role].nm + ' Lv' + s.lv + '）离开了', function () { S.staff.splice(Math.min(at0, S.staff.length), 0, s); rebuildStaff(); note(s.nm + ' 回来上班了'); return true; }); }   /* letting someone go keeps their level for 10 seconds */
+    else if (a === 'uni') { var uq = v.split(':'), U = UNI[uq[0]] && UNI[uq[0]][uq[1]]; if (!U || stCh(uq[0]) < 3) return; S.staff.forEach(function (x) { if (x.role === uq[1]) Object.assign(x.look, U); }); note((uq[1] === 'chef' ? '厨师' : '服务员') + '都换上了' + STYLES[uq[0]].nm + '制服'); save(); dirtyUI(); }
     else if (a === 'dress') openDress(v);
     else if (a === 'sign') { doSign(); }
+    else if (a === 'chap') { claimChap(); }
+    else if (a === 'styleOpen') { closeSheet(); openStyle(); }
     else if (a === 'tclaim') { var tk = S.tasks[+v]; if (!tk || taskV(tk) < tk.n) return; S.tasks.splice(+v, 1); earn(tk.coin, 'other'); S.gem += 2; addXp(tk.xp); var ig = tk.ing; ingAdd(ig.k, ig.n, 0); if (ig.r) ingAdd(ig.k, ig.r, 1); if (ig.s) ingAdd(ig.k, ig.s, 2); fillTasks();
       note('支线完成！' + rewardTxt(tk).replace(/<[^>]+>/g, '') + ' 金币', true); save(); dirtyUI(); }
     else if (a === 'claim') { var aw = AW.filter(function (x) { return x.id === v; })[0], cl = S.aw[v] || 0; if (cl >= reached(aw)) return; earn(AWR[cl], 'other'); S.gem += AWG[cl]; S.aw[v] = cl + 1; note('领到奖杯奖励 +' + fmt(AWR[cl]) + ' 金币 +' + AWG[cl] + ' 钻石', true); save(); dirtyUI(); }
@@ -2058,7 +2224,15 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   $('dL').onclick = function () { dr.ang -= Math.PI / 2; renderDress(); }; $('dR').onclick = function () { dr.ang += Math.PI / 2; renderDress(); };   /* people face 4 diagonals */
   document.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { b.closest('.modal').classList.remove('on'); askBoss(); }; });
   $('bPick').addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (!b) return; S.bossG = b.dataset.g; save(); $('mBoss').classList.remove('on'); AVA = null; note('欢迎，' + (S.bossG === 'm' ? '男' : '女') + '店长！');
-    if (!S.guided) { S.guided = 1; save(); openGuide(0); } });   /* a new game: show the guide once */
+    if (!S.sty) openStyle(); else if (!S.guided) { S.guided = 1; save(); openGuide(0); } });   /* a new game: the style first, then the guide once */
+  function openStyle() { var cur = S.sty, left = SORDER.filter(function (s2) { return !(S.chap[s2] >= 6); }); if (!left.length) return;
+    setT('syD', !cur ? '选一个风格开始主线：主线一章一章解锁这个风格的菜、家具和员工制服。6 章做完可以换下一个风格，已经解锁的东西都会保留。' : STYLES[cur].nm + '主线全部完成！选下一个风格继续。');
+    $('syBody').innerHTML = SORDER.map(function (s2) { var done = S.chap[s2] >= 6, d0 = DISHES.filter(function (d) { return d.s === s2 && d.ch === 1; })[0];
+      return cardH({ img: DIMG[d0.i], h: STYLES[s2].nm, tag: done ? '✓ 已完成' : '', p: STYLES[s2].d, lock: done, f: done ? '' : btn('pickSty', s2, '选' + STYLES[s2].nm, 'y') }); }).join('');
+    $('syLater').style.display = cur ? '' : 'none'; $('mStyle').classList.add('on'); }
+  $('syBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act=pickSty]'); if (!b) return; $('mStyle').classList.remove('on'); pickStyle(b.dataset.v);
+    if (!S.guided) { S.guided = 1; save(); openGuide(0); } });
+  $('syLater').onclick = function () { $('mStyle').classList.remove('on'); note('想好了去「任务」→「主线」选下一个风格'); };
   document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
 
   /* ================= HUD, trophies, deliveries ================= */
@@ -2072,11 +2246,11 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     setT('hCoins', fmt(S.coins)); setT('hGem', fmt(S.gem)); setT('hLv', 'Lv.' + S.lv); setT('hLvB', String(S.lv)); setT('hTitle', title(S.lv)); setT('hPop', S.pop.toFixed(1)); setT('hPopMax', '/' + popMax().toFixed(0));
     if (S.bossG && (!AVA || AVAg !== S.bossG)) { AVAg = S.bossG; AVA = headPic(BOSSLOOK[S.bossG]); $('hAvaImg').src = AVA; }
     $('hXp').style.width = S.lv >= MAXLV ? '100%' : Math.min(100, S.xp / needXp(S.lv) * 100).toFixed(1) + '%'; setT('hXpT', S.lv >= MAXLV ? '满级' : fmt(S.xp) + '/' + fmt(needXp(S.lv)));
-    setT('hRname', S.rname || '我的小餐厅'); var stx = S.open ? '● 营业中' : '● 休息中'; if ($('hState').textContent !== stx) { $('hState').textContent = stx; $('hState').className = 'ost ' + (S.open ? 'on' : 'off'); $('hShop').classList.toggle('open', !!S.open); }
+    setT('hRname', (S.rname || '我的小餐厅') + (S.sty ? ' · ' + STYLES[S.sty].nm : '')); var stx = S.open ? '● 营业中' : '● 休息中'; if ($('hState').textContent !== stx) { $('hState').textContent = stx; $('hState').className = 'ost ' + (S.open ? 'on' : 'off'); $('hShop').classList.toggle('open', !!S.open); }
     $('msgDot').classList.toggle('on', !!(S.inbox[0] && S.inbox[0].ts > S.msgSeen));
     var un = 0; AW.forEach(function (a) { un += Math.max(0, reached(a) - (S.aw[a.id] || 0)); }); var d = document.querySelector('[data-dot=awards]'); d.textContent = un; d.classList.toggle('on', un > 0);
     var ready = 0; for (var i = 0; i < plots(); i++) if (plotState(i).s === 'ready') ready++; var g = document.querySelector('[data-dot=garden]'); g.textContent = ready; g.classList.toggle('on', ready > 0);
-    var tdn = S.tasks.filter(function (t) { return taskV(t) >= t.n; }).length + (canSign() && S.started ? 1 : 0), td = document.querySelector('[data-dot=task]'); td.textContent = tdn; td.classList.toggle('on', tdn > 0);
+    var tdn = S.tasks.filter(function (t) { return taskV(t) >= t.n; }).length + (canSign() && S.started ? 1 : 0) + (chapDone() ? 1 : 0), td = document.querySelector('[data-dot=task]'); td.textContent = tdn; td.classList.toggle('on', tdn > 0);
     var ups = DISHES.filter(function (x) { return x.lv <= S.lv && canLevel(x); }).length, m = document.querySelector('[data-dot=menu]'); m.textContent = ups; m.classList.toggle('on', ups > 0);
   }
   var lastCoins = -1;
@@ -2161,8 +2335,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var used = {}, n = 0; itemsOf('chair').sort(function (a, b) { return a.uid - b.uid; }).forEach(function (ch) { if (ch.r != null) return; n++; ch.r = 0;
       FD.some(function (d) { var t = itemAt(ch.x + d[0], ch.y + d[1], 'table'); if (t && !used[t.uid]) { used[t.uid] = 1; ch.r = TURN.findIndex(function (q) { return q[0] === d[0] && q[1] === d[1]; }); return true; } }); });   // same search order the old rule used
     if (n) { bump(); save(); } }
-  roomGrow(); tableGrow(); gardenGrow(); fillTasks(); chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
+  roomGrow(); tableGrow(); gardenGrow(); styleMig(); fillTasks(); chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
   if (!S.started && S.bossG && S.guided) enterDeco();   /* reloaded before the first opening: still decorating */
+  if (S.bossG && !S.sty) setTimeout(openStyle, 300);   /* a save from before styles, or a new game closed before choosing: choose now */
   if (!S.st.served && !S.tip) { S.tip = 1; setTimeout(function () { note('欢迎来到你的小餐厅！点「装修」买桌椅，点「菜单」选菜', true); }, 600); }
   /* ================= developer mode: tap the level 7 times ================= */
   var AWG = [3, 5, 10];   // diamonds for a trophy's bronze, silver, gold
@@ -2281,7 +2456,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var GUIDE = [
     ['欢迎来到你的餐厅', 'staff', ['你是店长，守在收银台收钱。', '新店先装修：摆好桌椅后点「开始营业」并确认，时间才开始走，客人才会上门。', '营业中要装修，先「暂停营业」：不再来新客人，店里的客人吃完再走。']],
     ['客人和订单', 'menu', ['客人进门找空桌坐下，看完菜单举手，服务员过去点单；厨师在灶台做，服务员端过去。', '客人可能 1~4 人结伴来，会坐同一张桌，吃完由一人一起结账。', '等太久客人会生气走掉，「今日经营」的客人订单里能看到每张单做到哪一步，还有客人的耐心。']],
-    ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种，或者去「市场」买，也会定时送货。菜园从 2 × 2 开始，在「菜园」里扩建，最大 10 × 10。', '食材分普通、稀有、超稀有：升级时稀有算 3 个、超稀有算 10 个。收成、支线和签到都有机会拿到。']], ['任务和签到', 'task', ['「任务」里随时有 3 个支线，完成领奖励马上补新的。', '每天在「任务」→「签到」领一次奖励，7 天一轮，漏签不会重来。']],
+    ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种，或者去「市场」买，也会定时送货。菜园从 2 × 2 开始，在「菜园」里扩建，最大 10 × 10。', '食材分普通、稀有、超稀有：升级时稀有算 3 个、超稀有算 10 个。收成、支线和签到都有机会拿到。']], ['风格和主线', 'task', ['选一个餐厅风格（中式、西式、日式、韩式），「任务」→「主线」一章一章推进，解锁这个风格的菜、食材、家具和员工制服。', '主线完成的章数越多，能扩建的次数、能雇的员工越多；6 章做完可以换下一个风格，旧的全部保留。']], ['任务和签到', 'task', ['「任务」里随时有 3 个支线，完成领奖励马上补新的。', '每天在「任务」→「签到」领一次奖励，7 天一轮，漏签不会重来。']],
     ['员工', 'staff', ['「员工」里雇厨师、服务员、清洁工，等级越高能雇越多。', '一个灶台配一位厨师；员工累了会休息一下。']],
     ['装修', 'deco', ['「装修」里买桌椅、厨房用品和装饰，点画面摆放，可以拖动，按「旋转」或 R 键转方向。', '双人方桌、四人大餐桌给结伴的客人坐；冰箱让旁边的灶台出菜更快。装修只能在休息中做。装修分越高、等级越高，人气上限越高（最高 100）。']],
     ['钻石', 'gem', ['升级 +5、完成支线 +2、签到第 5 / 7 天 +3 / +10、领奖杯 +3/5/10 钻石；后期扩建菜园要用钻石。', '点钻石旁的「+」可以加速：菜园立刻成熟、立刻进货、员工体力回满、客人耐心回满。']],
