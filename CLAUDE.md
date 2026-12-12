@@ -33,6 +33,8 @@
 ## 3. 网格、寻路与状态
 
 - 地面格子：`buildGrid()` 给出每格代价（1 地面、4 穿过椅子、Infinity 挡住），`search()` 是带二叉堆的最短路（Dijkstra），`findPath()` 取最近目标。布局变动后调用 `bump()` 让所有缓存（格子、配对、站位、排队点）按 `layoutVer` 失效。
+- 饮料只从自动售货机（`k: 'vend'`，`vends()`）出：机器自己出货（约 2 秒），服务员从 `pickups()`（灶台 + 售货机）拿；没有售货机时 `menuList()` 不含饮料；新开档和旧存档（`vendGive()`）各送一台。
+- 门可以是双开（`IT[...].dbl`，`DW()` = 2）：占左墙 2 格，`door()` 是第一格，门里 2 格都不能放东西，客人从中间进出（`doorRow()`、`routeIn()`）。
 - 灶台后面固定 1 格厨师站位（`spotOf()`，画成奶油色地垫 `standTile()`）：站位要在店里、不能是门，任何东西都不能放在站位上（`fits()` 查 `spots()`）；旧存档由 `stoveSpots()` 挪开站位被占的灶台。收银台的工作位在背面（`standOf` / `behindOf`）；椅子只坐它正对的桌子（`pairs()`，按桌子 `cap` 决定坐几位）。门里那格、门前通道、灶台和收银台的可达性由 `fits()` 和 `layoutOk()` 保证。
 - 客人状态机：`arrive → (entq) → enter → in → think → wait → eat → (done 等同伴) → queue → paying → out → exit`，生气 `angry`。结伴的一组用 `c.g` 共享，最后吃完的人 `finishMeal()` 替整组结账。
 - 客人看完菜单 `c.call = 1`（头上「!」），等服务员来点单才进 `wait` 并放进 `orders`；没有服务员时直接下单。
