@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v42（2026-12-13）：新加 4 个餐厅风格：泰式、意式、美式快餐、印度，各有 8 道菜（按主线第 1–5 章解锁）、自己的家具（桌椅、门、地板、墙纸、4 件摆件、2 件墙饰，加上风格灶台、收银台、冰箱、洗碗台、长桌、大桌）和员工制服；新食材 11 种（椰浆、辣椒、芒果、罗勒、橄榄油、香肠、鸡肉、枫糖浆、香料、酸奶、鹰嘴豆，辣椒、芒果、罗勒能种）；后面风格的等级目标最高 Lv30（以前第 4 个风格会要 Lv33，达不到）；章节进度不会显示负数；新菜的锅里颜色用 col。
    v41（2026-12-12）：家具加了 63 件：每个风格各 12 件（风格灶台、收银台、冰箱、洗碗台、长桌、大桌、第二款椅子、地板、墙纸、2 件摆件、1 件墙饰，按主线第 1–6 章解锁），另有 11 件不分风格（桌椅、花瓶、仙人掌、地板、墙纸）；风格厨房家具和普通款功能一样（风格灶台和专业灶台一样快），冰箱、洗碗台按 fam 判断；收银台只能有一个，商店里点「换上」直接换掉旧的，旧的按半价卖回；装修时门上的标签和几处提示的「门口」改成「门」。
    v40（2026-12-12）：露台单独扩建：建好是 10 × 3，之后跟店一样的价钱、等级和主线要求，一共 16 步扩到 30 × 30（pexp、S.pw 露台宽、S.pex 步数）；露台可以比店宽，格子网按 GW() 算，店和露台以外的草地挡住（onLot）；画面一直以店为中心，露台再大也不会把店推出屏幕；旧存档的露台保留原来的宽度（patioMig）。
    v39（2026-12-12）：市场涨价，从 100 金币起按贵贱往上（葱、面粉 100，番茄 150，土豆 250，牛肉、草莓 380，柠檬 420，约原来的 12.5 倍，取整到十位）；种子价不变。
@@ -311,17 +312,27 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     // style ingredients (nw): they show up once a dish that uses them is open
     { k: 'tofu', nm: '豆腐', p: 180, nw: 1 }, { k: 'pork', nm: '猪肉', p: 320, nw: 1 }, { k: 'scallion', nm: '葱', g: [500, 4, 6, 1], p: 100, nw: 1 }, { k: 'soy', nm: '酱油', p: 150, nw: 1 }, { k: 'shrimp', nm: '鲜虾', p: 380, nw: 1 },
     { k: 'miso', nm: '味噌', p: 200, nw: 1 }, { k: 'nori', nm: '海苔', p: 180, nw: 1 }, { k: 'udon', nm: '乌冬面', p: 180, nw: 1 }, { k: 'matcha', nm: '抹茶粉', p: 350, nw: 1 },
-    { k: 'cabbage', nm: '白菜', g: [800, 6, 6, 1], p: 120, nw: 1 }, { k: 'gochu', nm: '辣酱', p: 200, nw: 1 }, { k: 'ricecake', nm: '年糕', p: 180, nw: 1 }, { k: 'pasta', nm: '意面', p: 150, nw: 1 }
+    { k: 'cabbage', nm: '白菜', g: [800, 6, 6, 1], p: 120, nw: 1 }, { k: 'gochu', nm: '辣酱', p: 200, nw: 1 }, { k: 'ricecake', nm: '年糕', p: 180, nw: 1 }, { k: 'pasta', nm: '意面', p: 150, nw: 1 },
+    { k: 'coconut', nm: '椰浆', p: 220, nw: 1 }, { k: 'chili', nm: '辣椒', g: [700, 6, 6, 1], p: 150, nw: 1 }, { k: 'mango', nm: '芒果', g: [2000, 18, 8, 1], p: 320, nw: 1 },
+    { k: 'basil', nm: '罗勒', g: [600, 5, 6, 1], p: 120, nw: 1 }, { k: 'olive', nm: '橄榄油', p: 280, nw: 1 },
+    { k: 'sausage', nm: '香肠', p: 260, nw: 1 }, { k: 'chicken', nm: '鸡肉', p: 300, nw: 1 }, { k: 'syrup', nm: '枫糖浆', p: 240, nw: 1 },
+    { k: 'spice', nm: '香料', p: 220, nw: 1 }, { k: 'yogurt', nm: '酸奶', p: 160, nw: 1 }, { k: 'chickpea', nm: '鹰嘴豆', p: 140, nw: 1 }
   ];
   var IG = {}; INGS.forEach(function (i) { IG[i.k] = i; });
   var CATS = [['st', '前菜'], ['mn', '主菜'], ['ds', '甜点'], ['dk', '饮料']];
   var STYLES = { cn: { nm: '中式', d: '红灯笼、八仙桌，麻婆豆腐和红烧肉' }, we: { nm: '西式', d: '白桌布、烛台，意面、披萨和牛排' },
-                 jp: { nm: '日式', d: '榻榻米、行灯，乌冬、饭团和抹茶' }, kr: { nm: '韩式', d: '泡菜缸、纱灯，石锅拌饭和韩式烤肉' } };
-  var SORDER = ['cn', 'we', 'jp', 'kr'];
+                 jp: { nm: '日式', d: '榻榻米、行灯，乌冬、饭团和抹茶' }, kr: { nm: '韩式', d: '泡菜缸、纱灯，石锅拌饭和韩式烤肉' },
+                 th: { nm: '泰式', d: '柚木、兰花，冬阴功、绿咖喱和芒果糯米饭' }, it: { nm: '意式', d: '橄榄树、酒桶，千层面、烩饭和意式冰淇淋' },
+                 us: { nm: '美式快餐', d: '霓虹、街机，热狗、炸鸡和枫糖松饼' }, in: { nm: '印度', d: '黄铜灯、孔雀，黄油鸡、烤馕和印度奶茶' } };
+  var SORDER = ['cn', 'we', 'jp', 'kr', 'th', 'it', 'us', 'in'];
   var UNI = { cn: { chef: { hat: 'chef', top: 'chef', bot: 'pants', bc: '#b02a2a' }, waiter: { hat: '', top: 'vest', tc: '#b02a2a', bot: 'pants', bc: '#2b2b33' } },   // style uniforms, open from chapter 3
               we: { chef: { hat: 'chef', top: 'chef', bot: 'pants', bc: '#2b2b33' }, waiter: { hat: '', top: 'vest', tc: '#2b2b33', bot: 'pants', bc: '#2b2b33' } },
               jp: { chef: { hat: '', top: 'apron', ac: '#2a3a6a', bot: 'pants', bc: '#2a3a6a' }, waiter: { hat: '', top: 'apron', ac: '#2a3a6a', bot: 'pants', bc: '#2b2b33' } },
-              kr: { chef: { hat: 'chef', top: 'chef', bot: 'pants', bc: '#3a6ab0' }, waiter: { hat: '', top: 'shirt', tc: '#e86a9a', bot: 'pants', bc: '#3a6ab0' } } };
+              kr: { chef: { hat: 'chef', top: 'chef', bot: 'pants', bc: '#3a6ab0' }, waiter: { hat: '', top: 'shirt', tc: '#e86a9a', bot: 'pants', bc: '#3a6ab0' } },
+              th: { chef: { hat: '', top: 'apron', ac: '#4f8a32', bot: 'pants', bc: '#3a2a22' }, waiter: { hat: '', top: 'shirt', tc: '#7a3a8a', bot: 'pants', bc: '#3a2a22' } },
+              it: { chef: { hat: 'chef', top: 'chef', bot: 'pants', bc: '#3f7a4a' }, waiter: { hat: '', top: 'vest', tc: '#3f7a4a', bot: 'pants', bc: '#2b2b33' } },
+              us: { chef: { hat: '', top: 'apron', ac: '#c0302a', bot: 'pants', bc: '#2a3a6a' }, waiter: { hat: '', top: 'shirt', tc: '#c0302a', bot: 'pants', bc: '#2a3a6a' } },
+              in: { chef: { hat: '', top: 'apron', ac: '#e0803a', bot: 'pants', bc: '#7a2a2a' }, waiter: { hat: '', top: 'shirt', tc: '#e0a92e', bot: 'pants', bc: '#7a2a2a' } } };
   // ---- main quest: six chapters per style; each chapter's goals, its name
   var CHG = [null, [['menu', 1], ['sell', 15]], [['sell', 60], ['item', 1], ['lv', 3]], [['sell', 150], ['menu', 2], ['lv', 6]],
     [['sell', 300], ['item', 3], ['dlv', 3], ['lv', 9]], [['sell', 540], ['item', 5], ['serve', 450], ['lv', 12]], [['sell', 900], ['dlv', 5], ['lv', 15]]];   // the first style; every style finished before makes the next one longer (chapGoals)
@@ -341,13 +352,13 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function chapFor(role, n) { for (var T = 0; T < 60; T++) { if (capAt(role, T) >= n) return T; } return 99; }   // chapters needed to have n of a role
   function roleCap(role) { return Math.min(ROLES[role].cap(S.lv), chapCap(role)); }
   function goalV(g) { var s = S.sty;
-    if (g[0] === 'sell') return (S.sold[s] || 0) - S.cq.sold; if (g[0] === 'serve') return S.st.served - S.cq.served;
+    if (g[0] === 'sell') return Math.max(0, (S.sold[s] || 0) - S.cq.sold); if (g[0] === 'serve') return Math.max(0, S.st.served - S.cq.served);
     if (g[0] === 'menu') return menuList().filter(function (d) { return d.s === s; }).length; if (g[0] === 'item') return S.items.filter(function (o) { return IT[o.t].s === s; }).length;
     if (g[0] === 'lv') return S.lv; if (g[0] === 'decor') return decor(); if (g[0] === 'dlvAny') return Math.max.apply(null, DISHES.filter(dishOpen).map(dLv)); return Math.max.apply(null, [0].concat(DISHES.filter(function (d) { return d.s === s && dishOpen(d); }).map(dLv))); }
   function goalTxt(g) { var nm = S.sty ? STYLES[S.sty].nm : ''; return { decor: '装修分达到 {n}', dlvAny: '任意一道菜升到 Lv{n}', sell: '卖出 {n} 份' + nm + '菜', serve: '招待 {n} 位客人', menu: '菜单上架 {n} 道' + nm + '菜', item: '摆放 {n} 件' + nm + '家具', lv: '餐厅达到 Lv{n}', dlv: '任意一道' + nm + '菜升到 Lv{n}' }[g[0]].replace('{n}', g[1]); }
   function chapGoals() { if (S.pro < 3) return PRO[S.pro]; if (!S.sty || S.chap[S.sty] >= 6) return null;
     var done = SORDER.filter(function (s2) { return s2 !== S.sty && S.chap[s2] >= 6; }).length;   // each style already finished: sales and guests × 1.5 more, level goals + 6
-    return CHG[S.chap[S.sty] + 1].map(function (q) { return q[0] === 'sell' || q[0] === 'serve' ? [q[0], nice(q[1] * (1 + 0.5 * done))] : q[0] === 'lv' ? [q[0], q[1] + 6 * done] : q; }); }
+    return CHG[S.chap[S.sty] + 1].map(function (q) { return q[0] === 'sell' || q[0] === 'serve' ? [q[0], nice(q[1] * (1 + 0.5 * done))] : q[0] === 'lv' ? [q[0], Math.min(MAXLV, q[1] + 6 * done)] : q; }); }
   function chapDone() { var g = chapGoals(); return !!g && g.every(function (q) { return goalV(q) >= q[1]; }); }
   function chapReward(k) { var done = SORDER.filter(function (s2) { return S.chap[s2] >= 6; }).length; return { c: nice(400 * k * (1 + 0.5 * done)), g: 3 + k }; }
   function chapUnlocks(s2, k) { return DISHES.filter(function (d) { return d.s === s2 && d.ch === k; }).map(function (d) { return d.nm; }).concat(Object.keys(IT).filter(function (i) { return IT[i].s === s2 && IT[i].ch === k; }).map(function (i) { return IT[i].nm; })).concat(k === 3 ? [STYLES[s2].nm + '员工制服'] : []); }
@@ -399,7 +410,23 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     { id: 'kimchi', c: 'st', nm: '泡菜', ing: ['cabbage', 'gochu'], s: 'kr', ch: 1, lv: 1, p: 10, t: 2 }, { id: 'bibimbap', c: 'mn', nm: '石锅拌饭', ing: ['rice', 'egg', 'gochu'], s: 'kr', ch: 1, lv: 1, p: 22, t: 5 },
     { id: 'gimbap', c: 'st', nm: '紫菜包饭', ing: ['rice', 'nori', 'egg'], s: 'kr', ch: 2, lv: 1, p: 16, t: 3 }, { id: 'tteok', c: 'mn', nm: '辣炒年糕', ing: ['ricecake', 'gochu', 'scallion'], s: 'kr', ch: 2, lv: 1, p: 18, t: 4 },
     { id: 'injeolmi', c: 'ds', nm: '打糕', ing: ['ricecake', 'milk'], s: 'kr', ch: 3, lv: 1, p: 14, t: 3 }, { id: 'sikhye', c: 'dk', nm: '甜米露', ing: ['rice', 'lemon'], s: 'kr', ch: 3, lv: 1, p: 8, t: 2 },
-    { id: 'jjigae', c: 'mn', nm: '泡菜锅', ing: ['cabbage', 'pork', 'gochu'], s: 'kr', ch: 4, lv: 1, p: 34, t: 6 }, { id: 'bulgogi', c: 'mn', nm: '韩式烤肉', ing: ['beef', 'soy', 'scallion'], s: 'kr', ch: 5, lv: 1, p: 44, t: 7 }
+    { id: 'jjigae', c: 'mn', nm: '泡菜锅', ing: ['cabbage', 'pork', 'gochu'], s: 'kr', ch: 4, lv: 1, p: 34, t: 6 }, { id: 'bulgogi', c: 'mn', nm: '韩式烤肉', ing: ['beef', 'soy', 'scallion'], s: 'kr', ch: 5, lv: 1, p: 44, t: 7 },
+    { id: 'tomyum', c: 'st', nm: '冬阴功汤', ing: ['shrimp', 'lemon', 'chili'], s: 'th', ch: 1, lv: 1, p: 14, t: 3, col: '#e0573b' }, { id: 'greencurry', c: 'mn', nm: '绿咖喱', ing: ['coconut', 'chili', 'pork'], s: 'th', ch: 1, lv: 1, p: 24, t: 5, col: '#8ab04a' },
+    { id: 'coco', c: 'dk', nm: '椰青', ing: ['coconut', 'lemon'], s: 'th', ch: 1, lv: 1, p: 10, t: 2, col: '#f4f4f0' }, { id: 'satay', c: 'st', nm: '沙爹串', ing: ['beef', 'coconut', 'chili'], s: 'th', ch: 2, lv: 1, p: 18, t: 3, col: '#a8642a' },
+    { id: 'mangorice', c: 'ds', nm: '芒果糯米饭', ing: ['mango', 'rice', 'coconut'], s: 'th', ch: 2, lv: 1, p: 18, t: 4, col: '#f6b03a' }, { id: 'padthai', c: 'mn', nm: '泰式炒河粉', ing: ['rice', 'shrimp', 'egg'], s: 'th', ch: 3, lv: 1, p: 28, t: 5, col: '#e8b060' },
+    { id: 'tubtim', c: 'ds', nm: '椰奶红宝石', ing: ['coconut', 'strawberry'], s: 'th', ch: 4, lv: 1, p: 22, t: 4, col: '#e0475b' }, { id: 'massaman', c: 'mn', nm: '马沙文咖喱', ing: ['beef', 'potato', 'coconut'], s: 'th', ch: 5, lv: 1, p: 46, t: 7, col: '#c9803a' },
+    { id: 'bruschetta', c: 'st', nm: '番茄烤面包', ing: ['flour', 'tomato', 'basil'], s: 'it', ch: 1, lv: 1, p: 12, t: 3, col: '#e0573b' }, { id: 'carbonara', c: 'mn', nm: '奶油培根面', ing: ['pasta', 'egg', 'pork'], s: 'it', ch: 1, lv: 1, p: 24, t: 5, col: '#f4e0a0' },
+    { id: 'limonata', c: 'dk', nm: '意式柠檬苏打', ing: ['lemon', 'basil'], s: 'it', ch: 1, lv: 1, p: 10, t: 2, col: '#f6dd4a' }, { id: 'caprese', c: 'st', nm: '卡布里沙拉', ing: ['cheese', 'tomato', 'basil'], s: 'it', ch: 2, lv: 1, p: 16, t: 3, col: '#fbfbf6' },
+    { id: 'gelato', c: 'ds', nm: '意式冰淇淋', ing: ['milk', 'strawberry', 'egg'], s: 'it', ch: 2, lv: 1, p: 16, t: 3, col: '#f6b8cc' }, { id: 'risotto', c: 'mn', nm: '芝士烩饭', ing: ['rice', 'cheese', 'olive'], s: 'it', ch: 3, lv: 1, p: 30, t: 6, col: '#f4e0a0' },
+    { id: 'pannacotta', c: 'ds', nm: '意式奶冻', ing: ['milk', 'strawberry'], s: 'it', ch: 4, lv: 1, p: 22, t: 4, col: '#fbfbf6' }, { id: 'lasagna', c: 'mn', nm: '千层面', ing: ['pasta', 'beef', 'cheese'], s: 'it', ch: 5, lv: 1, p: 46, t: 7, col: '#e0703a' },
+    { id: 'wings', c: 'st', nm: '烤鸡翅', ing: ['chicken', 'tomato'], s: 'us', ch: 1, lv: 1, p: 14, t: 3, col: '#c0603a' }, { id: 'hotdog', c: 'mn', nm: '热狗', ing: ['sausage', 'flour', 'tomato'], s: 'us', ch: 1, lv: 1, p: 20, t: 4, col: '#b0503a' },
+    { id: 'icetea', c: 'dk', nm: '柠檬冰茶', ing: ['lemon', 'syrup'], s: 'us', ch: 1, lv: 1, p: 8, t: 2, col: '#c98a3a' }, { id: 'fchicken', c: 'mn', nm: '炸鸡', ing: ['chicken', 'flour', 'egg'], s: 'us', ch: 2, lv: 1, p: 26, t: 5, col: '#d9903a' },
+    { id: 'pancakes', c: 'ds', nm: '枫糖松饼', ing: ['flour', 'egg', 'syrup'], s: 'us', ch: 2, lv: 1, p: 18, t: 4, col: '#e8b060' }, { id: 'mac', c: 'st', nm: '芝士通心粉', ing: ['flour', 'cheese', 'milk'], s: 'us', ch: 3, lv: 1, p: 18, t: 4, col: '#f6c84a' },
+    { id: 'chcake', c: 'ds', nm: '纽约芝士蛋糕', ing: ['cheese', 'strawberry', 'flour'], s: 'us', ch: 4, lv: 1, p: 24, t: 4, col: '#f4ecd8' }, { id: 'ribs', c: 'mn', nm: '烟熏烤肋排', ing: ['pork', 'syrup', 'potato'], s: 'us', ch: 5, lv: 1, p: 48, t: 7, col: '#8a3a22' },
+    { id: 'samosa', c: 'st', nm: '咖喱角', ing: ['flour', 'potato', 'spice'], s: 'in', ch: 1, lv: 1, p: 14, t: 3, col: '#d9a050' }, { id: 'butterchk', c: 'mn', nm: '黄油鸡', ing: ['chicken', 'spice', 'milk'], s: 'in', ch: 1, lv: 1, p: 26, t: 5, col: '#e0803a' },
+    { id: 'lassi', c: 'dk', nm: '草莓拉西', ing: ['yogurt', 'strawberry'], s: 'in', ch: 1, lv: 1, p: 10, t: 2, col: '#f6b8cc' }, { id: 'naan', c: 'st', nm: '烤馕', ing: ['flour', 'yogurt'], s: 'in', ch: 2, lv: 1, p: 12, t: 3, col: '#e8c890' },
+    { id: 'chana', c: 'mn', nm: '鹰嘴豆咖喱', ing: ['chickpea', 'tomato', 'spice'], s: 'in', ch: 2, lv: 1, p: 22, t: 5, col: '#c9803a' }, { id: 'kheer', c: 'ds', nm: '印度米布丁', ing: ['rice', 'milk', 'spice'], s: 'in', ch: 3, lv: 1, p: 18, t: 4, col: '#f4ecd8' },
+    { id: 'chai', c: 'dk', nm: '印度奶茶', ing: ['spice', 'milk'], s: 'in', ch: 4, lv: 1, p: 12, t: 2, col: '#c9a06a' }, { id: 'biryani', c: 'mn', nm: '印度香饭', ing: ['rice', 'chicken', 'spice'], s: 'in', ch: 5, lv: 1, p: 46, t: 7, col: '#f2c14e' }
   ];
   ['noodle'].forEach(function (k) { DISHES.forEach(function (d) { if (d.id === k) d.s = 'cn'; }); }); ['sushi', 'curry'].forEach(function (k) { DISHES.forEach(function (d) { if (d.id === k) d.s = 'jp'; }); });
   DISHES.forEach(function (d) { d.s = d.s || 'we'; });   // the first 18 dishes stay open by level as before; they still count for their style
@@ -512,6 +539,71 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     kchest: { nm: '螺钿木柜', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'kr', ch: 6 },
     fl2_kr: { nm: '暖炕地', k: 'floor', c: 6000, ap: 11, lv: 1, s: 'kr', ch: 6, a: '#d9a65a', b: '#c8954a' },
     wp2_kr: { nm: '青瓷墙', k: 'wallp', c: 7000, ap: 12, lv: 1, s: 'kr', ch: 6, a: '#d6ecea', b: '#c4e0dc', dots: '#8ec4c0' },
+    /* v42: the new styles' furniture */
+    tbl_th: { nm: '柚木雕花桌', k: 'table', c: 900, ap: 4, lv: 1, s: 'th', ch: 2, sat: 3, top: '#a86a3c', a: '#7f4f2b', b: '#6a4123' }, ch_th: { nm: '藤编椅', k: 'chair', c: 500, ap: 3, lv: 1, s: 'th', ch: 2, col: '#c9a06a', sat: 3 },
+    elephant: { nm: '木雕大象', k: 'decor', c: 1200, ap: 6, lv: 1, s: 'th', ch: 3 }, lotus: { nm: '荷花缸', k: 'decor', c: 3000, ap: 10, lv: 1, s: 'th', ch: 4 }, silk_th: { nm: '泰丝挂布', k: 'wall', c: 800, ap: 4, lv: 1, s: 'th', ch: 3, w: 1 },
+    door_th: { nm: '金漆木门', k: 'door', c: 3000, ap: 8, lv: 1, s: 'th', ch: 5, fr: '#3a2a1e', lf: '#7a4a28', pn: '#c8962a', gold: 1 }, fl_th: { nm: '柚木地板', k: 'floor', c: 3000, ap: 8, lv: 1, s: 'th', ch: 5, a: '#b07a46', b: '#9c6a3a', wood: 1 },
+    wp_th: { nm: '金色花纹墙', k: 'wallp', c: 4000, ap: 9, lv: 1, s: 'th', ch: 6, a: '#f4e4b8', b: '#e8d4a0', dots: '#c8962a' },
+    sink_th: { nm: '陶盆水槽', k: 'kit', fam: 'sink', c: 1800, ap: 3, lv: 1, s: 'th', ch: 1, pal: ['#d98a5a', '#a86a3c', '#8f5a32'], fp: '#6a4123' },
+    tbl4_th: { nm: '柚木长桌', k: 'table', c: 1800, ap: 5, lv: 1, s: 'th', ch: 2, cap: 2, w: 2, sat: 3, top: '#a86a3c', a: '#7f4f2b', b: '#6a4123' },
+    fridge_th: { nm: '藤纹冰柜', k: 'kit', fam: 'fridge', c: 2500, ap: 4, lv: 1, s: 'th', ch: 3, pal: ['#d9b880', '#c49a62', '#a8804c'], hd: '#7a3a8a' },
+    ch2_th: { nm: '紫绸软凳', k: 'chair', c: 900, ap: 4, lv: 1, s: 'th', ch: 3, col: '#7a3a8a', cush: 1, sat: 3 },
+    cash_th: { nm: '金边柜台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'th', ch: 4, w: 2, pal: ['#7a4a28', '#5e3a1e', '#4a2e16'], fp: '#c8962a' },
+    orchid: { nm: '兰花盆', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'th', ch: 4 },
+    st_th: { nm: '炭炉灶台', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'th', ch: 5, sp: 0.75, pal: ['#55555b', '#a86a3c', '#8f5a32'], fp: '#e0573b' },
+    tbl5_th: { nm: '紫绸大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'th', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#7a3a8a', top: '#a86a3c', a: '#7f4f2b', b: '#6a4123' },
+    mask_th: { nm: '孔剧面具', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'th', ch: 5, w: 1 },
+    bananap: { nm: '芭蕉盆栽', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'th', ch: 6 },
+    fl2_th: { nm: '红陶砖地', k: 'floor', c: 6000, ap: 11, lv: 1, s: 'th', ch: 6, a: '#c9734f', b: '#b86444' },
+    wp2_th: { nm: '紫绸墙', k: 'wallp', c: 7000, ap: 12, lv: 1, s: 'th', ch: 6, a: '#d8c4e0', b: '#c8b0d4', stripe: '#a888b8' },
+    tbl_it: { nm: '格子布方桌', k: 'table', c: 900, ap: 4, lv: 1, s: 'it', ch: 2, sat: 3, cloth: '#fbfbf6', top: '#c0302a', a: '#8a5a35', b: '#74492c' }, ch_it: { nm: '草编餐椅', k: 'chair', c: 500, ap: 3, lv: 1, s: 'it', ch: 2, col: '#d9b880', sat: 3 },
+    olivetree: { nm: '橄榄树盆', k: 'decor', c: 1200, ap: 6, lv: 1, s: 'it', ch: 3 }, barrel: { nm: '橡木酒桶', k: 'decor', c: 3000, ap: 10, lv: 1, s: 'it', ch: 4 }, venice: { nm: '威尼斯风景画', k: 'wall', c: 800, ap: 4, lv: 1, s: 'it', ch: 3, w: 1 },
+    door_it: { nm: '拱形木门', k: 'door', c: 3000, ap: 8, lv: 1, s: 'it', ch: 5, fr: '#5a3a22', lf: '#3f7a4a', pn: '#2f5a38' }, fl_it: { nm: '陶土方砖', k: 'floor', c: 3000, ap: 8, lv: 1, s: 'it', ch: 5, a: '#d98a5a', b: '#c8784a' },
+    wp_it: { nm: '托斯卡纳墙', k: 'wallp', c: 4000, ap: 9, lv: 1, s: 'it', ch: 6, a: '#f2d8a8', b: '#e6c890', dots: '#d9b070' },
+    sink_it: { nm: '石砌水池', k: 'kit', fam: 'sink', c: 1800, ap: 3, lv: 1, s: 'it', ch: 1, pal: ['#e8e2d4', '#c9b898', '#b0a080'], fp: '#8a7a5a' },
+    tbl4_it: { nm: '农庄长桌', k: 'table', c: 1800, ap: 5, lv: 1, s: 'it', ch: 2, cap: 2, w: 2, sat: 3, top: '#a8703f', a: '#8f5d33', b: '#74492c' },
+    fridge_it: { nm: '奶油色冰箱', k: 'kit', fam: 'fridge', c: 2500, ap: 4, lv: 1, s: 'it', ch: 3, pal: ['#fbf0d0', '#eadcb4', '#d6c698'], hd: '#c0c4c8' },
+    ch2_it: { nm: '绿绒餐椅', k: 'chair', c: 900, ap: 4, lv: 1, s: 'it', ch: 3, col: '#3f7a4a', cush: 1, sat: 3 },
+    cash_it: { nm: '大理石吧台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'it', ch: 4, w: 2, pal: ['#eef0f2', '#3f7a4a', '#2f5a38'], fp: '#c0302a' },
+    pizzaoven: { nm: '披萨窑', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'it', ch: 4 },
+    st_it: { nm: '意式炉灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'it', ch: 5, sp: 0.75, pal: ['#d9dcdf', '#3f7a4a', '#2f5a38'], fp: '#2f2f33' },
+    tbl5_it: { nm: '红格子大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'it', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#fbfbf6', top: '#a8703f', a: '#8f5d33', b: '#74492c' },
+    plates_it: { nm: '彩绘挂盘', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'it', ch: 5, w: 1 },
+    fountain: { nm: '小喷泉', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'it', ch: 6 },
+    fl2_it: { nm: '水磨石地', k: 'floor', c: 6000, ap: 11, lv: 1, s: 'it', ch: 6, a: '#e8e2d4', b: '#d6cfbe' },
+    wp2_it: { nm: '柠檬黄墙', k: 'wallp', c: 7000, ap: 12, lv: 1, s: 'it', ch: 6, a: '#fbeec0', b: '#f2e0a4', stripe: '#e8cc78' },
+    tbl_us: { nm: '铬边餐桌', k: 'table', c: 900, ap: 4, lv: 1, s: 'us', ch: 2, sat: 3, top: '#e0473b', a: '#c0c4c8', b: '#9aa3ab' }, ch_us: { nm: '红皮卡座椅', k: 'chair', c: 500, ap: 3, lv: 1, s: 'us', ch: 2, col: '#d0302a', cush: 1, sat: 3 },
+    gumball: { nm: '扭蛋糖果机', k: 'decor', c: 1200, ap: 6, lv: 1, s: 'us', ch: 3 }, soda: { nm: '汽水贩卖机', k: 'decor', c: 3000, ap: 10, lv: 1, s: 'us', ch: 4 }, vinyl: { nm: '黑胶唱片墙', k: 'wall', c: 800, ap: 4, lv: 1, s: 'us', ch: 3, w: 1 },
+    door_us: { nm: '铬框玻璃门', k: 'door', c: 3000, ap: 8, lv: 1, s: 'us', ch: 5, fr: '#9aa3ab', lf: '#e8f4f8', gl: 1 }, fl_us: { nm: '红白格子地', k: 'floor', c: 3000, ap: 8, lv: 1, s: 'us', ch: 5, a: '#f4f4f4', b: '#d0302a' },
+    wp_us: { nm: '薄荷霓虹墙', k: 'wallp', c: 4000, ap: 9, lv: 1, s: 'us', ch: 6, a: '#c8ece0', b: '#b4e0d2', stripe: '#f2a8c0' },
+    sink_us: { nm: '不锈钢水槽', k: 'kit', fam: 'sink', c: 1800, ap: 3, lv: 1, s: 'us', ch: 1, pal: ['#e8edf0', '#c0c4c8', '#9aa3ab'], fp: '#d0302a' },
+    tbl4_us: { nm: '餐车长桌', k: 'table', c: 1800, ap: 5, lv: 1, s: 'us', ch: 2, cap: 2, w: 2, sat: 3, top: '#f2c14e', a: '#c0c4c8', b: '#9aa3ab' },
+    fridge_us: { nm: '复古冰箱', k: 'kit', fam: 'fridge', c: 2500, ap: 4, lv: 1, s: 'us', ch: 3, pal: ['#a8dcd0', '#90ccbe', '#78b8a8'], hd: '#e8edf0' },
+    ch2_us: { nm: '铬脚吧凳', k: 'chair', c: 900, ap: 4, lv: 1, s: 'us', ch: 3, col: '#2a3a6a', cush: 1, sat: 3 },
+    cash_us: { nm: '霓虹收银台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'us', ch: 4, w: 2, pal: ['#f4f4f4', '#d0302a', '#a82020'], fp: '#7fe0d0' },
+    arcade: { nm: '街机', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'us', ch: 4 },
+    st_us: { nm: '铁板烤炉', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'us', ch: 5, sp: 0.75, pal: ['#3a3a40', '#c0c4c8', '#9aa3ab'], fp: '#d0302a' },
+    tbl5_us: { nm: '卡座大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'us', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, top: '#e0473b', a: '#c0c4c8', b: '#9aa3ab' },
+    plate_us: { nm: '车牌挂饰', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'us', ch: 5, w: 1 },
+    surfb: { nm: '冲浪板', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'us', ch: 6 },
+    fl2_us: { nm: '黑白条纹地', k: 'floor', c: 6000, ap: 11, lv: 1, s: 'us', ch: 6, a: '#2f2f33', b: '#f4f4f4' },
+    wp2_us: { nm: '樱桃红墙', k: 'wallp', c: 7000, ap: 12, lv: 1, s: 'us', ch: 6, a: '#e8a0a0', b: '#d88a8a', dots: '#fbfbf6' },
+    tbl_in: { nm: '雕花铜桌', k: 'table', c: 900, ap: 4, lv: 1, s: 'in', ch: 2, sat: 3, top: '#d8a85a', a: '#8a5a35', b: '#74492c' }, ch_in: { nm: '雕花木椅', k: 'chair', c: 500, ap: 3, lv: 1, s: 'in', ch: 2, col: '#8a4a2a', sat: 3 },
+    brassl: { nm: '黄铜油灯', k: 'decor', c: 1200, ap: 6, lv: 1, s: 'in', ch: 3 }, spicejar: { nm: '香料罐架', k: 'decor', c: 3000, ap: 10, lv: 1, s: 'in', ch: 4 }, rangoli: { nm: '花纹挂毯', k: 'wall', c: 800, ap: 4, lv: 1, s: 'in', ch: 3, w: 1 },
+    door_in: { nm: '雕花拱门', k: 'door', c: 3000, ap: 8, lv: 1, s: 'in', ch: 5, fr: '#5a2a1a', lf: '#c8962a', pn: '#8a4a2a', stud: 1 }, fl_in: { nm: '彩绘花砖', k: 'floor', c: 3000, ap: 8, lv: 1, s: 'in', ch: 5, a: '#4aa8a0', b: '#e0a92e' },
+    wp_in: { nm: '藏红花墙', k: 'wallp', c: 4000, ap: 9, lv: 1, s: 'in', ch: 6, a: '#f2b860', b: '#e6a84a', dots: '#c0302a' },
+    sink_in: { nm: '铜盆洗台', k: 'kit', fam: 'sink', c: 1800, ap: 3, lv: 1, s: 'in', ch: 1, pal: ['#d8a85a', '#8a4a2a', '#74402a'], fp: '#c8962a' },
+    tbl4_in: { nm: '矮脚长桌', k: 'table', c: 1800, ap: 5, lv: 1, s: 'in', ch: 2, cap: 2, w: 2, sat: 3, top: '#8a4a2a', a: '#6a3a20', b: '#562e18' },
+    fridge_in: { nm: '孔雀蓝冰箱', k: 'kit', fam: 'fridge', c: 2500, ap: 4, lv: 1, s: 'in', ch: 3, pal: ['#4aa8a0', '#3a8a84', '#2e706a'], hd: '#e0a92e' },
+    ch2_in: { nm: '丝绒坐垫凳', k: 'chair', c: 900, ap: 4, lv: 1, s: 'in', ch: 3, col: '#c0302a', cush: 1, sat: 3 },
+    cash_in: { nm: '铜饰柜台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'in', ch: 4, w: 2, pal: ['#d8a85a', '#8a4a2a', '#74402a'], fp: '#4aa8a0' },
+    peacock: { nm: '孔雀摆件', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'in', ch: 4 },
+    st_in: { nm: '馕坑烤炉', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'in', ch: 5, sp: 0.75, pal: ['#d98a5a', '#c0683f', '#a3552f'], fp: '#2a2a30' },
+    tbl5_in: { nm: '金丝大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'in', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#e0a92e', top: '#8a4a2a', a: '#6a3a20', b: '#562e18' },
+    mirror_in: { nm: '嵌镜挂饰', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'in', ch: 5, w: 1 },
+    palm: { nm: '棕榈盆栽', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'in', ch: 6 },
+    fl2_in: { nm: '大理石花砖', k: 'floor', c: 6000, ap: 11, lv: 1, s: 'in', ch: 6, a: '#f4f0e6', b: '#c8962a' },
+    wp2_in: { nm: '孔雀蓝墙', k: 'wallp', c: 7000, ap: 12, lv: 1, s: 'in', ch: 6, a: '#9ad0cc', b: '#84c0bc', stripe: '#e0a92e' },
   };
   Object.keys(IT).forEach(function (k) { var t = IT[k]; t.id = k; t.w = t.w || 1; t.h = t.h || 1; });
   var PATIO = [6, 8000];   // building it: level, price
@@ -735,6 +827,17 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     gochu: function (x, y) { rr(x + 1.6, y + 3.4, 6.8, 6, 1.4, '#c8302a', OLC); rr(x + 1.4, y + 2.2, 7.2, 1.8, 0.8, '#6a3a1e', OLC); rr(x + 3, y + 5.2, 4, 2, 0.4, '#f4ecd8'); },
     ricecake: function (x, y) { [[2.4, 5.6], [5.6, 4.2], [4.4, 7.4]].forEach(function (q) { rr(x + q[0] - 1.6, y + q[1] - 1, 4.4, 2.2, 1, '#fbf8ec', OLC); }); },
     pasta: function (x, y) { for (var k = 0; k < 5; k++) line([x + 2 + k * 1.4, y + 9.2], [x + 3 + k * 1.2, y + 1.2], k % 2 ? '#f2d27a' : '#e8c060', 0.9); rr(x + 2.6, y + 4.6, 5, 1.6, 0.6, '#c8302a'); },
+    coconut: function (x, y) { circ(x + 5, y + 5.6, 3.8, '#7a4a28', OLC); ell(x + 5, y + 3.6, 2.8, 1.2, '#fbfbf6', OLC); circ(x + 3.6, y + 6, 0.5, '#4a2a16'); circ(x + 5.4, y + 6.8, 0.5, '#4a2a16'); },
+    chili: function (x, y) { ctx.beginPath(); ctx.moveTo(x + 2, y + 3); ctx.quadraticCurveTo(x + 9, y + 3, x + 8, y + 9); ctx.quadraticCurveTo(x + 5, y + 6, x + 2, y + 5); ctx.closePath(); fs('#d9302a', OLC); rr(x + 1, y + 2.6, 2, 2.4, 0.6, '#4f9a5c', OLC); },
+    mango: function (x, y) { ctx.save(); ctx.translate(x + 5, y + 5.6); ctx.rotate(-0.5); ell(0, 0, 3, 4, '#f6b03a', OLC); ell(-1, -1.4, 1, 1.6, '#fbd36a'); ctx.restore(); ell(x + 7.6, y + 2, 1.8, 0.8, '#4f9a5c', OLC); },
+    basil: function (x, y) { [[3.4, 6, -0.6], [6.6, 6, 0.6], [5, 3.4, 0]].forEach(function (l) { ctx.save(); ctx.translate(x + l[0], y + l[1]); ctx.rotate(l[2]); ell(0, 0, 1.9, 3, '#4f9a5c', OLC); line([0, -2.4], [0, 2.4], '#3a7a44', 0.5); ctx.restore(); }); },
+    olive: function (x, y) { rr(x + 3.4, y + 3, 3.2, 6.6, 1, '#8aa83a', OLC); rr(x + 4, y + 1, 2, 2.4, 0.5, '#5a6a2a', OLC); rr(x + 3.8, y + 5, 2.4, 2.4, 0.4, '#f4ecd8'); },
+    sausage: function (x, y) { ctx.save(); ctx.translate(x + 5, y + 5.4); ctx.rotate(-0.5); rr(-4.4, -1.6, 8.8, 3.2, 1.6, '#b0503a', OLC); line([-2, -1], [-1, 1], '#d87a5a', 0.6); line([1, -1], [2, 1], '#d87a5a', 0.6); ctx.restore(); },
+    chicken: function (x, y) { ell(x + 4.4, y + 4.6, 3.4, 3, '#e0a060', OLC); rr(x + 6.4, y + 6, 2, 3.6, 0.8, '#fbf4e0', OLC); circ(x + 7.4, y + 9.4, 1, '#fbf4e0', OLC); ell(x + 3.4, y + 3.6, 1.2, 0.8, '#f2c890'); },
+    syrup: function (x, y) { rr(x + 3, y + 3, 4.2, 6.6, 1.2, '#b0602a', OLC); rr(x + 4, y + 1.2, 2.2, 2.2, 0.5, '#f2c14e', OLC); rr(x + 3.4, y + 5, 3.4, 2, 0.4, '#f4ecd8'); },
+    spice: function (x, y) { ell(x + 5, y + 7.4, 4.2, 1.8, '#c9a06a', OLC); ell(x + 3.4, y + 5.6, 2, 1.6, '#e0573b', OLC); ell(x + 6.6, y + 5.6, 2, 1.6, '#f2c14e', OLC); ell(x + 5, y + 4.2, 1.8, 1.4, '#8a4a28', OLC); },
+    yogurt: function (x, y) { rr(x + 2.2, y + 3.6, 5.6, 5.8, 1, '#fbfbf6', OLC); rr(x + 2, y + 2.6, 6, 1.6, 0.6, '#7fb0d8', OLC); ell(x + 5, y + 6.4, 1.6, 1.2, '#f6a8c8'); },
+    chickpea: function (x, y) { [[3.4, 4.6], [6.4, 4.4], [4.8, 7], [7.4, 7.2], [2.6, 7.4]].forEach(function (q) { circ(x + q[0], y + q[1], 1.6, '#e8c890', OLC); }); },
   };
   Object.keys(IPIC).forEach(function (k) { ISPR[k] = function (x, y) { if (IPIC[k].complete) ctx.drawImage(IPIC[k], Math.round(x) - 1, Math.round(y) - 1); }; });
   /* ---------- dish sprites, centred, about 14 × 10 ---------- */
@@ -788,8 +891,41 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     injeolmi: function (x, y) { plate(x, y); [[-2.6, -1.8], [0, -2.4], [2.6, -1.6], [-1, -0.6], [1.6, -0.4]].forEach(function (q) { rr(x + q[0] - 1.1, y + q[1] - 0.9, 2.2, 1.8, 0.3, '#e8d090', OLC); }); },
     sikhye: function (x, y) { glass(x, y, '#f4ead0'); circ(x - 0.8, y - 2, 0.4, '#e8d8a8'); circ(x + 0.8, y - 0.6, 0.4, '#e8d8a8'); },
     jjigae: function (x, y) { ctx.beginPath(); ctx.ellipse(x, y - 0.4, 5.6, 3.8, 0, 0, Math.PI); fs('#5a4a40', OLC); ell(x, y - 0.4, 5.6, 1.9, '#d84a2a', OLC); rr(x - 2.4, y - 1.2, 1.6, 1, 0.2, '#fbf3e0'); ell(x + 1.6, y - 0.8, 1.4, 0.6, '#f0a0a0'); circ(x + 0.2, y - 1.4, 0.5, '#5aa53f'); },
-    bulgogi: function (x, y) { plate(x, y); [[-2.6, -1.2, 0.3], [0, -1.8, -0.2], [2.4, -1, 0.4]].forEach(function (q) { ctx.save(); ctx.translate(x + q[0], y + q[1]); ctx.rotate(q[2]); ell(0, 0, 2.2, 0.9, '#8a4a28', OLC); ctx.restore(); }); circ(x - 0.6, y - 2.6, 0.5, '#5aa53f'); circ(x + 1.4, y - 0.2, 0.5, '#5aa53f'); }
+    bulgogi: function (x, y) { plate(x, y); [[-2.6, -1.2, 0.3], [0, -1.8, -0.2], [2.4, -1, 0.4]].forEach(function (q) { ctx.save(); ctx.translate(x + q[0], y + q[1]); ctx.rotate(q[2]); ell(0, 0, 2.2, 0.9, '#8a4a28', OLC); ctx.restore(); }); circ(x - 0.6, y - 2.6, 0.5, '#5aa53f'); circ(x + 1.4, y - 0.2, 0.5, '#5aa53f'); },
+    tomyum: function (x, y) { bowl(x, y, '#e0573b'); ell(x - 1.8, y - 1, 1.2, 0.7, '#f08a7a', OLC); circ(x + 1.6, y - 0.8, 0.6, '#5aa53f'); circ(x + 0.4, y - 1.6, 0.5, '#d9302a'); },
+    greencurry: function (x, y) { bowl(x, y, '#8ab04a'); circ(x - 1.6, y - 1, 0.8, '#f4f4f0'); circ(x + 1.4, y - 0.6, 0.7, '#d9302a'); ell(x + 0.2, y - 1.6, 1, 0.5, '#4f8a32'); },
+    coco: function (x, y) { circ(x, y - 3, 4.6, '#8ab04a', OLC); ell(x, y - 6.4, 3, 1.1, '#f4f4f0', OLC); line([x + 1, y - 6.6], [x + 3.4, y - 11], '#e0473b', 0.9); },
+    satay: function (x, y) { plate(x, y); [-2, 0, 2].forEach(function (o) { line([x - 5, y - 1 + o * 0.4], [x + 5, y - 2 + o * 0.4], '#c9a06a', 0.6); [-2.4, 0, 2.4].forEach(function (k) { ell(x + k, y - 1.5 + o * 0.4 - k * 0.1, 1.2, 0.8, '#a8642a', OLC); }); }); },
+    mangorice: function (x, y) { plate(x, y); ell(x - 1.6, y - 0.8, 2.6, 1.4, '#fbfbf6', OLC); [[1.4, -1.4], [3, -0.8]].forEach(function (q) { ell(x + q[0], y + q[1], 1.6, 0.9, '#f6b03a', OLC); }); ell(x - 1.6, y - 1.6, 1.6, 0.5, '#e8dcb4'); },
+    padthai: function (x, y) { plate(x, y); ell(x, y - 0.8, 4.6, 2, '#e8b060', OLC); for (var k = -3; k <= 3; k += 2) line([x + k, y - 1.6], [x + k + 1, y], '#f4d890', 0.6); ell(x + 1.6, y - 1.6, 1.2, 0.7, '#f08a7a', OLC); circ(x - 1.8, y - 1.6, 0.5, '#5aa53f'); },
+    tubtim: function (x, y) { glass(x, y, '#fbfbf6', true); [[-1.6, -4], [0.4, -3.4], [1.8, -4.2]].forEach(function (q) { circ(x + q[0], y + q[1], 0.7, '#e0475b'); }); },
+    massaman: function (x, y) { bowl(x, y, '#c9803a'); ell(x - 1.8, y - 1, 1.2, 0.8, '#f2c14e', OLC); ell(x + 1.6, y - 0.8, 1.4, 0.9, '#8a4a28', OLC); },
+    bruschetta: function (x, y) { plate(x, y); [-2.4, 2.4].forEach(function (o) { rr(x + o - 2.2, y - 2, 4.4, 2, 0.8, '#d9a050', OLC); circ(x + o - 0.8, y - 2.3, 0.7, '#e0473b'); circ(x + o + 0.8, y - 2.2, 0.7, '#e0473b'); circ(x + o, y - 2.8, 0.5, '#4f9a5c'); }); },
+    carbonara: function (x, y) { plate(x, y); ell(x, y - 0.8, 4.8, 2.2, '#f4e0a0', OLC); for (var k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(x, y - 0.8, 1 + k * 1.2, 0, 6.2); fs(null, '#e8cc80', 0.6); } circ(x + 1.8, y - 1.4, 0.6, '#c0603a'); circ(x - 1.6, y - 0.6, 0.6, '#c0603a'); },
+    limonata: function (x, y) { glass(x, y, '#f6dd4a'); ell(x + 2, y - 8.6, 1.4, 1.4, '#f6dd4a', OLC); ell(x - 1.4, y - 8.2, 1, 0.6, '#4f9a5c'); },
+    caprese: function (x, y) { plate(x, y); [-3, 0, 3].forEach(function (o, k) { circ(x + o, y - 0.8, 1.7, k % 2 ? '#e0473b' : '#fbfbf6', OLC); }); ell(x - 1.4, y - 2, 1, 0.5, '#4f9a5c'); ell(x + 1.6, y - 2, 1, 0.5, '#4f9a5c'); },
+    gelato: function (x, y) { poly([[x - 2.4, y - 3], [x + 2.4, y - 3], [x, y + 2]], '#d9a050', OLC); circ(x - 1.2, y - 4.4, 2.2, '#f6b8cc', OLC); circ(x + 1.4, y - 4.6, 2.2, '#f4f4f0', OLC); circ(x, y - 6.6, 2, '#8ab04a', OLC); },
+    risotto: function (x, y) { plate(x, y); ell(x, y - 0.8, 4.6, 2.1, '#f4e0a0', OLC); for (var k = 0; k < 6; k++) circ(x - 3 + k * 1.2, y - 0.8 + (k % 2) * 0.6, 0.5, '#fbf4d8'); circ(x + 1, y - 1.6, 0.6, '#4f9a5c'); },
+    pannacotta: function (x, y) { plate(x, y); ctx.beginPath(); ctx.moveTo(x - 3, y); ctx.lineTo(x - 2.2, y - 4.4); ctx.lineTo(x + 2.2, y - 4.4); ctx.lineTo(x + 3, y); ctx.closePath(); fs('#fbfbf6', OLC); ell(x, y - 4.4, 2.2, 0.9, '#e0475b', OLC); },
+    lasagna: function (x, y) { plate(x, y); box3s2(x, y); },
+    wings: function (x, y) { plate(x, y); [[-2.6, -1], [0, -1.8], [2.6, -1]].forEach(function (q) { ell(x + q[0], y + q[1], 2, 1.2, '#c0603a', OLC); }); },
+    hotdog: function (x, y) { rr(x - 5, y - 3, 10, 3.4, 1.6, '#e8b060', OLC); rr(x - 5.6, y - 3.4, 11.2, 2, 1, '#b0503a', OLC); line([x - 4, y - 3.4], [x + 4, y - 2.4], '#f6d04a', 0.8); },
+    icetea: function (x, y) { glass(x, y, '#c98a3a'); rr(x - 1.4, y - 7, 2.2, 2.2, 0.4, 'rgba(255,255,255,.8)'); ell(x + 2, y - 8.6, 1.4, 1.4, '#f6dd4a', OLC); },
+    fchicken: function (x, y) { plate(x, y); [[-2.4, -1.4], [1.6, -1.8], [0, -0.4]].forEach(function (q) { ell(x + q[0], y + q[1], 2.4, 1.6, '#d9903a', OLC); circ(x + q[0] - 0.6, y + q[1] - 0.4, 0.5, '#f2c890'); }); },
+    pancakes: function (x, y) { plate(x, y); for (var k = 0; k < 3; k++) ell(x, y - 0.8 - k * 1.4, 4.2, 1.6, '#e8b060', OLC); rr(x - 1, y - 4.8, 2, 1.2, 0.3, '#fbf4d8', OLC); ell(x + 1.6, y - 3.4, 1, 1.6, '#b0602a'); },
+    mac: function (x, y) { bowl(x, y, '#f6c84a'); for (var k = 0; k < 5; k++) ell(x - 2.4 + k * 1.2, y - 1 + (k % 2) * 0.5, 0.7, 0.5, '#e0a92e'); },
+    chcake: function (x, y) { plate(x, y); poly([[x - 4, y], [x + 3, y - 1], [x + 3, y - 4], [x - 4, y - 3]], '#f4ecd8', OLC); poly([[x - 4, y - 3], [x + 3, y - 4], [x + 3, y - 4.6], [x - 4, y - 3.6]], '#e0475b'); rr(x - 4.2, y - 1, 7.4, 1, 0.3, '#c9a06a'); },
+    ribs: function (x, y) { plate(x, y); rr(x - 4.6, y - 3, 9.2, 3.4, 1.4, '#8a3a22', OLC); for (var k = -3; k <= 3; k += 2) rr(x + k - 0.4, y - 3.6, 0.8, 1.2, 0.3, '#fbf4e0'); },
+    samosa: function (x, y) { plate(x, y); [[-2.4, 0], [2.2, -0.4]].forEach(function (q) { poly([[x + q[0] - 2.4, y + q[1]], [x + q[0] + 2.4, y + q[1]], [x + q[0], y + q[1] - 4]], '#d9a050', OLC); }); circ(x, y + 0.4, 0.7, '#4f9a5c'); },
+    butterchk: function (x, y) { bowl(x, y, '#e0803a'); [[-1.6, -1], [1.4, -0.6]].forEach(function (q) { ell(x + q[0], y + q[1], 1.2, 0.8, '#f2c890', OLC); }); ell(x, y - 1.6, 1.6, 0.4, '#fbfbf6'); },
+    lassi: function (x, y) { glass(x, y, '#f6b8cc'); ell(x, y - 7.6, 2.6, 0.9, '#fbfbf6'); },
+    naan: function (x, y) { plate(x, y); ell(x, y - 1, 5, 2.4, '#e8c890', OLC); [[-2, -1.4], [1, -0.6], [2.4, -1.6]].forEach(function (q) { ell(x + q[0], y + q[1], 0.9, 0.5, '#b07a3a'); }); },
+    chana: function (x, y) { bowl(x, y, '#c9803a'); [[-2, -1], [0, -1.6], [2, -0.8], [-0.6, -0.4]].forEach(function (q) { circ(x + q[0], y + q[1], 0.7, '#e8c890', OLC); }); },
+    kheer: function (x, y) { bowl(x, y, '#f4ecd8'); circ(x - 1, y - 1, 0.5, '#8ab04a'); circ(x + 1.4, y - 0.8, 0.5, '#c9a06a'); },
+    chai: function (x, y) { glass(x, y, '#c9a06a', true); line([x - 1, y - 8], [x - 1.6, y - 11], 'rgba(255,255,255,.7)', 0.8); line([x + 1, y - 8], [x + 1.6, y - 11], 'rgba(255,255,255,.7)', 0.8); },
+    biryani: function (x, y) { plate(x, y); ell(x, y - 1, 4.8, 2.4, '#f2c14e', OLC); for (var k = 0; k < 6; k++) circ(x - 3 + k * 1.2, y - 1 + (k % 2) * 0.6, 0.5, '#fbf4d8'); ell(x + 1.6, y - 2, 1.4, 0.9, '#e0a060', OLC); circ(x - 1.6, y - 1.8, 0.5, '#4f9a5c'); }
   };
+  function box3s2(x, y) { for (var k = 0; k < 3; k++) { rr(x - 4, y - 1.6 - k * 1.6, 8, 1.4, 0.4, k % 2 ? '#f4e0a0' : '#e0703a', OLC); } rr(x - 4, y - 6.2, 8, 0.8, 0.4, '#fbf4d8'); }   // a lasagne slice: layers of pasta and sauce
   function dish(i, x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); DSPR[DISHES[i].id](0, 0); ctx.restore(); }
 
   /* ---------- chibi person, drawn as shaded 3-D parts so it can face any of 8 directions ----------
@@ -1441,7 +1577,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     fpoly([[x + 0.32, y + 0.75, 17.5], [x + 0.84, y + 0.75, 17.5], [x + 0.84, y + 0.75, 20.5], [x + 0.32, y + 0.75, 20.5]], r.busy > 0 ? '#7fe0a6' : '#1f2b25');
     var tray = P(x + 1.45, y + 0.5, 15); ell(tray[0], tray[1], 5, 2.2, '#c9d0d5', OLC); circ(tray[0] - 1.4, tray[1] - 0.6, 1.2, '#f2c14e', '#c9921c'); circ(tray[0] + 1.3, tray[1] - 0.2, 1.2, '#f2c14e', '#c9921c');
   }
-  function dishCol(i) { return ['#7cc65a', '#f6d04a', '#e0573b', '#f6d04a', '#f6cf4a', '#f2c14e', '#e3a04a', '#f08a4b', '#a8641f', '#f4d27a', '#f6c1cf', '#f6d98a', '#d98a4a', '#f6dd4a', '#f6dd4a', '#c98a5a', '#f6b8cc', '#e0573b'][i]; }
+  function dishCol(i) { return DISHES[i].col || ['#7cc65a', '#f6d04a', '#e0573b', '#f6d04a', '#f6cf4a', '#f2c14e', '#e3a04a', '#f08a4b', '#a8641f', '#f4d27a', '#f6c1cf', '#f6d98a', '#d98a4a', '#f6dd4a', '#f6dd4a', '#c98a5a', '#f6b8cc', '#e0573b'][i] || '#e0a050'; }
   function drawDecor(o, x, y, now) {
     var id = o.t, c, T0 = IT[id], fam = T0.fam || id, kp = T0.pal;
     if (id === 'plant' || id === 'plant2') { var big = id === 'plant2', r = big ? 0.3 : 0.22;
@@ -1523,6 +1659,42 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       rr(c[0] - 2, c[1] - 19, 4, 4, 1, '#8ec4b8', OLC); ell(c[0], c[1] - 19, 3, 1, '#7ab0a4', OLC); ell(c[0] - 1, c[1] - 9, 2.4, 1, '#f4f4f0'); line([c[0] + 1, c[1] - 9], [c[0] + 3, c[1] - 12], '#f4f4f0', 0.8); }
     else if (id === 'kchest') { box3(x + 0.14, y + 0.24, x + 0.86, y + 0.76, 0, 26, '#2a1e1a', '#3a2a22', '#2a1e1a', OLC);   // a lacquer chest inlaid with mother-of-pearl
       for (var dr2 = 0; dr2 < 2; dr2++) { fpoly([[x + 0.2, y + 0.76, 4 + dr2 * 11], [x + 0.8, y + 0.76, 4 + dr2 * 11], [x + 0.8, y + 0.76, 13 + dr2 * 11], [x + 0.2, y + 0.76, 13 + dr2 * 11]], '#3a2a22', '#7fc4c8'); var cq = P(x + 0.5, y + 0.76, 8.5 + dr2 * 11); circ(cq[0], cq[1], 1.6, '#bfe6e4'); } }
+    else if (id === 'elephant') { c = P(x + 0.5, y + 0.5, 0); ell(c[0], c[1] - 9, 7, 5.4, '#8a5a35', OLC); circ(c[0] + 6, c[1] - 12, 4, '#8a5a35', OLC); ell(c[0] + 3.6, c[1] - 12, 2.4, 3.4, '#74492c', OLC);   // a carved wooden elephant
+      line([c[0] + 9, c[1] - 11], [c[0] + 10, c[1] - 4], '#8a5a35', 1.8); [-4, -1, 2, 4].forEach(function (o) { rr(c[0] + o - 1, c[1] - 5, 2, 5, 0.5, '#74492c', OLC); }); rr(c[0] - 3, c[1] - 15, 6, 2, 0.6, '#c0302a', OLC); circ(c[0] + 7, c[1] - 13, 0.6, '#1e1612'); }
+    else if (id === 'lotus') { box3(x + 0.16, y + 0.16, x + 0.84, y + 0.84, 0, 9, '#3a6a8a', '#335a78', '#294a66', OLC); poly([P(x + 0.22, y + 0.22, 9), P(x + 0.78, y + 0.22, 9), P(x + 0.78, y + 0.78, 9), P(x + 0.22, y + 0.78, 9)], '#5a8aa8');   // a lotus basin
+      c = P(x + 0.5, y + 0.5, 9); ell(c[0] - 5, c[1] + 1, 3.6, 1.4, '#4f9a5c', OLC); ell(c[0] + 4, c[1] - 1, 3, 1.2, '#4f9a5c', OLC); [-0.5, 0, 0.5].forEach(function (a3) { ctx.save(); ctx.translate(c[0], c[1] - 4); ctx.rotate(a3); ell(0, -2, 1.6, 3.4, '#f6a8c8', OLC); ctx.restore(); }); }
+    else if (id === 'orchid') { box3(x + 0.32, y + 0.32, x + 0.68, y + 0.68, 0, 7, '#fbfbf6', '#d6d2c6', '#bdb8aa', OLC); c = P(x + 0.5, y + 0.5, 7);   // a purple orchid
+      ell(c[0] - 3, c[1] - 1, 3.4, 1.2, '#4f9a5c', OLC); ell(c[0] + 3, c[1] - 1, 3.4, 1.2, '#4f9a5c', OLC); ctx.beginPath(); ctx.moveTo(c[0], c[1] - 1); ctx.quadraticCurveTo(c[0] - 1, c[1] - 18, c[0] + 6, c[1] - 20); fs(null, '#4f7a32', 0.9);
+      [[1, -14], [3.6, -17], [6, -19]].forEach(function (q) { circ(c[0] + q[0], c[1] + q[1], 2.2, '#a86ab8', OLC); circ(c[0] + q[0], c[1] + q[1], 0.7, '#f6d04a'); }); }
+    else if (id === 'bananap') { box3(x + 0.24, y + 0.24, x + 0.76, y + 0.76, 0, 8, '#c0683f', '#a8583a', '#8f4a30', OLC); c = P(x + 0.5, y + 0.5, 8);   // a banana plant: big ragged leaves
+      line([c[0], c[1]], [c[0], c[1] - 18], '#6a8a3a', 2.4); [[-10, -26, -0.7], [10, -28, 0.7], [-6, -34, -0.3], [6, -36, 0.3]].forEach(function (l) { ctx.save(); ctx.translate(c[0] + l[0] / 2, c[1] + l[1] / 2 - 4); ctx.rotate(l[2]); ell(0, -6, 3.6, 11, '#5fb36b', OLC); line([0, -16], [0, 4], '#4f9a5c', 0.6); ctx.restore(); }); }
+    else if (id === 'olivetree') { box3(x + 0.26, y + 0.26, x + 0.74, y + 0.74, 0, 8, '#d98a5a', '#c0683f', '#a3552f', OLC); c = P(x + 0.5, y + 0.5, 8);   // a little olive tree in terracotta
+      line([c[0], c[1]], [c[0] - 2, c[1] - 14], '#7a6a4a', 2.2); line([c[0] - 2, c[1] - 14], [c[0] + 3, c[1] - 20], '#7a6a4a', 1.6); [[-5, -20, 6], [4, -24, 6], [-1, -28, 5]].forEach(function (b) { ell(c[0] + b[0], c[1] + b[1], b[2], b[2] * 0.6, '#8aa86a', OLC); }); [[-4, -19], [3, -23], [0, -27]].forEach(function (q) { circ(c[0] + q[0], c[1] + q[1], 0.8, '#3a3a2a'); }); }
+    else if (id === 'barrel') { c = P(x + 0.5, y + 0.5, 0); ctx.beginPath(); ctx.ellipse(c[0], c[1] - 10, 8, 10, 0, 0, Math.PI * 2); fs('#a8703f', OLC); [-6, 0, 6].forEach(function (o) { ell(c[0], c[1] - 10 + o, 7.8 - Math.abs(o) * 0.3, 1, '#5a5a60'); });   // an oak wine barrel
+      ell(c[0], c[1] - 19, 5, 1.6, '#8f5d33', OLC); rr(c[0] + 5, c[1] - 9, 3, 1.6, 0.4, '#c0c4c8', OLC); }
+    else if (id === 'pizzaoven') { box3(x + 0.12, y + 0.16, x + 0.88, y + 0.84, 0, 12, '#e8e2d4', '#c9b898', '#b0a080', OLC); c = P(x + 0.5, y + 0.5, 12);   // a brick pizza oven with a fire
+      ctx.beginPath(); ctx.ellipse(c[0], c[1], 9, 9, 0, Math.PI, Math.PI * 2); fs('#c0683f', OLC); ctx.beginPath(); ctx.ellipse(c[0], c[1] + 1, 4, 4.4, 0, Math.PI, Math.PI * 2); fs('#2a1e1a', OLC);
+      var ff = RM() ? 0 : Math.sin(now * 9) * 0.8; ell(c[0] + ff, c[1] - 1.4, 2, 1.8, '#ff9a2e'); rr(c[0] - 1.4, c[1] - 14, 2.8, 5, 0.6, '#8f4a30', OLC); }
+    else if (id === 'fountain') { box3(x + 0.1, y + 0.1, x + 0.9, y + 0.9, 0, 6, '#e8e2d4', '#c9c4b8', '#b0aa9c', OLC); poly([P(x + 0.18, y + 0.18, 6), P(x + 0.82, y + 0.18, 6), P(x + 0.82, y + 0.82, 6), P(x + 0.18, y + 0.82, 6)], '#7fc4e0');   // a small stone fountain
+      c = P(x + 0.5, y + 0.5, 6); rr(c[0] - 1.6, c[1] - 14, 3.2, 14, 0.6, '#e8e2d4', OLC); ell(c[0], c[1] - 14, 5, 2, '#e8e2d4', OLC); ell(c[0], c[1] - 14.4, 3.6, 1.2, '#7fc4e0');
+      var ft = RM() ? 0 : (now * 2) % 1; [-1, 1].forEach(function (d3) { ctx.globalAlpha = 0.8; ell(c[0] + d3 * (2 + ft * 4), c[1] - 16 + ft * 12, 0.8, 1.4, '#bfe6f5'); ctx.globalAlpha = 1; }); }
+    else if (id === 'gumball') { c = P(x + 0.5, y + 0.5, 0); rr(c[0] - 4, c[1] - 12, 8, 12, 1, '#d0302a', OLC); rr(c[0] - 1.6, c[1] - 7, 3.2, 2.4, 0.6, '#c0c4c8', OLC);   // a gumball machine
+      circ(c[0], c[1] - 18, 7, 'rgba(220,240,250,.7)', OLC); [[-3, -17, '#f2c14e'], [2, -16, '#4a86c5'], [0, -20, '#5aa56b'], [3, -20, '#f6a8c8'], [-2, -21, '#e0475b']].forEach(function (q) { circ(c[0] + q[0], c[1] + q[1], 1.5, q[2]); }); rr(c[0] - 2, c[1] - 26, 4, 2, 0.6, '#d0302a', OLC); }
+    else if (id === 'soda') { box3(x + 0.14, y + 0.24, x + 0.86, y + 0.76, 0, 40, '#d0302a', '#b02a24', '#8a1a1a', OLC);   // a soda machine
+      fpoly([[x + 0.24, y + 0.76, 16], [x + 0.62, y + 0.76, 16], [x + 0.62, y + 0.76, 36], [x + 0.24, y + 0.76, 36]], '#e8f4f8', OLC); for (var sr = 0; sr < 3; sr++) { var sq2 = P(x + 0.43, y + 0.76, 20 + sr * 6); rr(sq2[0] - 3, sq2[1] - 1.4, 6, 2.4, 0.6, ['#f2c14e', '#5aa56b', '#4a86c5'][sr]); }
+      fpoly([[x + 0.68, y + 0.76, 24], [x + 0.8, y + 0.76, 24], [x + 0.8, y + 0.76, 30], [x + 0.68, y + 0.76, 30]], '#2a2a30'); }
+    else if (id === 'arcade') { box3(x + 0.16, y + 0.22, x + 0.84, y + 0.78, 0, 40, '#2a3a6a', '#22305a', '#1a264a', OLC);   // an arcade cabinet
+      fpoly([[x + 0.24, y + 0.78, 22], [x + 0.76, y + 0.78, 22], [x + 0.76, y + 0.78, 34], [x + 0.24, y + 0.78, 34]], ['#7fe0d0', '#f2a8c0', '#ffd35a'][RM() ? 0 : Math.floor(now * 2) % 3], OLC);
+      var cp = P(x + 0.5, y + 0.84, 17); rr(cp[0] - 5, cp[1] - 1.4, 10, 2.8, 0.6, '#3a3a40', OLC); circ(cp[0] - 2.4, cp[1] - 1.6, 1, '#e0473b'); circ(cp[0] + 1.6, cp[1] - 0.8, 0.9, '#f2c14e'); circ(cp[0] + 3.4, cp[1] - 1.4, 0.9, '#5aa56b'); }
+    else if (id === 'surfb') { c = P(x + 0.5, y + 0.5, 0); ctx.save(); ctx.translate(c[0], c[1] - 20); ctx.rotate(0.15); ell(0, 0, 4.4, 20, '#7fc4e0', OLC); rr(-0.6, -18, 1.2, 36, 0.4, '#fbfbf6'); ell(0, 10, 3, 2, '#f2c14e'); ctx.restore(); }   // a surfboard leaning
+    else if (id === 'brassl') { c = P(x + 0.5, y + 0.5, 0); ell(c[0], c[1], 5, 2, '#b8860b', OLC); rr(c[0] - 1, c[1] - 22, 2, 22, 0.6, '#d8a85a', OLC); ell(c[0], c[1] - 23, 6, 2.4, '#d8a85a', OLC);   // a brass oil lamp with a flame
+      var bf = RM() ? 0 : Math.sin(now * 8) * 0.5; ell(c[0] + bf, c[1] - 27, 1.4, 2.6, '#ffb030'); var bg2 = ctx.createRadialGradient(c[0], c[1] - 26, 1, c[0], c[1] - 20, 28); bg2.addColorStop(0, 'rgba(255,200,110,.35)'); bg2.addColorStop(1, 'rgba(255,200,110,0)'); ctx.fillStyle = bg2; ctx.fillRect(c[0] - 30, c[1] - 52, 60, 60); }
+    else if (id === 'spicejar') { box3(x + 0.14, y + 0.24, x + 0.86, y + 0.76, 0, 30, '#8a4a2a', '#6a3a20', '#562e18', OLC);   // a rack of spice jars
+      for (var jr = 0; jr < 3; jr++) for (var jc = 0; jc < 3; jc++) { var jq = P(x + 0.86, y + 0.34 + jc * 0.16, 5 + jr * 9); rr(jq[0] - 1.6, jq[1] - 3.6, 3.2, 3.6, 0.6, ['#e0573b', '#f2c14e', '#5aa56b', '#c98a3a', '#7a3a8a'][(jr * 3 + jc) % 5], OLC); } }
+    else if (id === 'peacock') { c = P(x + 0.5, y + 0.5, 0); for (var pf = -3; pf <= 3; pf++) { ctx.save(); ctx.translate(c[0], c[1] - 8); ctx.rotate(pf * 0.28); ell(0, -10, 2.6, 9, '#3a8a84', OLC); circ(0, -16, 1.6, '#e0a92e', OLC); circ(0, -16, 0.7, '#2a3a6a'); ctx.restore(); }   // a peacock with its tail open
+      ell(c[0], c[1] - 5, 3, 4.4, '#2a5ab0', OLC); circ(c[0] + 1, c[1] - 11, 1.8, '#2a5ab0', OLC); poly([[c[0] + 2.6, c[1] - 11], [c[0] + 4.4, c[1] - 10.4], [c[0] + 2.6, c[1] - 10]], '#e0a92e'); }
+    else if (id === 'palm') { box3(x + 0.26, y + 0.26, x + 0.74, y + 0.74, 0, 8, '#d8a85a', '#b8860b', '#9a700a', OLC); c = P(x + 0.5, y + 0.5, 8);   // a palm in a brass pot
+      for (var pk = 0; pk < 6; pk++) { var pa = -1.2 + pk * 0.48; ctx.save(); ctx.translate(c[0], c[1] - 14); ctx.rotate(pa); ell(0, -8, 2, 9, pk % 2 ? '#4f9a5c' : '#5fb36b', OLC); ctx.restore(); } rr(c[0] - 1.2, c[1] - 14, 2.4, 14, 0.6, '#7a6a4a', OLC); }
     else if (id === 'statue') { box3(x + 0.2, y + 0.2, x + 0.8, y + 0.8, 0, 8, '#e8e2d4', '#cfc7b4', '#b7ae99', OLC); c = P(x + 0.5, y + 0.5, 8);
       var sf = TURN[o.r || 0], kf = RF; RF = null; drawPersonC(c[0], c[1], STATUE, { ang: angOf(sf[0], sf[1]), flat: true }); RF = kf; }
   }
@@ -1543,6 +1715,18 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       poly(wq(wall, m - 0.12, m + 0.12, 30, 36), '#fbfbf6'); }
     else if (o.t === 'minhwa') { poly(wq(wall, p + 0.1, p1 - 0.1, 18, 42), '#5a3a1e', OLC); poly(wq(wall, p + 0.18, p1 - 0.18, 20, 40), '#f4ecd8');   // a folk painting: peonies and a magpie
       [[0.3, 26, '#e04a5a'], [0.55, 24, '#f6a8c8'], [0.45, 30, '#e04a5a']].forEach(function (f3) { var q3 = wp(wall, p + f3[0], f3[1]); circ(q3[0], q3[1], 2, f3[2], OLC); }); var bq = wp(wall, p + 0.66, 35); ell(bq[0], bq[1], 2.6, 1.6, '#2a3a4a'); ell(bq[0] + 1.4, bq[1] + 0.6, 1.2, 0.8, '#fbfbf6'); }
+    else if (o.t === 'silk_th') { poly(wq(wall, p + 0.08, p1 - 0.08, 42, 44), '#c8962a', OLC); poly(wq(wall, p + 0.14, p1 - 0.14, 16, 42), '#7a3a8a', OLC);   // a Thai silk hanging
+      poly(wq(wall, p + 0.14, p1 - 0.14, 20, 22), '#c8962a'); poly(wq(wall, p + 0.14, p1 - 0.14, 36, 38), '#c8962a'); var sq3 = wp(wall, m, 29); circ(sq3[0], sq3[1], 2.4, '#c8962a'); }
+    else if (o.t === 'mask_th') onWall(wall, wp(wall, m, 32), function () { ell(0, 0, 5, 7, '#e8c25a', OLC); poly([[-5, -4], [0, -14], [5, -4]], '#c8962a', OLC); ell(-2, -1, 1.4, 0.8, '#1e1612'); ell(2, -1, 1.4, 0.8, '#1e1612'); ell(0, 3.4, 2, 0.8, '#c0302a'); });   // a khon mask
+    else if (o.t === 'venice') { poly(wq(wall, p + 0.1, p1 - 0.1, 20, 40), '#c8962a', OLC); poly(wq(wall, p + 0.2, p1 - 0.2, 22, 38), '#bfe3f5'); poly(wq(wall, p + 0.2, p1 - 0.2, 22, 27), '#4a86c5');   // a view of the canals
+      poly([wp(wall, p + 0.3, 27), wp(wall, p + 0.3, 33), wp(wall, p + 0.45, 33), wp(wall, p + 0.45, 27)], '#e0a060'); poly([wp(wall, p + 0.55, 27), wp(wall, p + 0.55, 31), wp(wall, p + 0.7, 31), wp(wall, p + 0.7, 27)], '#e07a6a'); }
+    else if (o.t === 'plates_it') [[0.3, 36], [0.7, 36], [0.5, 26]].forEach(function (q4, k4) { onWall(wall, wp(wall, p + q4[0], q4[1]), function () { circ(0, 0, 4, '#fbfbf6', OLC); circ(0, 0, 2.6, ['#4a86c5', '#f2c14e', '#5aa56b'][k4]); circ(0, 0, 1, '#fbfbf6'); }); });   // painted plates
+    else if (o.t === 'vinyl') [[0.3, 36], [0.7, 33], [0.45, 25]].forEach(function (q4) { onWall(wall, wp(wall, p + q4[0], q4[1]), function () { circ(0, 0, 4.4, '#1e1e22', OLC); circ(0, 0, 3, '#2f2f33'); circ(0, 0, 1.4, '#e0473b'); }); });   // records on the wall
+    else if (o.t === 'plate_us') { poly(wq(wall, p + 0.1, p1 - 0.1, 26, 38), '#f2c14e', OLC); poly(wq(wall, p + 0.16, p1 - 0.16, 28, 36), '#fbf4d8');   // a licence plate
+      onWall(wall, wp(wall, wall === 'A' ? p + 0.22 : p1 - 0.22, 34), function () { T('DINER', 0, 0, '#2a3a6a', 'bold 4.6px system-ui'); }); }
+    else if (o.t === 'rangoli') { poly(wq(wall, p + 0.1, p1 - 0.1, 16, 42), '#c0302a', OLC); var rq = wp(wall, m, 29);   // a patterned tapestry
+      onWall(wall, rq, function () { for (var rk = 0; rk < 8; rk++) { var ra = rk / 8 * Math.PI * 2; circ(Math.cos(ra) * 5, Math.sin(ra) * 5, 1.4, rk % 2 ? '#e0a92e' : '#4aa8a0'); } circ(0, 0, 2.4, '#e0a92e', OLC); }); }
+    else if (o.t === 'mirror_in') onWall(wall, wp(wall, m, 30), function () { for (var mk = 0; mk < 10; mk++) { var ma = mk / 10 * Math.PI * 2; circ(Math.cos(ma) * 6, Math.sin(ma) * 6, 1.4, '#d8a85a', OLC); } circ(0, 0, 4.4, '#cfe6f0', OLC); ell(-1.4, -1.4, 1.2, 0.8, 'rgba(255,255,255,.7)'); });   // a mirror ringed with brass
     else if (o.t === 'clock') onWall(wall, wp(wall, m, 34), function () { circ(0, 0, 6, '#c9524a', OLC); circ(0, 0, 4.4, '#fffbea'); [[0, -3.6], [3.6, 0], [0, 3.6], [-3.6, 0]].forEach(function (q) { rr(q[0] - 0.5, q[1] - 0.5, 1, 1, 0, '#5a3b2a'); });   /* a red-rimmed clock with four hour marks */
       var ang = Date.now() / 60000 * Math.PI * 2 / 60; line([0, 0], [Math.cos(ang - 1.57) * 3, Math.sin(ang - 1.57) * 3], '#2a1e1a', 0.9); line([0, 0], [1.6, -1.6], '#2a1e1a', 0.9); });
     else if (o.t === 'menub') { poly(wq(wall, p + 0.08, p1 - 0.08, 18, 42), '#7a4b28', OLC); poly(wq(wall, p + 0.16, p1 - 0.16, 20, 40), '#2f4a3a');
@@ -1561,7 +1745,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (o.t === 'neon') { var on = RM() || Math.sin(now * 6) > -0.9; poly(wq(wall, p + 0.05, p1 - 0.05, 30, 44), '#2c2440', OLC);
       onWall(wall, wp(wall, wall === 'A' ? p + 0.3 : p1 - 0.3, 33.5), function () { ctx.shadowColor = '#ff5fa2'; ctx.shadowBlur = on ? 8 : 0; T('好吃', 0, 0, on ? '#ff7ab8' : '#a35a7a', 'bold 12px system-ui'); ctx.shadowBlur = 0; }); }
   }
-  var MIRROR = { plant: 1, plant2: 1, lampf: 1, parasol: 1, tree: 1, slamp: 1, lantern: 1, andon: 1, bonsai: 1, jar: 1, hanlamp: 1, candle: 1, vase: 1, cactus: 1, vase_cn: 1, bamboo: 1, celadon: 1, tourou: 1 };   // round things: turning just mirrors them
+  var MIRROR = { plant: 1, plant2: 1, lampf: 1, parasol: 1, tree: 1, slamp: 1, lantern: 1, andon: 1, bonsai: 1, jar: 1, hanlamp: 1, candle: 1, vase: 1, cactus: 1, vase_cn: 1, bamboo: 1, celadon: 1, tourou: 1, lotus: 1, orchid: 1, bananap: 1, olivetree: 1, barrel: 1, fountain: 1, gumball: 1, brassl: 1, palm: 1 };   // round things: turning just mirrors them
   function inFrame(o, x, y, fn) { var r = o.r || 0, t = IT[o.t];
     if (!r || t.k === 'table' || t.k === 'chair') { fn(); return; }
     if (MIRROR[o.t]) { if (r & 1) { var c = P(x + 0.5, y + 0.5, 0); ctx.save(); ctx.translate(c[0], 0); ctx.scale(-1, 1); ctx.translate(-c[0], 0); fn(); ctx.restore(); } else fn(); return; }
@@ -1582,7 +1766,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ctx.drawImage(img, Math.round(q[0] - ax), Math.round(q[1] - ay));
     if (IT[o.t].k === 'table') drawTable(o, x, y, false, 'plates'); }
   function drawObj(o, x, y, now) { var k = IT[o.t].k; inFrame(o, x, y, function () { if (k === 'table') drawTable(o, x, y); else if (k === 'chair') drawChair(o, x, y); else if (k === 'stove') drawStove(o, x, y, now); else if (k === 'cash') drawCash(o, x, y, now); else drawDecor(o, x, y, now); }); }
-  var HT = { vase: 22, cactus: 30, vase_cn: 26, bamboo: 40, cakec: 30, gclock: 46, neko: 20, tourou: 34, celadon: 24, kchest: 30, lantern: 44, screen: 34, andon: 26, bonsai: 28, jar: 20, hanlamp: 44, candle: 30, wine: 36, fridge: 44, sink: 26, sofa: 24, table: 16, chair: 20, stove: 20, cash: 24, plant: 22, plant2: 36, lampf: 38, shelf: 36, juke: 30, aqua: 26, statue: 36, rug: 0, flowerbed: 12, parasol: 48, tree: 46, slamp: 58 };
+  var HT = { elephant: 20, lotus: 18, orchid: 28, bananap: 44, olivetree: 36, barrel: 24, pizzaoven: 26, fountain: 24, gumball: 30, soda: 42, arcade: 42, surfb: 44, brassl: 30, spicejar: 32, peacock: 32, palm: 40, vase: 22, cactus: 30, vase_cn: 26, bamboo: 40, cakec: 30, gclock: 46, neko: 20, tourou: 34, celadon: 24, kchest: 30, lantern: 44, screen: 34, andon: 26, bonsai: 28, jar: 20, hanlamp: 44, candle: 30, wine: 36, fridge: 44, sink: 26, sofa: 24, table: 16, chair: 20, stove: 20, cash: 24, plant: 22, plant2: 36, lampf: 38, shelf: 36, juke: 30, aqua: 26, statue: 36, rug: 0, flowerbed: 12, parasol: 48, tree: 46, slamp: 58 };
   Object.keys(IT).forEach(function (k) { var fm = IT[k].fam; if (fm && HT[k] == null) HT[k] = HT[fm]; });   // style kitchen pieces are as tall as the plain ones
   function outline(o, x, y) { var t = IT[o.t], h = HT[o.t] != null ? HT[o.t] : HT[t.k] != null ? HT[t.k] : 20, fw = FW(o), fh = FH(o); return [P(x, y, h), P(x + fw, y, h), P(x + fw, y, 0), P(x + fw, y + fh, 0), P(x, y + fh, 0), P(x, y + t.h, h)]; }
   function inPoly(pt, ps) { var c = false; for (var i = 0, j = ps.length - 1; i < ps.length; j = i++) { var a = ps[i], b = ps[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
@@ -2197,7 +2381,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
         cardH({ h: '雇一位' + R.nm, p: (have >= cap ? (cap >= R.max ? '已经满员' : byCh ? '主线再完成 ' + (chapFor(role, have + 1) - chT()) + ' 章可以多雇一位' : '餐厅 Lv' + R.next(S.lv) + ' 可以多雇一位') : '还能雇 ' + (cap - have) + ' 位') + '（最多 ' + R.max + ' 位）', lock: have >= cap, f: have >= cap ? '' : priceT(hc) + btn('hire', role, '雇用', 'y', S.coins < hc) }) + '</div>'; }
     else if (n === 'task' && tab === 'main' && S.pro < 3) { var pg2 = chapGoals(), pall = pg2.every(function (q) { return goalV(q) >= q[1]; });
       ex = '序章 · 第 ' + (S.pro + 1) + ' / 3 章';
-      h = '<p class="note">序章 3 章做完（餐厅到 Lv5）就能选餐厅风格：中式、西式、日式或韩式。序章也算主线章数，扩建和员工名额跟着开放。</p><div class="grid">'
+      h = '<p class="note">序章 3 章做完（餐厅到 Lv5）就能选餐厅风格：中式、西式、日式、韩式、泰式、意式、美式快餐或印度。序章也算主线章数，扩建和员工名额跟着开放。</p><div class="grid">'
         + cardH({ h: '序章第 ' + (S.pro + 1) + ' 章「' + PRONAME[S.pro] + '」', sel: pall, x: pg2.map(function (q) { var v2 = Math.min(q[1], goalV(q)); return '<p>' + (v2 >= q[1] ? '✓ ' : '') + goalTxt(q) + '　' + v2 + ' / ' + q[1] + '</p><div class="bar"><i style="width:' + Math.round(v2 / q[1] * 100) + '%"></i></div>'; }).join('') + '<p>奖励 ' + coinT(nice(200 * (S.pro + 1))) + '、' + (3 + S.pro) + ' 钻石</p>',
             f: btn('chap', '', pall ? '完成本章' : '还没完成', 'y', !pall) })
         + cardH({ h: '序章', x: PRONAME.map(function (nm, i) { return '<p>' + (i < S.pro ? '✓ ' : i === S.pro ? '▶ ' : '　 ') + '第 ' + (i + 1) + ' 章 ' + nm + '</p>'; }).join('') + '<p>　 Lv5：选择餐厅风格</p>' }) + '</div>'; }
@@ -2570,7 +2754,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var GUIDE = [
     ['欢迎来到你的餐厅', 'staff', ['你是店长，守在收银台收钱。', '新店先装修：摆好桌椅后点「开始营业」并确认，时间才开始走，客人才会上门。', '营业中要装修，先「暂停营业」：不再来新客人，店里的客人吃完再走。']],
     ['客人和订单', 'menu', ['客人进门找空桌坐下，看完菜单举手，服务员过去点单；厨师在灶台做，服务员端过去。', '客人可能 1~4 人结伴来，会坐同一张桌，吃完由一人一起结账。', '等太久客人会生气走掉，「今日经营」的客人订单里能看到每张单做到哪一步，还有客人的耐心。']],
-    ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种（要等十几分钟到将近一小时，可以先去忙别的），或者去「市场」买，也会定时送货。菜园从 2 × 2 开始，在「菜园」里扩建，最大 10 × 10。', '食材分普通、稀有、超稀有：升级时稀有算 3 个、超稀有算 10 个。收成、支线和签到都有机会拿到。']], ['风格和主线', 'task', ['「任务」→「主线」先做序章 3 章，餐厅到 Lv5 就能选风格（中式、西式、日式、韩式），之后一章一章解锁这个风格的菜、食材、家具和员工制服。', '主线完成的章数越多，能扩建的次数、能雇的员工越多；6 章做完可以换下一个风格，旧的全部保留。']], ['任务和签到', 'task', ['「任务」里同时有 3 个支线，领完奖励补一个新的，每天最多领 10 个，0 点重新开始。', '每天在「任务」→「签到」领一次奖励，7 天一轮，漏签不会重来。']],
+    ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种（要等十几分钟到将近一小时，可以先去忙别的），或者去「市场」买，也会定时送货。菜园从 2 × 2 开始，在「菜园」里扩建，最大 10 × 10。', '食材分普通、稀有、超稀有：升级时稀有算 3 个、超稀有算 10 个。收成、支线和签到都有机会拿到。']], ['风格和主线', 'task', ['「任务」→「主线」先做序章 3 章，餐厅到 Lv5 就能选风格（中式、西式、日式、韩式、泰式、意式、美式快餐、印度），之后一章一章解锁这个风格的菜、食材、家具和员工制服。', '主线完成的章数越多，能扩建的次数、能雇的员工越多；6 章做完可以换下一个风格，旧的全部保留。']], ['任务和签到', 'task', ['「任务」里同时有 3 个支线，领完奖励补一个新的，每天最多领 10 个，0 点重新开始。', '每天在「任务」→「签到」领一次奖励，7 天一轮，漏签不会重来。']],
     ['员工', 'staff', ['「员工」里雇厨师、服务员、清洁工，等级越高能雇越多。', '一个灶台配一位厨师；员工累了会休息一下。']],
     ['装修', 'deco', ['「装修」里买桌椅、厨房用品和装饰，点画面摆放，可以拖动，按「旋转」或 R 键转方向。', '双人方桌、四人大餐桌给结伴的客人坐；冰箱让旁边的灶台出菜更快。装修只能在休息中做。装修分越高、等级越高，人气上限越高（最高 100）。']],
     ['钻石', 'gem', ['升级 +5、完成支线 +2、签到第 5 / 7 天 +3 / +10、领奖杯 +3/5/10 钻石；后期扩建菜园要用钻石。', '点钻石旁的「+」可以加速：菜园立刻成熟、立刻进货、员工体力回满、客人耐心回满。']],
@@ -2626,7 +2810,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   document.addEventListener('visibilitychange', function () { if (document.hidden) save(); else { var away = (Date.now() - S.last) / 1000; if (away > 60 || !S.started) offline(); prev = 0; } });
   window.addEventListener('pagehide', save);
   requestAnimationFrame(frame);
-  window.__resto = { icn: icn, plotXY: plotXY, glOff: function () { if (GLP) GLP.c.style.display = 'none'; GLP = false; }, glOn: function () { return !!GLP; }, S: S, step: step, tick: tick1s, P: P, view: function () { return view; }, act: act, seats: function () { return seats().length; }, rate: rateEst, rebuild: rebuildStaff,
+  window.__resto = { icn: icn, dimg: function (id) { return DIMG[DM[id].i]; }, iimg: function (k) { return IIMG[k]; }, plotXY: plotXY, glOff: function () { if (GLP) GLP.c.style.display = 'none'; GLP = false; }, glOn: function () { return !!GLP; }, S: S, step: step, tick: tick1s, P: P, view: function () { return view; }, act: act, seats: function () { return seats().length; }, rate: rateEst, rebuild: rebuildStaff,
     addSpill: function (x, y) { spills.push({ x: x, y: y, jx: 0, jy: 0, s: 1, by: null }); }, spills: function () { return spills.length; },
     drain: function () { WK.forEach(function (w) { if (w.s.role !== 'boss' && w.s.role !== 'manager') { w.en = 0.01; } }); },
     door: function () { return door(); },
