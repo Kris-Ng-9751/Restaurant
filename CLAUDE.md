@@ -33,9 +33,10 @@
 ## 3. 网格、寻路与状态
 
 - 地面格子：`buildGrid()` 给出每格代价（1 地面、4 穿过椅子、Infinity 挡住），`search()` 是带二叉堆的最短路（Dijkstra），`findPath()` 取最近目标。布局变动后调用 `bump()` 让所有缓存（格子、配对、站位、排队点）按 `layoutVer` 失效。
-- 灶台、收银台的工作位在背面（`standOf` / `behindOf`）；椅子只坐它正对的桌子（`pairs()`，按桌子 `cap` 决定坐几位）。门里那格、门前通道、灶台和收银台的可达性由 `fits()` 和 `layoutOk()` 保证。
+- 灶台后面固定 1 格厨师站位（`spotOf()`，画成奶油色地垫 `standTile()`）：站位要在店里、不能是门，任何东西都不能放在站位上（`fits()` 查 `spots()`）；旧存档由 `stoveSpots()` 挪开站位被占的灶台。收银台的工作位在背面（`standOf` / `behindOf`）；椅子只坐它正对的桌子（`pairs()`，按桌子 `cap` 决定坐几位）。门里那格、门前通道、灶台和收银台的可达性由 `fits()` 和 `layoutOk()` 保证。
 - 客人状态机：`arrive → (entq) → enter → in → think → wait → eat → (done 等同伴) → queue → paying → out → exit`，生气 `angry`。结伴的一组用 `c.g` 共享，最后吃完的人 `finishMeal()` 替整组结账。
 - 客人看完菜单 `c.call = 1`（头上「!」），等服务员来点单才进 `wait` 并放进 `orders`；没有服务员时直接下单。
+- 装修模式（`editing`）下不画任何人和头上的气泡。服务员的待命点（`homes()`）轮流排在每个灶台前面。
 - 员工状态机：厨师（去灶台、做菜）、服务员（`idle / topick / serve / toord / ord / tocl / cl / totr / back`，端菜优先，其次点单；`bestW()` 让离得最近、闲得最久的空闲服务员去，回去路上有活就接 `hasJob()`）、清洁工（`go / work / back`）、经理（四处走动 `walk / idle`，看到举手的客人且没有更近的空闲服务员就 `toord / ord` 去点单，`takeOrder()` 和服务员共用；全员快 10%、客人满意度 +5）、店长守收银台；体力用 `tired()`。
 - 市场价 `INGS` 的 `p` 从 100 金币起（葱、面粉 100 到柠檬 420），种子价是 `g[1]`，比买便宜得多。
 - 作物时间和收成在 `INGS` 的 `g`（生长秒数、种子价、收成数、解锁等级）：生菜 7.5 分到柠檬 50 分，收成 6–8 个。
