@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v41（2026-12-12）：家具加了 63 件：每个风格各 12 件（风格灶台、收银台、冰箱、洗碗台、长桌、大桌、第二款椅子、地板、墙纸、2 件摆件、1 件墙饰，按主线第 1–6 章解锁），另有 11 件不分风格（桌椅、花瓶、仙人掌、地板、墙纸）；风格厨房家具和普通款功能一样（风格灶台和专业灶台一样快），冰箱、洗碗台按 fam 判断；收银台只能有一个，商店里点「换上」直接换掉旧的，旧的按半价卖回；装修时门上的标签和几处提示的「门口」改成「门」。
    v40（2026-12-12）：露台单独扩建：建好是 10 × 3，之后跟店一样的价钱、等级和主线要求，一共 16 步扩到 30 × 30（pexp、S.pw 露台宽、S.pex 步数）；露台可以比店宽，格子网按 GW() 算，店和露台以外的草地挡住（onLot）；画面一直以店为中心，露台再大也不会把店推出屏幕；旧存档的露台保留原来的宽度（patioMig）。
    v39（2026-12-12）：市场涨价，从 100 金币起按贵贱往上（葱、面粉 100，番茄 150，土豆 250，牛肉、草莓 380，柠檬 420，约原来的 12.5 倍，取整到十位）；种子价不变。
    v38（2026-12-12）：开关经营面板时底部功能栏不再移动：功能栏、提示条、撤销条、装修条都按整个屏幕居中（删掉 --dockR 和 DOCK）；面板下边停在功能栏上面，不会盖住按钮。
@@ -417,7 +418,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     sofa: { nm: '沙发座', k: 'chair', c: 2600, ap: 7, lv: 8, col: '#4f7fb8', sofa: 1, sat: 10 },
     st: { nm: '家用灶台', k: 'stove', c: 600, ap: 0, lv: 1, sp: 1 },
     st2: { nm: '专业灶台', k: 'stove', c: 4000, ap: 2, lv: 10, sp: 0.75 },
-    fridge: { nm: '冰箱', k: 'kit', c: 1800, ap: 2, lv: 3 }, sink: { nm: '洗碗台', k: 'kit', c: 1200, ap: 1, lv: 4 },
+    fridge: { nm: '冰箱', k: 'kit', fam: 'fridge', c: 1800, ap: 2, lv: 3 }, sink: { nm: '洗碗台', k: 'kit', fam: 'sink', c: 1200, ap: 1, lv: 4 },
     cash: { nm: '收银台', k: 'cash', c: 1500, ap: 2, lv: 1, w: 2 },
     plant: { nm: '盆栽', k: 'decor', c: 120, ap: 3, lv: 1 }, plant2: { nm: '大叶绿植', k: 'decor', c: 600, ap: 5, lv: 3 },
     lampf: { nm: '落地灯', k: 'decor', c: 900, ap: 6, lv: 5 }, shelf: { nm: '书架', k: 'decor', c: 2200, ap: 8, lv: 7 },
@@ -453,7 +454,64 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     fl_blue: { nm: '浅蓝瓷砖', k: 'floor', c: 5000, ap: 10, lv: 10, a: '#d4eaf7', b: '#b9d9ee' }, fl_terra: { nm: '陶土砖', k: 'floor', c: 9000, ap: 12, lv: 14, a: '#dca57c', b: '#c98a5f' },
     wp_blue: { nm: '浅蓝墙', k: 'wallp', c: 0, ap: 0, lv: 1, a: '#dce9f6', b: '#c8dcef' }, wp_cream: { nm: '奶油墙', k: 'wallp', c: 600, ap: 3, lv: 2, a: '#fbf1dc', b: '#efe1c2' },
     wp_stripe: { nm: '薄荷条纹', k: 'wallp', c: 1500, ap: 6, lv: 5, a: '#dff3e6', b: '#cbe8d6', stripe: '#b5ddc4' }, wp_brick: { nm: '红砖墙', k: 'wallp', c: 4000, ap: 9, lv: 9, a: '#c9734f', b: '#b86444', brick: 1 },
-    wp_pink: { nm: '樱花粉', k: 'wallp', c: 7000, ap: 11, lv: 12, a: '#fbe1ea', b: '#f2cfdc', dots: '#f6b8cc' }, wp_wood: { nm: '木墙板', k: 'wallp', c: 12000, ap: 14, lv: 16, a: '#c79a6a', b: '#b78a5c', wood: 1 }
+    wp_pink: { nm: '樱花粉', k: 'wallp', c: 7000, ap: 11, lv: 12, a: '#fbe1ea', b: '#f2cfdc', dots: '#f6b8cc' }, wp_wood: { nm: '木墙板', k: 'wallp', c: 12000, ap: 14, lv: 16, a: '#c79a6a', b: '#b78a5c', wood: 1 },
+    /* v41: more furniture for everyone */
+    tbl6: { nm: '白漆方桌', k: 'table', c: 300, ap: 2, lv: 3, sat: 1, top: '#f4f4f0', a: '#cfd2cc', b: '#b4b8b0' },
+    tbl4b: { nm: '胡桃木长桌', k: 'table', c: 1400, ap: 4, lv: 8, cap: 2, w: 2, sat: 3, top: '#8a5a35', a: '#6a4226', b: '#56341c' },
+    tbl5b: { nm: '白布宴会桌', k: 'table', c: 5200, ap: 8, lv: 12, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#fbfbf6', top: '#b9c1c8', a: '#8f979e', b: '#788087' },
+    ch4: { nm: '蓝色软椅', k: 'chair', c: 600, ap: 2, lv: 6, col: '#4a7ab8', cush: 1, sat: 2 }, ch5: { nm: '黑色皮椅', k: 'chair', c: 1800, ap: 4, lv: 11, col: '#3a3a40', cush: 1, sat: 4 },
+    vase: { nm: '鲜花花瓶', k: 'decor', c: 400, ap: 2, lv: 3 }, cactus: { nm: '仙人掌', k: 'decor', c: 700, ap: 3, lv: 5 },
+    fl_mint: { nm: '薄荷格子砖', k: 'floor', c: 2000, ap: 6, lv: 6, a: '#d8f0e2', b: '#bfe2cf' }, fl_oak: { nm: '浅橡木地板', k: 'floor', c: 6000, ap: 10, lv: 10, a: '#e6c592', b: '#d6b07a', wood: 1 },
+    wp_gray: { nm: '水泥灰墙', k: 'wallp', c: 2500, ap: 7, lv: 8, a: '#c9ccd0', b: '#b8bcc0', dots: '#a9adb2' }, wp_yel: { nm: '黄色条纹', k: 'wallp', c: 5000, ap: 10, lv: 11, a: '#fbeab0', b: '#f2dc98', stripe: '#f0cf78' },
+    /* v41: a full set for each style; the kitchen pieces work like the plain ones (stove as fast as the pro stove) */
+    sink_cn: { nm: '石砌水槽', k: 'kit', fam: 'sink', c: 1800, ap: 3, lv: 1, s: 'cn', ch: 1, pal: ['#c9c4b8', '#8e989f', '#7c868d'], fp: '#6a7278' },
+    tbl4_cn: { nm: '长条案桌', k: 'table', c: 1800, ap: 5, lv: 1, s: 'cn', ch: 2, cap: 2, w: 2, sat: 3, top: '#7a2a1c', a: '#5e2016', b: '#4a1910' },
+    fridge_cn: { nm: '红木冰柜', k: 'kit', fam: 'fridge', c: 2500, ap: 4, lv: 1, s: 'cn', ch: 3, pal: ['#8a3a22', '#7a3020', '#5e2418'], hd: '#e0a92e' },
+    ch2_cn: { nm: '青瓷鼓凳', k: 'chair', c: 900, ap: 4, lv: 1, s: 'cn', ch: 3, col: '#5a8aa8', cush: 1, sat: 3 },
+    cash_cn: { nm: '红木柜台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'cn', ch: 4, w: 2, pal: ['#a84a2a', '#7a2a1c', '#5e2016'], fp: '#c0302a' },
+    vase_cn: { nm: '青花瓷瓶', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'cn', ch: 4 },
+    st_cn: { nm: '砖砌大灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'cn', ch: 5, sp: 0.75, pal: ['#b86444', '#a8583a', '#8f4a30'], fp: '#2a2a30', brick: 1 },
+    tbl5_cn: { nm: '红布大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'cn', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#e8c25a', top: '#8a3020', a: '#6a2418', b: '#521c12' },
+    scroll_cn: { nm: '书法挂轴', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'cn', ch: 5, w: 1 },
+    bamboo: { nm: '竹子盆景', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'cn', ch: 6 },
+    fl2_cn: { nm: '红木地板', k: 'floor', c: 6000, ap: 11, lv: 1, s: 'cn', ch: 6, a: '#8a4a2a', b: '#7a3e22', wood: 1 },
+    wp2_cn: { nm: '竹青墙', k: 'wallp', c: 7000, ap: 12, lv: 1, s: 'cn', ch: 6, a: '#dfeccd', b: '#cfe0b8', stripe: '#9ec27a' },
+    sink_we: { nm: '大理石水槽', k: 'kit', fam: 'sink', c: 1800, ap: 3, lv: 1, s: 'we', ch: 1, pal: ['#f2f2f2', '#d9dcdf', '#c4c8cc'], fp: '#e8e2d4' },
+    tbl4_we: { nm: '白布长餐桌', k: 'table', c: 1800, ap: 5, lv: 1, s: 'we', ch: 2, cap: 2, w: 2, sat: 3, cloth: '#fbfbf6', top: '#6a4226', a: '#56341c', b: '#452a16' },
+    fridge_we: { nm: '双门冰箱', k: 'kit', fam: 'fridge', c: 2500, ap: 4, lv: 1, s: 'we', ch: 3, pal: ['#d9dcdf', '#b9bfc4', '#9aa3ab'], hd: '#5b6068' },
+    ch2_we: { nm: '丝绒餐椅', k: 'chair', c: 900, ap: 4, lv: 1, s: 'we', ch: 3, col: '#8a2a4a', cush: 1, sat: 3 },
+    cash_we: { nm: '吧台收银', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'we', ch: 4, w: 2, pal: ['#2f2f33', '#6a4226', '#56341c'], fp: '#c8962a' },
+    cakec: { nm: '甜点柜', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'we', ch: 4 },
+    st_we: { nm: '不锈钢炉灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'we', ch: 5, sp: 0.75, pal: ['#d9dcdf', '#b9bfc4', '#9aa3ab'], fp: '#2f2f33' },
+    tbl5_we: { nm: '宴会长桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'we', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#fbfbf6', top: '#56341c', a: '#452a16', b: '#382210' },
+    mirror_we: { nm: '金框挂镜', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'we', ch: 5, w: 1 },
+    gclock: { nm: '落地钟', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'we', ch: 6 },
+    fl2_we: { nm: '大理石地', k: 'floor', c: 6000, ap: 11, lv: 1, s: 'we', ch: 6, a: '#eef0f2', b: '#dfe3e6' },
+    wp2_we: { nm: '墨绿护墙板', k: 'wallp', c: 7000, ap: 12, lv: 1, s: 'we', ch: 6, a: '#3f6a52', b: '#355c46', stripe: '#2c4e3b' },
+    sink_jp: { nm: '木桶水槽', k: 'kit', fam: 'sink', c: 1800, ap: 3, lv: 1, s: 'jp', ch: 1, pal: ['#d9b880', '#a8703f', '#8f5d33'], fp: '#6a4a2a' },
+    tbl4_jp: { nm: '长矮桌', k: 'table', c: 1800, ap: 5, lv: 1, s: 'jp', ch: 2, cap: 2, w: 2, sat: 3, top: '#c99a62', a: '#a07a4a', b: '#86643a' },
+    fridge_jp: { nm: '原木冰柜', k: 'kit', fam: 'fridge', c: 2500, ap: 4, lv: 1, s: 'jp', ch: 3, pal: ['#d9b880', '#c49a62', '#a8804c'], hd: '#3a2a1e' },
+    ch2_jp: { nm: '和式靠椅', k: 'chair', c: 900, ap: 4, lv: 1, s: 'jp', ch: 3, col: '#a05a3a', cush: 1, sat: 3 },
+    cash_jp: { nm: '木格柜台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'jp', ch: 4, w: 2, pal: ['#d9b880', '#a8703f', '#8f5d33'], fp: '#3a2a1e' },
+    neko: { nm: '招财猫', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'jp', ch: 4 },
+    st_jp: { nm: '炭火烤炉', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'jp', ch: 5, sp: 0.75, pal: ['#3a3a40', '#a8703f', '#8f5d33'], fp: '#e0573b' },
+    tbl5_jp: { nm: '被炉大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'jp', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#e07a6a', top: '#c99a62', a: '#a07a4a', b: '#86643a' },
+    noren: { nm: '暖帘', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'jp', ch: 5, w: 1 },
+    tourou: { nm: '石灯笼', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'jp', ch: 6 },
+    fl2_jp: { nm: '竹地板', k: 'floor', c: 6000, ap: 11, lv: 1, s: 'jp', ch: 6, a: '#d9c47a', b: '#c8b268', wood: 1 },
+    wp2_jp: { nm: '樱花墙', k: 'wallp', c: 7000, ap: 12, lv: 1, s: 'jp', ch: 6, a: '#f8ece8', b: '#eedcd6', dots: '#f2a8c0' },
+    sink_kr: { nm: '铜盆水槽', k: 'kit', fam: 'sink', c: 1800, ap: 3, lv: 1, s: 'kr', ch: 1, pal: ['#d8a85a', '#8a5a35', '#74492c'], fp: '#5a3a1e' },
+    tbl4_kr: { nm: '小盘长桌', k: 'table', c: 1800, ap: 5, lv: 1, s: 'kr', ch: 2, cap: 2, w: 2, sat: 3, top: '#a86a3c', a: '#7f4f2b', b: '#6a4123' },
+    fridge_kr: { nm: '泡菜冰箱', k: 'kit', fam: 'fridge', c: 2500, ap: 4, lv: 1, s: 'kr', ch: 3, pal: ['#f4ecd8', '#e2d6bc', '#cfc2a4'], hd: '#c0302a' },
+    ch2_kr: { nm: '布垫靠凳', k: 'chair', c: 900, ap: 4, lv: 1, s: 'kr', ch: 3, col: '#3a6ab0', cush: 1, sat: 3 },
+    cash_kr: { nm: '螺钿柜台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'kr', ch: 4, w: 2, pal: ['#3a2a22', '#2a1e1a', '#1e1612'], fp: '#7fc4c8' },
+    celadon: { nm: '青瓷瓶', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'kr', ch: 4 },
+    st_kr: { nm: '石锅灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'kr', ch: 5, sp: 0.75, pal: ['#6a6a70', '#55555b', '#44444a'], fp: '#c0302a' },
+    tbl5_kr: { nm: '韩定食大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'kr', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#7fc4c8', top: '#a86a3c', a: '#7f4f2b', b: '#6a4123' },
+    minhwa: { nm: '花鸟民画', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'kr', ch: 5, w: 1 },
+    kchest: { nm: '螺钿木柜', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'kr', ch: 6 },
+    fl2_kr: { nm: '暖炕地', k: 'floor', c: 6000, ap: 11, lv: 1, s: 'kr', ch: 6, a: '#d9a65a', b: '#c8954a' },
+    wp2_kr: { nm: '青瓷墙', k: 'wallp', c: 7000, ap: 12, lv: 1, s: 'kr', ch: 6, a: '#d6ecea', b: '#c4e0dc', dots: '#8ec4c0' },
   };
   Object.keys(IT).forEach(function (k) { var t = IT[k]; t.id = k; t.w = t.w || 1; t.h = t.h || 1; });
   var PATIO = [6, 8000];   // building it: level, price
@@ -998,9 +1056,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function fromDoor() { if (EV !== layoutVer) { var d = door(); ED = search(d[0], d[1], grid()).d; EV = layoutVer; } return ED; }
   function seats() { var p = pairs(), e = fromDoor(), w = GW(); return itemsOf('chair').filter(function (ch) { return p[ch.uid] && e[ch.x + ch.y * w] < Infinity; }); }
   var FV = -1, FM = {};
-  function fridgeM(st) { if (FV !== layoutVer) { FM = {}; var fr = S.items.filter(function (o) { return o.t === 'fridge'; });   // a fridge within 2 tiles of a stove: that stove cooks 15% faster
+  function fridgeM(st) { if (FV !== layoutVer) { FM = {}; var fr = S.items.filter(function (o) { return IT[o.t].fam === 'fridge'; });   // a fridge within 2 tiles of a stove: that stove cooks 15% faster
       itemsOf('stove').forEach(function (s0) { FM[s0.uid] = fr.some(function (f) { return f.x - (s0.x + 1) <= 2 && s0.x - (f.x + FW(f)) <= 2 && f.y - (s0.y + 1) <= 2 && s0.y - (f.y + FH(f)) <= 2; }) ? 1.15 : 1; }); FV = layoutVer; } return FM[st.uid] || 1; }
-  function sinkM() { return S.items.some(function (o) { return o.t === 'sink'; }) ? 1.3 : 1; }
+  function sinkM() { return S.items.some(function (o) { return IT[o.t].fam === 'sink'; }) ? 1.3 : 1; }
   function stoves() { return itemsOf('stove').sort(function (a, b) { return a.uid - b.uid; }); }
   function standOf(st) {   // a chef or cashier works from behind (the wall side) when there is room, else from any free side
     var g = grid(), w = GW(), f = TURN[st.r || 0], b;
@@ -1361,9 +1419,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (!prev && !p && !(dragG && dragG.o === o)) { var q = P(x + 0.5, y + 0.5, 28); circ(q[0], q[1], 4, '#e0473b', OLC); T('!', q[0] - 1.3, q[1] + 3, '#fff', 'bold 8px system-ui'); }
   }
   function drawStove(o, x, y, now, prev) {
-    var t = IT[o.t], pro = t.sp < 1, r = prev ? {} : rt(o.uid);
-    box3(x + 0.08, y + 0.1, x + 0.92, y + 0.92, 0, 16, pro ? '#3a3d42' : '#e9eef1', pro ? '#2b2d31' : '#c5ced3', pro ? '#222428' : '#aab5bb', OLC);
-    fpoly([[x + 0.2, y + 0.92, 3], [x + 0.8, y + 0.92, 3], [x + 0.8, y + 0.92, 11], [x + 0.2, y + 0.92, 11]], pro ? '#c9524a' : '#3d4246', OLC);
+    var t = IT[o.t], pro = t.sp < 1, r = prev ? {} : rt(o.uid), pl = t.pal || (pro ? ['#3a3d42', '#2b2d31', '#222428'] : ['#e9eef1', '#c5ced3', '#aab5bb']);
+    box3(x + 0.08, y + 0.1, x + 0.92, y + 0.92, 0, 16, pl[0], pl[1], pl[2], OLC);
+    if (t.brick) for (var bz = 4; bz < 16; bz += 4) { fpoly([[x + 0.08, y + 0.92, bz], [x + 0.92, y + 0.92, bz], [x + 0.92, y + 0.92, bz + 0.6], [x + 0.08, y + 0.92, bz + 0.6]], '#8f4a30'); fpoly([[x + 0.92, y + 0.1, bz], [x + 0.92, y + 0.92, bz], [x + 0.92, y + 0.92, bz + 0.6], [x + 0.92, y + 0.1, bz + 0.6]], '#74402a'); }   // brick courses
+    fpoly([[x + 0.2, y + 0.92, 3], [x + 0.8, y + 0.92, 3], [x + 0.8, y + 0.92, 11], [x + 0.2, y + 0.92, 11]], t.fp || (pro ? '#c9524a' : '#3d4246'), OLC);
     fpoly([[x + 0.28, y + 0.92, 5], [x + 0.72, y + 0.92, 5], [x + 0.72, y + 0.92, 9], [x + 0.28, y + 0.92, 9]], r.cook && !RM() ? 'rgba(255,170,60,' + (0.5 + Math.sin(now * 8) * 0.2).toFixed(2) + ')' : '#555b61');
     var c = P(x + 0.5, y + 0.5, 16); ell(c[0], c[1], 9, 4.2, '#2f3236');
     if (r.cook && !RM()) for (var q = 0; q < 4; q++) { var fl = 1.5 + Math.sin(now * 20 + q * 2) * 1.2; ell(c[0] - 4.5 + q * 3, c[1] + 0.6 - fl, 1.3, fl, '#ff9a2e'); }
@@ -1373,9 +1432,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (!prev && !chefOf(o)) { var qq = P(x + 0.5, y + 0.5, 34); rr(qq[0] - 14, qq[1] - 8, 28, 11, 4, '#fff', OLC); T('缺厨师', qq[0] - 12, qq[1], '#c0392b', 'bold 8px system-ui'); }
   }
   function drawCash(o, x, y, now, prev) {
-    var lv = prev ? 1 : S.cashLv, top = lv >= 3 ? '#eef0f2' : '#e2ad74', side = lv >= 3 ? ['#b9814a', '#99663b'] : ['#b9814a', '#99663b'];
+    var lv = prev ? 1 : S.cashLv, t = IT[o.t], top = t.pal ? t.pal[0] : lv >= 3 ? '#eef0f2' : '#e2ad74', side = t.pal ? [t.pal[1], t.pal[2]] : ['#b9814a', '#99663b'];
     box3(x + 0.06, y + 0.12, x + 1.94, y + 0.9, 0, 15, top, side[0], side[1], OLC);
-    fpoly([[x + 0.06, y + 0.9, 3], [x + 1.94, y + 0.9, 3], [x + 1.94, y + 0.9, 11], [x + 0.06, y + 0.9, 11]], lv >= 2 ? '#c9524a' : '#c9925a');
+    fpoly([[x + 0.06, y + 0.9, 3], [x + 1.94, y + 0.9, 3], [x + 1.94, y + 0.9, 11], [x + 0.06, y + 0.9, 11]], t.fp || (lv >= 2 ? '#c9524a' : '#c9925a'));
     if (lv >= 4 && faceOn([x, y + 0.9, 0], [x + 1, y + 0.9, 0], [x + 1, y + 0.9, 5])) line(P(x + 0.06, y + 0.9, 13.5), P(x + 1.94, y + 0.9, 13.5), '#e8c25a', 1.6);
     var reg = lv >= 5 ? ['#f2c14e', '#d9a52e', '#b8860b'] : ['#5b6068', '#4a4f57', '#3d4148'], r = prev ? {} : rt(o.uid);
     box3(x + 0.25, y + 0.25, x + 0.9, y + 0.75, 15, 22, reg[0], reg[1], reg[2], OLC);
@@ -1384,22 +1443,22 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   }
   function dishCol(i) { return ['#7cc65a', '#f6d04a', '#e0573b', '#f6d04a', '#f6cf4a', '#f2c14e', '#e3a04a', '#f08a4b', '#a8641f', '#f4d27a', '#f6c1cf', '#f6d98a', '#d98a4a', '#f6dd4a', '#f6dd4a', '#c98a5a', '#f6b8cc', '#e0573b'][i]; }
   function drawDecor(o, x, y, now) {
-    var id = o.t, c;
+    var id = o.t, c, T0 = IT[id], fam = T0.fam || id, kp = T0.pal;
     if (id === 'plant' || id === 'plant2') { var big = id === 'plant2', r = big ? 0.3 : 0.22;
       box3(x + 0.5 - r, y + 0.5 - r, x + 0.5 + r, y + 0.5 + r, 0, big ? 10 : 8, '#a8583a', '#c0683f', '#a3552f', OLC); c = P(x + 0.5, y + 0.5, big ? 10 : 8); ell(c[0], c[1], big ? 7.5 : 5.6, big ? 3 : 2.2, '#6b4a32');
       (big ? [[-6, -16, 4, 9, -0.5], [5, -18, 4, 10, 0.5], [0, -24, 4, 10, 0], [-3, -10, 5, 6, -1], [4, -9, 5, 6, 1]] : [[-3, -8, 3.4, 6, -0.6], [3, -9, 3.4, 6, 0.6], [0, -13, 3.4, 6.5, 0]])
         .forEach(function (l, i) { ctx.save(); ctx.translate(c[0] + l[0], c[1] + l[1]); ctx.rotate(l[4]); ell(0, 0, l[2], l[3], i % 2 ? '#4f9a5c' : '#5fb36b', OLC); ctx.restore(); }); }
     else if (id === 'lampf') { c = P(x + 0.5, y + 0.5, 0); ell(c[0], c[1], 5, 2, '#5a3b22'); line(c, [c[0], c[1] - 28], '#5a3b22', 1.6); poly([[c[0] - 7, c[1] - 26], [c[0] + 7, c[1] - 26], [c[0] + 4, c[1] - 36], [c[0] - 4, c[1] - 36]], '#f6e2a8', OLC);
       var g = ctx.createRadialGradient(c[0], c[1] - 28, 1, c[0], c[1] - 20, 40); g.addColorStop(0, 'rgba(255,214,130,.4)'); g.addColorStop(1, 'rgba(255,214,130,0)'); ctx.fillStyle = g; ctx.fillRect(c[0] - 40, c[1] - 60, 80, 80); }
-    else if (id === 'fridge') { box3(x + 0.12, y + 0.16, x + 0.88, y + 0.84, 0, 42, '#f4f8fa', '#d9e2e7', '#bcc8cf', OLC);   // front faces +y
-      fpoly([[x + 0.12, y + 0.84, 27], [x + 0.88, y + 0.84, 27], [x + 0.88, y + 0.84, 28.2], [x + 0.12, y + 0.84, 28.2]], '#8f9ca4');
-      fpoly([[x + 0.72, y + 0.84, 31], [x + 0.78, y + 0.84, 31], [x + 0.78, y + 0.84, 38], [x + 0.72, y + 0.84, 38]], '#7d8a92');
-      fpoly([[x + 0.72, y + 0.84, 15], [x + 0.78, y + 0.84, 15], [x + 0.78, y + 0.84, 24], [x + 0.72, y + 0.84, 24]], '#7d8a92');
-      fpoly([[x + 0.26, y + 0.84, 33], [x + 0.4, y + 0.84, 33], [x + 0.4, y + 0.84, 37], [x + 0.26, y + 0.84, 37]], '#f2c14e');
-      fpoly([[x + 0.3, y + 0.84, 18], [x + 0.44, y + 0.84, 18], [x + 0.44, y + 0.84, 21], [x + 0.3, y + 0.84, 21]], '#e0473b'); }
-    else if (id === 'sink') { box3(x + 0.08, y + 0.14, x + 0.92, y + 0.86, 0, 16, '#e8edf0', '#b07a46', '#93633a', OLC);
-      fpoly([[x + 0.2, y + 0.86, 3], [x + 0.48, y + 0.86, 3], [x + 0.48, y + 0.86, 12], [x + 0.2, y + 0.86, 12]], '#c48d55', OLC);
-      fpoly([[x + 0.52, y + 0.86, 3], [x + 0.8, y + 0.86, 3], [x + 0.8, y + 0.86, 12], [x + 0.52, y + 0.86, 12]], '#c48d55', OLC);
+    else if (fam === 'fridge') { var fp0 = kp || ['#f4f8fa', '#d9e2e7', '#bcc8cf'], hd = T0.hd || '#7d8a92'; box3(x + 0.12, y + 0.16, x + 0.88, y + 0.84, 0, 42, fp0[0], fp0[1], fp0[2], OLC);   // front faces +y
+      fpoly([[x + 0.12, y + 0.84, 27], [x + 0.88, y + 0.84, 27], [x + 0.88, y + 0.84, 28.2], [x + 0.12, y + 0.84, 28.2]], shade(fp0[1], 0.75));
+      fpoly([[x + 0.72, y + 0.84, 31], [x + 0.78, y + 0.84, 31], [x + 0.78, y + 0.84, 38], [x + 0.72, y + 0.84, 38]], hd);
+      fpoly([[x + 0.72, y + 0.84, 15], [x + 0.78, y + 0.84, 15], [x + 0.78, y + 0.84, 24], [x + 0.72, y + 0.84, 24]], hd);
+      if (!kp) { fpoly([[x + 0.26, y + 0.84, 33], [x + 0.4, y + 0.84, 33], [x + 0.4, y + 0.84, 37], [x + 0.26, y + 0.84, 37]], '#f2c14e');
+        fpoly([[x + 0.3, y + 0.84, 18], [x + 0.44, y + 0.84, 18], [x + 0.44, y + 0.84, 21], [x + 0.3, y + 0.84, 21]], '#e0473b'); } }   // magnets on the plain white one
+    else if (fam === 'sink') { var sp0 = kp || ['#e8edf0', '#b07a46', '#93633a'], sd = T0.fp || '#c48d55'; box3(x + 0.08, y + 0.14, x + 0.92, y + 0.86, 0, 16, sp0[0], sp0[1], sp0[2], OLC);
+      fpoly([[x + 0.2, y + 0.86, 3], [x + 0.48, y + 0.86, 3], [x + 0.48, y + 0.86, 12], [x + 0.2, y + 0.86, 12]], sd, OLC);
+      fpoly([[x + 0.52, y + 0.86, 3], [x + 0.8, y + 0.86, 3], [x + 0.8, y + 0.86, 12], [x + 0.52, y + 0.86, 12]], sd, OLC);
       poly([P(x + 0.2, y + 0.3, 16), P(x + 0.62, y + 0.3, 16), P(x + 0.62, y + 0.74, 16), P(x + 0.2, y + 0.74, 16)], '#7f97a5', OLC);
       poly([P(x + 0.24, y + 0.38, 16), P(x + 0.58, y + 0.38, 16), P(x + 0.58, y + 0.7, 16), P(x + 0.24, y + 0.7, 16)], '#a9cbd9');
       line(P(x + 0.41, y + 0.2, 16), P(x + 0.41, y + 0.2, 25), '#9aa4ab', 1.4); line(P(x + 0.41, y + 0.2, 25), P(x + 0.41, y + 0.4, 23), '#9aa4ab', 1.4);
@@ -1441,6 +1500,29 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       [-7, 0, 7].forEach(function (o) { rr(c[0] + o - 1.4, c[1] - (o ? 26 : 29), 2.8, o ? 8 : 11, 0.4, '#fbf4e0', OLC); var fl = RM() ? 0 : Math.sin(now * 9 + o) * 0.6; ell(c[0] + o + fl, c[1] - (o ? 28 : 31), 1.2, 2.2, '#ffb030'); }); }
     else if (id === 'wine') { box3(x + 0.14, y + 0.24, x + 0.86, y + 0.76, 0, 34, '#7a4a28', '#643c1e', '#4e2e16', OLC);   // a wine rack: bottle ends on the front
       for (var wr = 0; wr < 3; wr++) for (var wc = 0; wc < 3; wc++) { var wq2 = P(x + 0.86, y + 0.34 + wc * 0.16, 7 + wr * 9); circ(wq2[0], wq2[1], 2, ['#5a1a2a', '#2a4a2a', '#5a1a2a'][(wr + wc) % 3], OLC); } }
+    else if (id === 'vase') { c = P(x + 0.5, y + 0.5, 0); ctx.beginPath(); ctx.ellipse(c[0], c[1] - 5, 4, 5.4, 0, 0, Math.PI * 2); fs('#4a86c5', OLC); rr(c[0] - 2, c[1] - 12, 4, 3, 0.6, '#4a86c5', OLC);   // a blue vase of flowers
+      [[-4, -18, '#e0475b'], [0, -21, '#f2c14e'], [4, -17, '#f6a8c8'], [-1, -15, '#ffffff']].forEach(function (b) { line([c[0], c[1] - 11], [c[0] + b[0], c[1] + b[1] + 2], '#4f9a5c', 0.9); circ(c[0] + b[0], c[1] + b[1], 2.2, b[2], OLC); }); }
+    else if (id === 'cactus') { box3(x + 0.3, y + 0.3, x + 0.7, y + 0.7, 0, 7, '#d98a5a', '#c0683f', '#a3552f', OLC); c = P(x + 0.5, y + 0.5, 7);   // a saguaro in a clay pot
+      rr(c[0] - 2.6, c[1] - 22, 5.2, 22, 2.6, '#5aa56b', OLC); rr(c[0] - 8, c[1] - 15, 3.6, 8, 1.8, '#5aa56b', OLC); rr(c[0] + 4.4, c[1] - 18, 3.6, 9, 1.8, '#5aa56b', OLC); rr(c[0] - 6, c[1] - 9, 4, 2.4, 1.2, '#5aa56b'); rr(c[0] + 2, c[1] - 11, 4, 2.4, 1.2, '#5aa56b'); circ(c[0], c[1] - 23, 1.6, '#f6a8c8', OLC); }
+    else if (id === 'vase_cn') { c = P(x + 0.5, y + 0.5, 0); box3(x + 0.3, y + 0.3, x + 0.7, y + 0.7, 0, 3, '#5a2a1a', '#4a2014', '#3a1810', OLC);   // blue-and-white porcelain on a stand
+      ctx.beginPath(); ctx.ellipse(c[0], c[1] - 11, 6, 8, 0, 0, Math.PI * 2); fs('#f4f4f0', OLC); rr(c[0] - 2.4, c[1] - 23, 4.8, 5, 1, '#f4f4f0', OLC); ell(c[0], c[1] - 11, 5, 1.6, '#3a5ab0'); ell(c[0], c[1] - 16, 3, 1, '#3a5ab0'); circ(c[0] - 2, c[1] - 8, 1.2, '#3a5ab0'); circ(c[0] + 2.4, c[1] - 7, 1, '#3a5ab0'); }
+    else if (id === 'bamboo') { box3(x + 0.24, y + 0.24, x + 0.76, y + 0.76, 0, 6, '#f4f4f0', '#d6d2c6', '#bdb8aa', OLC); c = P(x + 0.5, y + 0.5, 6);   // bamboo in a white planter
+      [[-4, 34], [0, 40], [4, 30]].forEach(function (b) { rr(c[0] + b[0] - 1.2, c[1] - b[1], 2.4, b[1], 0.6, '#7ab04a', OLC); for (var j = 8; j < b[1]; j += 8) line([c[0] + b[0] - 1.2, c[1] - j], [c[0] + b[0] + 1.2, c[1] - j], '#4f8a32', 0.8); ell(c[0] + b[0] + 3, c[1] - b[1] + 2, 3.4, 1.2, '#5aa56b', OLC); }); }
+    else if (id === 'cakec') { box3(x + 0.12, y + 0.2, x + 0.88, y + 0.8, 0, 14, '#f4f0e6', '#c9a87a', '#b0905e', OLC); box3(x + 0.14, y + 0.22, x + 0.86, y + 0.78, 14, 28, 'rgba(220,240,250,.5)', 'rgba(180,220,240,.7)', 'rgba(150,200,225,.7)', OLC);   // a glass cake counter
+      [[0.3, '#f6b8cc'], [0.5, '#f4d27a'], [0.7, '#a8641f']].forEach(function (k2) { var q2 = P(x + k2[0], y + 0.78, 17); rr(q2[0] - 2.6, q2[1] - 4, 5.2, 4, 1, k2[1], OLC); }); }
+    else if (id === 'gclock') { box3(x + 0.28, y + 0.34, x + 0.72, y + 0.66, 0, 44, '#7a4a28', '#643c1e', '#4e2e16', OLC); c = P(x + 0.5, y + 0.66, 36);   // a grandfather clock
+      circ(c[0] - 2, c[1] - 1, 4.4, '#fffbea', OLC); line([c[0] - 2, c[1] - 1], [c[0] - 2, c[1] - 4], '#2a1e1a', 0.8); line([c[0] - 2, c[1] - 1], [c[0] + 0.4, c[1] - 1], '#2a1e1a', 0.8);
+      var sw = RM() ? 0 : Math.sin(now * 3) * 2; line([c[0] - 2, c[1] + 6], [c[0] - 2 + sw, c[1] + 16], '#e0b040', 0.9); circ(c[0] - 2 + sw, c[1] + 17, 1.8, '#e0b040', OLC); }
+    else if (id === 'neko') { c = P(x + 0.5, y + 0.5, 0); box3(x + 0.3, y + 0.3, x + 0.7, y + 0.7, 0, 3, '#c0302a', '#a82020', '#8a1a1a', OLC);   // a beckoning cat
+      ell(c[0], c[1] - 9, 5.4, 5.4, '#fbfbf6', OLC); circ(c[0], c[1] - 16, 4.6, '#fbfbf6', OLC); poly([[c[0] - 4, c[1] - 19], [c[0] - 2.4, c[1] - 23], [c[0] - 1, c[1] - 19.6]], '#fbfbf6', OLC); poly([[c[0] + 4, c[1] - 19], [c[0] + 2.4, c[1] - 23], [c[0] + 1, c[1] - 19.6]], '#fbfbf6', OLC);
+      var wv = RM() ? 0 : Math.sin(now * 5) * 1.2; ell(c[0] + 5, c[1] - 19 + wv, 1.8, 2.6, '#fbfbf6', OLC); rr(c[0] - 2.4, c[1] - 11, 4.8, 1.4, 0.4, '#c0302a'); circ(c[0], c[1] - 9, 1.2, '#e0b040', OLC); }
+    else if (id === 'tourou') { c = P(x + 0.5, y + 0.5, 0); box3(x + 0.3, y + 0.3, x + 0.7, y + 0.7, 0, 4, '#9a9a96', '#82827e', '#6a6a66', OLC); rr(c[0] - 1.6, c[1] - 18, 3.2, 14, 0.6, '#9a9a96', OLC);   // a stone lantern
+      box3(x + 0.3, y + 0.3, x + 0.7, y + 0.7, 18, 25, '#a8a8a4', '#9a9a96', '#82827e', OLC); fpoly([[x + 0.4, y + 0.7, 19.5], [x + 0.6, y + 0.7, 19.5], [x + 0.6, y + 0.7, 23.5], [x + 0.4, y + 0.7, 23.5]], '#ffd35a');
+      var rt0 = P(x + 0.5, y + 0.5, 25); poly([[rt0[0] - 10, rt0[1]], [rt0[0] + 10, rt0[1]], [rt0[0], rt0[1] - 7]], '#82827e', OLC); circ(rt0[0], rt0[1] - 8, 1.6, '#82827e', OLC); }
+    else if (id === 'celadon') { c = P(x + 0.5, y + 0.5, 0); ctx.beginPath(); ctx.ellipse(c[0], c[1] - 9, 6, 7, 0, 0, Math.PI * 2); fs('#8ec4b8', OLC);   // a celadon vase with a crane
+      rr(c[0] - 2, c[1] - 19, 4, 4, 1, '#8ec4b8', OLC); ell(c[0], c[1] - 19, 3, 1, '#7ab0a4', OLC); ell(c[0] - 1, c[1] - 9, 2.4, 1, '#f4f4f0'); line([c[0] + 1, c[1] - 9], [c[0] + 3, c[1] - 12], '#f4f4f0', 0.8); }
+    else if (id === 'kchest') { box3(x + 0.14, y + 0.24, x + 0.86, y + 0.76, 0, 26, '#2a1e1a', '#3a2a22', '#2a1e1a', OLC);   // a lacquer chest inlaid with mother-of-pearl
+      for (var dr2 = 0; dr2 < 2; dr2++) { fpoly([[x + 0.2, y + 0.76, 4 + dr2 * 11], [x + 0.8, y + 0.76, 4 + dr2 * 11], [x + 0.8, y + 0.76, 13 + dr2 * 11], [x + 0.2, y + 0.76, 13 + dr2 * 11]], '#3a2a22', '#7fc4c8'); var cq = P(x + 0.5, y + 0.76, 8.5 + dr2 * 11); circ(cq[0], cq[1], 1.6, '#bfe6e4'); } }
     else if (id === 'statue') { box3(x + 0.2, y + 0.2, x + 0.8, y + 0.8, 0, 8, '#e8e2d4', '#cfc7b4', '#b7ae99', OLC); c = P(x + 0.5, y + 0.5, 8);
       var sf = TURN[o.r || 0], kf = RF; RF = null; drawPersonC(c[0], c[1], STATUE, { ang: angOf(sf[0], sf[1]), flat: true }); RF = kf; }
   }
@@ -1454,6 +1536,13 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       line(wp(wall, m, 17), wp(wall, m, 40), '#fff', 1.6); line(wp(wall, p + 0.22, 29), wp(wall, p1 - 0.22, 29), '#fff', 1.6); poly(wq(wall, p, p1, 40, 43), '#e07a6a', OLC); }
     else if (o.t === 'paint') { poly(wq(wall, p + 0.1, p1 - 0.1, 20, 40), '#7a4b28', OLC); poly(wq(wall, p + 0.2, p1 - 0.2, 22, 38), '#bfe3f5'); poly(wq(wall, p + 0.2, p1 - 0.2, 22, 28), '#5aa56b');
       poly([wp(wall, p + 0.3, 28), wp(wall, m, 35), wp(wall, p1 - 0.3, 28)], '#8a9aa8'); }
+    else if (o.t === 'scroll_cn') { poly(wq(wall, p + 0.22, p1 - 0.22, 14, 44), '#f4ecd8', OLC); poly(wq(wall, p + 0.16, p1 - 0.16, 42, 45), '#5a2a1a', OLC); poly(wq(wall, p + 0.16, p1 - 0.16, 13, 15), '#5a2a1a', OLC);   // calligraphy on a hanging scroll
+      for (var cj = 0; cj < 3; cj++) poly(wq(wall, m - 0.06, m + 0.06, 20 + cj * 7, 25 + cj * 7), '#2a1e1a'); poly(wq(wall, m + 0.1, m + 0.2, 17, 19), '#c0302a'); }
+    else if (o.t === 'mirror_we') { poly(wq(wall, p + 0.14, p1 - 0.14, 16, 44), '#e0b040', OLC); poly(wq(wall, p + 0.22, p1 - 0.22, 18, 42), '#cfe6f0'); poly(wq(wall, p + 0.3, m, 28, 40), 'rgba(255,255,255,.55)'); }   // a gilt mirror
+    else if (o.t === 'noren') { poly(wq(wall, p + 0.08, p1 - 0.08, 42, 44), '#6a4a2a', OLC); [0, 1, 2].forEach(function (k3) { var a3 = p + 0.12 + k3 * 0.26; poly(wq(wall, a3, a3 + 0.24, 22, 42), '#2a3a6a', OLC); });   // an indigo shop curtain
+      poly(wq(wall, m - 0.12, m + 0.12, 30, 36), '#fbfbf6'); }
+    else if (o.t === 'minhwa') { poly(wq(wall, p + 0.1, p1 - 0.1, 18, 42), '#5a3a1e', OLC); poly(wq(wall, p + 0.18, p1 - 0.18, 20, 40), '#f4ecd8');   // a folk painting: peonies and a magpie
+      [[0.3, 26, '#e04a5a'], [0.55, 24, '#f6a8c8'], [0.45, 30, '#e04a5a']].forEach(function (f3) { var q3 = wp(wall, p + f3[0], f3[1]); circ(q3[0], q3[1], 2, f3[2], OLC); }); var bq = wp(wall, p + 0.66, 35); ell(bq[0], bq[1], 2.6, 1.6, '#2a3a4a'); ell(bq[0] + 1.4, bq[1] + 0.6, 1.2, 0.8, '#fbfbf6'); }
     else if (o.t === 'clock') onWall(wall, wp(wall, m, 34), function () { circ(0, 0, 6, '#c9524a', OLC); circ(0, 0, 4.4, '#fffbea'); [[0, -3.6], [3.6, 0], [0, 3.6], [-3.6, 0]].forEach(function (q) { rr(q[0] - 0.5, q[1] - 0.5, 1, 1, 0, '#5a3b2a'); });   /* a red-rimmed clock with four hour marks */
       var ang = Date.now() / 60000 * Math.PI * 2 / 60; line([0, 0], [Math.cos(ang - 1.57) * 3, Math.sin(ang - 1.57) * 3], '#2a1e1a', 0.9); line([0, 0], [1.6, -1.6], '#2a1e1a', 0.9); });
     else if (o.t === 'menub') { poly(wq(wall, p + 0.08, p1 - 0.08, 18, 42), '#7a4b28', OLC); poly(wq(wall, p + 0.16, p1 - 0.16, 20, 40), '#2f4a3a');
@@ -1472,7 +1561,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (o.t === 'neon') { var on = RM() || Math.sin(now * 6) > -0.9; poly(wq(wall, p + 0.05, p1 - 0.05, 30, 44), '#2c2440', OLC);
       onWall(wall, wp(wall, wall === 'A' ? p + 0.3 : p1 - 0.3, 33.5), function () { ctx.shadowColor = '#ff5fa2'; ctx.shadowBlur = on ? 8 : 0; T('好吃', 0, 0, on ? '#ff7ab8' : '#a35a7a', 'bold 12px system-ui'); ctx.shadowBlur = 0; }); }
   }
-  var MIRROR = { plant: 1, plant2: 1, lampf: 1, parasol: 1, tree: 1, slamp: 1, lantern: 1, andon: 1, bonsai: 1, jar: 1, hanlamp: 1, candle: 1 };   // round things: turning just mirrors them
+  var MIRROR = { plant: 1, plant2: 1, lampf: 1, parasol: 1, tree: 1, slamp: 1, lantern: 1, andon: 1, bonsai: 1, jar: 1, hanlamp: 1, candle: 1, vase: 1, cactus: 1, vase_cn: 1, bamboo: 1, celadon: 1, tourou: 1 };   // round things: turning just mirrors them
   function inFrame(o, x, y, fn) { var r = o.r || 0, t = IT[o.t];
     if (!r || t.k === 'table' || t.k === 'chair') { fn(); return; }
     if (MIRROR[o.t]) { if (r & 1) { var c = P(x + 0.5, y + 0.5, 0); ctx.save(); ctx.translate(c[0], 0); ctx.scale(-1, 1); ctx.translate(-c[0], 0); fn(); ctx.restore(); } else fn(); return; }
@@ -1493,7 +1582,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ctx.drawImage(img, Math.round(q[0] - ax), Math.round(q[1] - ay));
     if (IT[o.t].k === 'table') drawTable(o, x, y, false, 'plates'); }
   function drawObj(o, x, y, now) { var k = IT[o.t].k; inFrame(o, x, y, function () { if (k === 'table') drawTable(o, x, y); else if (k === 'chair') drawChair(o, x, y); else if (k === 'stove') drawStove(o, x, y, now); else if (k === 'cash') drawCash(o, x, y, now); else drawDecor(o, x, y, now); }); }
-  var HT = { lantern: 44, screen: 34, andon: 26, bonsai: 28, jar: 20, hanlamp: 44, candle: 30, wine: 36, fridge: 44, sink: 26, sofa: 24, table: 16, chair: 20, stove: 20, cash: 24, plant: 22, plant2: 36, lampf: 38, shelf: 36, juke: 30, aqua: 26, statue: 36, rug: 0, flowerbed: 12, parasol: 48, tree: 46, slamp: 58 };
+  var HT = { vase: 22, cactus: 30, vase_cn: 26, bamboo: 40, cakec: 30, gclock: 46, neko: 20, tourou: 34, celadon: 24, kchest: 30, lantern: 44, screen: 34, andon: 26, bonsai: 28, jar: 20, hanlamp: 44, candle: 30, wine: 36, fridge: 44, sink: 26, sofa: 24, table: 16, chair: 20, stove: 20, cash: 24, plant: 22, plant2: 36, lampf: 38, shelf: 36, juke: 30, aqua: 26, statue: 36, rug: 0, flowerbed: 12, parasol: 48, tree: 46, slamp: 58 };
+  Object.keys(IT).forEach(function (k) { var fm = IT[k].fam; if (fm && HT[k] == null) HT[k] = HT[fm]; });   // style kitchen pieces are as tall as the plain ones
   function outline(o, x, y) { var t = IT[o.t], h = HT[o.t] != null ? HT[o.t] : HT[t.k] != null ? HT[t.k] : 20, fw = FW(o), fh = FH(o); return [P(x, y, h), P(x + fw, y, h), P(x + fw, y, 0), P(x + fw, y + fh, 0), P(x, y + fh, 0), P(x, y + t.h, h)]; }
   function inPoly(pt, ps) { var c = false; for (var i = 0, j = ps.length - 1; i < ps.length; j = i++) { var a = ps[i], b = ps[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
   function isoSort(a) {   // back to front; only things that overlap left-to-right on screen are compared, so a full 30 × 30 room stays quick
@@ -1806,7 +1896,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       if (t.k === 0) ell(q[0], q[1] - 1, 3.6, 2.2, '#f2f2f2', OLC); else if (t.k === 1) { ell(q[0], q[1] - 0.6, 4.4, 1.6, '#f2d24a', OLC); circ(q[0] - 3.6, q[1] - 0.8, 1.2, '#8a6a2a'); } else { rr(q[0] - 2, q[1] - 6, 4, 6, 1, '#d9533f', OLC); ell(q[0], q[1] - 6, 2, 0.8, '#ddd'); } } }); });
     isoSort(items).forEach(function (it) { it.f(); if (it.o && !(placing && it.o === dragG.o)) { var p = posOf(it.o); hitList.push({ o: it.o, ps: outline(it.o, p[0], p[1]) }); } });
     if (sel && !dragG) { var so = sel; if (IT[so.t].k === 'wall') poly(wq(so.wall, so.p, so.p + IT[so.t].w, 12, 44), null, '#1f7ae0'); else { ctx.setLineDash([3, 2]); poly(outline(so, so.x, so.y), null, '#1f7ae0'); ctx.setLineDash([]); } }
-    if (editing) { var lq = P(dv[0] + 0.5, dv[1] + 0.5, 6); rr(lq[0] - 13, lq[1] - 14, 26, 12, 5, '#fff8e8', OLC); T('门口', lq[0] - 9, lq[1] - 4.6, '#6b4a2a', 'bold 9px system-ui'); }
+    if (editing) { var lq = P(dv[0] + 0.5, dv[1] + 0.5, 6); rr(lq[0] - 8, lq[1] - 14, 16, 12, 5, '#fff8e8', OLC); T('门', lq[0] - 4.5, lq[1] - 4.6, '#6b4a2a', 'bold 9px system-ui'); }
     devOverlay(now);
     // floating bubbles
     custs.forEach(function (c) { var sit = seated(c), s = PP(c, sit ? 41 : 45);   /* bubbles move with the person they belong to */
@@ -1904,7 +1994,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       return; }
     if (p.mode === 'drag') { var g = dragG; dragG = null; cv.style.cursor = 'default';
       if (g && p.moved) { var o = g.o, t = IT[o.t];
-        if (!g.ok) note('这里放不下：会重叠、占住门口，或者挡住灶台');
+        if (!g.ok) note('这里放不下：会重叠、占住门前，或者挡住灶台');
         else if (t.k === 'wall') { o.wall = g.wall; o.p = g.p; save(); }
         else if (g.x !== o.x || g.y !== o.y) { o.x = g.x; o.y = g.y; bump(); if (t.k === 'chair' && !pairs()[o.uid]) { autoFace(o, o.x, o.y); bump(); } cleanTrash(); save(); } }
       showSel(); return; }
@@ -2049,6 +2139,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function coinT(n) { return '<span class="coin">' + fmt(n) + '</span>'; }
   function priceT(n) { return coinT(n) + (S.coins < n ? '<small class="short">还差 ' + fmt(n - S.coins) + '</small>' : ''); }   // a price next to a buy button: when the money is short, say by how much
   var ICC = {};
+  function cashInv() { var n = 0; Object.keys(S.inv).forEach(function (k) { if (IT[k] && IT[k].k === 'cash') n += S.inv[k]; }); return n; }   // counters of any style waiting in the store room
   function icn(id) { return ICC[id] || (ICC[id] = itemIcon(id)); }
   var IIMG = {}; INGS.forEach(function (i) { IIMG[i.k] = IPNG[i.k] ? IPNG[i.k][0] : toURL(12, 12, 3, function () { ISPR[i.k](1, 1); }); });
   var DIMG = DISHES.map(function (d) { return toURL(20, 16, 3, function () { DSPR[d.id](10, 11); }); });
@@ -2073,8 +2164,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
           f: !cu ? '<span>已满级</span>' : S.lv < cu[2] ? '<span>餐厅 Lv' + cu[2] + ' 解锁</span>' : priceT(cu[1]) + btn('cashUp', '', '升级', 'y', S.coins < cu[1]) }) : '';
         h = '<p class="note">' + (tab === 'out' ? (S.patio ? '户外装饰只能摆在露台上。坐露台的客人，附近每有一件户外装饰，满意度再 +2。' : '户外装饰要摆在露台上，先去「扩建」里建露台（Lv' + PATIO[0] + '）。') : tab === 'table' ? '椅子要朝着桌子。普通桌坐 1 位，双人长桌（2 × 1）坐 2 位，四人大餐桌（2 × 2）坐 4 位；结伴来的客人会一起坐一张桌。更好的桌子让客人更满意。' : tab === 'chair' ? '更好的椅子让客人更满意。' : tab === 'cash' ? '店长（你）守在收银台，客人吃完排队付钱。只能有 1 个收银台，可以拖动换位置，前后都要留路。' : tab === 'stove' ? '一个灶台配一位厨师，去「员工」雇厨师。冰箱放在灶台 2 格内，那个灶台出菜快 15%；有洗碗台，收桌子快 30%。' : tab === 'door' ? '门就是入口，客人进出时会自己开关，休息时挂「休息中」牌。买下后点「换上」；装修时拖动门可以换位置。' : tab === 'floor' || tab === 'wallp' ? '买下后点「换上」就会铺满整间店。' : '买下后点画面摆放；装修时可以拖动、收进仓库或卖出。') + '</p><div class="grid">' + list.map(function (k) { var t = IT[k], lk = !itemOpen(t), foot;
           if (tab === 'floor' || tab === 'wallp' || tab === 'door') { var cur2 = tab === 'floor' ? S.floor : tab === 'wallp' ? S.wallp : S.doorT; foot = cur2 === k ? '<span>✓ 使用中</span>' : S.ownF[k] ? btn('use', k, '换上') : lk ? '<span>' + lockTxt(t) + '</span>' : priceT(t.c) + btn('buyF', k, '买下', 'y', S.coins < t.c); }
-          else foot = t.k === 'cash' && itemsOf('cash').length + (S.inv.cash || 0) >= 1 ? '<span>只能有 1 个</span>' : lk ? '<span>' + lockTxt(t) + '</span>' : t.k === 'out' && !S.patio ? '<span>先建露台</span>' : priceT(t.c) + btn('buy', k, '买', 'y', S.coins < t.c);
-          return cardH({ img: icn(k), h: t.nm, tag: t.ap ? '装修 +' + t.ap : '', p: [t.k === 'stove' ? '出菜速度 ×' + (1 / t.sp).toFixed(2) : '', t.cap ? '坐 ' + t.cap + ' 位' : '', k === 'fridge' ? '旁边灶台出菜快 15%' : k === 'sink' ? '收桌子快 30%' : '', t.sat ? '客人满意度 +' + t.sat : '', S.inv[k] ? '仓库里有 ' + S.inv[k] + ' 个' : ''].filter(Boolean).join(' · '), lock: lk, f: foot }); }).join('') + cupH + '</div>'; } }
+          else foot = t.k === 'cash' && itemsOf('cash').some(function (q) { return q.t === k; }) ? '<span>正在用</span>' : t.k === 'cash' && !itemsOf('cash').length && cashInv() ? '<span>仓库里已有 1 个</span>' : t.k === 'cash' && itemsOf('cash').length && itemOpen(t) ? priceT(t.c) + btn('swapC', k, '换上', 'y', S.coins < t.c) : lk ? '<span>' + lockTxt(t) + '</span>' : t.k === 'out' && !S.patio ? '<span>先建露台</span>' : priceT(t.c) + btn('buy', k, '买', 'y', S.coins < t.c);
+          return cardH({ img: icn(k), h: t.nm, tag: t.ap ? '装修 +' + t.ap : '', p: [t.k === 'stove' ? '出菜速度 ×' + (1 / t.sp).toFixed(2) : '', t.cap ? '坐 ' + t.cap + ' 位' : '', t.fam === 'fridge' ? '旁边灶台出菜快 15%' : t.fam === 'sink' ? '收桌子快 30%' : '', t.sat ? '客人满意度 +' + t.sat : '', S.inv[k] ? '仓库里有 ' + S.inv[k] + ' 个' : ''].filter(Boolean).join(' · '), lock: lk, f: foot }); }).join('') + cupH + '</div>'; } }
     else if (n === 'menu') { var cat = tab, picked = S.menu[cat] || [];
       ex = '已选 <b>' + picked.length + '/' + slots() + '</b>';
       h = '<p class="note">每类最多上架 ' + slots() + ' 道（Lv4 / Lv10 / Lv18 增加名额）。凑够食材点「升级」，菜价跟着涨，最高 Lv' + DMAX + '。</p><div class="grid">' + DISHES.filter(function (d) { return d.c === cat && shown(d); }).map(function (d) { var lk = !dishOpen(d), on = picked.indexOf(d.id) >= 0, L = dLv(d);
@@ -2138,7 +2229,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
           cardH({ h: '收入明细', x: row('卖菜', coinT(D.sales)) + row('小费', coinT(D.tips)) + row('其他（任务、奖杯、卖家具等）', coinT(D.other)) }) +
           cardH({ h: '支出明细', x: SPC.map(function (c) { return row(c[1], coinT(D.sp[c[0]] || 0)); }).join('') }) +
           cardH({ h: '客人', x: row('招待', D.cust + ' 位') + row('平均满意度', D.cust ? Math.round(avg) : '—') + '<div class="satbar">' + (D.cust ? '<i class="h" style="flex:' + D.h + '"></i><i class="m" style="flex:' + D.m + '"></i><i class="l" style="flex:' + D.l + '"></i>' : '') + '</div>' +
-            row('很满意 · 一般 · 不满', D.h + ' · ' + D.m + ' · ' + D.l) + row('等太久气走', D.angry) + row('在门口没等到', D.lost) }) +
+            row('很满意 · 一般 · 不满', D.h + ' · ' + D.m + ' · ' + D.l) + row('等太久气走', D.angry) + row('在门外没等到', D.lost) }) +
           cardH({ h: '卖得最好', x: top.length ? top.map(function (k) { return '<div class="rl"><span><img class="mini" alt="" src="' + DIMG[DM[k].i] + '">' + DM[k].nm + '</span><b>' + D.dish[k] + ' 份</b></div>'; }).join('') : '<p>今天还没卖出菜</p>' }) +
           cardH({ h: '每小时收入', x: '<div class="hrs">' + D.hr.map(function (v, i) { return '<i title="' + i + ' 点：' + fmt(v) + '" class="' + (i === nowH ? 'now' : '') + '" style="height:' + Math.max(2, Math.round(v / mx * 100)) + '%"></i>'; }).join('') + '</div><div class="hrl"><span>0 点</span><span>12 点</span><span>23 点</span></div>' }) + '</div>'; }
       else { var days = (S.hist || []).concat([D]).slice().reverse(); ex = '共 ' + days.length + ' 天';
@@ -2165,7 +2256,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function reached(a) { var v = a.f(), r = 0; a.tiers.forEach(function (t) { if (v >= t) r++; }); return r; }
   function dur(s) { s = Math.ceil(s); return s >= 3600 ? Math.floor(s / 3600) + ' 小时 ' + Math.round(s % 3600 / 60) + ' 分' : s >= 60 ? Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒' : s + ' 秒'; }
   function act(a, v) {
-    if (a === 'buy') { var t = IT[v]; if (S.coins < t.c || !itemOpen(t) || (t.k === 'out' && !S.patio) || (t.k === 'cash' && itemsOf('cash').length + (S.inv.cash || 0) >= 1)) return; spend(t.c, 'deco'); S.inv[v] = (S.inv[v] || 0) + 1; save(); dirtyUI(); renderSheet(true); startPlace(v); note('买下了 ' + t.nm); }
+    if (a === 'buy') { var t = IT[v]; if (S.coins < t.c || !itemOpen(t) || (t.k === 'out' && !S.patio) || (t.k === 'cash' && itemsOf('cash').length + cashInv() >= 1)) return; spend(t.c, 'deco'); S.inv[v] = (S.inv[v] || 0) + 1; save(); dirtyUI(); renderSheet(true); startPlace(v); note('买下了 ' + t.nm); }
+    else if (a === 'swapC') { var tc = IT[v], co = itemsOf('cash')[0]; if (!co || !tc || tc.k !== 'cash' || co.t === v || !itemOpen(tc) || S.coins < tc.c || busy(co)) { if (co && busy(co)) note('有客人在排队结账，等一下再换'); return; }
+      var back = Math.floor(IT[co.t].c / 2), oldN = IT[co.t].nm; spend(tc.c, 'deco'); earn(back, 'other'); co.t = v; bump(); save(); dirtyUI(); renderSheet(true); note('收银台换成了「' + tc.nm + '」，旧的「' + oldN + '」卖了 ' + fmt(back) + ' 金币'); }   // one counter only: a new one takes the old one's place
     else if (a === 'place') startPlace(v);
     else if (a === 'buyF') { var tf = IT[v]; if (S.coins < tf.c || !itemOpen(tf)) return; spend(tf.c, 'deco'); S.ownF[v] = 1; useLook(v); note('换上了 ' + tf.nm); save(); dirtyUI(); }
     else if (a === 'use') { useLook(v); save(); dirtyUI(); }
@@ -2334,7 +2427,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function layoutOkAt(y) { var keep = S.doorW; S.doorW = y; bump(); var ok = layoutOk(); S.doorW = keep; bump(); return ok; }
   function doorFix() {   // saves from before the rule: a counter crowding the entrance moves to a clear spot
     if (S.doorFix) return; S.doorFix = 1; var co = itemsOf('cash')[0]; if (!co || clearOfDoor(co, co.x, co.y)) return;
-    if (counterSpot(co)) { bump(); save(); if (S.st.served > 0) note('收银台挪了个位置，不再挡着门口', true); } }
+    if (counterSpot(co)) { bump(); save(); if (S.st.served > 0) note('收银台挪了个位置，不再挡着门', true); } }
   function bossCounter() {   // once per save: one counter run by the boss; old cashiers become waiters, extra counters are refunded
     if (S.bossC) return; var old = S.st.served > 0, msg = [], refund = 0, cs = S.items.filter(function (o) { return IT[o.t].k === 'cash'; });
     cs.slice(1).forEach(function (o) { S.items.splice(S.items.indexOf(o), 1); refund += IT[o.t].c; });
@@ -2533,7 +2626,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   document.addEventListener('visibilitychange', function () { if (document.hidden) save(); else { var away = (Date.now() - S.last) / 1000; if (away > 60 || !S.started) offline(); prev = 0; } });
   window.addEventListener('pagehide', save);
   requestAnimationFrame(frame);
-  window.__resto = { plotXY: plotXY, glOff: function () { if (GLP) GLP.c.style.display = 'none'; GLP = false; }, glOn: function () { return !!GLP; }, S: S, step: step, tick: tick1s, P: P, view: function () { return view; }, act: act, seats: function () { return seats().length; }, rate: rateEst, rebuild: rebuildStaff,
+  window.__resto = { icn: icn, plotXY: plotXY, glOff: function () { if (GLP) GLP.c.style.display = 'none'; GLP = false; }, glOn: function () { return !!GLP; }, S: S, step: step, tick: tick1s, P: P, view: function () { return view; }, act: act, seats: function () { return seats().length; }, rate: rateEst, rebuild: rebuildStaff,
     addSpill: function (x, y) { spills.push({ x: x, y: y, jx: 0, jy: 0, s: 1, by: null }); }, spills: function () { return spills.length; },
     drain: function () { WK.forEach(function (w) { if (w.s.role !== 'boss' && w.s.role !== 'manager') { w.en = 0.01; } }); },
     door: function () { return door(); },
