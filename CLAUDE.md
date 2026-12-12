@@ -14,7 +14,7 @@
 
 - 等距投影 2:1，地砖 32×16 像素。投影只用一个函数 `P(x, y, z)`：`[(x - y) * 16, (x + y) * 8 - z]`。逻辑格子坐标 `(x, y)` 和屏幕坐标严格分开，不要在别处手算投影。
 - 像素必须清晰：低分辨率画布 `cv` 按整数倍放大（`basePx()`：宽屏 3 倍、手机 2 倍；`fitView()` 只取整数倍，房间居中，弹窗不改变画面大小），`image-rendering: pixelated`，不要抗锯齿。
-- 每帧最后用 `gbaPass()` 把画面映射到 `GBAPAL`（约 60 色）；新颜色尽量从这套调色板里挑。设置里「GBA 调色」可以关。
+- 每帧最后用 `gbaPass()` 把画面映射到 `GBAPAL`（约 60 色）：有显卡时在 WebGL 画布 `cvG`（盖在 `cv` 上、不接收点击）里用查色表做，不要每帧 `getImageData` 读回整张图；没有 WebGL 才走 CPU。新颜色尽量从这套调色板里挑。设置里「GBA 调色」可以关。
 - 形状用像素扫描线绘制（`poly / ell / circ / rr / line` 走 `pxShape`）；家具和店外道具画进缓存（`OCACHE` / `SCACHE`），缓存图过一遍 `harden()` 得到深色描边。
 - 文字不画进像素画布：用 `T()` 排进 `TXQ`，在上层 `cvT` 按 12px 整数倍清晰绘制；招牌类文字用 `' center fit'`，不会比招牌板大。
 - 人物是代码画的宝可梦火红地图小人（`pxPerson`）：15 像素宽圆头、竖条眼、默认无嘴、亮/中/暗三阶硬阴影、统一深色描边，高度约 31 像素。正面 `F`、背面 `B` 两套，另外两个斜向镜像（`pxView`）。外观靠 `L`（发型 `hs`、帽子、上衣、下装、颜色）换色，不为单个角色另画图。
@@ -31,7 +31,9 @@
 - 地面格子：`buildGrid()` 给出每格代价（1 地面、4 穿过椅子、Infinity 挡住），`search()` 是带二叉堆的最短路（Dijkstra），`findPath()` 取最近目标。布局变动后调用 `bump()` 让所有缓存（格子、配对、站位、排队点）按 `layoutVer` 失效。
 - 灶台、收银台的工作位在背面（`standOf` / `behindOf`）；椅子只坐它正对的桌子（`pairs()`，按桌子 `cap` 决定坐几位）。门里那格、门前通道、灶台和收银台的可达性由 `fits()` 和 `layoutOk()` 保证。
 - 客人状态机：`arrive → (entq) → enter → in → think → wait → eat → (done 等同伴) → queue → paying → out → exit`，生气 `angry`。结伴的一组用 `c.g` 共享，最后吃完的人 `finishMeal()` 替整组结账。
-- 员工状态机：厨师（去灶台、做菜）、服务员（`idle / topick / serve / tocl / cl / totr / back`）、清洁工（`go / work / back`）、店长守收银台；体力用 `tired()`。
+- 客人看完菜单 `c.call = 1`（头上「!」），等服务员来点单才进 `wait` 并放进 `orders`；没有服务员时直接下单。
+- 员工状态机：厨师（去灶台、做菜）、服务员（`idle / topick / serve / toord / ord / tocl / cl / totr / back`，端菜优先，其次点单；`bestW()` 让离得最近、闲得最久的空闲服务员去，回去路上有活就接 `hasJob()`）、清洁工（`go / work / back`）、店长守收银台；体力用 `tired()`。
+- 菜园在右边那面墙（`y = 0`）后面的草地上：`plotXY(i)` = `[2 + floor(i / 2), -5 - i % 2]`，两排，新地块沿墙往右加，离墙够远不被墙挡；`plotBox()` 给出整块范围。
 - 门在左墙上：`door()` 返回门里那格 `[0, S.doorW]`；客人路线用 `routeIn / routeTo / routeOut`，门外排队点 `entSpot()`。
 
 ## 4. 存档与迁移

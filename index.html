@@ -22,6 +22,7 @@ input,select,textarea{font:inherit}
 <body>
 <style>
 #cv{position:fixed;left:0;top:0;display:block;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges}
+#cvG{position:fixed;left:0;top:0;display:none;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
 #cvT{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 img{image-rendering:pixelated}
 .zoom{position:fixed;left:max(10px,env(safe-area-inset-left));top:calc(max(10px,env(safe-area-inset-top)) + var(--topH));display:flex;flex-direction:column;gap:6px;z-index:5}
@@ -249,6 +250,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v28（2026-12-12）：服务员也负责点单：客人看完菜单头上冒「!」，服务员走过去点单（一趟点整桌），单子才进厨房，旁边桌举手的也顺便点；等点单时耐心按一半速度减；没有服务员时照旧直接下单。服务员轮流分工：离得最近的空闲服务员去端菜、点单，一样近时先派闲得最久的。GBA 调色改在显卡上做（WebGL 画布盖在画面上，不再每帧把整张图读回 CPU），缩小画面后不再卡顿；没有 WebGL 时照旧用 CPU。菜园搬到右边那面墙后面的草地上（画面上在墙的上方），两排，解锁的新地块沿着墙往右加；离墙够远，墙不会挡住。
    v27（2026-12-12）：开局的店从 7 × 6 改成 10 × 10，送 3 套桌椅；新开档看完指南直接进装修，第一次「开始营业」要确认，在那之前时间停住（不来客人、菜园不长、进货不倒数）；装修只能在休息中，营业时点「装修」会问要不要先暂停营业；底部功能栏全部改成屏幕中间的弹窗（手机铺满），装修时选了家具弹窗先让开，摆好再回来，关掉弹窗后画面上有「装修中」条可以继续拖动家具或完成装修；人气上限每升 1 级 +2，最高 100；扩建还是 16 次、同样的等级和价钱，每次从 10 × 10 平均长到 30 × 30；旧存档的店按同一级变大，家具不动，露台上的东西跟着往前挪。
    v26（2026-12-12）：按 UI/UX 行为规范修改：卖出家具、解雇员工后有 10 秒「撤销」条（指着或聚焦时暂停，可关闭，撤销后家具放回原位、员工保留等级）；钱不够时价格旁显示「还差 N」；「重新开始」写清会失去的等级、金币、钻石、员工，默认焦点在「保留存档」，回车不会清档；所有弹窗打开时焦点进窗口（指南落在「下一页」、设置落在店名输入框），Tab 不会跑出窗口，关闭后焦点回到原按钮（原按钮不在了就落到「开始营业」）；面板里去掉跟卡片标题重复的词，消息中心空状态说明会记什么。
    v25（2026-12-12）：人物按宝可梦火红地图小人的画法重画（高度不变）：15 像素宽的圆大头，竖条眼、默认不画嘴，头发和衣服亮/中/暗三阶硬阴影，统一深色描边，身体 10 像素宽、腿短而结实；6 种发型（正背面）、6 种帽子、8 种上衣、眼睛和嘴巴的选项、走路、坐下和全部动作都重画，换装和换色照旧。
@@ -759,7 +761,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (y < 0 || y >= RH()) return false; if (y === door()[1]) return true; if (itemAt(0, y) || !wallDoorFree(y)) return false;
     if (!itemsOf('cash').every(function (co) { return clearOfDoor(co, co.x, co.y, [0, y]); })) return false;
     var keep = S.doorW; S.doorW = y; var ok = layoutOk(); S.doorW = keep; return ok; }
-  function plotXY(i) { return [RW() + 2 + (i % 2), -1 - Math.floor(i / 2)]; }   // the bed sits off the room's back right corner (top right on screen), away from the road   // the bed sits behind the room's back-right corner (top right on screen), clear of the wall, growing away from it
+  function plotXY(i) { return [2 + Math.floor(i / 2), -5 - (i % 2)]; }   // the bed lies on the grass behind the back right wall (above it on screen), two rows deep and far enough back that the wall hides none of it; it stays put when the room grows, new plots extend it along the wall
+  function plotBox() { var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (var i = 0; i < plots(); i++) { var q = plotXY(i); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0] + 1); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1] + 1); } return [x0, y0, x1, y1]; }
   var layoutVer = 0, RT = {};
   function rt(uid) { return RT[uid] || (RT[uid] = {}); }
   function bump() { layoutVer++; }
@@ -987,6 +990,11 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       s.forEach(function (st) { var b = standOf(st); if (b) stand[b[0] + ',' + b[1]] = 1; });
       HOMES = fl.filter(function (t) { return !stand[t[0] + ',' + t[1]]; }).sort(function (a, b) { return Math.hypot(a[0] + 0.5 - cx, a[1] + 0.5 - cy) - Math.hypot(b[0] + 0.5 - cx, b[1] + 0.5 - cy); }).slice(0, 6);
       JHOMES = fl.slice().sort(function (a, b) { return Math.hypot(a[0] - w + 1.5, a[1] - h + 0.5) - Math.hypot(b[0] - w + 1.5, b[1] - h + 0.5); }).slice(0, 4); HV = layoutVer; } }
+  function wDist(o, w) { return Math.abs(o.x + (o.fw || 1) / 2 - w.x) + Math.abs(o.y + (o.fh || 1) / 2 - w.y); }
+  function bestW(o, w) {   // is w the free waiter who should take this job: the nearest, and among equals the one who has waited longest
+    var sc = function (v) { return wDist(o, v) - Math.min(4, v.idleT || 0) * 0.5; }, me = sc(w);
+    return !waitersL().some(function (v) { return v !== w && v.st === 'idle' && !(v.rest > 0) && sc(v) < me - 1e-6; }); }
+  function hasJob(w) { return stoves().some(function (s) { var r = rt(s.uid); return r.ready && !r.claim && bestW(s, w); }) || custs.some(function (c) { return c.st === 'think' && c.call && !c.taker && bestW(c, w); }); }
   function homeOf(w) { homes(); var i = waitersL().indexOf(w); return HOMES.length ? HOMES[Math.max(0, i) % HOMES.length] : null; }
   function janHome(w) { homes(); var i = jansL().indexOf(w); return JHOMES.length ? JHOMES[Math.max(0, i) % JHOMES.length] : null; }
   function goHome(w) { goTo(w, function () { var h = w.s.role === 'janitor' ? janHome(w) : homeOf(w); return h ? [h] : []; }); }
@@ -1021,7 +1029,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       else if (c.st === 'enter') { var r2 = routeIn(c); if (moveLin(c, r2[0], r2[1], WALK, dt) && near(c.x, d[0] + 0.5) && near(c.y, d[1] + 0.5)) { c.st = 'in'; goTo(c, seatGoals(c)); } }
       else if (c.st === 'in') { if (follow(c, WALK, dt)) { c.st = 'think'; c.w = 1;
           var pr1 = pairs()[c.ch.uid]; c.sat += (IT[c.ch.t].sat || 0) + (pr1 ? IT[pr1.t.t].sat || 0 : 0) - dirtNear(c.ch) * 3 + outBonus(c.ch); } }
-      else if (c.st === 'think') { c.w -= dt; if (c.w <= 0) { c.st = 'wait'; orders.push(c); } }
+      else if (c.st === 'think') { c.w -= dt; if (c.w <= 0) { if (!waitersL().length) { c.st = 'wait'; orders.push(c); }   /* no waiter at all: the order goes straight in */
+          else { c.call = 1; c.pat -= dt / 2; if (c.pat <= 0) angry(c); } } }   // menu read: hand up, waiting for a waiter to come and take the order (patience drains at half speed: being seen to matters less than the food)
       else if (c.st === 'wait') { c.pat -= dt; if (c.pat <= 0) angry(c); }
       else if (c.st === 'eat') { c.e -= dt; if (c.e <= 0) { c.heart = c.sat >= 75 ? 1.4 : 0;
         if (c.g && c.g.m.some(function (o) { return o !== c && /^(arrive|enter|in|think|wait|eat)$/.test(o.st); })) c.st = 'done';   // a friend is still eating: wait at the table
@@ -1063,9 +1072,12 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var jn = jansL();
     waitersL().forEach(function (w) {
       if (tired(w, dt, w.st !== 'idle')) return; var wsp = WSPD * mvM(w);
-      if (w.st === 'idle') { var h = homeOf(w);
-        var st = stoves().filter(function (s) { var r = rt(s.uid); return r.ready && !r.claim; })[0];
+      if (w.st === 'idle') { var h = homeOf(w); w.idleT = (w.idleT || 0) + dt;
+        var st = stoves().filter(function (s) { var r = rt(s.uid); return r.ready && !r.claim && bestW(s, w); })[0];   // food first; the nearest free waiter goes, so the work is shared
+        var oc = st ? null : custs.filter(function (c) { return c.st === 'think' && c.call && !c.taker && bestW(c, w); }).sort(function (a, b) { return wDist(a, w) - wDist(b, w); })[0];
+        if (st || oc) w.idleT = 0;
         if (st) { rt(st.uid).claim = w; w.job = st; w.st = 'topick'; goTo(w, function () { return around(w.job, true); }); }
+        else if (oc) { oc.taker = w; w.oc = oc; w.st = 'toord'; goTo(w, function () { return around(w.oc.ch, true); }); }
         else if (!jn.length && trash.length <= 2 && (w.clean = claimDirty(w))) { w.st = 'tocl'; goTo(w, function () { return around(w.clean, true); }); }
         else if (!jn.length && (w.tr = claimTrash(w))) { w.st = 'totr'; goTo(w, function () { return [[w.tr.x, w.tr.y]]; }); }
         else if (h && !at(w, h)) { w.st = 'back'; goHome(w); } else w.mv = false; }
@@ -1076,7 +1088,12 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       else if (w.st === 'tocl') { if (!rt(w.clean.uid).dirty) { w.st = 'back'; goHome(w); } else if (follow(w, wsp, dt)) { w.st = 'cl'; w.w = 0.9; } }
       else if (w.st === 'cl') { w.w -= dt * wkM(w) * sinkM(); if (w.w <= 0) { cleanSeat(w.clean); w.clean = null; w.st = 'back'; goHome(w); } }
       else if (w.st === 'totr') { if (trash.indexOf(w.tr) < 0) { w.tr = null; w.st = 'idle'; } else if (follow(w, wsp, dt)) { var q = P(w.tr.x + 0.5, w.tr.y + 0.5, 4); trash.splice(trash.indexOf(w.tr), 1); fx(q[0], q[1]); w.tr = null; w.st = 'idle'; } }
-      else if (w.st === 'back') { if (follow(w, wsp, dt)) w.st = 'idle'; }
+      else if (w.st === 'toord') { var oc2 = w.oc; if (!oc2 || oc2.st !== 'think' || oc2.taker !== w) { w.oc = null; w.st = 'back'; goHome(w); }
+        else if (follow(w, wsp, dt)) { setFace(w, oc2.x - w.x, oc2.y - w.y); w.st = 'ord'; w.w = 0.5; } }
+      else if (w.st === 'ord') { var oc3 = w.oc; w.mv = false; w.w -= dt * wkM(w); if (!oc3 || oc3.st !== 'think') { w.oc = null; w.st = 'back'; goHome(w); }
+        else if (w.w <= 0) { (oc3.g ? oc3.g.m : [oc3]).concat(custs.filter(function (o) { return Math.abs(o.x - w.x) + Math.abs(o.y - w.y) <= 2.2; })).forEach(function (o) { if (o.st === 'think' && o.call && (!o.taker || o.taker === w)) { o.call = 0; o.taker = null; o.st = 'wait'; orders.push(o); } });   // one visit takes the whole table's order, and any raised hand right next to it
+          w.oc = null; w.st = 'back'; goHome(w); } }
+      else if (w.st === 'back') { if (follow(w, wsp, dt) || hasJob(w)) w.st = 'idle'; }   // on the way back: a dish or a raised hand wins over walking home first
     });
     jn.forEach(function (j, i) {
       if (tired(j, dt, j.st !== 'idle')) return; var jsp = JSPD * mvM(j);
@@ -1467,13 +1484,13 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       tileAt2(roadTile('walk', 0), rx, y); tileAt2(roadTile('curbL', 0), rx - 1, y); tileAt2(roadTile('mid', y & 1), rx - 2, y); tileAt2(roadTile('edgeL', 0), rx - 3, y); }
     for (var x = rx + 1; x < 0; x++) tileAt2(roadTile('path', 0), x, dv[1]);   // stepping stones from the sidewalk to the door
     // garden: a dark bed, tilled plots, a white picket fence
-    var np = plots(), gp = plotXY(0), ge = plotXY(np - 1), gy0 = Math.min(gp[1], ge[1]), gy1 = Math.max(gp[1], ge[1]) + 1;
-    pfill([P(gp[0] - 0.25, gy0 - 0.25), P(gp[0] + 2.25, gy0 - 0.25), P(gp[0] + 2.25, gy1 + 0.25), P(gp[0] - 0.25, gy1 + 0.25)], '#5a3a22');
+    var np = plots(), gb = plotBox(), fx0 = gb[0] - 0.25, fx1 = gb[2] + 0.25, fy0 = gb[1] - 0.25, fy1 = gb[3] + 0.25;
+    pfill([P(fx0, fy0), P(fx1, fy0), P(fx1, fy1), P(fx0, fy1)], '#5a3a22');
     for (var i = 0; i < np; i++) { var pq = plotXY(i), st = plotState(i); tileAt2(roadTile('soil', 0), pq[0], pq[1]);
       var cc = P(pq[0] + 0.5, pq[1] + 0.5), spr = st.s === 'grow' ? sprout(st.f < 0.34 ? 0 : st.f < 0.67 ? 1 : 2) : st.s === 'ready' ? sprout(2) : null;
       if (spr) [-6, 0, 6].forEach(function (dx2, k) { ctx.drawImage(spr, Math.round(cc[0] + dx2 - spr.width / 2), Math.round(cc[1] - spr.height + (k === 1 ? 1 : -1))); });
       if (st.s === 'ready') { ctx.save(); ctx.translate(Math.round(cc[0] - 10), Math.round(cc[1] - 30 + (RM() ? 0 : Math.round(Math.sin(now * 3 + i) * 1.5)))); ctx.scale(2, 2); ISPR[st.k](0, 0); ctx.restore(); } }
-    var fx0 = gp[0] - 0.25, fx1 = gp[0] + 2.25, fy0 = gy0 - 0.25, fy1 = gy1 + 0.25, PO = post();
+    var PO = post();
     function rail(a, b) { pline(P(a[0], a[1], 7), P(b[0], b[1], 7), '#f4efe2'); pline(P(a[0], a[1], 3), P(b[0], b[1], 3), '#f4efe2'); pline(P(a[0], a[1], 6), P(b[0], b[1], 6), '#b9b09c'); }
     function posts(a, b) { var n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.5)); for (var k = 0; k <= n; k++) { var t = k / n, pp = P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t); ctx.drawImage(PO, Math.round(pp[0]) - 1, Math.round(pp[1]) - 10); } }
     rail([fx0, fy0], [fx1, fy0]); rail([fx0, fy0], [fx0, fy1]); posts([fx0, fy0], [fx1, fy0]); posts([fx0, fy0], [fx0, fy1]);   // back sides first
@@ -1513,12 +1530,30 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       for (var k = 0; k < P2.length; k++) { var c = P2[k], dr = r - c[0], dg = g - c[1], db = b - c[2], rm = (r + c[0]) / 2, dd = (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db; if (dd < bd) { bd = dd; bi = k; } }
       var q = P2[bi]; L[i] = 0xff000000 | (q[2] << 16) | (q[1] << 8) | q[0]; }
     return L; }
-  function gbaPass() { if (!S.gba) return; var w = cv.width, h = cv.height; if (!w || !h) return; GLUT = GLUT || gbaLut();
+  var GLP = null;   // the palette pass on the graphics card: the frame is shown through a WebGL canvas laid over cv, so the CPU never has to read the frame back (that read-back made zoomed-out views stutter)
+  function glPal() { if (GLP !== null) return GLP; GLP = false;
+    try { var c = document.createElement('canvas'); c.id = 'cvG'; c.setAttribute('aria-hidden', 'true');
+      var gl = c.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: true }); if (!gl) return GLP;   /* only on a real graphics card; a software stand-in would be slower than the CPU path */
+      function sh(t, src) { var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
+      var vs = sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'),
+        fs = sh(gl.FRAGMENT_SHADER, 'precision highp float;uniform sampler2D f,l;varying vec2 v;void main(){vec3 c=floor((texture2D(f,v).rgb*255.+.5)/8.);float i=c.r*1024.+c.g*32.+c.b,y=floor(i/256.),x=i-y*256.;gl_FragColor=vec4(texture2D(l,vec2((x+.5)/256.,(y+.5)/128.)).rgb,1.);}');
+      if (!vs || !fs) return GLP; var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return GLP; gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); var al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+      function tex(unit) { var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); }); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }); return t; }
+      GLUT = GLUT || gbaLut(); tex(1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 128, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(GLUT.buffer));   // the colour table: 32768 entries, 256 x 128
+      tex(0); gl.uniform1i(gl.getUniformLocation(pr, 'f'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'l'), 1);
+      cv.parentNode.insertBefore(c, cv.nextSibling); GLP = { c: c, gl: gl }; } catch (e) { GLP = false; }
+    return GLP; }
+  function gbaPass() { var g = S.gba && glPal(); if (GLP) GLP.c.style.display = g ? 'block' : 'none';
+    if (!S.gba) return; var w = cv.width, h = cv.height; if (!w || !h) return;
+    if (g) { var c = g.c, gl = g.gl; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); } if (c.style.width !== cv.style.width || c.style.height !== cv.style.height) { c.style.width = cv.style.width; c.style.height = cv.style.height; }
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return; }
+    GLUT = GLUT || gbaLut();   // no WebGL: map the pixels on the CPU
     var im = ctx.getImageData(0, 0, w, h), u = new Uint32Array(im.data.buffer), n = u.length;
     for (var i = 0; i < n; i++) { var v = u[i]; u[i] = GLUT[((v & 0xf8) << 7) | ((v >> 6) & 0x3e0) | ((v >> 19) & 0x1f)]; }
     ctx.putImageData(im, 0, 0); }
   function fitView() {   // fit the room, the garden and the road into the screen above the toolbar
-    var w = RW(), h = GH(), pts = [P(0, 0, WALLH + 6), P(w, 0, WALLH), P(0, h, -8), P(w, h, -8), P(ROADX, 0, 0), P(ROADX, h, 0), P(w + 4.2, plotXY(Math.min(3, plots() - 1))[1] - 0.2, 10), P(w + 1, h + 1, 0)];   /* the sidewalk, the front path, and the first rows of the garden */
+    var w = RW(), h = GH(), pts = [P(0, 0, WALLH + 6), P(w, 0, WALLH), P(0, h, -8), P(w, h, -8), P(ROADX, 0, 0), P(ROADX, h, 0), P(plotBox()[0], plotBox()[1], 30), P(plotBox()[2], plotBox()[1], 30), P(w + 1, h + 1, 0)];   /* the sidewalk, the front path, and the garden behind the back wall */
     var x0 = Math.min.apply(null, pts.map(function (p) { return p[0]; })) - 10, x1 = Math.max.apply(null, pts.map(function (p) { return p[0]; })) + 10;
     var y0 = Math.min.apply(null, pts.map(function (p) { return p[1]; })) - 18, y1 = Math.max.apply(null, pts.map(function (p) { return p[1]; })) + 10;
     var rp = pts.slice(0, 4), cx0 = (Math.min.apply(null, rp.map(function (p) { return p[0]; })) + Math.max.apply(null, rp.map(function (p) { return p[0]; }))) / 2, cy0 = (Math.min.apply(null, rp.map(function (p) { return p[1]; })) + Math.max.apply(null, rp.map(function (p) { return p[1]; }))) / 2;
@@ -1583,7 +1618,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     custs.forEach(function (c) { var sit = seated(c), s = P(c.x, c.y, sit ? 41 : 45);
       if (c.vip && c.st !== 'exit') { var sy = s[1] - (c.st === 'wait' || c.st === 'think' ? 20 : 4); ctx.beginPath(); for (var k = 0; k < 10; k++) { var rad = k % 2 ? 1.6 : 3.8, an = -Math.PI / 2 + k * Math.PI / 5; ctx.lineTo(s[0] + Math.cos(an) * rad, sy + Math.sin(an) * rad); } ctx.closePath(); fs('#f2c14e', OLC); }
       if (c.st === 'think' || c.st === 'wait' || c.st === 'angry') { var col = c.st === 'angry' ? '#e0473b' : '#fff'; rr(s[0] - 10, s[1] - 15, 20, 15, 5, col, OLC); poly([[s[0] - 2, s[1] - 0.5], [s[0] + 2, s[1] - 0.5], [s[0], s[1] + 3]], col);
-        if (c.st === 'think') { var n = RM() ? 3 : Math.floor(now * 3) % 4; for (var k2 = 0; k2 < n; k2++) circ(s[0] - 4 + k2 * 4, s[1] - 7.5, 1.2, '#555'); }
+        if (c.st === 'think' && c.call) { rr(s[0] - 1, s[1] - 12, 2, 5, 0, '#e07a2e'); rr(s[0] - 1, s[1] - 5, 2, 2, 0, '#e07a2e'); }   // "!": ready to order, waiting for a waiter
+        else if (c.st === 'think') { var n = RM() ? 3 : Math.floor(now * 3) % 4; for (var k2 = 0; k2 < n; k2++) circ(s[0] - 4 + k2 * 4, s[1] - 7.5, 1.2, '#555'); }
         else if (c.st === 'wait') { dish(c.dish, s[0], s[1] - 6.5, 0.95); var f = c.pat / c.patMax; rr(s[0] - 10, s[1] + 4, 20, 2.6, 1.3, 'rgba(0,0,0,.25)'); rr(s[0] - 10, s[1] + 4, 20 * f, 2.6, 1.3, f > 0.6 ? '#3ccf7d' : f > 0.3 ? '#f2c14e' : '#e0473b'); }
         else { rr(s[0] - 1, s[1] - 12, 2, 6, 1, '#fff'); circ(s[0], s[1] - 4, 1.1, '#fff'); } }
       if (c.kind && c.st !== 'exit') { var kb = [s[0] + 9, s[1] - (c.st === 'wait' || c.st === 'think' ? 17 : 3)];   // badge for special guests
@@ -1862,7 +1898,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       h = '<p class="note">菜园种不出的食材在这里买。每 10 分钟会自动进一批货。</p><div class="grid">' + INGS.map(function (i) { return cardH({ img: IIMG[i.k], h: i.nm, tag: '有 ' + (S.ing[i.k] || 0), p: '用于：' + DISHES.filter(function (d) { return d.ing.indexOf(i.k) >= 0; }).map(function (d) { return d.nm; }).slice(0, 3).join('、'), f: priceT(i.p) + btn('mk', i.k + ':1', '买 1', 'w', S.coins < i.p) + btn('mk', i.k + ':5', '买 5', 'y', S.coins < i.p * 5) }); }).join('') + '</div>'; }
     else if (n === 'staff') { var role = tab, R = ROLES[role], have = roleCount(role), cap = R.cap(S.lv), hc = hireCost(role);
       ex = R.nm + ' ' + have + '/' + cap + (cap < R.max ? '（最多 ' + R.max + '）' : '');
-      var note2 = role === 'manager' ? '经理在店里四处走动：全店员工快 10%，每位客人满意度 +5。Lv' + ROLES.manager.at[0] + ' 起可以雇 1 位。' : role === 'chef' ? '一位厨师管一个灶台（现在有 ' + itemsOf('stove').length + ' 个灶台）。' : role === 'waiter' ? '服务员负责从灶台端菜上桌，没有清洁工时顺手收拾。至少要留一位。你是店长，守在收银台。' : '清洁工收拾座位、捡垃圾，还会提着水桶把地上的污渍拖干净（Lv4 起地上会变脏）。Lv' + ROLES.janitor.at[0] + ' 起可以雇。';
+      var note2 = role === 'manager' ? '经理在店里四处走动：全店员工快 10%，每位客人满意度 +5。Lv' + ROLES.manager.at[0] + ' 起可以雇 1 位。' : role === 'chef' ? '一位厨师管一个灶台（现在有 ' + itemsOf('stove').length + ' 个灶台）。' : role === 'waiter' ? '服务员给举手的客人点单、从灶台端菜上桌，离得最近的空闲服务员先去；没有清洁工时顺手收拾。至少要留一位。你是店长，守在收银台。' : '清洁工收拾座位、捡垃圾，还会提着水桶把地上的污渍拖干净（Lv4 起地上会变脏）。Lv' + ROLES.janitor.at[0] + ' 起可以雇。';
       h = '<p class="note">' + note2 + ' 点画面里的员工也能直接换装。</p><div class="grid">' +
         S.staff.filter(function (s) { return s.role === role; }).map(function (s) { var w = staffRT[s.id], en = w && w.en != null ? w.en : 100, uc = upCost(s), mx = s.lv >= MAXSLV;
           var st3 = role === 'manager' ? '' : '<p class="stars">速度 ' + starH(s.spd) + ' 手艺 ' + starH(s.skl) + ' 体力 ' + starH(s.sta) + '</p><div class="bar en"><i style="width:' + Math.round(en) + '%"></i></div><p>' + (w && w.rest > 0 ? '正在休息' : en < 25 ? '累了，动作变慢' : '体力 ' + Math.round(en)) + '</p>';
@@ -2122,10 +2158,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (w.rest > 0) return '休息中';
     if (r === 'boss') return '收银台'; if (r === 'manager') return '巡店';
     if (r === 'chef') { var st = stoveOf(w); return !st ? '没有灶台' : rt(st.uid).cook ? '做菜中' : '厨房'; }
-    if (r === 'waiter') return w.carry ? '上菜中' : w.st === 'cl' || w.st === 'tocl' ? '收桌子' : w.st === 'totr' ? '捡垃圾' : '大厅';
+    if (r === 'waiter') return w.carry ? '上菜中' : w.st === 'toord' || w.st === 'ord' ? '点单中' : w.st === 'cl' || w.st === 'tocl' ? '收桌子' : w.st === 'totr' ? '捡垃圾' : '大厅';
     if (r === 'janitor') return w.st === 'work' || w.st === 'go' ? '打扫中' : '待命'; return ''; }
   function ordState(c) {   // where a waiting guest's order is
-    if (c.st === 'think') return '点餐中'; var k = '排队等做';
+    if (c.st === 'think') return c.call ? '等服务员点单' : '看菜单'; var k = '排队等做';
     stoves().forEach(function (st) { var r = rt(st.uid); if (r.cook && r.cook.c === c) k = '正在做'; else if (r.ready === c) k = '做好了，等端'; });
     if (waitersL().some(function (w) { return w.carry === c; })) k = '端过去了'; return k; }
   var SPORT = {};
@@ -2186,7 +2222,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   /* ---- guide ---- */
   var GUIDE = [
     ['欢迎来到你的餐厅', 'staff', ['你是店长，守在收银台收钱。', '新店先装修：摆好桌椅后点「开始营业」并确认，时间才开始走，客人才会上门。', '营业中要装修，先「暂停营业」：不再来新客人，店里的客人吃完再走。']],
-    ['客人和订单', 'menu', ['客人进门找空桌坐下点菜，厨师在灶台做，服务员端过去。', '客人可能 1~4 人结伴来，会坐同一张桌，吃完由一人一起结账。', '等太久客人会生气走掉，「今日经营」的客人订单里能看到每张单做到哪一步，还有客人的耐心。']],
+    ['客人和订单', 'menu', ['客人进门找空桌坐下，看完菜单举手，服务员过去点单；厨师在灶台做，服务员端过去。', '客人可能 1~4 人结伴来，会坐同一张桌，吃完由一人一起结账。', '等太久客人会生气走掉，「今日经营」的客人订单里能看到每张单做到哪一步，还有客人的耐心。']],
     ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种，或者去「市场」买，也会定时送货。']],
     ['员工', 'staff', ['「员工」里雇厨师、服务员、清洁工，等级越高能雇越多。', '一个灶台配一位厨师；员工累了会休息一下。']],
     ['装修', 'deco', ['「装修」里买桌椅、厨房用品和装饰，点画面摆放，可以拖动，按「旋转」或 R 键转方向。', '双人方桌、四人大餐桌给结伴的客人坐；冰箱让旁边的灶台出菜更快。装修只能在休息中做。装修分越高、等级越高，人气上限越高（最高 100）。']],
@@ -2243,7 +2279,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   document.addEventListener('visibilitychange', function () { if (document.hidden) save(); else { var away = (Date.now() - S.last) / 1000; if (away > 60 || !S.started) offline(); prev = 0; } });
   window.addEventListener('pagehide', save);
   requestAnimationFrame(frame);
-  window.__resto = { S: S, step: step, tick: tick1s, P: P, view: function () { return view; }, act: act, seats: function () { return seats().length; }, rate: rateEst, rebuild: rebuildStaff,
+  window.__resto = { plotXY: plotXY, glOff: function () { if (GLP) GLP.c.style.display = 'none'; GLP = false; }, glOn: function () { return !!GLP; }, S: S, step: step, tick: tick1s, P: P, view: function () { return view; }, act: act, seats: function () { return seats().length; }, rate: rateEst, rebuild: rebuildStaff,
     addSpill: function (x, y) { spills.push({ x: x, y: y, jx: 0, jy: 0, s: 1, by: null }); }, spills: function () { return spills.length; },
     drain: function () { WK.forEach(function (w) { if (w.s.role !== 'boss' && w.s.role !== 'manager') { w.en = 0.01; } }); },
     door: function () { return door(); },
