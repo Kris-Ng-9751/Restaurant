@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v37（2026-12-12）：支线任务同时 3 个、每天最多领 10 个（S.tq、TQMAX、tqLeft()），领满显示明天再来，0 点自动补新的；菜园作物长 10 倍久（生菜 7.5 分到柠檬 50 分），每次收成数量翻倍；指南文字跟着改。
    v36（2026-12-12）：主线放慢约 3 倍：序章改成招待 30 位客人 / 菜升 Lv2、装修分 25、招待 80 位 / 餐厅 Lv5、招待 150 位；风格主线卖菜数量 ×3（15 / 60 / 150 / 300 / 540 / 900 份，第 5 章招待 450 位）；每做完一个风格，下一个风格的卖菜和招待数量再 ×1.5、等级目标 +6（chapGoals）。
    v35（2026-12-12）：19 种食材换成玩家提供的像素图（番茄、生菜、胡萝卜、玉米、土豆、草莓、柠檬、葱、鸡蛋、面粉、牛奶、芝士、大米、牛肉、鱼、咖啡、豆腐、猪肉、酱油）：菜单、市场等界面用 24 像素图，菜园成熟作物和收成弹出用 12 像素图（IPNG / IPIC）；删掉这些食材原来的代码画法和只给豆腐用的 box3s；其余 9 种（白菜、虾、味噌、海苔、乌冬、抹茶、辣酱、年糕、意面）还是代码画的。
    v34（2026-12-12）：支线完成的提示改成「420 金币、19 经验……」，不再把「金币」放在最后；走路更顺：客人和员工的位置对齐到 1/8 格，每一步都是横 2 像素、竖 1 像素，斜着走不再一顿一顿、抖动。
@@ -299,14 +300,14 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 
   /* ================= content ================= */
   var INGS = [   // g: [grow seconds, seed cost, yield, unlock level] for garden crops; p: market price
-    { k: 'tomato', nm: '番茄', g: [60, 5, 3, 1], p: 12 }, { k: 'lettuce', nm: '生菜', g: [45, 4, 3, 1], p: 10 }, { k: 'carrot', nm: '胡萝卜', g: [90, 8, 3, 2], p: 16 },
-    { k: 'corn', nm: '玉米', g: [120, 10, 4, 3], p: 18 }, { k: 'potato', nm: '土豆', g: [150, 12, 4, 5], p: 20 }, { k: 'strawberry', nm: '草莓', g: [240, 20, 4, 6], p: 30 },
-    { k: 'lemon', nm: '柠檬', g: [300, 25, 4, 8], p: 34 }, { k: 'egg', nm: '鸡蛋', p: 10 }, { k: 'flour', nm: '面粉', p: 8 }, { k: 'milk', nm: '牛奶', p: 12 },
+    { k: 'tomato', nm: '番茄', g: [600, 5, 6, 1], p: 12 }, { k: 'lettuce', nm: '生菜', g: [450, 4, 6, 1], p: 10 }, { k: 'carrot', nm: '胡萝卜', g: [900, 8, 6, 2], p: 16 },
+    { k: 'corn', nm: '玉米', g: [1200, 10, 8, 3], p: 18 }, { k: 'potato', nm: '土豆', g: [1500, 12, 8, 5], p: 20 }, { k: 'strawberry', nm: '草莓', g: [2400, 20, 8, 6], p: 30 },
+    { k: 'lemon', nm: '柠檬', g: [3000, 25, 8, 8], p: 34 }, { k: 'egg', nm: '鸡蛋', p: 10 }, { k: 'flour', nm: '面粉', p: 8 }, { k: 'milk', nm: '牛奶', p: 12 },
     { k: 'cheese', nm: '芝士', p: 22 }, { k: 'rice', nm: '大米', p: 10 }, { k: 'beef', nm: '牛肉', p: 30 }, { k: 'fish', nm: '鲜鱼', p: 32 }, { k: 'coffee', nm: '咖啡豆', p: 26 },
     // style ingredients (nw): they show up once a dish that uses them is open
-    { k: 'tofu', nm: '豆腐', p: 14, nw: 1 }, { k: 'pork', nm: '猪肉', p: 26, nw: 1 }, { k: 'scallion', nm: '葱', g: [50, 4, 3, 1], p: 8, nw: 1 }, { k: 'soy', nm: '酱油', p: 12, nw: 1 }, { k: 'shrimp', nm: '鲜虾', p: 30, nw: 1 },
+    { k: 'tofu', nm: '豆腐', p: 14, nw: 1 }, { k: 'pork', nm: '猪肉', p: 26, nw: 1 }, { k: 'scallion', nm: '葱', g: [500, 4, 6, 1], p: 8, nw: 1 }, { k: 'soy', nm: '酱油', p: 12, nw: 1 }, { k: 'shrimp', nm: '鲜虾', p: 30, nw: 1 },
     { k: 'miso', nm: '味噌', p: 16, nw: 1 }, { k: 'nori', nm: '海苔', p: 14, nw: 1 }, { k: 'udon', nm: '乌冬面', p: 14, nw: 1 }, { k: 'matcha', nm: '抹茶粉', p: 28, nw: 1 },
-    { k: 'cabbage', nm: '白菜', g: [80, 6, 3, 1], p: 10, nw: 1 }, { k: 'gochu', nm: '辣酱', p: 16, nw: 1 }, { k: 'ricecake', nm: '年糕', p: 14, nw: 1 }, { k: 'pasta', nm: '意面', p: 12, nw: 1 }
+    { k: 'cabbage', nm: '白菜', g: [800, 6, 6, 1], p: 10, nw: 1 }, { k: 'gochu', nm: '辣酱', p: 16, nw: 1 }, { k: 'ricecake', nm: '年糕', p: 14, nw: 1 }, { k: 'pasta', nm: '意面', p: 12, nw: 1 }
   ];
   var IG = {}; INGS.forEach(function (i) { IG[i.k] = i; });
   var CATS = [['st', '前菜'], ['mn', '主菜'], ['ds', '甜点'], ['dk', '饮料']];
@@ -511,7 +512,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], mn: ['noodle'], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
     add('st', 1, 1); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
@@ -562,7 +563,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       t.b = T0.c(t); t.coin = nice(Math.max(150, rateEst().c * 300) * (k === 'inc' ? 1.5 : 1)); t.xp = 15 + S.lv * 4;
       var pool = ingPool(); t.ing = { k: rnd(pool).k, n: 3 + Math.floor(Math.random() * 4), r: Math.random() < 0.35 ? 1 + Math.floor(Math.random() * 2) : 0, s: Math.random() < 0.08 ? 1 : 0 };   // ingredients: sometimes rare, now and then super-rare
       return t; } return null; }
-  function fillTasks() { if (S.tasks.some(function (t) { return !t.side; })) S.tasks = []; while (S.tasks.length < 3) { var t = newTask(); if (!t) break; S.tasks.push(t); } }   // old daily tasks (no .side) give way to side quests
+  var TQMAX = 10;   // side quests a day
+  function tqLeft() { if (S.tq.d !== dayKey()) S.tq = { d: dayKey(), n: 0 }; return TQMAX - S.tq.n; }   // still to claim today
+  function fillTasks() { if (S.tasks.some(function (t) { return !t.side; })) S.tasks = []; var left = tqLeft();
+    while (S.tasks.length < 3 && S.tasks.length < left) { var t = newTask(); if (!t) break; S.tasks.push(t); } }   // old daily tasks (no .side) give way to side quests; 3 at a time, no more than today allows
   function taskV(t) { return Math.max(0, Math.min(t.n, TASKK[t.k].c(t) - t.b)); }
   function rewardTxt(t) { var g = t.ing, a = [coinT(t.coin), t.xp + ' 经验', '2 钻石', IG[g.k].nm + ' ×' + g.n]; if (g.r) a.push('稀有' + IG[g.k].nm + ' ×' + g.r); if (g.s) a.push('超稀有' + IG[g.k].nm + ' ×' + g.s); return a.join('、'); }
   // ---- daily sign-in: one cell a day, seven to a round; a missed day does not reset the round
@@ -2113,8 +2117,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (n === 'task' && tab === 'sign') { var cur = S.sign.n % 7, can = canSign(); ex = can ? '今天还没签到' : '今天签过了';
       h = '<p class="note">每天签到一次，7 天一轮，第 7 天有大奖；漏签不会从头开始。</p><div class="grid">' + SIGN.map(function (r, i) { var done = i < cur, today = i === cur;
         return cardH({ h: '第 ' + (i + 1) + ' 天', sel: today && can, tag: done ? '✓ 已领' : '', p: signTxt(r), f: today ? (can ? btn('sign', '', '签到领取', 'y') : '<span>明天再来</span>') : '' }); }).join('') + '</div>'; }
-    else if (n === 'task') { ex = '完成 3 个里的任意一个，马上来新的';
-      h = '<p class="note">支线任务随时有 3 个，领完奖励马上补一个新的。奖励里有食材，有时是稀有或超稀有的。</p><div class="grid">' + S.tasks.map(function (t, i) { var v = taskV(t), ok = v >= t.n;
+    else if (n === 'task') { var tl = tqLeft(); ex = '今天还能领 ' + tl + ' / ' + TQMAX + ' 个';
+      h = '<p class="note">支线任务同时有 3 个，领完奖励补一个新的，每天最多领 ' + TQMAX + ' 个，0 点重新开始。奖励里有食材，有时是稀有或超稀有的。</p>'
+        + (S.tasks.length ? '' : '<p class="note">今天的 ' + TQMAX + ' 个支线都领完了。明天 0 点会有新的支线，先去签到或者做主线吧。</p>') + '<div class="grid">' + S.tasks.map(function (t, i) { var v = taskV(t), ok = v >= t.n;
         return cardH({ img: t.k === 'dish' && DM[t.dish] ? DIMG[DM[t.dish].i] : IIMG[t.ing.k], h: taskTxt(t), sel: ok, p: fmt(v) + ' / ' + fmt(t.n), x: '<div class="bar"><i style="width:' + Math.round(v / t.n * 100) + '%"></i></div><p>奖励 ' + rewardTxt(t) + '</p>',
           f: btn('tclaim', i, ok ? '领取奖励' : '还没完成', 'y', !ok) }); }).join('') + '</div>'; }
     else if (n === 'report') { var D = day();
@@ -2180,7 +2185,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'sign') { doSign(); }
     else if (a === 'chap') { claimChap(); }
     else if (a === 'styleOpen') { closeSheet(); openStyle(); }
-    else if (a === 'tclaim') { var tk = S.tasks[+v]; if (!tk || taskV(tk) < tk.n) return; S.tasks.splice(+v, 1); earn(tk.coin, 'other'); S.gem += 2; addXp(tk.xp); var ig = tk.ing; ingAdd(ig.k, ig.n, 0); if (ig.r) ingAdd(ig.k, ig.r, 1); if (ig.s) ingAdd(ig.k, ig.s, 2); fillTasks();
+    else if (a === 'tclaim') { var tk = S.tasks[+v]; if (!tk || taskV(tk) < tk.n) return; tqLeft(); S.tq.n++; S.tasks.splice(+v, 1); earn(tk.coin, 'other'); S.gem += 2; addXp(tk.xp); var ig = tk.ing; ingAdd(ig.k, ig.n, 0); if (ig.r) ingAdd(ig.k, ig.r, 1); if (ig.s) ingAdd(ig.k, ig.s, 2); fillTasks();
       note('支线完成！' + rewardTxt(tk).replace(/<span class="coin">([^<]*)<\/span>/, '$1 金币').replace(/<[^>]+>/g, ''), true); save(); dirtyUI(); }
     else if (a === 'claim') { var aw = AW.filter(function (x) { return x.id === v; })[0], cl = S.aw[v] || 0; if (cl >= reached(aw)) return; earn(AWR[cl], 'other'); S.gem += AWG[cl]; S.aw[v] = cl + 1; note('领到奖杯奖励 +' + fmt(AWR[cl]) + ' 金币 +' + AWG[cl] + ' 钻石', true); save(); dirtyUI(); }
     renderSheet(true);
@@ -2258,7 +2263,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   }
   var lastCoins = -1;
   function tick1s() {
-    garden();
+    garden(); if (S.tq.d !== dayKey()) { fillTasks(); dirtyUI(); }   // a new day: today's ten side quests
     if (Date.now() >= S.del) { deliver(2); S.del = Date.now() + 600000; }
     AW.forEach(function (a) { var r = reached(a); if (r > (S.awn[a.id] || 0)) { S.awn[a.id] = r; note('获得奖杯：' + a.nm + '（' + AWN[r - 1] + '）', true); dirtyUI(); } });
     if (sheet.on === 'garden' || sheet.on === 'market' || sheet.on === 'awards' || sheet.on === 'staff' || sheet.on === 'task' || sheet.on === 'report' || (sheet.on && S.coins !== lastCoins)) dirtyUI(); lastCoins = S.coins;
@@ -2366,7 +2371,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'grow') { var n0 = S.ex; while (S.ex < EXP.length - 1 && (S.ex === n0 || +v === 99)) growRoom(); if (S.ex > n0) bump(); var r = room(); note(S.ex > n0 ? '开发者：扩建到 ' + r[0] + ' × ' + r[1] : '已经扩建到最大了'); }
     else if (a === 'spd') DEV.spd = +v;
     else if (a === 'ripe') { var n = 0; S.garden.forEach(function (p) { if (p) { p.t0 = 0; n++; } }); note(n ? '开发者：菜园全部成熟' : '菜园里还没种东西'); }
-    else if (a === 'day') { var D = day(); S.hist = (S.hist || []).concat([D]).slice(-6); S.day = newDay(dayKey()); S.tasks = []; fillTasks(); S.sign.last = ''; note('开发者：新的一天，支线换了一批，可以再签到'); }
+    else if (a === 'day') { var D = day(); S.hist = (S.hist || []).concat([D]).slice(-6); S.day = newDay(dayKey()); S.tasks = []; S.tq = { d: dayKey(), n: 0 }; fillTasks(); S.sign.last = ''; note('开发者：新的一天，支线换了一批，可以再签到'); }
     else if (a === 'show') DEV.show[v] = !DEV.show[v];
     else if (a === 'off') { S.dev = 0; DEV.spd = 1; note('开发者模式已关闭（连点等级 7 次可以再打开）'); }
     save(); devBtns(); devUI(); dirtyUI(); }
@@ -2459,7 +2464,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var GUIDE = [
     ['欢迎来到你的餐厅', 'staff', ['你是店长，守在收银台收钱。', '新店先装修：摆好桌椅后点「开始营业」并确认，时间才开始走，客人才会上门。', '营业中要装修，先「暂停营业」：不再来新客人，店里的客人吃完再走。']],
     ['客人和订单', 'menu', ['客人进门找空桌坐下，看完菜单举手，服务员过去点单；厨师在灶台做，服务员端过去。', '客人可能 1~4 人结伴来，会坐同一张桌，吃完由一人一起结账。', '等太久客人会生气走掉，「今日经营」的客人订单里能看到每张单做到哪一步，还有客人的耐心。']],
-    ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种，或者去「市场」买，也会定时送货。菜园从 2 × 2 开始，在「菜园」里扩建，最大 10 × 10。', '食材分普通、稀有、超稀有：升级时稀有算 3 个、超稀有算 10 个。收成、支线和签到都有机会拿到。']], ['风格和主线', 'task', ['「任务」→「主线」先做序章 3 章，餐厅到 Lv5 就能选风格（中式、西式、日式、韩式），之后一章一章解锁这个风格的菜、食材、家具和员工制服。', '主线完成的章数越多，能扩建的次数、能雇的员工越多；6 章做完可以换下一个风格，旧的全部保留。']], ['任务和签到', 'task', ['「任务」里随时有 3 个支线，完成领奖励马上补新的。', '每天在「任务」→「签到」领一次奖励，7 天一轮，漏签不会重来。']],
+    ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种（要等十几分钟到将近一小时，可以先去忙别的），或者去「市场」买，也会定时送货。菜园从 2 × 2 开始，在「菜园」里扩建，最大 10 × 10。', '食材分普通、稀有、超稀有：升级时稀有算 3 个、超稀有算 10 个。收成、支线和签到都有机会拿到。']], ['风格和主线', 'task', ['「任务」→「主线」先做序章 3 章，餐厅到 Lv5 就能选风格（中式、西式、日式、韩式），之后一章一章解锁这个风格的菜、食材、家具和员工制服。', '主线完成的章数越多，能扩建的次数、能雇的员工越多；6 章做完可以换下一个风格，旧的全部保留。']], ['任务和签到', 'task', ['「任务」里同时有 3 个支线，领完奖励补一个新的，每天最多领 10 个，0 点重新开始。', '每天在「任务」→「签到」领一次奖励，7 天一轮，漏签不会重来。']],
     ['员工', 'staff', ['「员工」里雇厨师、服务员、清洁工，等级越高能雇越多。', '一个灶台配一位厨师；员工累了会休息一下。']],
     ['装修', 'deco', ['「装修」里买桌椅、厨房用品和装饰，点画面摆放，可以拖动，按「旋转」或 R 键转方向。', '双人方桌、四人大餐桌给结伴的客人坐；冰箱让旁边的灶台出菜更快。装修只能在休息中做。装修分越高、等级越高，人气上限越高（最高 100）。']],
     ['钻石', 'gem', ['升级 +5、完成支线 +2、签到第 5 / 7 天 +3 / +10、领奖杯 +3/5/10 钻石；后期扩建菜园要用钻石。', '点钻石旁的「+」可以加速：菜园立刻成熟、立刻进货、员工体力回满、客人耐心回满。']],
