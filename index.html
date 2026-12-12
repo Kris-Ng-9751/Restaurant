@@ -250,6 +250,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v29（2026-12-12）：经理也帮忙点单：在店里走动时看到举手的客人、附近没有更近的空闲服务员，就过去点单（一样一趟点整桌和旁边桌）；全店员工快 10%、客人满意度 +5 照旧。
    v28（2026-12-12）：服务员也负责点单：客人看完菜单头上冒「!」，服务员走过去点单（一趟点整桌），单子才进厨房，旁边桌举手的也顺便点；等点单时耐心按一半速度减；没有服务员时照旧直接下单。服务员轮流分工：离得最近的空闲服务员去端菜、点单，一样近时先派闲得最久的。GBA 调色改在显卡上做（WebGL 画布盖在画面上，不再每帧把整张图读回 CPU），缩小画面后不再卡顿；没有 WebGL 时照旧用 CPU。菜园搬到右边那面墙后面的草地上（画面上在墙的上方），两排，解锁的新地块沿着墙往右加；离墙够远，墙不会挡住。
    v27（2026-12-12）：开局的店从 7 × 6 改成 10 × 10，送 3 套桌椅；新开档看完指南直接进装修，第一次「开始营业」要确认，在那之前时间停住（不来客人、菜园不长、进货不倒数）；装修只能在休息中，营业时点「装修」会问要不要先暂停营业；底部功能栏全部改成屏幕中间的弹窗（手机铺满），装修时选了家具弹窗先让开，摆好再回来，关掉弹窗后画面上有「装修中」条可以继续拖动家具或完成装修；人气上限每升 1 级 +2，最高 100；扩建还是 16 次、同样的等级和价钱，每次从 10 × 10 平均长到 30 × 30；旧存档的店按同一级变大，家具不动，露台上的东西跟着往前挪。
    v26（2026-12-12）：按 UI/UX 行为规范修改：卖出家具、解雇员工后有 10 秒「撤销」条（指着或聚焦时暂停，可关闭，撤销后家具放回原位、员工保留等级）；钱不够时价格旁显示「还差 N」；「重新开始」写清会失去的等级、金币、钻石、员工，默认焦点在「保留存档」，回车不会清档；所有弹窗打开时焦点进窗口（指南落在「下一页」、设置落在店名输入框），Tab 不会跑出窗口，关闭后焦点回到原按钮（原按钮不在了就落到「开始营业」）；面板里去掉跟卡片标题重复的词，消息中心空状态说明会记什么。
@@ -993,7 +994,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function wDist(o, w) { return Math.abs(o.x + (o.fw || 1) / 2 - w.x) + Math.abs(o.y + (o.fh || 1) / 2 - w.y); }
   function bestW(o, w) {   // is w the free waiter who should take this job: the nearest, and among equals the one who has waited longest
     var sc = function (v) { return wDist(o, v) - Math.min(4, v.idleT || 0) * 0.5; }, me = sc(w);
-    return !waitersL().some(function (v) { return v !== w && v.st === 'idle' && !(v.rest > 0) && sc(v) < me - 1e-6; }); }
+    return !waitersL().concat(WK.filter(function (v) { return v.s.role === 'manager'; })).some(function (v) { return v !== w && (v.st === 'idle' || (v.s.role === 'manager' && v.st === 'walk')) && !(v.rest > 0) && sc(v) < me - 1e-6; }); }   // a strolling manager counts as free too
+  function takeOrder(w, c) {   // one visit takes the whole table's order, and any raised hand right next to it
+    (c.g ? c.g.m : [c]).concat(custs.filter(function (o) { return Math.abs(o.x - w.x) + Math.abs(o.y - w.y) <= 2.2; })).forEach(function (o) { if (o.st === 'think' && o.call && (!o.taker || o.taker === w)) { o.call = 0; o.taker = null; o.st = 'wait'; orders.push(o); } }); w.oc = null; }
   function hasJob(w) { return stoves().some(function (s) { var r = rt(s.uid); return r.ready && !r.claim && bestW(s, w); }) || custs.some(function (c) { return c.st === 'think' && c.call && !c.taker && bestW(c, w); }); }
   function homeOf(w) { homes(); var i = waitersL().indexOf(w); return HOMES.length ? HOMES[Math.max(0, i) % HOMES.length] : null; }
   function janHome(w) { homes(); var i = jansL().indexOf(w); return JHOMES.length ? JHOMES[Math.max(0, i) % JHOMES.length] : null; }
@@ -1065,7 +1068,11 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       if (r.cook) { if (here) { r.cook.t -= dt * wkM(w) * fridgeM(st); r.stir = (r.stir || 0) + dt; if (!RM() && Math.random() < dt * 8) { var pp = P(st.x + 0.5, st.y + 0.5, 30); steam.push({ x: pp[0] - 3 + Math.random() * 6, y: pp[1], a: 1 }); } }
         if (r.cook.t <= 0) { if (r.cook.c.st === 'wait') r.ready = r.cook.c; r.cook = null; } }
       else if (!r.ready && here && orders.length) { var c = orders.shift(); c.q = (w.s.skl - 2) * 1.5 + (w.s.lv - 1) * 0.5; r.cook = { c: c, t: DISHES[c.dish].t * IT[st.t].sp }; } });   // a skilled chef's dish pleases more
-    WK.filter(function (w) { return w.s.role === 'manager'; }).forEach(function (m) {
+    WK.filter(function (w) { return w.s.role === 'manager'; }).forEach(function (m) {   // walks the floor; takes the order of a raised hand when no free waiter is nearer
+      if (m.st === 'toord') { var mc = m.oc; if (!mc || mc.st !== 'think' || mc.taker !== m) { m.oc = null; m.st = 'idle'; m.wt = 0; } else if (follow(m, WSPD * mvM(m), dt)) { setFace(m, mc.x - m.x, mc.y - m.y); m.st = 'ord'; m.w = 0.5; } return; }
+      if (m.st === 'ord') { m.mv = false; m.w -= dt; if (!m.oc || m.oc.st !== 'think') { m.oc = null; m.st = 'idle'; m.wt = 1; } else if (m.w <= 0) { takeOrder(m, m.oc); m.st = 'idle'; m.wt = 1; } return; }
+      var call = custs.filter(function (c) { return c.st === 'think' && c.call && !c.taker && bestW(c, m); }).sort(function (a, b) { return wDist(a, m) - wDist(b, m); })[0];
+      if (call) { call.taker = m; m.oc = call; m.st = 'toord'; goTo(m, function () { return around(m.oc.ch, true); }); return; }
       if (m.st !== 'walk') { m.mv = false; m.wt = (m.wt || 0) - dt; if (m.wt <= 0) { var g = grid(), fl = []; for (var x = 0; x < RW(); x++) for (var y = 0; y < GH(); y++) if (g[x + y * RW()] === 1) fl.push([x, y]);
           if (fl.length) { var tg = rnd(fl); m.st = 'walk'; goTo(m, function () { return [tg]; }); } } }
       else if (follow(m, WSPD * 0.7, dt)) { m.st = 'idle'; m.wt = 3 + Math.random() * 4; var cs = custs.filter(function (c) { return seated(c); })[0]; if (cs) setFace(m, cs.x - m.x, cs.y - m.y); } });
@@ -1091,8 +1098,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       else if (w.st === 'toord') { var oc2 = w.oc; if (!oc2 || oc2.st !== 'think' || oc2.taker !== w) { w.oc = null; w.st = 'back'; goHome(w); }
         else if (follow(w, wsp, dt)) { setFace(w, oc2.x - w.x, oc2.y - w.y); w.st = 'ord'; w.w = 0.5; } }
       else if (w.st === 'ord') { var oc3 = w.oc; w.mv = false; w.w -= dt * wkM(w); if (!oc3 || oc3.st !== 'think') { w.oc = null; w.st = 'back'; goHome(w); }
-        else if (w.w <= 0) { (oc3.g ? oc3.g.m : [oc3]).concat(custs.filter(function (o) { return Math.abs(o.x - w.x) + Math.abs(o.y - w.y) <= 2.2; })).forEach(function (o) { if (o.st === 'think' && o.call && (!o.taker || o.taker === w)) { o.call = 0; o.taker = null; o.st = 'wait'; orders.push(o); } });   // one visit takes the whole table's order, and any raised hand right next to it
-          w.oc = null; w.st = 'back'; goHome(w); } }
+        else if (w.w <= 0) { takeOrder(w, oc3); w.st = 'back'; goHome(w); } }
       else if (w.st === 'back') { if (follow(w, wsp, dt) || hasJob(w)) w.st = 'idle'; }   // on the way back: a dish or a raised hand wins over walking home first
     });
     jn.forEach(function (j, i) {
@@ -1898,7 +1904,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       h = '<p class="note">菜园种不出的食材在这里买。每 10 分钟会自动进一批货。</p><div class="grid">' + INGS.map(function (i) { return cardH({ img: IIMG[i.k], h: i.nm, tag: '有 ' + (S.ing[i.k] || 0), p: '用于：' + DISHES.filter(function (d) { return d.ing.indexOf(i.k) >= 0; }).map(function (d) { return d.nm; }).slice(0, 3).join('、'), f: priceT(i.p) + btn('mk', i.k + ':1', '买 1', 'w', S.coins < i.p) + btn('mk', i.k + ':5', '买 5', 'y', S.coins < i.p * 5) }); }).join('') + '</div>'; }
     else if (n === 'staff') { var role = tab, R = ROLES[role], have = roleCount(role), cap = R.cap(S.lv), hc = hireCost(role);
       ex = R.nm + ' ' + have + '/' + cap + (cap < R.max ? '（最多 ' + R.max + '）' : '');
-      var note2 = role === 'manager' ? '经理在店里四处走动：全店员工快 10%，每位客人满意度 +5。Lv' + ROLES.manager.at[0] + ' 起可以雇 1 位。' : role === 'chef' ? '一位厨师管一个灶台（现在有 ' + itemsOf('stove').length + ' 个灶台）。' : role === 'waiter' ? '服务员给举手的客人点单、从灶台端菜上桌，离得最近的空闲服务员先去；没有清洁工时顺手收拾。至少要留一位。你是店长，守在收银台。' : '清洁工收拾座位、捡垃圾，还会提着水桶把地上的污渍拖干净（Lv4 起地上会变脏）。Lv' + ROLES.janitor.at[0] + ' 起可以雇。';
+      var note2 = role === 'manager' ? '经理在店里四处走动，看到举手的客人、又没有离得更近的空闲服务员，就过去点单；全店员工快 10%，每位客人满意度 +5。Lv' + ROLES.manager.at[0] + ' 起可以雇 1 位。' : role === 'chef' ? '一位厨师管一个灶台（现在有 ' + itemsOf('stove').length + ' 个灶台）。' : role === 'waiter' ? '服务员给举手的客人点单、从灶台端菜上桌，离得最近的空闲服务员先去；没有清洁工时顺手收拾。至少要留一位。你是店长，守在收银台。' : '清洁工收拾座位、捡垃圾，还会提着水桶把地上的污渍拖干净（Lv4 起地上会变脏）。Lv' + ROLES.janitor.at[0] + ' 起可以雇。';
       h = '<p class="note">' + note2 + ' 点画面里的员工也能直接换装。</p><div class="grid">' +
         S.staff.filter(function (s) { return s.role === role; }).map(function (s) { var w = staffRT[s.id], en = w && w.en != null ? w.en : 100, uc = upCost(s), mx = s.lv >= MAXSLV;
           var st3 = role === 'manager' ? '' : '<p class="stars">速度 ' + starH(s.spd) + ' 手艺 ' + starH(s.skl) + ' 体力 ' + starH(s.sta) + '</p><div class="bar en"><i style="width:' + Math.round(en) + '%"></i></div><p>' + (w && w.rest > 0 ? '正在休息' : en < 25 ? '累了，动作变慢' : '体力 ' + Math.round(en)) + '</p>';

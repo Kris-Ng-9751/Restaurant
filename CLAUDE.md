@@ -32,7 +32,7 @@
 - 灶台、收银台的工作位在背面（`standOf` / `behindOf`）；椅子只坐它正对的桌子（`pairs()`，按桌子 `cap` 决定坐几位）。门里那格、门前通道、灶台和收银台的可达性由 `fits()` 和 `layoutOk()` 保证。
 - 客人状态机：`arrive → (entq) → enter → in → think → wait → eat → (done 等同伴) → queue → paying → out → exit`，生气 `angry`。结伴的一组用 `c.g` 共享，最后吃完的人 `finishMeal()` 替整组结账。
 - 客人看完菜单 `c.call = 1`（头上「!」），等服务员来点单才进 `wait` 并放进 `orders`；没有服务员时直接下单。
-- 员工状态机：厨师（去灶台、做菜）、服务员（`idle / topick / serve / toord / ord / tocl / cl / totr / back`，端菜优先，其次点单；`bestW()` 让离得最近、闲得最久的空闲服务员去，回去路上有活就接 `hasJob()`）、清洁工（`go / work / back`）、店长守收银台；体力用 `tired()`。
+- 员工状态机：厨师（去灶台、做菜）、服务员（`idle / topick / serve / toord / ord / tocl / cl / totr / back`，端菜优先，其次点单；`bestW()` 让离得最近、闲得最久的空闲服务员去，回去路上有活就接 `hasJob()`）、清洁工（`go / work / back`）、经理（四处走动 `walk / idle`，看到举手的客人且没有更近的空闲服务员就 `toord / ord` 去点单，`takeOrder()` 和服务员共用；全员快 10%、客人满意度 +5）、店长守收银台；体力用 `tired()`。
 - 菜园在右边那面墙（`y = 0`）后面的草地上：`plotXY(i)` = `[2 + floor(i / 2), -5 - i % 2]`，两排，新地块沿墙往右加，离墙够远不被墙挡；`plotBox()` 给出整块范围。
 - 门在左墙上：`door()` 返回门里那格 `[0, S.doorW]`；客人路线用 `routeIn / routeTo / routeOut`，门外排队点 `entSpot()`。
 
