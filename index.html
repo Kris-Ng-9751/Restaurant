@@ -31,7 +31,7 @@ img{image-rendering:pixelated}
 .devfps{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:5;background:rgba(28,20,38,.85);color:#bff7c8;padding:3px 8px;display:none;pointer-events:none;white-space:nowrap}.devfps.on{display:block}
 .rb{width:44px;height:44px;border-radius:0;border:3px solid var(--edge);background:var(--cream);font-size:24px;font-weight:400;line-height:1;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.2);display:grid;place-items:center;padding:0}
 .rb:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
-.tools{position:fixed;left:0;right:var(--dockR,0px);bottom:0;padding:8px 8px max(8px,env(safe-area-inset-bottom));display:flex;gap:6px;justify-content:safe center;overflow-x:auto;z-index:6;background:linear-gradient(transparent,rgba(60,90,40,.35))}
+.tools{position:fixed;left:0;right:0;bottom:0;padding:8px 8px max(8px,env(safe-area-inset-bottom));display:flex;gap:6px;justify-content:safe center;overflow-x:auto;z-index:6;background:linear-gradient(transparent,rgba(60,90,40,.35))}
 .tb{flex:none;width:74px;border:3px solid var(--edge);background:var(--cream);border-radius:0;padding:4px 2px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;box-shadow:0 3px 0 rgba(0,0,0,.22);position:relative}
 .tb img{width:44px;height:44px}.tb span{font-size:12px;font-weight:400;white-space:nowrap}
 .tb.pri{background:#ffd76a}.tb.pri.on{background:#ffb84d}
@@ -58,7 +58,7 @@ img{image-rendering:pixelated}
 .sq{position:relative;width:52px;height:56px;border:3px solid var(--edge);background:var(--cream);box-shadow:0 4px 0 rgba(74,46,18,.35);cursor:pointer;padding:0;display:grid;place-items:center}.sq img{width:28px;height:28px}.sq:active{transform:translateY(2px)}
 .rd{position:absolute;right:5px;top:5px;width:9px;height:9px;background:#e0473b;border:2px solid #fff4dc;display:none}.rd.on{display:block}
 /* right: how the place is doing */
-.rpanel{position:fixed;right:max(10px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 74px);bottom:10px;width:var(--rpW);z-index:5;display:flex;flex-direction:column;gap:0;pointer-events:none}
+.rpanel{position:fixed;right:max(10px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 74px);bottom:calc(var(--toolsH,72px) + 8px);width:var(--rpW);z-index:5;display:flex;flex-direction:column;gap:0;pointer-events:none}
 .rpanel>*{pointer-events:auto}
 .rp-tog{align-self:flex-end;display:none;border:3px solid var(--edge);background:var(--cream);box-shadow:0 3px 0 rgba(74,46,18,.35);padding:5px 10px;cursor:pointer;min-height:40px;white-space:nowrap}
 .rp-body{flex:1;min-height:0;overflow:auto;background:#f3dfb4;border:3px solid var(--edge);box-shadow:0 4px 0 rgba(74,46,18,.35);padding:8px;display:flex;flex-direction:column;gap:8px}
@@ -95,12 +95,12 @@ img{image-rendering:pixelated}
   :root{--topH:190px}.res{top:calc(max(10px,env(safe-area-inset-top)) + 118px)}.shopname{top:calc(max(10px,env(safe-area-inset-top)) + 78px)}}
 .tb.on{background:#ffe08a}.tb:active{transform:translateY(2px)}
 .dot{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:0;background:#e0473b;color:#fff;font-size:12px;font-weight:400;display:none;place-items:center;padding:0 5px;border:2px solid #fff}.dot.on{display:grid}
-.toast{position:fixed;left:calc((100vw - var(--dockR,0px)) / 2);top:calc(max(10px,env(safe-area-inset-top)) + var(--toastT,80px));transform:translate(-50%,-8px);opacity:0;transition:transform .25s,opacity .25s;background:var(--cream);border:3px solid var(--edge);border-radius:0;padding:6px 16px;font-weight:400;z-index:40;max-width:min(560px,calc(100vw - var(--dockR,0px) - 40px));text-align:center;pointer-events:none}
+.toast{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + var(--toastT,80px));transform:translate(-50%,-8px);opacity:0;transition:transform .25s,opacity .25s;background:var(--cream);border:3px solid var(--edge);border-radius:0;padding:6px 16px;font-weight:400;z-index:40;max-width:min(560px,calc(100vw - 40px));text-align:center;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
 body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:50%}   /* a dialog is open: notes show below it instead of over its title */.toast.big{background:#ffe08a}
 .modal .sheet{display:flex;flex-direction:column;width:min(100%,880px);height:min(100%,620px);padding:0;overflow:hidden}
 @media(max-width:560px){#mSheet{padding:0}#mSheet .sheet{width:100%;height:100%;max-height:none}}
-.decobar{position:fixed;left:calc((100vw - var(--dockR,0px)) / 2);bottom:calc(var(--toolsH,72px) + 8px);transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);padding:6px 8px}
+.decobar{position:fixed;left:50%;bottom:calc(var(--toolsH,72px) + 8px);transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);padding:6px 8px}
 .decobar.on{display:flex}
 .decobar span{padding:0 4px}
 .sh-top{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}
@@ -136,7 +136,7 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .cd .stars{opacity:1;font-size:12px}.st{color:#e0a92e;letter-spacing:1px}.st i{font-style:normal;color:#d8cdb8}.bar.en i{background:#5ac46b}
 .selbar{position:fixed;z-index:7;display:none;gap:6px;max-width:calc(100vw - 12px);flex-wrap:wrap;justify-content:center;transform:translate(-50%,-100%);background:var(--cream);border:3px solid var(--edge);border-radius:0;padding:6px}
 .selbar.on{display:flex}
-.selbar.pl{left:calc((100vw - var(--dockR,0px)) / 2);top:auto;bottom:calc(var(--toolsH,72px) + 8px);transform:translateX(-50%)}
+.selbar.pl{left:50%;top:auto;bottom:calc(var(--toolsH,72px) + 8px);transform:translateX(-50%)}
 .modal{position:fixed;inset:0;z-index:30;background:rgba(40,30,20,.45);display:none;place-items:center;padding:12px}
 .modal.on{display:grid}
 .box{background:var(--cream);border:4px solid var(--edge);border-radius:0;padding:14px;width:min(100%,900px);max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 10px 0 rgba(0,0,0,.2)}
@@ -207,7 +207,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .rp-body{gap:10px}
 .rpanel .rp-tog{display:block;margin-bottom:8px}   /* the panel folds away on every screen size */
 .short{display:block;color:#c83830;font-size:12px}
-.undo{position:fixed;left:calc((100vw - var(--dockR,0px)) / 2);top:calc(max(10px,env(safe-area-inset-top)) + var(--toastT,80px) + 44px);transform:translateX(-50%);z-index:41;display:none;align-items:center;gap:8px;background:#f8f8f8;padding:6px 8px 6px 14px;max-width:calc(100vw - 24px);
+.undo{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + var(--toastT,80px) + 44px);transform:translateX(-50%);z-index:41;display:none;align-items:center;gap:8px;background:#f8f8f8;padding:6px 8px 6px 14px;max-width:calc(100vw - 24px);
   box-shadow:0 -3px 0 0 var(--pkO),0 3px 0 0 var(--pkO),-3px 0 0 0 var(--pkO),3px 0 0 0 var(--pkO),inset 0 0 0 2px var(--pkI),3px 6px 0 0 rgba(24,16,24,.3)}
 .undo.on{display:flex}
 /* icons at whole multiples of their pixel size */
@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v38（2026-12-12）：开关经营面板时底部功能栏不再移动：功能栏、提示条、撤销条、装修条都按整个屏幕居中（删掉 --dockR 和 DOCK）；面板下边停在功能栏上面，不会盖住按钮。
    v37（2026-12-12）：支线任务同时 3 个、每天最多领 10 个（S.tq、TQMAX、tqLeft()），领满显示明天再来，0 点自动补新的；菜园作物长 10 倍久（生菜 7.5 分到柠檬 50 分），每次收成数量翻倍；指南文字跟着改。
    v36（2026-12-12）：主线放慢约 3 倍：序章改成招待 30 位客人 / 菜升 Lv2、装修分 25、招待 80 位 / 餐厅 Lv5、招待 150 位；风格主线卖菜数量 ×3（15 / 60 / 150 / 300 / 540 / 900 份，第 5 章招待 450 位）；每做完一个风格，下一个风格的卖菜和招待数量再 ×1.5、等级目标 +6（chapGoals）。
    v35（2026-12-12）：19 种食材换成玩家提供的像素图（番茄、生菜、胡萝卜、玉米、土豆、草莓、柠檬、葱、鸡蛋、面粉、牛奶、芝士、大米、牛肉、鱼、咖啡、豆腐、猪肉、酱油）：菜单、市场等界面用 24 像素图，菜园成熟作物和收成弹出用 12 像素图（IPNG / IPIC）；删掉这些食材原来的代码画法和只给豆腐用的 box3s；其余 9 种（白菜、虾、味噌、海苔、乌冬、抹茶、辣酱、年糕、意面）还是代码画的。
@@ -2024,7 +2025,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     openSheet(t); });
   var sheet = { on: null, tab: {} }, uiDirty = true;
   function dirtyUI() { uiDirty = true; }
-  function toolsH() { document.documentElement.style.setProperty('--toolsH', $('tools').offsetHeight + 'px'); }   // the decorating bar sits just above the toolbar
+  function toolsH() { document.documentElement.style.setProperty('--toolsH', $('tools').offsetHeight + 'px'); }   // the decorating bar and the side panel sit just above the toolbar
   function toolOn() { document.querySelectorAll('[data-tool]').forEach(function (b) { b.classList.toggle('on', b.dataset.tool === (sheet.on || (editing ? 'deco' : ''))); }); }
   function openSheet(name) { if (name === 'deco' && !editing) return; cancelPlace(); placeBack = null; sheet.on = name; sel = null; hideSel(); $('mSheet').classList.add('on'); toolOn(); renderSheet(true); }   // every toolbar function opens in the dialog in the middle
   function closeSheet() { sheet.on = null; $('mSheet').classList.remove('on'); toolOn(); }
@@ -2408,10 +2409,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var SPORT = {};
   function staffPic(sf) { var k = sf.id + JSON.stringify(sf.look); return SPORT[k] || (SPORT[k] = portrait(sf.look)); }
   function setH(id, h) { var e = $(id); if (e.__h !== h) { e.__h = h; e.innerHTML = h; } }
-  var DOCK = -1;
-  function rpUI() { var el = $('side'), open = rpOpen(), dock = open && wide() && !editing ? 1 : 0;
+  function rpUI() { var el = $('side'), open = rpOpen();
     el.classList.toggle('hide', editing); el.classList.toggle('open', open); $('sideH').setAttribute('aria-expanded', String(open));
-    if (dock !== DOCK) { DOCK = dock; document.documentElement.style.setProperty('--dockR', dock ? 'calc(var(--rpW) + 20px)' : '0px'); }
     var ow = custs.filter(function (c) { return c.st === 'think' || c.st === 'wait'; }), inside = custs.filter(function (c) { return c.ch && /^(in|think|wait|eat|done)$/.test(c.st); }).length;
     setT('sideN', open ? '收起面板 ▶' : '◀ 经营 · 订单 ' + ow.length + (entQ.length ? ' · 排队 ' + entQ.length : ''));   /* open: a bar to fold it away; folded: a tab with the live numbers */
     var b = $('bOpen'), bt = S.open ? '暂停营业' : '开始营业'; if (b.textContent !== bt) { b.textContent = bt; b.className = 'cbtn ' + (S.open ? 'stop' : 'go'); }
@@ -2507,7 +2506,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   $('gmBody').addEventListener('click', function (e) { var b = e.target.closest('[data-gem]'); if (!b) return; var g = GEMOPS.filter(function (x) { return x[0] === b.dataset.gem; })[0], c = g && g[3](); if (!c || S.gem < c) return;
     S.gem -= c; note(g[4]() + '（-' + c + ' 钻石）', true); save(); dirtyUI(); renderGem(); });
   var accSide = 0, RESETTING = 0;
-  rpUI(); window.addEventListener('resize', function () { DOCK = -1; rpUI(); });
+  rpUI(); toolsH(); window.addEventListener('resize', function () { toolsH(); rpUI(); });
   function frame(ts) { var dt = prev ? Math.min(0.1, (ts - prev) / 1000) : 0; prev = ts;
     var sp = S.dev ? DEV.spd : 1; if (dt > 0) DEV.fps = DEV.fps * 0.92 + 0.08 / dt;
     for (var k = 0; k < sp; k++) step(dt); SIMT += dt * sp;   /* developer speed-up: several ordinary steps, so nobody overshoots */
