@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v33（2026-12-12）：界面是盖在餐厅上的一层，收起或展开经营面板不再移动餐厅画面；菜园先画后面的篱笆、再按远近画作物、最后画前面的篱笆，成熟的作物按原大小画在叶子上方，不再被篱笆挡住或叠成一团；窗户一直是白天的景色。
    v32（2026-12-12）：人气永远不超过人气上限（满意客人、评论家、捡垃圾加的人气都封顶，上限降低时人气马上跟着降）。选餐厅风格改成主线的一步：新开档先做序章 3 章（招待客人、升级菜和装修、餐厅到 Lv5），做完弹出选风格；序章也算主线章数。已经选了风格或已到 Lv5 的存档跳过序章。
    v31（2026-12-12）：餐厅风格和主线任务：中式、西式、日式、韩式四种风格，各有 6 章主线；每种风格有专属的菜（新做 25 道）和食材（新加 13 种）、桌椅、摆件、墙饰、门、地板、墙纸和员工制服，跟着主线一章一章解锁；店面扩建和员工名额也要主线完成一定章数；一个风格做完可以选下一个，旧的全部保留。新开档选完店长先选风格；旧存档读档时选一次，并按现有的店面和员工折算已完成的章数，不会锁住已经有的东西。
    v30（2026-12-12）：食材分普通 / 稀有 / 超稀有，升级菜谱时稀有算 3 个、超稀有算 10 个，先用普通的；菜园收成有 10% 出稀有、2% 出超稀有。每日任务改成支线任务：随时 3 个，领完马上补新的，奖励金币、经验、2 钻石和食材（有机会稀有、超稀有）。「任务」里加签到：7 天一轮，第 7 天 10 钻石和超稀有食材，漏签不会重来。菜园从 2 × 2 起步，在「菜园」里扩建，每次加一列或一行，一共 16 次到 10 × 10；前 10 次用金币，后 6 次用钻石，每次要到一定等级；已经种的地扩建后位置不变；旧存档按原来的地块数给够大小。双人长桌 2 × 1、四人大餐桌 2 × 2，椅子放在桌子四周朝着桌子就能坐；旧存档里放不下的大桌自动换个方向，还放不下就收进仓库并提示。
@@ -1449,9 +1450,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     poly([P(x + 0.3, y + 0.3), P(x + t.w - 0.3, y + 0.3), P(x + t.w - 0.3, y + t.h - 0.3), P(x + 0.3, y + t.h - 0.3)], '#cf5a4c', '#e8b84a'); }
   function drawWallItem(o, wall, p, now) {
     var t = IT[o.t], p1 = p + t.w, m = p + t.w / 2;
-    if (o.t === 'win') { var hr = new Date().getHours(), day = hr >= 6 && hr < 19, sky = hr >= 7 && hr < 17 ? '#bfe3f5' : day ? '#f7b98a' : '#1f2a4a';
-      poly(wq(wall, p + 0.1, p1 - 0.1, 15, 42), '#fff', OLC); poly(wq(wall, p + 0.22, p1 - 0.22, 17, 40), sky); poly(wq(wall, p + 0.22, p1 - 0.22, 17, 22), day ? '#a9d7a0' : '#2f3f3a');
-      if (!day) for (var q = 0; q < 4; q++) { var sp = wp(wall, p + 0.4 + (q * 0.37 % (t.w - 0.8)), 26 + (q * 7 % 12)); circ(sp[0], sp[1], 0.7, '#fff'); }
+    if (o.t === 'win') {   // always a daytime view: blue sky over green hills
+      poly(wq(wall, p + 0.1, p1 - 0.1, 15, 42), '#fff', OLC); poly(wq(wall, p + 0.22, p1 - 0.22, 17, 40), '#bfe3f5'); poly(wq(wall, p + 0.22, p1 - 0.22, 17, 22), '#a9d7a0');
       line(wp(wall, m, 17), wp(wall, m, 40), '#fff', 1.6); line(wp(wall, p + 0.22, 29), wp(wall, p1 - 0.22, 29), '#fff', 1.6); poly(wq(wall, p, p1, 40, 43), '#e07a6a', OLC); }
     else if (o.t === 'paint') { poly(wq(wall, p + 0.1, p1 - 0.1, 20, 40), '#7a4b28', OLC); poly(wq(wall, p + 0.2, p1 - 0.2, 22, 38), '#bfe3f5'); poly(wq(wall, p + 0.2, p1 - 0.2, 22, 28), '#5aa56b');
       poly([wp(wall, p + 0.3, 28), wp(wall, m, 35), wp(wall, p1 - 0.3, 28)], '#8a9aa8'); }
@@ -1680,15 +1680,16 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     // garden: a dark bed, tilled plots, a white picket fence
     var np = plots(), gb = plotBox(), fx0 = gb[0] - 0.25, fx1 = gb[2] + 0.25, fy0 = gb[1] - 0.25, fy1 = gb[3] + 0.25;
     pfill([P(fx0, fy0), P(fx1, fy0), P(fx1, fy1), P(fx0, fy1)], '#5a3a22');
-    for (var i = 0; i < np; i++) { var pq = plotXY(i), st = plotState(i); tileAt2(roadTile('soil', 0), pq[0], pq[1]);
-      var cc = P(pq[0] + 0.5, pq[1] + 0.5), spr = st.s === 'grow' ? sprout(st.f < 0.34 ? 0 : st.f < 0.67 ? 1 : 2) : st.s === 'ready' ? sprout(2) : null;
-      if (spr) [-6, 0, 6].forEach(function (dx2, k) { ctx.drawImage(spr, Math.round(cc[0] + dx2 - spr.width / 2), Math.round(cc[1] - spr.height + (k === 1 ? 1 : -1))); });
-      if (st.s === 'ready') { ctx.save(); ctx.translate(Math.round(cc[0] - 10), Math.round(cc[1] - 30 + (RM() ? 0 : Math.round(Math.sin(now * 3 + i) * 1.5)))); ctx.scale(2, 2); ISPR[st.k](0, 0); ctx.restore(); } }
     var PO = post();
     function rail(a, b) { pline(P(a[0], a[1], 7), P(b[0], b[1], 7), '#f4efe2'); pline(P(a[0], a[1], 3), P(b[0], b[1], 3), '#f4efe2'); pline(P(a[0], a[1], 6), P(b[0], b[1], 6), '#b9b09c'); }
     function posts(a, b) { var n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.5)); for (var k = 0; k <= n; k++) { var t = k / n, pp = P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t); ctx.drawImage(PO, Math.round(pp[0]) - 1, Math.round(pp[1]) - 10); } }
-    rail([fx0, fy0], [fx1, fy0]); rail([fx0, fy0], [fx0, fy1]); posts([fx0, fy0], [fx1, fy0]); posts([fx0, fy0], [fx0, fy1]);   // back sides first
-    rail([fx1, fy0], [fx1, fy1]); rail([fx0, fy1], [fx1, fy1]); posts([fx1, fy0], [fx1, fy1]); posts([fx0, fy1], [fx1, fy1]);
+    rail([fx0, fy0], [fx1, fy0]); rail([fx0, fy0], [fx0, fy1]); posts([fx0, fy0], [fx1, fy0]); posts([fx0, fy0], [fx0, fy1]);   // the back sides of the fence before the crops
+    var ord = []; for (var i = 0; i < np; i++) ord.push(i); ord.sort(function (a, b) { var p1 = plotXY(a), p2 = plotXY(b); return (p1[0] + p1[1]) - (p2[0] + p2[1]); });   // far plots first, so nearer crops overlap them
+    ord.forEach(function (i) { var pq = plotXY(i), st = plotState(i); tileAt2(roadTile('soil', 0), pq[0], pq[1]); });
+    ord.forEach(function (i) { var pq = plotXY(i), st = plotState(i), cc = P(pq[0] + 0.5, pq[1] + 0.5), spr = st.s === 'grow' ? sprout(st.f < 0.34 ? 0 : st.f < 0.67 ? 1 : 2) : st.s === 'ready' ? sprout(2) : null;
+      if (spr) [-6, 0, 6].forEach(function (dx2, k) { ctx.drawImage(spr, Math.round(cc[0] + dx2 - spr.width / 2), Math.round(cc[1] - spr.height + (k === 1 ? 1 : -1))); });
+      if (st.s === 'ready') { ctx.save(); ctx.translate(Math.round(cc[0] - 6), Math.round(cc[1] - 17 + (RM() ? 0 : Math.round(Math.sin(now * 3 + i))))); ISPR[st.k](0, 0); ctx.restore(); } });   // ripe: the crop itself, life size, just above the leaves
+    rail([fx1, fy0], [fx1, fy1]); rail([fx0, fy1], [fx1, fy1]); posts([fx1, fy0], [fx1, fy1]); posts([fx0, fy1], [fx1, fy1]);   // the near sides last
     // the room: a soft shadow on the grass, the floor slab, the floor, the patio deck
     ctx.globalAlpha = 0.22; pfill([P(0.5, hp + 0.5), P(w + 0.5, hp + 0.5), P(w + 0.5, 0.5), P(w, 0), P(0, hp)], '#24401c'); ctx.globalAlpha = 1;
     band(P(0, h), P(w, h), 6, '#e9e6df', '#8f8a80'); band(P(w, 0), P(w, h), 6, '#cfcac0', '#7d786f');
@@ -2434,8 +2435,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     setH('rc3', '<div class="kv" style="border:0"><span>现在</span><b>' + S.pop.toFixed(1) + ' / 上限 ' + pm.toFixed(0) + '</b></div><div class="bar2"><i style="width:' + Math.min(100, S.pop / Math.max(1, pm) * 100).toFixed(1) + '%;background:#f8b840"></i></div>' +
       '<div class="kv"><span>装修分</span><b>' + decor() + '</b></div><div class="kv"><span>等级加成</span><b>+' + popLv() + '</b></div><p class="note" style="margin:4px 0 0">装修分越高、等级越高，人气上限越高，最高 100；客人满意会让人气慢慢涨到上限。</p>');
     setH('rc4', S.inbox.length ? S.inbox.slice(0, 4).map(function (m) { return '<li>' + esc(m.t) + '</li>'; }).join('') : '<li>欢迎来到' + esc(S.rname) + '！点「开始营业」，迎接第一批客人。</li>'); }
-  function viewRect() {   // the part of the screen the restaurant is fitted into: below the top bar, above the toolbar, left of a docked panel
-    var top = wide() ? 76 : 200;   /* on a phone the profile card, name row and money row take the top */ return { l: 0, r: W - (DOCK === 1 ? Math.min(W * 0.45, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rpW')) || 300) + 20) : 0), t: Math.min(top, H * 0.3), b: H - 100 }; }
+  function viewRect() {   // where the restaurant is centred: the whole width, below the top bar, above the toolbar. The UI is a layer on top: opening or closing a panel never moves the restaurant
+    var top = wide() ? 76 : 200;   /* on a phone the profile card, name row and money row take the top */ return { l: 0, r: W, t: Math.min(top, H * 0.3), b: H - 100 }; }
   $('sideH').onclick = function () { S.side = rpOpen() ? 0 : 1; save(); rpUI(); };
   $('undoB').onclick = function () { var u = UNDO; closeUndo(); if (u && u.fn()) { save(); dirtyUI(); } };
   $('undoX').onclick = closeUndo;
