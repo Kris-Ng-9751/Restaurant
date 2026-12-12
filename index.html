@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v40（2026-12-12）：露台单独扩建：建好是 10 × 3，之后跟店一样的价钱、等级和主线要求，一共 16 步扩到 30 × 30（pexp、S.pw 露台宽、S.pex 步数）；露台可以比店宽，格子网按 GW() 算，店和露台以外的草地挡住（onLot）；画面一直以店为中心，露台再大也不会把店推出屏幕；旧存档的露台保留原来的宽度（patioMig）。
    v39（2026-12-12）：市场涨价，从 100 金币起按贵贱往上（葱、面粉 100，番茄 150，土豆 250，牛肉、草莓 380，柠檬 420，约原来的 12.5 倍，取整到十位）；种子价不变。
    v38（2026-12-12）：开关经营面板时底部功能栏不再移动：功能栏、提示条、撤销条、装修条都按整个屏幕居中（删掉 --dockR 和 DOCK）；面板下边停在功能栏上面，不会盖住按钮。
    v37（2026-12-12）：支线任务同时 3 个、每天最多领 10 个（S.tq、TQMAX、tqLeft()），领满显示明天再来，0 点自动补新的；菜园作物长 10 倍久（生菜 7.5 分到柠檬 50 分），每次收成数量翻倍；指南文字跟着改。
@@ -455,7 +456,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     wp_pink: { nm: '樱花粉', k: 'wallp', c: 7000, ap: 11, lv: 12, a: '#fbe1ea', b: '#f2cfdc', dots: '#f6b8cc' }, wp_wood: { nm: '木墙板', k: 'wallp', c: 12000, ap: 14, lv: 16, a: '#c79a6a', b: '#b78a5c', wood: 1 }
   };
   Object.keys(IT).forEach(function (k) { var t = IT[k]; t.id = k; t.w = t.w || 1; t.h = t.h || 1; });
-  var PATIO = [6, 8000];   // level, price
+  var PATIO = [6, 8000];   // building it: level, price
+  function pexp(k) { var e = EXP[k]; return [e[0], 3 + Math.round(27 * k / (EXP.length - 1)), Math.max(PATIO[0], e[2]), k ? e[3] : PATIO[1]]; }   // patio step k: [width, depth, level, cost]; from 10 × 3 to 30 × 30, priced like the room's steps
   var SHOPTABS = [['table', '餐桌'], ['chair', '椅子'], ['stove', '厨房'], ['cash', '收银台'], ['decor', '摆件'], ['out', '户外'], ['wall', '墙饰'], ['floor', '地板'], ['wallp', '墙纸'], ['door', '门'], ['inv', '仓库'], ['ex', '扩建']];
   var EXP = [[10, 10, 1, 0], [11, 11, 3, 1500], [12, 12, 5, 4000], [13, 13, 7, 9000], [14, 13, 9, 18000], [15, 14, 11, 32000], [16, 15, 13, 55000], [17, 16, 15, 90000],
     [18, 17, 17, 140000], [19, 18, 19, 210000], [20, 19, 21, 300000], [21, 20, 23, 420000], [22, 22, 25, 580000], [24, 23, 27, 800000], [26, 25, 28, 1100000], [28, 27, 29, 1500000], [30, 30, 30, 2000000]];   // [width, depth, level, cost]; starts at 10 × 10, about every 2 levels, the last (30 × 30) is the cap
@@ -514,7 +516,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], mn: ['noodle'], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
     add('st', 1, 1); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
@@ -523,7 +525,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     s.bossC = 0; return s;
   }
   function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.started == null) o.started = 1; if (o.tbl2 == null) o.tbl2 = -1; if (o.gex == null) o.gex = -1; if (o.chap == null) o.legCh = -1; if (o.pro == null) o.pro = -1; /* saves from before the prologue: proMig() decides whether it is already behind them */ /* saves from before styles: styleMig() credits chapters for what they already have */ /* saves from before the expandable garden: gardenGrow() keeps at least the plots they had */ /* saves from before the 2-tile and 4-tile tables: tableGrow() makes room */ /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } }); return o; } } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.pw == null) o.pw = -1; if (o.started == null) o.started = 1; if (o.tbl2 == null) o.tbl2 = -1; if (o.gex == null) o.gex = -1; if (o.chap == null) o.legCh = -1; if (o.pro == null) o.pro = -1; /* saves from before the prologue: proMig() decides whether it is already behind them */ /* saves from before styles: styleMig() credits chapters for what they already have */ /* saves from before the expandable garden: gardenGrow() keeps at least the plots they had */ /* saves from before the 2-tile and 4-tile tables: tableGrow() makes room */ /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } }); return o; } } catch (e) {}
     return fresh();
   }
   var S = load();
@@ -905,6 +907,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function fpoly(pts3, fill, stroke) { if (faceOn(pts3[0], pts3[1], pts3[2])) poly(pts3.map(function (q) { return P(q[0], q[1], q[2]); }), fill, stroke); }
   function RW() { return room()[0]; } function RH() { return room()[1]; }
   function GH() { return RH() + (S.patio || 0); }   // walkable depth: the room plus the outdoor patio in front of it
+  function patW() { return S.patio ? S.pw : 0; } function GW() { return Math.max(RW(), patW()); }   // the patio has its own width; the walkable grid is as wide as the wider of the two
+  function onLot(x, y) { return y < RH() ? x < RW() : x < patW(); }   // a tile of the room or of the patio (a wider room or patio leaves grass beside the other)
   function door() { return [0, Math.max(0, Math.min(RH() - 1, S.doorW == null || S.doorW < 0 ? 1 : S.doorW))]; }   // the entrance: a door in the left wall (the road side); the tile inside it is the mat
   var ROADX = -5;   // the sidewalk's tiles; the road runs along y behind the left wall, away from the room
   function sideX() { return ROADX + 0.5; } function doorRow() { return door()[1] + 0.5; }   // where guests walk: along the sidewalk, then straight in through the door
@@ -925,7 +929,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function bump() { layoutVer++; }
   function blockOf(o) { var k = IT[o.t].k; return k === 'chair' ? 4 : IT[o.t].rug ? 1 : Infinity; }
   function buildGrid(skip, ghost) {   // walking cost per tile: 1 floor, 4 through a chair, Infinity blocked
-    var w = RW(), h = GH(), g = []; for (var i = 0; i < w * h; i++) g.push(1);
+    var w = GW(), h = GH(), g = []; for (var i = 0; i < w * h; i++) g.push(onLot(i % w, Math.floor(i / w)) ? 1 : Infinity);
     function mark(o, x, y) { var c = blockOf(o), fw = FW(o), fh = FH(o); if (c === 1) return; for (var a = x; a < x + fw; a++) for (var b = y; b < y + fh; b++) if (a < w && b < h) g[a + b * w] = Math.max(g[a + b * w], c); }
     S.items.forEach(function (o) { if (o !== skip) mark(o, o.x, o.y); }); if (ghost) mark(ghost.o, ghost.x, ghost.y);
     return g;
@@ -934,7 +938,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function grid() { if (gV !== layoutVer) { G = buildGrid(); gV = layoutVer; } return G; }
   var DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
   function search(sx, sy, g) {   // Dijkstra with a binary heap: a 30 × 30 room is 900 tiles
-    var w = RW(), h = GH(), N = w * h, d = new Float64Array(N).fill(Infinity), prev = new Int32Array(N).fill(-1), done = new Uint8Array(N), hp = [], hk = [];
+    var w = GW(), h = GH(), N = w * h, d = new Float64Array(N).fill(Infinity), prev = new Int32Array(N).fill(-1), done = new Uint8Array(N), hp = [], hk = [];
     if (sx < 0 || sy < 0 || sx >= w || sy >= h) return { d: d, prev: prev };
     function push(v, key) { hp.push(v); hk.push(key); var i = hp.length - 1; while (i > 0) { var pa = (i - 1) >> 1; if (hk[pa] <= hk[i]) break; var a = hp[pa]; hp[pa] = hp[i]; hp[i] = a; var b = hk[pa]; hk[pa] = hk[i]; hk[i] = b; i = pa; } }
     function pop() { var top = hp[0], lv = hp.pop(), lk = hk.pop(); if (hp.length) { hp[0] = lv; hk[0] = lk; var i = 0, n = hp.length;
@@ -947,7 +951,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     return { d: d, prev: prev };
   }
   function findPath(sx, sy, goals) {
-    if (!goals || !goals.length) return null; var w = RW();
+    if (!goals || !goals.length) return null; var w = GW();
     var r = search(sx, sy, grid()), bi = -1, bd = Infinity;
     goals.forEach(function (t) { if (t[0] < 0 || t[1] < 0 || t[0] >= w || t[1] >= GH()) return; var i = t[0] + t[1] * w; if (r.d[i] < bd) { bd = r.d[i]; bi = i; } });
     if (bi < 0) return null;
@@ -955,7 +959,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     return p;
   }
   function around(o, chairsOk, g, ox, oy) {   // walkable tiles touching an item's footprint
-    g = g || grid(); var fw = FW(o), fh = FH(o), x0 = ox == null ? o.x : ox, y0 = oy == null ? o.y : oy, a = [], w = RW(), h = GH();
+    g = g || grid(); var fw = FW(o), fh = FH(o), x0 = ox == null ? o.x : ox, y0 = oy == null ? o.y : oy, a = [], w = GW(), h = GH();
     for (var x = x0 - 1; x <= x0 + fw; x++) for (var y = y0 - 1; y <= y0 + fh; y++) {
       var side = (x === x0 - 1 || x === x0 + fw) !== (y === y0 - 1 || y === y0 + fh);
       if (!side || x < 0 || y < 0 || x >= w || y >= h) continue;
@@ -964,19 +968,19 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   }
   var OV = -1, OCC = null;
   function itemAt(x, y, k, skip) {   // what stands on a tile, from a per-layout lookup table (nothing overlaps except rugs, which are left out)
-    var w = RW(), h = GH(); if (x < 0 || y < 0 || x >= w || y >= h) return null;
+    var w = GW(), h = GH(); if (x < 0 || y < 0 || x >= w || y >= h) return null;
     if (OV !== layoutVer || !OCC || OCC.length !== w * h) { OCC = new Array(w * h).fill(null); S.items.forEach(function (o) { var t = IT[o.t]; if (t.rug) return; for (var a = o.x; a < o.x + FW(o) && a < w; a++) for (var b = o.y; b < o.y + FH(o) && b < h; b++) OCC[a + b * w] = o; }); OV = layoutVer; }
     var o = OCC[x + y * w]; return o && o !== skip && (!k || IT[o.t].k === k) ? o : null; }
   function fits(o, x, y) {
     if (IT[o.t].k === 'cash' && !clearOfDoor(o, x, y)) return false;
-    var t = IT[o.t], d = door(), fw = FW(o), fh = FH(o); if (x < 0 || y < 0 || x + fw > RW() || y + fh > GH()) return false;
-    var inside = y + fh <= RH(), outside = y >= RH(); if (!inside && !outside) return false;   // indoors or on the patio, never across the edge
+    var t = IT[o.t], d = door(), fw = FW(o), fh = FH(o); if (x < 0 || y < 0 || y + fh > GH()) return false;
+    var inside = y + fh <= RH(), outside = y >= RH(); if (!inside && !outside) return false; if (x + fw > (inside ? RW() : patW())) return false;   // indoors or on the patio, never across the edge
     if (t.k === 'out' ? !outside : outside && (t.k === 'stove' || t.k === 'kit' || t.k === 'cash' || t.rug)) return false;   // outdoor decor only outside; stoves, counters and rugs only inside
     if (!t.rug && d[0] >= x && d[0] < x + fw && d[1] >= y && d[1] < y + fh) return false;
     return S.items.every(function (q) { var u = IT[q.t]; if (q === o || !!u.rug !== !!t.rug) return true; return x + fw <= q.x || q.x + FW(q) <= x || y + fh <= q.y || q.y + FH(q) <= y; });
   }
   function layoutOk(skip, ghost) {   // every stove and counter must stay reachable from the door
-    var g = buildGrid(skip, ghost), d = door(), r = search(d[0], d[1], g), w = RW();
+    var g = buildGrid(skip, ghost), d = door(), r = search(d[0], d[1], g), w = GW();
     return S.items.concat(ghost ? [ghost.o] : []).every(function (o) {
       var k = IT[o.t].k; if ((k !== 'stove' && k !== 'cash') || (o === skip && !(ghost && ghost.o === o))) return true; var gx = ghost && ghost.o === o ? ghost.x : o.x, gy = ghost && ghost.o === o ? ghost.y : o.y;
       return around(o, false, g, gx, gy).some(function (q) { return r.d[q[0] + q[1] * w] < Infinity; }); });
@@ -992,21 +996,21 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       PV = layoutVer; } return PAIR; }
   var EV = -1, ED = null;
   function fromDoor() { if (EV !== layoutVer) { var d = door(); ED = search(d[0], d[1], grid()).d; EV = layoutVer; } return ED; }
-  function seats() { var p = pairs(), e = fromDoor(), w = RW(); return itemsOf('chair').filter(function (ch) { return p[ch.uid] && e[ch.x + ch.y * w] < Infinity; }); }
+  function seats() { var p = pairs(), e = fromDoor(), w = GW(); return itemsOf('chair').filter(function (ch) { return p[ch.uid] && e[ch.x + ch.y * w] < Infinity; }); }
   var FV = -1, FM = {};
   function fridgeM(st) { if (FV !== layoutVer) { FM = {}; var fr = S.items.filter(function (o) { return o.t === 'fridge'; });   // a fridge within 2 tiles of a stove: that stove cooks 15% faster
       itemsOf('stove').forEach(function (s0) { FM[s0.uid] = fr.some(function (f) { return f.x - (s0.x + 1) <= 2 && s0.x - (f.x + FW(f)) <= 2 && f.y - (s0.y + 1) <= 2 && s0.y - (f.y + FH(f)) <= 2; }) ? 1.15 : 1; }); FV = layoutVer; } return FM[st.uid] || 1; }
   function sinkM() { return S.items.some(function (o) { return o.t === 'sink'; }) ? 1.3 : 1; }
   function stoves() { return itemsOf('stove').sort(function (a, b) { return a.uid - b.uid; }); }
   function standOf(st) {   // a chef or cashier works from behind (the wall side) when there is room, else from any free side
-    var g = grid(), w = RW(), f = TURN[st.r || 0], b;
+    var g = grid(), w = GW(), f = TURN[st.r || 0], b;
     if (f[1] === 1) b = [st.x, st.y - 1]; else if (f[1] === -1) b = [st.x + FW(st) - 1, st.y + FH(st)]; else if (f[0] === 1) b = [st.x - 1, st.y + FH(st) - 1]; else b = [st.x + FW(st), st.y];   // behind the till end, opposite the front
     if (b[0] >= 0 && b[1] >= 0 && b[0] < w && b[1] < GH() && g[b[0] + b[1] * w] === 1) return b; var a = around(st, false); return a[0] || null; }
   function counters() { return itemsOf('cash').sort(function (a, b) { return a.uid - b.uid; }); }
   var QV = -1, QS = {};
   function queueSpots(co) {   // where paying guests line up: the free side facing away from the cashier, then straight back from it
     if (QV !== layoutVer) { QS = {}; QV = layoutVer; } if (QS[co.uid]) return QS[co.uid];
-    var st = standOf(co), g = grid(), w = RW(), h = GH(), a = around(co, false).filter(function (q) { return !st || q[0] !== st[0] || q[1] !== st[1]; }), out = [];
+    var st = standOf(co), g = grid(), w = GW(), h = GH(), a = around(co, false).filter(function (q) { return !st || q[0] !== st[0] || q[1] !== st[1]; }), out = [];
     if (a.length) { a.sort(function (p, q) { return st ? Math.hypot(q[0] - st[0], q[1] - st[1]) - Math.hypot(p[0] - st[0], p[1] - st[1]) : 0; }); var f = a[0], cx = co.x + (FW(co) - 1) / 2, cy = co.y;
       var dx = Math.sign(f[0] - cx), dy = Math.sign(f[1] - cy); if (dx && dy) dx = 0; out.push(f);
       for (var i = 1; i < 6; i++) { var x = f[0] + dx * i, y = f[1] + dy * i; if (x < 0 || y < 0 || x >= w || y >= h || g[x + y * w] !== 1) break; out.push([x, y]); } }
@@ -1043,7 +1047,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     return false; }
   function upCost(s) { return Math.round(ROLES[s.role].base * 0.8 * Math.pow(1.7, s.lv - 1)); }
   function setFace(o, dx, dy) { if (Math.abs(dx) < 1e-3 && Math.abs(dy) < 1e-3) return; o.ang = quant(angOf(dx, dy)); }
-  function tileOf(o) { return [Math.max(0, Math.min(RW() - 1, Math.floor(o.x))), Math.max(0, Math.min(GH() - 1, Math.floor(o.y)))]; }
+  function tileOf(o) { return [Math.max(0, Math.min(GW() - 1, Math.floor(o.x))), Math.max(0, Math.min(GH() - 1, Math.floor(o.y)))]; }
   function goTo(o, goals) { o.goals = goals; o.pv = -1; o.path = []; }
   function follow(o, sp, dt) {
     if (o.pv !== layoutVer) { var t = tileOf(o); o.path = findPath(t[0], t[1], o.goals()) || []; o.pv = layoutVer; }
@@ -1142,7 +1146,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var orders = [];
   var HV = -1, HOMES = [], JHOMES = [];
   function homes() { if (HV !== layoutVer) { var g = grid(), w = RW(), h = RH(), s = stoves(), fl = [];
-      for (var x = 0; x < w; x++) for (var y = 0; y < h; y++) if (g[x + y * w] === 1 && !(x === door()[0] && y === door()[1])) fl.push([x, y]);
+      for (var x = 0; x < w; x++) for (var y = 0; y < h; y++) if (g[x + y * GW()] === 1 && !(x === door()[0] && y === door()[1])) fl.push([x, y]);
       var cx = s.length ? s[0].x + 0.5 : w / 2, cy = s.length ? s[0].y + 1.5 : h / 2, stand = {};
       s.forEach(function (st) { var b = standOf(st); if (b) stand[b[0] + ',' + b[1]] = 1; });
       HOMES = fl.filter(function (t) { return !stand[t[0] + ',' + t[1]]; }).sort(function (a, b) { return Math.hypot(a[0] + 0.5 - cx, a[1] + 0.5 - cy) - Math.hypot(b[0] + 0.5 - cx, b[1] + 0.5 - cy); }).slice(0, 6);
@@ -1175,7 +1179,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       grp0.forEach(function (cq0, i) { entQ.splice(entQ.indexOf(cq0), 1); cq0.ch = fs0[i]; rt(fs0[i].uid).c = cq0; if (cq0.st === 'entq') cq0.st = 'enter'; }); }
     if (vipT <= 0) { if (S.lv >= 3) { var cv2 = freeSeat(); if (cv2) { newCust(cv2, true); vipT = 180 + Math.random() * 120; } else vipT = 8; } else vipT = 60; }
     if (S.lv >= 4) { spillT -= dt; if (spillT <= 0) { spillT = 30 + Math.random() * 30;   // floors get dirty over time; janitors mop them
-        if (spills.length < 6) { var g0 = grid(), fl0 = [], dd = door(); for (var sx0 = 0; sx0 < RW(); sx0++) for (var sy0 = 0; sy0 < GH(); sy0++) if (g0[sx0 + sy0 * RW()] === 1 && !(sx0 === dd[0] && sy0 === dd[1]) && !spills.some(function (q) { return q.x === sx0 && q.y === sy0; })) fl0.push([sx0, sy0]);
+        if (spills.length < 6) { var g0 = grid(), fl0 = [], dd = door(); for (var sx0 = 0; sx0 < GW(); sx0++) for (var sy0 = 0; sy0 < GH(); sy0++) if (g0[sx0 + sy0 * GW()] === 1 && !(sx0 === dd[0] && sy0 === dd[1]) && !spills.some(function (q) { return q.x === sx0 && q.y === sy0; })) fl0.push([sx0, sy0]);
           if (fl0.length) { var sp0 = rnd(fl0); spills.push({ x: sp0[0], y: sp0[1], jx: (Math.random() - 0.5) * 0.3, jy: (Math.random() - 0.5) * 0.3, s: 0.8 + Math.random() * 0.4, by: null }); } } } }
     var d = door();
     custs.forEach(function (c) {
@@ -1229,7 +1233,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       if (m.st === 'ord') { m.mv = false; m.w -= dt; if (!m.oc || m.oc.st !== 'think') { m.oc = null; m.st = 'idle'; m.wt = 1; } else if (m.w <= 0) { takeOrder(m, m.oc); m.st = 'idle'; m.wt = 1; } return; }
       var call = custs.filter(function (c) { return c.st === 'think' && c.call && !c.taker && bestW(c, m); }).sort(function (a, b) { return wDist(a, m) - wDist(b, m); })[0];
       if (call) { call.taker = m; m.oc = call; m.st = 'toord'; goTo(m, function () { return around(m.oc.ch, true); }); return; }
-      if (m.st !== 'walk') { m.mv = false; m.wt = (m.wt || 0) - dt; if (m.wt <= 0) { var g = grid(), fl = []; for (var x = 0; x < RW(); x++) for (var y = 0; y < GH(); y++) if (g[x + y * RW()] === 1) fl.push([x, y]);
+      if (m.st !== 'walk') { m.mv = false; m.wt = (m.wt || 0) - dt; if (m.wt <= 0) { var g = grid(), fl = []; for (var x = 0; x < GW(); x++) for (var y = 0; y < GH(); y++) if (g[x + y * GW()] === 1) fl.push([x, y]);
           if (fl.length) { var tg = rnd(fl); m.st = 'walk'; goTo(m, function () { return [tg]; }); } } }
       else if (follow(m, WSPD * 0.7, dt)) { m.st = 'idle'; m.wt = 3 + Math.random() * 4; var cs = custs.filter(function (c) { return seated(c); })[0]; if (cs) setFace(m, cs.x - m.x, cs.y - m.y); } });
     var jn = jansL();
@@ -1686,19 +1690,19 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       if (st.s === 'ready') { ctx.save(); ctx.translate(Math.round(cc[0] - 6), Math.round(cc[1] - 17 + (RM() ? 0 : Math.round(Math.sin(now * 3 + i))))); ISPR[st.k](0, 0); ctx.restore(); } });   // ripe: the crop itself, life size, just above the leaves
     rail([fx1, fy0], [fx1, fy1]); rail([fx0, fy1], [fx1, fy1]); posts([fx1, fy0], [fx1, fy1]); posts([fx0, fy1], [fx1, fy1]);   // the near sides last
     // the room: a soft shadow on the grass, the floor slab, the floor, the patio deck
-    ctx.globalAlpha = 0.22; pfill([P(0.5, hp + 0.5), P(w + 0.5, hp + 0.5), P(w + 0.5, 0.5), P(w, 0), P(0, hp)], '#24401c'); ctx.globalAlpha = 1;
+    var pw = patW(); ctx.globalAlpha = 0.22; pfill([P(0.5, h + 0.5), P(w + 0.5, h + 0.5), P(w + 0.5, 0.5), P(w, 0), P(0, h)], '#24401c'); if (hp > h) pfill([P(0.5, hp + 0.5), P(pw + 0.5, hp + 0.5), P(pw + 0.5, h + 0.5), P(pw, h), P(0, hp)], '#24401c'); ctx.globalAlpha = 1;
     band(P(0, h), P(w, h), 6, '#e9e6df', '#8f8a80'); band(P(w, 0), P(w, h), 6, '#cfcac0', '#7d786f');
     var fl = floorImg(w, h); ctx.drawImage(fl, -h * 16, 0);
-    if (hp > h) { band(P(0, hp), P(w, hp), 6, '#a8703f', '#5e3b1e'); band(P(w, h), P(w, hp), 6, '#8f5d33', '#4e3018');
-      for (y = h; y < hp; y++) for (x = 0; x < w; x++) tileAt2(roadTile('deck', (x * 7 + y) % 3 ? 0 : 1), x, y);
-      pline(P(0, h), P(w, h), '#8a5a32'); }
+    if (hp > h) { band(P(0, hp), P(pw, hp), 6, '#a8703f', '#5e3b1e'); band(P(pw, h), P(pw, hp), 6, '#8f5d33', '#4e3018');
+      for (y = h; y < hp; y++) for (x = 0; x < pw; x++) tileAt2(roadTile('deck', (x * 7 + y) % 3 ? 0 : 1), x, y);
+      pline(P(0, h), P(Math.min(w, pw), h), '#8a5a32'); }
     tileAt2(roadTile('mat', 0), dv[0], dv[1]);
     if (doorG) tileAt2(roadTile(doorG.ok ? 'ok' : 'bad', 0), dv[0], dv[1]);
     // walls last, so their bottom edge sits on the floor
     if (PREWALL) PREWALL();   // everything outside the left wall, so the wall covers it
     var A = wallImg('A', w), Bw = wallImg('B', h); ctx.drawImage(A, 0, -(WALLH + 4)); ctx.drawImage(Bw, -16 * h, -(WALLH + 4));
     doorFrame(dv[1]);
-    if (editing) for (x = 0; x < w; x++) for (y = 0; y < hp; y++) tileAt2(roadTile('grid', 0), x, y); }
+    if (editing) for (x = 0; x < GW(); x++) for (y = 0; y < hp; y++) if (onLot(x, y)) tileAt2(roadTile('grid', 0), x, y); }
   function drawGhostTiles() { if (!dragG || dragG.wall) return; var img = roadTile(dragG.ok ? 'ok' : 'bad', 0);
     for (var x = dragG.x; x < dragG.x + FW(dragG.o); x++) for (var y = dragG.y; y < dragG.y + FH(dragG.o); y++) tileAt2(img, x, y); }
   var hitList = [], wallHit = [], sel = null;
@@ -1743,7 +1747,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     for (var i = 0; i < n; i++) { var v = u[i]; u[i] = GLUT[((v & 0xf8) << 7) | ((v >> 6) & 0x3e0) | ((v >> 19) & 0x1f)]; }
     ctx.putImageData(im, 0, 0); }
   function fitView() {   // fit the room, the garden and the road into the screen above the toolbar
-    var w = RW(), h = GH(), pts = [P(0, 0, WALLH + 6), P(w, 0, WALLH), P(0, h, -8), P(w, h, -8), P(ROADX, 0, 0), P(ROADX, h, 0), P(plotBox()[0], plotBox()[1], 30), P(plotBox()[2], plotBox()[1], 30), P(w + 1, h + 1, 0)];   /* the sidewalk, the front path, and the garden behind the back wall */
+    var w = RW(), h = RH(), pts = [P(0, 0, WALLH + 6), P(w, 0, WALLH), P(0, h, -8), P(w, h, -8), P(ROADX, 0, 0), P(ROADX, h, 0), P(plotBox()[0], plotBox()[1], 30), P(plotBox()[2], plotBox()[1], 30), P(w + 1, h + 1, 0)];   /* the sidewalk, the front path, and the garden behind the back wall */
     var x0 = Math.min.apply(null, pts.map(function (p) { return p[0]; })) - 10, x1 = Math.max.apply(null, pts.map(function (p) { return p[0]; })) + 10;
     var y0 = Math.min.apply(null, pts.map(function (p) { return p[1]; })) - 18, y1 = Math.max.apply(null, pts.map(function (p) { return p[1]; })) + 10;
     var rp = pts.slice(0, 4), cx0 = (Math.min.apply(null, rp.map(function (p) { return p[0]; })) + Math.max.apply(null, rp.map(function (p) { return p[0]; }))) / 2, cy0 = (Math.min.apply(null, rp.map(function (p) { return p[1]; })) + Math.max.apply(null, rp.map(function (p) { return p[1]; }))) / 2;
@@ -1884,7 +1888,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (ptr.mode === 'door') { if (ptr.moved) { var dy = Math.max(0, Math.min(RH() - 1, Math.round(ptr.dy0 + tileAt(w)[1] - ptr.ty0))); if (dy !== doorG.y) doorG = { y: dy, ok: doorOk(dy) }; cv.style.cursor = 'grabbing'; } }
     else if (ptr.mode === 'drag' && ptr.moved) { var o = ptr.o, t = IT[o.t];
       if (t.k === 'wall') { var wa = wallAt(w); if (wa) { var p = Math.max(0, Math.round(wa.t - t.w / 2)); dragG = { o: o, wall: wa.wall, p: p, ok: wallFits(o, wa.wall, p) }; } }
-      else { var tl = tileAt(w), nx = Math.max(0, Math.min(RW() - FW(o), Math.floor(tl[0]) - ptr.gx)), ny = Math.max(0, Math.min(GH() - FH(o), Math.floor(tl[1]) - ptr.gy));
+      else { var tl = tileAt(w), nx = Math.max(0, Math.min(GW() - FW(o), Math.floor(tl[0]) - ptr.gx)), ny = Math.max(0, Math.min(GH() - FH(o), Math.floor(tl[1]) - ptr.gy));
         if (!dragG || dragG.x !== nx || dragG.y !== ny) dragG = { o: o, x: nx, y: ny, ok: (nx === o.x && ny === o.y) || canPut(o, nx, ny) }; }
       cv.style.cursor = 'grabbing'; hideSel(); }
     else if (ptr.moved && (ptr.mode === 'tap' || ptr.mode === 'pan' || (ptr.mode === 'drag' && !ptr.o))) { ptr.mode = 'pan'; cam.px += e.clientX - ptr.lx; cam.py += e.clientY - ptr.ly; }
@@ -1930,12 +1934,12 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   }
   function moveGhost(w) { var g = dragG, t = IT[g.o.t];
     if (t.k === 'wall') { var wa = wallAt(w); if (wa) { g.wall = wa.wall; g.p = Math.max(0, Math.round(wa.t - t.w / 2)); g.ok = wallFits(g.o, g.wall, g.p); } }
-    else { var tl = tileAt(w), nx = Math.max(0, Math.min(RW() - FW(g.o), Math.floor(tl[0] - FW(g.o) / 2 + 0.5))), ny = Math.max(0, Math.min(GH() - FH(g.o), Math.floor(tl[1] - FH(g.o) / 2 + 0.5)));
+    else { var tl = tileAt(w), nx = Math.max(0, Math.min(GW() - FW(g.o), Math.floor(tl[0] - FW(g.o) / 2 + 0.5))), ny = Math.max(0, Math.min(GH() - FH(g.o), Math.floor(tl[1] - FH(g.o) / 2 + 0.5)));
       if (nx !== g.x || ny !== g.y || g.ok == null) { g.x = nx; g.y = ny; if (!g.userRot) autoFace(g.o, nx, ny); g.ok = canPut(g.o, nx, ny); } } }
   function startPlace(id) { var t = IT[id]; if (!(S.inv[id] > 0)) return; if (t.k === 'out' && !S.patio) { note('户外装饰要摆在露台上，先去「扩建」建露台'); return; }
     var o = t.k === 'wall' ? { uid: S.uid, t: id, wall: 'A', p: 0 } : { uid: S.uid, t: id, x: 0, y: 0 };
     dragG = t.k === 'wall' ? { o: o, newItem: true, wall: 'A', p: 0, ok: wallFits(o, 'A', 0) } : { o: o, newItem: true, x: 0, y: 0, ok: false };
-    if (t.k !== 'wall') { var spot = null; for (var y = 0; y < GH() && !spot; y++) for (var x = 0; x < RW() && !spot; x++) if (canPut(o, x, y)) spot = [x, y]; if (spot) { dragG.x = spot[0]; dragG.y = spot[1]; dragG.ok = true; } }
+    if (t.k !== 'wall') { var spot = null; for (var y = 0; y < GH() && !spot; y++) for (var x = 0; x < GW() && !spot; x++) if (canPut(o, x, y)) spot = [x, y]; if (spot) { dragG.x = spot[0]; dragG.y = spot[1]; dragG.ok = true; } }
     else { for (var p = 0; p < RW(); p++) if (wallFits(o, 'A', p)) { dragG.p = p; dragG.ok = true; break; } if (!dragG.ok) for (p = 0; p < RH(); p++) if (wallFits(o, 'B', p)) { dragG.wall = 'B'; dragG.p = p; dragG.ok = true; break; } }
     if (sheet.on) { placeBack = sheet.on; closeSheet(); }   /* the dialog steps aside while you place; it comes back when you are done */
     sel = null; hideSel(); showPlaceBar(); }
@@ -1948,14 +1952,14 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function cancelPlace() { if (dragG && dragG.newItem) { dragG = null; hidePlaceBar(); } }
   var placeBack = null;
   function placeDone() { var n = placeBack; placeBack = null; if (n && editing) openSheet(n); }   // placing finished or called off: back to the dialog it came from
-  function cleanTrash() { var g = grid(), w = RW(), ok = function (t) { return t.x < w && t.y < GH() && g[t.x + t.y * w] < Infinity; }; trash = trash.filter(ok); spills = spills.filter(ok); }
+  function cleanTrash() { var g = grid(), w = GW(), ok = function (t) { return t.x < w && t.y < GH() && g[t.x + t.y * w] < Infinity; }; trash = trash.filter(ok); spills = spills.filter(ok); }
   var selbar = document.getElementById('selbar');
   function screenOf(o) { var t = IT[o.t], p = t.k === 'wall' ? wp(o.wall, o.p + t.w / 2, 46) : P(o.x + FW(o) / 2, o.y + FH(o) / 2, (HT[t.k] || HT[o.t] || 20) + 8); return [view.ox + p[0] * view.sc, view.oy + p[1] * view.sc]; }
   function autoFace(o, x, y) { if (IT[o.t].k !== 'chair') return; var pr = pairs(), used = {}; itemsOf('chair').forEach(function (c) { if (c !== o && pr[c.uid]) used[pr[c.uid].t.uid] = (used[pr[c.uid].t.uid] || 0) + 1; });   // face a table that still has a free seat
     for (var k = 0; k < 4; k++) { var t = itemAt(x + TURN[k][0], y + TURN[k][1], 'table'); if (t && (used[t.uid] || 0) < capOf(t)) { o.r = k; return; } } }
   function turnable(o) { var t = IT[o.t]; return t.k !== 'wall' && (t.k !== 'table' || t.w !== t.h); }   // square tables look the same every way; the long table turns
   function turnSel() {   // turn the item being placed, or the selected one, a quarter to the right
-    var g = dragG; if (g && g.newItem && !g.wall) { var o = g.o; o.r = ((o.r || 0) + 1) % 4; g.userRot = 1; g.x = Math.max(0, Math.min(RW() - FW(o), g.x)); g.y = Math.max(0, Math.min(GH() - FH(o), g.y)); g.ok = canPut(o, g.x, g.y); return; }
+    var g = dragG; if (g && g.newItem && !g.wall) { var o = g.o; o.r = ((o.r || 0) + 1) % 4; g.userRot = 1; g.x = Math.max(0, Math.min(GW() - FW(o), g.x)); g.y = Math.max(0, Math.min(GH() - FH(o), g.y)); g.ok = canPut(o, g.x, g.y); return; }
     var o2 = sel; if (!o2 || !editing || !turnable(o2)) return; if (busy(o2)) { note('有客人在用、正在做菜或有人排队结账，等一下再转'); return; }
     var r0 = o2.r || 0; o2.r = (r0 + 1) % 4; if (!canPut(o2, o2.x, o2.y)) { o2.r = r0; note('这个方向放不下，先挪个位置再转'); return; }
     bump(); cleanTrash(); save(); showSel(); }
@@ -2148,9 +2152,15 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (sheet.last === n + tab) $('shBody').scrollTop = sy; sheet.last = n + tab;   // a refresh keeps the scroll place; a new tab starts at the top
     if (fk) { var m = fk.split(':'), el = m[0] === 'act' ? $('shBody').querySelector('[data-act="' + m[1] + '"][data-v="' + m.slice(2).join(':') + '"]') : $('shTabs').querySelector('[data-tab="' + m[1] + '"]'); if (el) el.focus({ preventScroll: true }); }
   }
-  function patioCard() { var lk = S.lv < PATIO[0];
-    return cardH({ img: icn('parasol'), h: '露台', tag: S.patio ? '已建好' : '', sel: !!S.patio, p: '在餐厅前面加 3 排木地板，可以摆桌椅和户外装饰。坐露台的客人更开心。', lock: lk && !S.patio,
-      f: S.patio ? '<span>✓ 已建好</span>' : lk ? '<span>餐厅 Lv' + PATIO[0] + ' 解锁</span>' : priceT(PATIO[1]) + btn('patio', '', '建露台', 'y', S.coins < PATIO[1]) }); }
+  function patioCard() {   // build the patio, then grow it step by step to 30 × 30, priced like the room
+    if (!S.patio) { var lk = S.lv < PATIO[0], p0 = pexp(0);
+      return cardH({ img: icn('parasol'), h: '建露台', p: '在餐厅前面加 ' + p0[0] + ' × ' + p0[1] + ' 格木地板，可以摆桌椅和户外装饰。坐露台的客人更开心。', lock: lk,
+        f: lk ? '<span>餐厅 Lv' + PATIO[0] + ' 解锁</span>' : priceT(PATIO[1]) + btn('patio', '', '建露台', 'y', S.coins < PATIO[1]) }); }
+    var k = S.pex + 1, pn = k < EXP.length ? pexp(k) : null, nw = pn && Math.max(S.pw, pn[0]), nd = pn && Math.max(S.patio, pn[1]);
+    if (!pn) return cardH({ img: icn('parasol'), h: '露台 ' + S.pw + ' × ' + S.patio, sel: true, p: '露台已经扩建到最大了。', f: '<span>✓ 最大</span>' });
+    var lk2 = S.lv < pn[2] || chT() < expNeed(k);
+    return cardH({ img: icn('parasol'), h: '露台扩建到 ' + nw + ' × ' + nd, tag: '现在 ' + S.pw + ' × ' + S.patio, p: '多出 ' + (nw * nd - S.pw * S.patio) + ' 格露台', lock: lk2,
+      f: S.lv < pn[2] ? '<span>餐厅 Lv' + pn[2] + ' 解锁</span>' : chT() < expNeed(k) ? '<span>主线再完成 ' + (expNeed(k) - chT()) + ' 章</span>' : priceT(pn[3]) + btn('pexp', '', '扩建露台', 'y', S.coins < pn[3]) }); }
   function starH(n) { return '<span class="st">' + '★★★★★'.slice(0, n) + '<i>' + '★★★★★'.slice(0, 3 - Math.min(3, n)) + '</i></span>'; }
   function reached(a) { var v = a.f(), r = 0; a.tiers.forEach(function (t) { if (v >= t) r++; }); return r; }
   function dur(s) { s = Math.ceil(s); return s >= 3600 ? Math.floor(s / 3600) + ' 小时 ' + Math.round(s % 3600 / 60) + ' 分' : s >= 60 ? Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒' : s + ' 秒'; }
@@ -2160,7 +2170,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'buyF') { var tf = IT[v]; if (S.coins < tf.c || !itemOpen(tf)) return; spend(tf.c, 'deco'); S.ownF[v] = 1; useLook(v); note('换上了 ' + tf.nm); save(); dirtyUI(); }
     else if (a === 'use') { useLook(v); save(); dirtyUI(); }
     else if (a === 'cashUp') { var cu2 = CASHUP[S.cashLv]; if (!cu2 || S.lv < cu2[2] || S.coins < cu2[1]) return; spend(cu2[1], 'deco'); S.cashLv = cu2[0]; note('收银台升到 Lv' + S.cashLv + '，小费 +' + Math.round(cashTip() * 100) + '%', true); save(); dirtyUI(); }
-    else if (a === 'patio') { if (S.patio || S.lv < PATIO[0] || S.coins < PATIO[1]) return; spend(PATIO[1], 'expand'); S.patio = 3; bump(); note('露台建好了！去「装修 → 户外」摆点东西吧', true); save(); dirtyUI(); }
+    else if (a === 'patio') { if (S.patio || S.lv < PATIO[0] || S.coins < PATIO[1]) return; spend(PATIO[1], 'expand'); var p0 = pexp(0); S.pw = p0[0]; S.patio = p0[1]; S.pex = 0; bump(); note('露台建好了！去「装修 → 户外」摆点东西吧', true); save(); dirtyUI(); }
+    else if (a === 'pexp') { var pn = pexp(S.pex + 1); if (!S.patio || S.pex + 1 >= EXP.length || S.lv < pn[2] || chT() < expNeed(S.pex + 1) || S.coins < pn[3]) return;
+      spend(pn[3], 'expand'); S.pex++; S.pw = Math.max(S.pw, pn[0]); S.patio = Math.max(S.patio, pn[1]); garden(); bump(); note('露台扩建到 ' + S.pw + ' × ' + S.patio + '！', true); save(); dirtyUI(); }
     else if (a === 'expand') { var nx = EXP[S.ex + 1]; if (!nx || S.lv < nx[2] || chT() < expNeed(S.ex + 1) || S.coins < nx[3]) return; spend(nx[3], 'expand'); growRoom(); bump(); note('餐厅扩建到 ' + nx[0] + ' × ' + nx[1] + '！', true); save(); dirtyUI(); }
     else if (a === 'pick') { var d = DM[v], m = S.menu[d.c]; if (dishOpen(d) && m.length < slots() && m.indexOf(v) < 0) m.push(v); save(); dirtyUI(); }
     else if (a === 'unpick') { var dd = DM[v], mm = S.menu[dd.c]; mm.splice(mm.indexOf(v), 1); if (!menuList().length) { mm.push(v); note('菜单上至少要留一道菜'); } save(); dirtyUI(); }
@@ -2318,6 +2330,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function roomGrow() {   // saves from before v27: the same expansion step is now bigger, so things on the patio move forward with the room's front edge
     if (S.sz !== -1) return; S.sz = 1; var h0 = EXP0H[Math.min(S.ex, EXP0H.length - 1)], dH = RH() - h0;
     if (S.patio && dH > 0) S.items.forEach(function (o) { if (o.y >= h0) o.y += dH; }); garden(); bump(); save(); }
+  function patioMig() { if (S.pw !== -1) return; S.pw = S.patio ? RW() : 0; S.pex = 0; bump(); save(); }   // saves from before v40: the patio was always as wide as the room; it keeps that width and grows from step 0
   function layoutOkAt(y) { var keep = S.doorW; S.doorW = y; bump(); var ok = layoutOk(); S.doorW = keep; bump(); return ok; }
   function doorFix() {   // saves from before the rule: a counter crowding the entrance moves to a clear spot
     if (S.doorFix) return; S.doorFix = 1; var co = itemsOf('cash')[0]; if (!co || clearOfDoor(co, co.x, co.y)) return;
@@ -2345,7 +2358,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var used = {}, n = 0; itemsOf('chair').sort(function (a, b) { return a.uid - b.uid; }).forEach(function (ch) { if (ch.r != null) return; n++; ch.r = 0;
       FD.some(function (d) { var t = itemAt(ch.x + d[0], ch.y + d[1], 'table'); if (t && !used[t.uid]) { used[t.uid] = 1; ch.r = TURN.findIndex(function (q) { return q[0] === d[0] && q[1] === d[1]; }); return true; } }); });   // same search order the old rule used
     if (n) { bump(); save(); } }
-  roomGrow(); tableGrow(); gardenGrow(); styleMig(); proMig(); fillTasks(); chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
+  roomGrow(); patioMig(); tableGrow(); gardenGrow(); styleMig(); proMig(); fillTasks(); chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
   if (!S.started && S.bossG && S.guided) enterDeco();   /* reloaded before the first opening: still decorating */
   if (S.bossG && !S.sty && S.pro >= 3) setTimeout(openStyle, 300);   /* past the prologue but no style yet (an old save, or one that chose later): choose now */
   if (!S.st.served && !S.tip) { S.tip = 1; setTimeout(function () { note('欢迎来到你的小餐厅！点「装修」买桌椅，点「菜单」选菜', true); }, 600); }
@@ -2383,7 +2396,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (DEV.taps.length >= 7) { DEV.taps = []; if (!S.dev) { S.dev = 1; save(); note('开发者模式已打开，点左边的「DEV」', true); } devBtns(); $('devP').classList.add('on'); $('zDev').setAttribute('aria-expanded', 'true'); devUI(); } });
   devBtns();   /* after DEV exists: show the button if this save has developer mode on */
   function devOverlay(now) {   // drawn over the room while developer mode shows it
-    if (!S.dev) return; var sh = DEV.show, w = RW(), h = GH(), x, y;
+    if (!S.dev) return; var sh = DEV.show, w = GW(), h = GH(), x, y;
     if (sh.spots) { var tile = function (q, col) { if (q) { ctx.globalAlpha = 0.55; pfill([P(q[0], q[1]), P(q[0] + 1, q[1]), P(q[0] + 1, q[1] + 1), P(q[0], q[1] + 1)], col); ctx.globalAlpha = 1; } };
       tile(door(), '#f2c14e'); for (var i = 0; i < ENTQ_MAX; i++) { var e = entSpot(i); tile([Math.floor(e[0]), Math.floor(e[1])], '#e07a2e'); }
       stoves().concat(counters()).forEach(function (o) { tile(standOf(o), '#3ccf7d'); }); counters().forEach(function (co) { queueSpots(co).forEach(function (q) { tile(q, '#4a86c5'); }); }); }
