@@ -7,9 +7,9 @@
 <style>
 /* VOICE: 轻松可爱的经营小游戏，像一本会动的绘本
    IDEA: Restaurant City 式斜 45° 俯视小餐厅，旁边有菜园和马路
-   PICTURE: 整个画面就是餐厅本身；底部一排圆润的大按钮，点开是从下往上的面板
+   PICTURE: 整个画面就是餐厅本身；底部一排功能按钮，点开是屏幕中间的大弹窗
    COLOUR and TYPE: 草地绿、浅蓝墙、木色家具、金币金、按钮奶油色描深棕边；全部用 Fusion Pixel 12px 像素字体，方角硬阴影的 GBA 菜单框。
-   LAYOUT: 全屏画面 + 左上数值 + 右上缩放 + 底部工具栏 + 底部抽屉面板 */
+   LAYOUT: 全屏画面 + 左上数值 + 右上缩放 + 底部工具栏 + 居中弹窗 */
 :root{color-scheme:light;--ink:#4a2e12;--cream:#fff7e6;--edge:#6e4526;--gold:#f2c14e;--green:#5aa56b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#9fd27c;color:var(--ink);font:12px/1.5 "PX",monospace;-webkit-font-smoothing:none;-webkit-tap-highlight-color:transparent}
@@ -94,10 +94,13 @@ img{image-rendering:pixelated}
   :root{--topH:190px}.res{top:calc(max(10px,env(safe-area-inset-top)) + 118px)}.shopname{top:calc(max(10px,env(safe-area-inset-top)) + 78px)}}
 .tb.on{background:#ffe08a}.tb:active{transform:translateY(2px)}
 .dot{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:0;background:#e0473b;color:#fff;font-size:12px;font-weight:400;display:none;place-items:center;padding:0 5px;border:2px solid #fff}.dot.on{display:grid}
-.toast{position:fixed;left:calc((100vw - var(--dockR,0px)) / 2);top:calc(max(10px,env(safe-area-inset-top)) + var(--toastT,80px));transform:translate(-50%,-8px);opacity:0;transition:transform .25s,opacity .25s;background:var(--cream);border:3px solid var(--edge);border-radius:0;padding:6px 16px;font-weight:400;z-index:20;max-width:min(560px,calc(100vw - var(--dockR,0px) - 40px));text-align:center;pointer-events:none}
+.toast{position:fixed;left:calc((100vw - var(--dockR,0px)) / 2);top:calc(max(10px,env(safe-area-inset-top)) + var(--toastT,80px));transform:translate(-50%,-8px);opacity:0;transition:transform .25s,opacity .25s;background:var(--cream);border:3px solid var(--edge);border-radius:0;padding:6px 16px;font-weight:400;z-index:40;max-width:min(560px,calc(100vw - var(--dockR,0px) - 40px));text-align:center;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}.toast.big{background:#ffe08a}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--cream);border-top:4px solid var(--edge);border-radius:0;box-shadow:0 -4px 0 rgba(0,0,0,.25);display:none;flex-direction:column;max-height:min(330px,52vh);padding-bottom:env(safe-area-inset-bottom)}
-.sheet.on{display:flex}
+.modal .sheet{display:flex;flex-direction:column;width:min(100%,880px);height:min(100%,620px);padding:0;overflow:hidden}
+@media(max-width:560px){#mSheet{padding:0}#mSheet .sheet{width:100%;height:100%;max-height:none}}
+.decobar{position:fixed;left:calc((100vw - var(--dockR,0px)) / 2);bottom:calc(var(--toolsH,72px) + 8px);transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);padding:6px 8px}
+.decobar.on{display:flex}
+.decobar span{padding:0 4px}
 .sh-top{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}
 .sh-top h2{margin:0;font-size:24px;font-weight:400}
 .sh-top .x{margin-left:auto}
@@ -105,8 +108,8 @@ img{image-rendering:pixelated}
 .tab{flex:none;border:2px solid var(--edge);background:#fff;border-radius:0;padding:4px 12px;cursor:pointer;font-weight:400;font-size:12px;min-height:36px}
 .tab[aria-selected=true]{background:var(--edge);color:var(--cream)}
 .sh-body{overflow:auto;padding:0 12px 12px;flex:1}
-.grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,170px);grid-template-rows:auto;gap:10px;overflow-x:auto;padding-bottom:4px}
-.grid.rows{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-columns:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding-bottom:4px}
+.grid.rows{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .cd{background:#fff;border:2px solid #d0d8e8;border-radius:0;padding:8px;display:flex;flex-direction:column;gap:4px;position:relative}
 .cd.lock{opacity:.55}.cd.sel{border-color:#3ccf7d;box-shadow:0 0 0 2px #3ccf7d inset}
 .cd .ic{width:100%;height:70px;object-fit:contain}
@@ -130,6 +133,7 @@ img{image-rendering:pixelated}
 .cd .stars{opacity:1;font-size:12px}.st{color:#e0a92e;letter-spacing:1px}.st i{font-style:normal;color:#d8cdb8}.bar.en i{background:#5ac46b}
 .selbar{position:fixed;z-index:7;display:none;gap:6px;max-width:calc(100vw - 12px);flex-wrap:wrap;justify-content:center;transform:translate(-50%,-100%);background:var(--cream);border:3px solid var(--edge);border-radius:0;padding:6px}
 .selbar.on{display:flex}
+.selbar.pl{left:calc((100vw - var(--dockR,0px)) / 2);top:auto;bottom:calc(var(--toolsH,72px) + 8px);transform:translateX(-50%)}
 .modal{position:fixed;inset:0;z-index:30;background:rgba(40,30,20,.45);display:none;place-items:center;padding:12px}
 .modal.on{display:grid}
 .box{background:var(--cream);border:4px solid var(--edge);border-radius:0;padding:14px;width:min(100%,900px);max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 10px 0 rgba(0,0,0,.2)}
@@ -156,9 +160,9 @@ img{image-rendering:pixelated}
 /* ===== GBA menus (Pokémon FireRed/Emerald style): white boxes, a dark outer frame with clipped corners, a light blue inner line, shadowed text ===== */
 :root{--ink:#383840;--cream:#f8f8f8;--edge:#484858;--pkO:#484858;--pkI:#88c8f0;--pkS:#d0d0c8;--pkH:#3870c0;--pkHd:#183058}
 body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
-.prof,.shopname,.rp,.sq,.rb,.tb,.card,.rp-body,.modal .box,.toast,.btn,.cbtn,.plus,.rp-tog,.selbar,.tab,.devp,.seg button,.setrow input[type=text],.ava{border:0!important;border-radius:0!important;
+.prof,.shopname,.rp,.sq,.rb,.tb,.card,.rp-body,.modal .box,.toast,.btn,.cbtn,.plus,.rp-tog,.selbar,.decobar,.tab,.devp,.seg button,.setrow input[type=text],.ava{border:0!important;border-radius:0!important;
   box-shadow:0 -3px 0 0 var(--pkO),0 3px 0 0 var(--pkO),-3px 0 0 0 var(--pkO),3px 0 0 0 var(--pkO),inset 0 0 0 2px var(--pkI),3px 6px 0 0 rgba(24,16,24,.3)!important}
-.prof,.shopname,.rp,.sq,.rb,.tb,.card,.modal .box,.toast,.plus,.rp-tog,.selbar,.devp{background:#f8f8f8}
+.prof,.shopname,.rp,.sq,.rb,.tb,.card,.modal .box,.toast,.plus,.rp-tog,.selbar,.decobar,.devp{background:#f8f8f8}
 .rp-body{background:#c0e8f8;padding:12px}
 .card h3{background:var(--pkH);color:#f8f8f8;text-shadow:1px 1px 0 var(--pkHd);margin:2px 2px 0}
 .card h3 button{border:0;box-shadow:0 0 0 2px #f8f8f8;text-shadow:none}
@@ -178,7 +182,6 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .btn{background:#f8f8f8;text-shadow:none}.btn.y{background:#f8d860}.btn.r{background:#f89880}.btn.w{background:#f8f8f8}.btn:disabled{opacity:.55}
 .btn:active,.cbtn:active,.rb:active,.sq:active,.tb:active,.plus:active{transform:translate(2px,2px);box-shadow:0 -3px 0 0 var(--pkO),0 3px 0 0 var(--pkO),-3px 0 0 0 var(--pkO),3px 0 0 0 var(--pkO),inset 0 0 0 2px var(--pkI)!important}
 .cbtn{background:#f8d860}.cbtn.go{background:#48a048;color:#f8f8f8;text-shadow:1px 1px 0 #205820}.cbtn.stop{background:#f8f8f8}
-.sheet{background:#f8f8f8;border-top:0;box-shadow:0 -3px 0 0 var(--pkO),inset 0 2px 0 0 var(--pkI)}
 .toast.big{background:#f8f0a0}
 .seg button[aria-pressed=true]{background:var(--pkH);color:#f8f8f8;text-shadow:1px 1px 0 var(--pkHd)}
 .gdots i{border:0;box-shadow:0 0 0 2px var(--pkO);background:#f8f8f8}.gdots i.on{background:#e86048}
@@ -190,13 +193,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .grid{padding:3px 3px 6px}
 
 /* ===== design pass ===== */
-.sheet{bottom:var(--toolsH,0px);max-height:min(330px,calc(56vh - var(--toolsH,0px)))}
-.sheeton .prof,.sheeton .shopname{display:none}
-.sheeton .tools{background:#f8f8f8;box-shadow:0 -3px 0 0 var(--pkO);right:0}
 .note{max-width:72ch;opacity:1;color:#585868}
 .rp small{opacity:1;color:#686870}
 :focus-visible{outline:3px solid #e86048!important;outline-offset:2px}
-@media(max-width:899px){.sheeton .res,.sheeton .rpanel,.sheeton .zoom{display:none}.sheeton .prof{display:flex}:root{--toastT:254px}.sheeton{--toastT:84px}.plus{width:32px;height:32px}}
+@media(max-width:899px){:root{--toastT:254px}.plus{width:32px;height:32px}}
 .card h3 button{min-height:28px;padding:0 10px}
 /* the right panel: quieter headings, so the restaurant stays the thing you look at */
 .card h3{background:#f8f8f8;color:var(--ink);text-shadow:1px 1px 0 var(--pkS);border-bottom:2px solid var(--pkI);margin:2px 2px 0}
@@ -204,7 +204,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .rp-body{gap:10px}
 .rpanel .rp-tog{display:block;margin-bottom:8px}   /* the panel folds away on every screen size */
 .short{display:block;color:#c83830;font-size:12px}
-.undo{position:fixed;left:calc((100vw - var(--dockR,0px)) / 2);top:calc(max(10px,env(safe-area-inset-top)) + var(--toastT,80px) + 44px);transform:translateX(-50%);z-index:21;display:none;align-items:center;gap:8px;background:#f8f8f8;padding:6px 8px 6px 14px;max-width:calc(100vw - 24px);
+.undo{position:fixed;left:calc((100vw - var(--dockR,0px)) / 2);top:calc(max(10px,env(safe-area-inset-top)) + var(--toastT,80px) + 44px);transform:translateX(-50%);z-index:41;display:none;align-items:center;gap:8px;background:#f8f8f8;padding:6px 8px 6px 14px;max-width:calc(100vw - 24px);
   box-shadow:0 -3px 0 0 var(--pkO),0 3px 0 0 var(--pkO),-3px 0 0 0 var(--pkO),3px 0 0 0 var(--pkO),inset 0 0 0 2px var(--pkI),3px 6px 0 0 rgba(24,16,24,.3)}
 .undo.on{display:flex}
 /* icons at whole multiples of their pixel size */
@@ -232,7 +232,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   <section class="card"><h3><img id="icC3" alt="">人气与装修</h3><div class="cb" id="rc3"></div></section>
 </div></aside>
 <nav class="tools" id="tools" aria-label="工具栏"></nav>
-<section class="sheet" id="sheet" aria-labelledby="shT"><div class="sh-top"><h2 class="fun" id="shT"></h2><span id="shExtra"></span><button class="rb x" id="shX" aria-label="关闭面板">×</button></div><div class="tabs" id="shTabs" role="tablist"></div><div class="sh-body" id="shBody"></div></section>
+<div class="modal" id="mSheet" role="dialog" aria-modal="true" aria-labelledby="shT"><section class="box sheet" id="sheet"><div class="sh-top"><h2 class="fun" id="shT"></h2><span id="shExtra"></span><button class="rb x" id="shX" aria-label="关闭">×</button></div><div class="tabs" id="shTabs" role="tablist"></div><div class="sh-body" id="shBody"></div></section></div>
+<div class="decobar" id="decoBar" role="region" aria-label="装修"><span id="dbT"></span><button class="btn" id="dbShop">买家具</button><button class="btn y" id="dbDone"></button></div>
+<div class="modal" id="mStart" role="alertdialog" aria-modal="true" aria-labelledby="sgT" aria-describedby="sgD"><div class="box" style="width:min(100%,420px)"><h2 class="fun" id="sgT">装修好了吗？</h2><p id="sgD">开始营业后时间开始走：客人上门，菜园生长，进货开始倒数。之后想再装修，先暂停营业就行。</p><div class="gnav"><button class="btn" data-close data-autofocus>继续装修</button><button class="btn y" id="sgGo">开始营业</button></div></div></div>
+<div class="modal" id="mPause" role="alertdialog" aria-modal="true" aria-labelledby="paT" aria-describedby="paD"><div class="box" style="width:min(100%,420px)"><h2 class="fun" id="paT">装修要先暂停营业</h2><p id="paD">暂停后不再来新客人，店里的客人吃完再走；有人在用的桌椅、正在做菜的灶台要等一下才能动。</p><div class="gnav"><button class="btn" data-close data-autofocus>继续营业</button><button class="btn y" id="paGo">暂停营业并装修</button></div></div></div>
 <div class="selbar" id="selbar"></div>
 <div class="modal" id="mDress" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="box"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="dT">服装间</h2><span class="coin" id="dCoins" style="margin-left:auto"></span><button class="rb" data-close aria-label="关闭服装间">×</button></div>
   <div class="dress"><div class="people" id="dPeople"></div><div><div class="stagebox"><div class="preview"><canvas id="dCv" width="110" height="125"></canvas><button class="rb turn" id="dL" style="left:8px" aria-label="向左转">↶</button><button class="rb turn" id="dR" style="right:8px" aria-label="向右转">↷</button></div>
@@ -246,6 +249,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v27（2026-12-12）：开局的店从 7 × 6 改成 10 × 10，送 3 套桌椅；新开档看完指南直接进装修，第一次「开始营业」要确认，在那之前时间停住（不来客人、菜园不长、进货不倒数）；装修只能在休息中，营业时点「装修」会问要不要先暂停营业；底部功能栏全部改成屏幕中间的弹窗（手机铺满），装修时选了家具弹窗先让开，摆好再回来，关掉弹窗后画面上有「装修中」条可以继续拖动家具或完成装修；人气上限每升 1 级 +2，最高 100；扩建还是 16 次、同样的等级和价钱，每次从 10 × 10 平均长到 30 × 30；旧存档的店按同一级变大，家具不动，露台上的东西跟着往前挪。
    v26（2026-12-12）：按 UI/UX 行为规范修改：卖出家具、解雇员工后有 10 秒「撤销」条（指着或聚焦时暂停，可关闭，撤销后家具放回原位、员工保留等级）；钱不够时价格旁显示「还差 N」；「重新开始」写清会失去的等级、金币、钻石、员工，默认焦点在「保留存档」，回车不会清档；所有弹窗打开时焦点进窗口（指南落在「下一页」、设置落在店名输入框），Tab 不会跑出窗口，关闭后焦点回到原按钮（原按钮不在了就落到「开始营业」）；面板里去掉跟卡片标题重复的词，消息中心空状态说明会记什么。
    v25（2026-12-12）：人物按宝可梦火红地图小人的画法重画（高度不变）：15 像素宽的圆大头，竖条眼、默认不画嘴，头发和衣服亮/中/暗三阶硬阴影，统一深色描边，身体 10 像素宽、腿短而结实；6 种发型（正背面）、6 种帽子、8 种上衣、眼睛和嘴巴的选项、走路、坐下和全部动作都重画，换装和换色照旧。
    v24（2026-12-12）：右侧经营面板可以收起：面板顶上有「收起面板 ▶」，收起后变成右上角的「◀ 经营 · 订单 n · 排队 n」标签，点它再展开；桌面和手机都能用，会记住，收起后餐厅自动挪到画面中间。
@@ -347,8 +351,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   Object.keys(IT).forEach(function (k) { var t = IT[k]; t.id = k; t.w = t.w || 1; t.h = t.h || 1; });
   var PATIO = [6, 8000];   // level, price
   var SHOPTABS = [['table', '餐桌'], ['chair', '椅子'], ['stove', '厨房'], ['cash', '收银台'], ['decor', '摆件'], ['out', '户外'], ['wall', '墙饰'], ['floor', '地板'], ['wallp', '墙纸'], ['door', '门'], ['inv', '仓库'], ['ex', '扩建']];
-  var EXP = [[7, 6, 1, 0], [8, 7, 3, 1500], [9, 8, 5, 4000], [10, 9, 7, 9000], [11, 10, 9, 18000], [12, 11, 11, 32000], [14, 12, 13, 55000], [15, 14, 15, 90000],
-    [17, 15, 17, 140000], [18, 17, 19, 210000], [20, 18, 21, 300000], [22, 20, 23, 420000], [24, 22, 25, 580000], [26, 24, 27, 800000], [28, 26, 28, 1100000], [29, 28, 29, 1500000], [30, 30, 30, 2000000]];   // [width, depth, level, cost]; about every 2 levels, the last (30 × 30) is the cap
+  var EXP = [[10, 10, 1, 0], [11, 11, 3, 1500], [12, 12, 5, 4000], [13, 13, 7, 9000], [14, 13, 9, 18000], [15, 14, 11, 32000], [16, 15, 13, 55000], [17, 16, 15, 90000],
+    [18, 17, 17, 140000], [19, 18, 19, 210000], [20, 19, 21, 300000], [21, 20, 23, 420000], [22, 22, 25, 580000], [24, 23, 27, 800000], [26, 25, 28, 1100000], [28, 27, 29, 1500000], [30, 30, 30, 2000000]];   // [width, depth, level, cost]; starts at 10 × 10, about every 2 levels, the last (30 × 30) is the cap
+  var EXP0H = [6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 18, 20, 22, 24, 26, 28, 30];   // room depth per step before v27, so roomGrow() can move an old patio forward
   var CASHUP = [[1, 0, 0], [2, 3000, 6], [3, 12000, 11], [4, 40000, 16], [5, 120000, 22]];   // counter level: [level, cost, restaurant level]; each level adds 6% tip at the counter
   // staff slots open with the restaurant's level: each number is the level at which one more can be hired
   var ROLES = { chef: { nm: '厨师', base: 300, g: 1.9, at: [1, 8, 16, 25] },
@@ -403,16 +408,16 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], mn: ['noodle'], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, doorW: 3, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, doorW: 4, sz: 1, started: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
-    add('st', 1, 1); add('tbl', 3, 4); add('ch', 3, 3); add('tbl', 5, 4); add('ch', 5, 3); add('plant', 6, 0);
+    add('st', 1, 1); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
     s.staff.push({ id: 's' + s.uid++, role: 'chef', nm: NAMES[0], look: defLook('chef'), lv: 1, spd: 2, skl: 2, sta: 2 });
     s.staff.push({ id: 's' + s.uid++, role: 'waiter', nm: NAMES[1], look: defLook('waiter'), lv: 1, spd: 2, skl: 2, sta: 2 });
     s.bossC = 0; return s;
   }
   function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } }); return o; } } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.started == null) o.started = 1; /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } }); return o; } } catch (e) {}
     return fresh();
   }
   var S = load();
@@ -455,7 +460,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function menuList() { var a = []; CATS.forEach(function (c) { (S.menu[c[0]] || []).forEach(function (id) { if (DM[id] && DM[id].lv <= S.lv) a.push(DM[id]); }); }); return a; }
   function itemsOf(k) { return S.items.filter(function (o) { return IT[o.t].k === k; }); }
   function decor() { var a = IT[S.floor].ap + IT[S.wallp].ap + (IT[S.doorT] || IT.door_wood).ap; S.items.forEach(function (o) { a += IT[o.t].ap; }); S.wall.forEach(function (o) { a += IT[o.t].ap; }); return a; }
-  function popMax() { return Math.min(100, 25 + decor() * 0.6); }
+  function popMax() { return Math.min(100, 25 + decor() * 0.6 + popLv()); }
+  function popLv() { return 2 * (S.lv - 1); }   // every level raises the popularity cap by 2
   function kitchenCps() {   // dishes per second the kitchen can turn out: staffed stoves, their speed, the chefs' skill
     var m = menuList(), n = Math.min(stoves().length, chefs().length); if (!m.length || !n) return 0;
     var avgT = m.reduce(function (a, d) { return a + d.t; }, 0) / m.length, sp = stoves().map(function (o) { return IT[o.t].sp; }).sort().slice(0, n), sk = chefs().map(function (w) { return wkM(w); });
@@ -1086,7 +1092,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       else if (j.st === 'back') { if (follow(j, jsp, dt)) j.st = 'idle'; }
     });
     // popularity drifts toward what the room's decor deserves; trash drags it down
-    S.pop = Math.max(0, Math.min(100, S.pop + (popMax() - S.pop) * 0.004 * dt - Math.min(5, trash.length + spills.length) * 0.03 * dt));
+    if (S.started) S.pop = Math.max(0, Math.min(100, S.pop + (popMax() - S.pop) * 0.004 * dt - Math.min(5, trash.length + spills.length) * 0.03 * dt));
     pops.forEach(function (p) { p.a -= dt; if (!RM()) p.y -= (p.k === 'sp' ? 6 : 16) * dt; }); pops = pops.filter(function (p) { return p.a > 0; });
     coinsP.forEach(function (p) { p.a -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 220 * dt; }); coinsP = coinsP.filter(function (p) { return p.a > 0; });
     steam.forEach(function (p) { p.a -= dt * 0.9; p.y -= 18 * dt; }); steam = steam.filter(function (p) { return p.a > 0; });
@@ -1517,20 +1523,14 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var y0 = Math.min.apply(null, pts.map(function (p) { return p[1]; })) - 18, y1 = Math.max.apply(null, pts.map(function (p) { return p[1]; })) + 10;
     var rp = pts.slice(0, 4), cx0 = (Math.min.apply(null, rp.map(function (p) { return p[0]; })) + Math.max.apply(null, rp.map(function (p) { return p[0]; }))) / 2, cy0 = (Math.min.apply(null, rp.map(function (p) { return p[1]; })) + Math.max.apply(null, rp.map(function (p) { return p[1]; }))) / 2;
     x0 = x1 = cx0; y0 = y1 = cy0;   /* GBA look: a fixed pixel size, the room in the middle; drag to look around */
-    var VR = viewRect(), avW = VR.r - VR.l, avH = VR.b - VR.t, sc = basePx() * cam.z, tgt = 0, shut = sheetOpen();
-    if (shut) { var fh = (RW() + GH()) * HH + 24, fw2 = (RW() + GH()) * HW + 40, room2 = sheetTop() - 8 - VR.t; sc = Math.min(sc, room2 / fh, avW / fw2); }   /* a panel is open: small enough that the whole floor shows between the top bar and the panel */
+    var VR = viewRect(), avH = VR.b - VR.t, sc = basePx() * cam.z;
     var oy = VR.t + avH / 2 - (y0 + y1) / 2 * sc + cam.py;
-    if (sheetOpen()) {   // a panel is open: keep the size, just slide the picture up so the room shows above the panel
-      var bot = sheetTop() - 8, ry1 = Math.max(pts[2][1], pts[3][1]) * sc + oy;
-      tgt = Math.min(0, bot - ry1); }   // the whole floor stays above the panel; if the room is too tall, the top of the walls goes off screen instead
-    var now = performance.now(), k = RM() ? 1 : Math.min(1, (now - (fitView.t || now)) / 120); fitView.t = now; lift += (tgt - lift) * k;
-    var step = 1 / Math.max(1, Math.round(dpr)), sn = Math.max(step, (shut ? Math.floor(sc / step + 1e-6) : Math.round(sc / step)) * step);   // one game pixel = a whole number of device pixels
+    var step = 1 / Math.max(1, Math.round(dpr)), sn = Math.max(step, Math.round(sc / step) * step);   // one game pixel = a whole number of device pixels
     var mx = (VR.l + VR.r) / 2;
-    if (sn >= step) { var ox = mx - (x0 + x1) / 2 * sc + cam.px, oyy = oy + lift, cx = (W / 2 - ox) / sc, cy = (H / 2 - oyy) / sc;   // keep the same point in the middle
+    if (sn >= step) { var ox = mx - (x0 + x1) / 2 * sc + cam.px, oyy = oy, cx = (W / 2 - ox) / sc, cy = (H / 2 - oyy) / sc;   // keep the same point in the middle
       ox = W / 2 - cx * sn; oyy = H / 2 - cy * sn; view = { sc: sn, ox: Math.round(ox / sn) * sn, oy: Math.round(oyy / sn) * sn, px: true, raw: sc, step: step }; }
-    else view = { sc: sc, ox: mx - (x0 + x1) / 2 * sc + cam.px, oy: oy + lift, raw: sc, step: step };   // too small to be pixel exact (a huge room on a small screen)
+    else view = { sc: sc, ox: mx - (x0 + x1) / 2 * sc + cam.px, oy: oy, raw: sc, step: step };   // too small to be pixel exact (a huge room on a small screen)
   }
-  var lift = 0;
   var editing = false;
   function draw() {
     if (!W || !H) return;
@@ -1711,14 +1711,17 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     dragG = t.k === 'wall' ? { o: o, newItem: true, wall: 'A', p: 0, ok: wallFits(o, 'A', 0) } : { o: o, newItem: true, x: 0, y: 0, ok: false };
     if (t.k !== 'wall') { var spot = null; for (var y = 0; y < GH() && !spot; y++) for (var x = 0; x < RW() && !spot; x++) if (canPut(o, x, y)) spot = [x, y]; if (spot) { dragG.x = spot[0]; dragG.y = spot[1]; dragG.ok = true; } }
     else { for (var p = 0; p < RW(); p++) if (wallFits(o, 'A', p)) { dragG.p = p; dragG.ok = true; break; } if (!dragG.ok) for (p = 0; p < RH(); p++) if (wallFits(o, 'B', p)) { dragG.wall = 'B'; dragG.p = p; dragG.ok = true; break; } }
+    if (sheet.on) { placeBack = sheet.on; closeSheet(); }   /* the dialog steps aside while you place; it comes back when you are done */
     sel = null; hideSel(); showPlaceBar(); }
   function placeGhost() { var g = dragG; if (!g || !g.newItem) return;
     if (!g.ok) { note('这里放不下，换个地方'); return; }
     var o = g.o; o.uid = S.uid++; S.inv[o.t]--; if (!S.inv[o.t]) delete S.inv[o.t];
     if (IT[o.t].k === 'wall') { o.wall = g.wall; o.p = g.p; S.wall.push(o); } else { o.x = g.x; o.y = g.y; S.items.push(o); bump(); cleanTrash(); }
     var lp = IT[o.t].k === 'wall' ? wp(o.wall, o.p + IT[o.t].w / 2, 30) : P(o.x + FW(o) / 2, o.y + FH(o) / 2, 10); fx(lp[0], lp[1]); note('摆好了：' + IT[o.t].nm);
-    var more = S.inv[o.t] > 0; dragG = null; hidePlaceBar(); if (more) startPlace(o.t); save(); dirtyUI(); }
+    var more = S.inv[o.t] > 0; dragG = null; hidePlaceBar(); if (more) startPlace(o.t); else placeDone(); save(); dirtyUI(); }
   function cancelPlace() { if (dragG && dragG.newItem) { dragG = null; hidePlaceBar(); } }
+  var placeBack = null;
+  function placeDone() { var n = placeBack; placeBack = null; if (n && editing) openSheet(n); }   // placing finished or called off: back to the dialog it came from
   function cleanTrash() { var g = grid(), w = RW(), ok = function (t) { return t.x < w && t.y < GH() && g[t.x + t.y * w] < Infinity; }; trash = trash.filter(ok); spills = spills.filter(ok); }
   var selbar = document.getElementById('selbar');
   function screenOf(o) { var t = IT[o.t], p = t.k === 'wall' ? wp(o.wall, o.p + t.w / 2, 46) : P(o.x + FW(o) / 2, o.y + FH(o) / 2, (HT[t.k] || HT[o.t] || 20) + 8); return [view.ox + p[0] * view.sc, view.oy + p[1] * view.sc]; }
@@ -1737,10 +1740,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function posSel() { if (!sel || !selbar.classList.contains('on')) return; var s = screenOf(sel), hw = Math.min(W / 2, selbar.offsetWidth / 2 + 6); selbar.style.left = Math.max(hw, Math.min(W - hw, s[0])) + 'px'; /* keep the whole bar on screen */ selbar.style.top = Math.max(70, s[1]) + 'px'; }
   function hideSel() { selbar.classList.remove('on'); }
   function showPlaceBar() { var g = dragG; if (!g) return; selbar.innerHTML = '<span style="align-self:center;font-weight:400;padding:0 4px">点画面摆放「' + IT[g.o.t].nm + '」</span>' + (turnable(g.o) ? '<button class="btn w" data-sb="rot">旋转</button>' : '') + '<button class="btn w" data-sb="cancel">先不摆</button>';
-    selbar.classList.add('on'); selbar.style.left = W / 2 + 'px'; selbar.style.top = '74px'; selbar.style.transform = 'translate(-50%,0)'; }
-  function hidePlaceBar() { selbar.classList.remove('on'); selbar.style.transform = ''; }
+    selbar.classList.add('on', 'pl'); selbar.style.left = ''; selbar.style.top = ''; $('decoBar').classList.remove('on'); }   /* sits where the decorating bar was */
+  function hidePlaceBar() { selbar.classList.remove('on', 'pl'); if (editing) $('decoBar').classList.add('on'); }
   selbar.addEventListener('click', function (e) { var b = e.target.closest('[data-sb]'); if (!b) return; var a = b.dataset.sb;
-    if (a === 'cancel') { cancelPlace(); return; } if (a === 'x') { sel = null; hideSel(); return; } if (a === 'rot') { turnSel(); return; }
+    if (a === 'cancel') { cancelPlace(); placeDone(); return; } if (a === 'x') { sel = null; hideSel(); return; } if (a === 'rot') { turnSel(); return; }
     var o = sel; if (!o) return; var t = IT[o.t]; if (t.k === 'cash') return;   // the boss's counter can only be moved
     if (busy(o)) { note('有客人在用、正在做菜或有人排队结账，等一下再动'); return; }
     if (t.k === 'wall') S.wall.splice(S.wall.indexOf(o), 1); else { S.items.splice(S.items.indexOf(o), 1); delete RT[o.uid]; bump(); }
@@ -1792,16 +1795,21 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   $('icC1').src = ICON.task; $('icC2').src = ICON.staff; $('icC3').src = ICON.report; $('icC4').src = ICON.mail;
   var TOOLS = [['deco', '装修'], ['dress', '服装'], '|', ['menu', '菜单'], ['staff', '员工'], ['market', '市场'], ['garden', '菜园'], '|', ['task', '任务'], ['report', '报表'], ['awards', '奖杯']];   // groups: the place, running it, how it is going
   $('tools').innerHTML = TOOLS.map(function (t) { if (t === '|') return '<i class="tsep" aria-hidden="true"></i>'; return '<button class="tb' + (t[0] === 'deco' ? ' pri' : '') + '" data-tool="' + t[0] + '"><img alt="" src="' + ICON[t[0]] + '"><span>' + t[1] + '</span><i class="dot" data-dot="' + t[0] + '"></i></button>'; }).join('');
-  $('tools').addEventListener('click', function (e) { var b = e.target.closest('[data-tool]'); if (!b) return; var t = b.dataset.tool; if (t === 'dress') { openDress('me'); return; } if (sheet.on === t) closeSheet(); else openSheet(t); });
+  $('tools').addEventListener('click', function (e) { var b = e.target.closest('[data-tool]'); if (!b) return; var t = b.dataset.tool; if (t === 'dress') { openDress('me'); return; }
+    if (t === 'deco') { if (S.open) { $('mPause').classList.add('on'); return; } enterDeco(); }   /* decorating only while the shop is closed */
+    openSheet(t); });
   var sheet = { on: null, tab: {} }, uiDirty = true;
   function dirtyUI() { uiDirty = true; }
-  function toolsH() { document.documentElement.style.setProperty('--toolsH', $('tools').offsetHeight + 'px'); }   // panels sit just above the toolbar
-  function sheetTop() { return $('sheet').getBoundingClientRect().top; }
-  function sheetOpen() { return !!sheet.on; }
-  function openSheet(name) { cancelPlace(); sheet.on = name; editing = name === 'deco'; sel = null; hideSel(); $('sheet').classList.add('on'); toolsH(); document.documentElement.classList.add('sheeton');
-    document.querySelectorAll('[data-tool]').forEach(function (b) { b.classList.toggle('on', b.dataset.tool === name); }); renderSheet(true); }
-  function closeSheet() { cancelPlace(); sheet.on = null; editing = false; sel = null; hideSel(); $('sheet').classList.remove('on'); document.documentElement.classList.remove('sheeton'); document.querySelectorAll('[data-tool]').forEach(function (b) { b.classList.remove('on'); }); }
+  function toolsH() { document.documentElement.style.setProperty('--toolsH', $('tools').offsetHeight + 'px'); }   // the decorating bar sits just above the toolbar
+  function toolOn() { document.querySelectorAll('[data-tool]').forEach(function (b) { b.classList.toggle('on', b.dataset.tool === (sheet.on || (editing ? 'deco' : ''))); }); }
+  function openSheet(name) { if (name === 'deco' && !editing) return; cancelPlace(); placeBack = null; sheet.on = name; sel = null; hideSel(); $('mSheet').classList.add('on'); toolOn(); renderSheet(true); }   // every toolbar function opens in the dialog in the middle
+  function closeSheet() { sheet.on = null; $('mSheet').classList.remove('on'); toolOn(); }
   $('shX').onclick = closeSheet;
+  function enterDeco() { if (S.open) return; editing = true; sel = null; hideSel(); toolsH(); $('decoBar').classList.add('on'); decoBarUI(); toolOn(); rpUI(); }   // the scene becomes editable: drag, turn, store and sell; only while the shop is closed
+  function exitDeco() { cancelPlace(); placeBack = null; editing = false; sel = null; hideSel(); if (sheet.on === 'deco') closeSheet(); $('decoBar').classList.remove('on'); toolOn(); rpUI(); }
+  function decoBarUI() { setT('dbT', S.started ? '装修中：拖动家具换位置，点一下可以旋转、收进仓库或卖出' : '新店装修中：摆好后点「开始营业」'); setT('dbDone', S.started ? '完成装修' : '开始营业'); }
+  $('dbShop').onclick = function () { openSheet('deco'); };
+  $('dbDone').onclick = function () { if (S.started) exitDeco(); else $('bOpen').onclick(); };
   var TABS = { deco: SHOPTABS, menu: CATS, garden: [['plots', '菜地'], ['seeds', '种子']], market: [['buy', '买食材']], staff: [['chef', '厨师'], ['waiter', '服务员'], ['janitor', '清洁工'], ['manager', '经理']], task: [['today', '今天']], report: [['today', '今天'], ['week', '近 7 天']], awards: [['all', '全部奖杯']] };
   var TITLE = { deco: '装修', menu: '菜单', garden: '菜园', market: '市场', staff: '员工', task: '每日任务', report: '经营报表', awards: '奖杯' };
   $('shTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b) return; sheet.tab[sheet.on] = b.dataset.tab; cancelPlace(); renderSheet(true); });
@@ -1822,7 +1830,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var fe = document.activeElement, fk = fe && fe.dataset && (fe.dataset.act ? 'act:' + fe.dataset.act + ':' + fe.dataset.v : fe.dataset.tab ? 'tab:' + fe.dataset.tab : null), sx = $('shBody').scrollLeft, sg = $('shBody').querySelector('.grid'), gx = sg ? sg.scrollLeft : 0;
     var tabs = TABS[n], tab = sheet.tab[n] || tabs[0][0]; sheet.tab[n] = tab;
     $('shT').textContent = TITLE[n];
-    $('shTabs').innerHTML = tabs.map(function (t) { return '<button class="tab" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + t[1] + '</button>'; }).join('');
+    $('shTabs').innerHTML = tabs.map(function (t) { return '<button class="tab" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === tab) + '"' + (t[0] === tab ? ' data-autofocus' : '') + '>' + t[1] + '</button>'; }).join('');
     var h = '', ex = '';
     if (n === 'deco') {
       ex = '装修分 <b>' + decor() + '</b>';
@@ -1896,7 +1904,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function reached(a) { var v = a.f(), r = 0; a.tiers.forEach(function (t) { if (v >= t) r++; }); return r; }
   function dur(s) { s = Math.ceil(s); return s >= 3600 ? Math.floor(s / 3600) + ' 小时 ' + Math.round(s % 3600 / 60) + ' 分' : s >= 60 ? Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒' : s + ' 秒'; }
   function act(a, v) {
-    if (a === 'buy') { var t = IT[v]; if (S.coins < t.c || S.lv < t.lv || (t.k === 'out' && !S.patio) || (t.k === 'cash' && itemsOf('cash').length + (S.inv.cash || 0) >= 1)) return; spend(t.c, 'deco'); S.inv[v] = (S.inv[v] || 0) + 1; save(); dirtyUI(); renderSheet(true); startPlace(v); note('买下了 ' + t.nm + '，点画面摆放'); }
+    if (a === 'buy') { var t = IT[v]; if (S.coins < t.c || S.lv < t.lv || (t.k === 'out' && !S.patio) || (t.k === 'cash' && itemsOf('cash').length + (S.inv.cash || 0) >= 1)) return; spend(t.c, 'deco'); S.inv[v] = (S.inv[v] || 0) + 1; save(); dirtyUI(); renderSheet(true); startPlace(v); note('买下了 ' + t.nm); }
     else if (a === 'place') startPlace(v);
     else if (a === 'buyF') { var tf = IT[v]; if (S.coins < tf.c || S.lv < tf.lv) return; spend(tf.c, 'deco'); S.ownF[v] = 1; useLook(v); note('换上了 ' + tf.nm); save(); dirtyUI(); }
     else if (a === 'use') { useLook(v); save(); dirtyUI(); }
@@ -1971,7 +1979,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   document.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { b.closest('.modal').classList.remove('on'); askBoss(); }; });
   $('bPick').addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (!b) return; S.bossG = b.dataset.g; save(); $('mBoss').classList.remove('on'); AVA = null; note('欢迎，' + (S.bossG === 'm' ? '男' : '女') + '店长！');
     if (!S.guided) { S.guided = 1; save(); openGuide(0); } });   /* a new game: show the guide once */
-  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mGem', 'mSet', 'mGuide', 'mMsg'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { $(om).classList.remove('on'); return; } if ($('mDress').classList.contains('on')) $('mDress').classList.remove('on'); else if ($('mOff').classList.contains('on')) $('mOff').classList.remove('on'); else if (dragG && dragG.newItem) cancelPlace(); else if (sel) { sel = null; hideSel(); } else closeSheet(); });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
 
   /* ================= HUD, trophies, deliveries ================= */
   function setT(id, t) { var e = $(id); if (e.textContent !== t) e.textContent = t; }
@@ -2002,6 +2010,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 
   /* ================= offline ================= */
   function offline() {
+    if (!S.started) { var ms = Math.max(0, Date.now() - S.last); S.garden.forEach(function (p) { if (p) p.t0 += ms; }); S.del += ms; S.last = Date.now(); return; }   /* not opened yet: time away is held too */
     var away = (Date.now() - S.last) / 1000; if (away < 60) return;
     var secs = S.open ? Math.min(away, MAX_OFF) : 0, r = rateEst(), g = Math.floor(r.c * secs * 0.5), xp = Math.floor(r.x * secs * 0.5), dl = Math.min(6, Math.floor(away / 600));
     var lv0 = S.lv; earn(g, 'other'); S.st.earned += g; S.st.served += Math.floor(r.x / 2.4 * secs * 0.5); addXp(xp, true); if (S.lv > lv0) note('离开期间餐厅升到了 Lv' + S.lv + '！', true); if (dl) { deliver(dl * 2, true); S.del = Date.now() + 600000; }
@@ -2028,6 +2037,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     S.wall.slice().forEach(function (q) { if (!wallDoorFree(pick) && q.wall === 'B' && pick < q.p + IT[q.t].w && pick + 1 > q.p) { S.wall.splice(S.wall.indexOf(q), 1); S.inv[q.t] = (S.inv[q.t] || 0) + 1; moved++; } });   // a picture where the door goes moves to storage
     var co = itemsOf('cash')[0]; if (co && !clearOfDoor(co, co.x, co.y)) counterSpot(co);
     bump(); save(); if (S.st.served > 0) note('门装到了左边那面墙上，客人从马路直接进门' + (moved ? '；那里的墙饰收进了仓库' : ''), true); }
+  function roomGrow() {   // saves from before v27: the same expansion step is now bigger, so things on the patio move forward with the room's front edge
+    if (S.sz !== -1) return; S.sz = 1; var h0 = EXP0H[Math.min(S.ex, EXP0H.length - 1)], dH = RH() - h0;
+    if (S.patio && dH > 0) S.items.forEach(function (o) { if (o.y >= h0) o.y += dH; }); garden(); bump(); save(); }
   function layoutOkAt(y) { var keep = S.doorW; S.doorW = y; bump(); var ok = layoutOk(); S.doorW = keep; bump(); return ok; }
   function doorFix() {   // saves from before the rule: a counter crowding the entrance moves to a clear spot
     if (S.doorFix) return; S.doorFix = 1; var co = itemsOf('cash')[0]; if (!co || clearOfDoor(co, co.x, co.y)) return;
@@ -2055,7 +2067,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var used = {}, n = 0; itemsOf('chair').sort(function (a, b) { return a.uid - b.uid; }).forEach(function (ch) { if (ch.r != null) return; n++; ch.r = 0;
       FD.some(function (d) { var t = itemAt(ch.x + d[0], ch.y + d[1], 'table'); if (t && !used[t.uid]) { used[t.uid] = 1; ch.r = TURN.findIndex(function (q) { return q[0] === d[0] && q[1] === d[1]; }); return true; } }); });   // same search order the old rule used
     if (n) { bump(); save(); } }
-  chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
+  roomGrow(); chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
+  if (!S.started && S.bossG && S.guided) enterDeco();   /* reloaded before the first opening: still decorating */
   if (!S.st.served && !S.tip) { S.tip = 1; setTimeout(function () { note('欢迎来到你的小餐厅！点「装修」买桌椅，点「菜单」选菜', true); }, 600); }
   /* ================= developer mode: tap the level 7 times ================= */
   var AWG = [3, 5, 10];   // diamonds for a trophy's bronze, silver, gold
@@ -2137,10 +2150,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       (team.length > 6 ? '<div class="srow"><span>还有 ' + (team.length - 6) + ' 位</span></div>' : '') + '<div class="kv"><span>一共</span><b>' + team.length + ' 人</b></div>');
     var pm = popMax();
     setH('rc3', '<div class="kv" style="border:0"><span>现在</span><b>' + S.pop.toFixed(1) + ' / 上限 ' + pm.toFixed(0) + '</b></div><div class="bar2"><i style="width:' + Math.min(100, S.pop / Math.max(1, pm) * 100).toFixed(1) + '%;background:#f8b840"></i></div>' +
-      '<div class="kv"><span>装修分</span><b>' + decor() + '</b></div><p class="note" style="margin:4px 0 0">装修分越高，人气上限越高；客人满意也会让人气上涨。</p>');
+      '<div class="kv"><span>装修分</span><b>' + decor() + '</b></div><div class="kv"><span>等级加成</span><b>+' + popLv() + '</b></div><p class="note" style="margin:4px 0 0">装修分越高、等级越高，人气上限越高，最高 100；客人满意会让人气慢慢涨到上限。</p>');
     setH('rc4', S.inbox.length ? S.inbox.slice(0, 4).map(function (m) { return '<li>' + esc(m.t) + '</li>'; }).join('') : '<li>欢迎来到' + esc(S.rname) + '！点「开始营业」，迎接第一批客人。</li>'); }
   function viewRect() {   // the part of the screen the restaurant is fitted into: below the top bar, above the toolbar, left of a docked panel
-    var top = wide() ? 76 : sheetOpen() ? 84 : 200;   /* while a panel is open the profile card and name row step aside (on a phone the money row too) */   /* with a panel open the room is scaled down to fit; keep it clear of the profile card and the name strip too */ return { l: 0, r: W - (DOCK === 1 ? Math.min(W * 0.45, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rpW')) || 300) + 20) : 0), t: Math.min(top, H * 0.3), b: H - 100 }; }
+    var top = wide() ? 76 : 200;   /* on a phone the profile card, name row and money row take the top */ return { l: 0, r: W - (DOCK === 1 ? Math.min(W * 0.45, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rpW')) || 300) + 20) : 0), t: Math.min(top, H * 0.3), b: H - 100 }; }
   $('sideH').onclick = function () { S.side = rpOpen() ? 0 : 1; save(); rpUI(); };
   $('undoB').onclick = function () { var u = UNDO; closeUndo(); if (u && u.fn()) { save(); dirtyUI(); } };
   $('undoX').onclick = closeUndo;
@@ -2154,7 +2167,12 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var fs = Array.prototype.filter.call(m.querySelectorAll('button:not([disabled]), input, select, [tabindex]:not([tabindex="-1"])'), function (x) { return x.offsetParent !== null; }); if (!fs.length) return;
     var i = fs.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === fs.length - 1) { e.preventDefault(); fs[e.shiftKey ? fs.length - 1 : 0].focus(); } });   /* Tab stays inside an open dialog */
   $('bOpen2').onclick = function () { if (!S.open) $('bOpen').onclick(); };
-  $('bOpen').onclick = function () { S.open = S.open ? 0 : 1; if (S.open && spawn > 3) spawn = 1.5; note(S.open ? '开始营业，客人马上就来' : '暂停营业：不再来新客人，店里的客人吃完再走', true); save(); rpUI(); };
+  $('bOpen').onclick = function () { if (S.open) setOpen(0); else if (!S.started) $('mStart').classList.add('on'); else setOpen(1); };   /* the very first opening asks first: the clock starts with it */
+  function setOpen(on) { S.open = on ? 1 : 0; if (on) { S.started = 1; if (spawn > 3) spawn = 1.5; exitDeco(); }
+    note(on ? '开始营业，客人马上就来' : '暂停营业：不再来新客人，店里的客人吃完再走', true); save(); rpUI(); dirtyUI(); }
+  $('sgGo').onclick = function () { $('mStart').classList.remove('on'); setOpen(1); };
+  $('paGo').onclick = function () { $('mPause').classList.remove('on'); setOpen(0); enterDeco(); openSheet('deco'); };
+  new MutationObserver(function () { if (!$('mGuide').classList.contains('on') && !S.started && !editing && S.bossG) { enterDeco(); openSheet('deco'); } }).observe($('mGuide'), { attributes: true, attributeFilter: ['class'] });   /* a new game: after the guide, straight into decorating */
   $('bHire').onclick = function () { openSheet('staff'); };
   $('bAllMsg').onclick = function () { openMsgs(); };
   $('hAva').onclick = function () { openDress('me'); };
@@ -2167,11 +2185,11 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   $('bMsg').onclick = openMsgs;
   /* ---- guide ---- */
   var GUIDE = [
-    ['欢迎来到你的餐厅', 'staff', ['你是店长，守在收银台收钱。', '点店名旁边的「开始营业」（「今日经营」里也有），客人就会上门；点「暂停营业」就不再来新客人，适合安心装修。']],
+    ['欢迎来到你的餐厅', 'staff', ['你是店长，守在收银台收钱。', '新店先装修：摆好桌椅后点「开始营业」并确认，时间才开始走，客人才会上门。', '营业中要装修，先「暂停营业」：不再来新客人，店里的客人吃完再走。']],
     ['客人和订单', 'menu', ['客人进门找空桌坐下点菜，厨师在灶台做，服务员端过去。', '客人可能 1~4 人结伴来，会坐同一张桌，吃完由一人一起结账。', '等太久客人会生气走掉，「今日经营」的客人订单里能看到每张单做到哪一步，还有客人的耐心。']],
     ['菜单和食材', 'garden', ['「菜单」里选今天卖什么，用食材把菜升级就能卖得更贵。', '食材在「菜园」种，或者去「市场」买，也会定时送货。']],
     ['员工', 'staff', ['「员工」里雇厨师、服务员、清洁工，等级越高能雇越多。', '一个灶台配一位厨师；员工累了会休息一下。']],
-    ['装修', 'deco', ['「装修」里买桌椅、厨房用品和装饰，点画面摆放，可以拖动，按「旋转」或 R 键转方向。', '双人方桌、四人大餐桌给结伴的客人坐；冰箱让旁边的灶台出菜更快。装修分越高，人气上限越高。']],
+    ['装修', 'deco', ['「装修」里买桌椅、厨房用品和装饰，点画面摆放，可以拖动，按「旋转」或 R 键转方向。', '双人方桌、四人大餐桌给结伴的客人坐；冰箱让旁边的灶台出菜更快。装修只能在休息中做。装修分越高、等级越高，人气上限越高（最高 100）。']],
     ['钻石', 'gem', ['升级 +5、完成任务 +2、领奖杯 +3/5/10 钻石。', '点钻石旁的「+」可以加速：菜园立刻成熟、立刻进货、员工体力回满、客人耐心回满。']],
     ['画面和设置', 'gear', ['左边的按钮可以放大、缩小、回到餐厅；拖动画面可以看别处。', '右上角：信封是消息中心，问号是这份指南，齿轮是设置（改餐厅名字、画面、开发者模式、重新开始）。']]];
   var GP = 0;
@@ -2216,12 +2234,13 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function frame(ts) { var dt = prev ? Math.min(0.1, (ts - prev) / 1000) : 0; prev = ts;
     var sp = S.dev ? DEV.spd : 1; if (dt > 0) DEV.fps = DEV.fps * 0.92 + 0.08 / dt;
     for (var k = 0; k < sp; k++) step(dt); SIMT += dt * sp;   /* developer speed-up: several ordinary steps, so nobody overshoots */
-    if (sp !== 1) S.garden.forEach(function (p) { if (p) p.t0 -= dt * (sp - 1) * 1000; });   /* the garden grows on the clock too: faster, or held while paused */
+    var hold = S.started ? sp - 1 : -1; if (hold) S.garden.forEach(function (p) { if (p) p.t0 -= dt * hold * 1000; });   /* the garden grows on the clock too: faster, held while paused, held before the first opening */
+    if (!S.started) S.del += dt * 1000;   /* before the first opening the clock is held: no guests, nothing grows, no delivery count-down (the staff still walk to their places) */
     acc1 += dt * sp; accS += dt; while (acc1 >= 1) { acc1 -= 1; tick1s(); } if (accS >= 5) { accS = 0; save(); }
     if (S.dev && DEV.show.fps) setT('devFps', 'FPS ' + Math.round(DEV.fps) + ' · ' + (sp ? sp + '×' : '暂停') + ' · 客人 ' + custs.length + ' · 员工 ' + WK.length);
     accSide += dt; if (accSide >= 0.4) { accSide = 0; rpUI(); } undoTick(dt);
     draw(); hud(); requestAnimationFrame(frame); }
-  document.addEventListener('visibilitychange', function () { if (document.hidden) save(); else { var away = (Date.now() - S.last) / 1000; if (away > 60) offline(); prev = 0; } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) save(); else { var away = (Date.now() - S.last) / 1000; if (away > 60 || !S.started) offline(); prev = 0; } });
   window.addEventListener('pagehide', save);
   requestAnimationFrame(frame);
   window.__resto = { S: S, step: step, tick: tick1s, P: P, view: function () { return view; }, act: act, seats: function () { return seats().length; }, rate: rateEst, rebuild: rebuildStaff,
