@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v36（2026-12-12）：主线放慢约 3 倍：序章改成招待 30 位客人 / 菜升 Lv2、装修分 25、招待 80 位 / 餐厅 Lv5、招待 150 位；风格主线卖菜数量 ×3（15 / 60 / 150 / 300 / 540 / 900 份，第 5 章招待 450 位）；每做完一个风格，下一个风格的卖菜和招待数量再 ×1.5、等级目标 +6（chapGoals）。
    v35（2026-12-12）：19 种食材换成玩家提供的像素图（番茄、生菜、胡萝卜、玉米、土豆、草莓、柠檬、葱、鸡蛋、面粉、牛奶、芝士、大米、牛肉、鱼、咖啡、豆腐、猪肉、酱油）：菜单、市场等界面用 24 像素图，菜园成熟作物和收成弹出用 12 像素图（IPNG / IPIC）；删掉这些食材原来的代码画法和只给豆腐用的 box3s；其余 9 种（白菜、虾、味噌、海苔、乌冬、抹茶、辣酱、年糕、意面）还是代码画的。
    v34（2026-12-12）：支线完成的提示改成「420 金币、19 经验……」，不再把「金币」放在最后；走路更顺：客人和员工的位置对齐到 1/8 格，每一步都是横 2 像素、竖 1 像素，斜着走不再一顿一顿、抖动。
    v33（2026-12-12）：界面是盖在餐厅上的一层，收起或展开经营面板不再移动餐厅画面；菜园先画后面的篱笆、再按远近画作物、最后画前面的篱笆，成熟的作物按原大小画在叶子上方，不再被篱笆挡住或叠成一团；窗户一直是白天的景色。
@@ -317,10 +318,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
               jp: { chef: { hat: '', top: 'apron', ac: '#2a3a6a', bot: 'pants', bc: '#2a3a6a' }, waiter: { hat: '', top: 'apron', ac: '#2a3a6a', bot: 'pants', bc: '#2b2b33' } },
               kr: { chef: { hat: 'chef', top: 'chef', bot: 'pants', bc: '#3a6ab0' }, waiter: { hat: '', top: 'shirt', tc: '#e86a9a', bot: 'pants', bc: '#3a6ab0' } } };
   // ---- main quest: six chapters per style; each chapter's goals, its name
-  var CHG = [null, [['menu', 1], ['sell', 5]], [['sell', 20], ['item', 1], ['lv', 3]], [['sell', 50], ['menu', 2], ['lv', 6]],
-    [['sell', 100], ['item', 3], ['dlv', 3], ['lv', 9]], [['sell', 180], ['item', 5], ['serve', 150], ['lv', 12]], [['sell', 300], ['dlv', 5], ['lv', 15]]];
+  var CHG = [null, [['menu', 1], ['sell', 15]], [['sell', 60], ['item', 1], ['lv', 3]], [['sell', 150], ['menu', 2], ['lv', 6]],
+    [['sell', 300], ['item', 3], ['dlv', 3], ['lv', 9]], [['sell', 540], ['item', 5], ['serve', 450], ['lv', 12]], [['sell', 900], ['dlv', 5], ['lv', 15]]];   // the first style; every style finished before makes the next one longer (chapGoals)
   var CHNAME = [null, '开张', '站稳脚跟', '招牌菜', '口碑', '名店', '大师'];
-  var PRO = [[['serve', 10]], [['dlvAny', 2], ['decor', 20]], [['lv', 5]]], PRONAME = ['开门迎客', '小有名气', '准备转型'];   // the prologue before any style: three chapters, the last one opens the style choice at Lv5
+  var PRO = [[['serve', 30]], [['dlvAny', 2], ['decor', 25], ['serve', 80]], [['lv', 5], ['serve', 150]]], PRONAME = ['开门迎客', '小有名气', '准备转型'];   // the prologue before any style: three chapters, the last one opens the style choice at Lv5
   function stCh(s) { return S.chap[s] == null ? 0 : S.chap[s] + 1; }   // the chapter reached in a style: 0 not started, 1..6 working on it, 7 all done
   function chT() { var t = Math.max(0, S.legCh) + Math.max(0, S.pro); for (var k in S.chap) t += S.chap[k]; return t; }   // chapters done in all styles: room expansions and staff places follow it
   function dishOpen(d) { return S.lv >= d.lv && (!d.ch || stCh(d.s) >= d.ch); }
@@ -339,7 +340,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (g[0] === 'menu') return menuList().filter(function (d) { return d.s === s; }).length; if (g[0] === 'item') return S.items.filter(function (o) { return IT[o.t].s === s; }).length;
     if (g[0] === 'lv') return S.lv; if (g[0] === 'decor') return decor(); if (g[0] === 'dlvAny') return Math.max.apply(null, DISHES.filter(dishOpen).map(dLv)); return Math.max.apply(null, [0].concat(DISHES.filter(function (d) { return d.s === s && dishOpen(d); }).map(dLv))); }
   function goalTxt(g) { var nm = S.sty ? STYLES[S.sty].nm : ''; return { decor: '装修分达到 {n}', dlvAny: '任意一道菜升到 Lv{n}', sell: '卖出 {n} 份' + nm + '菜', serve: '招待 {n} 位客人', menu: '菜单上架 {n} 道' + nm + '菜', item: '摆放 {n} 件' + nm + '家具', lv: '餐厅达到 Lv{n}', dlv: '任意一道' + nm + '菜升到 Lv{n}' }[g[0]].replace('{n}', g[1]); }
-  function chapGoals() { return S.pro < 3 ? PRO[S.pro] : S.sty && S.chap[S.sty] < 6 ? CHG[S.chap[S.sty] + 1] : null; }
+  function chapGoals() { if (S.pro < 3) return PRO[S.pro]; if (!S.sty || S.chap[S.sty] >= 6) return null;
+    var done = SORDER.filter(function (s2) { return s2 !== S.sty && S.chap[s2] >= 6; }).length;   // each style already finished: sales and guests × 1.5 more, level goals + 6
+    return CHG[S.chap[S.sty] + 1].map(function (q) { return q[0] === 'sell' || q[0] === 'serve' ? [q[0], nice(q[1] * (1 + 0.5 * done))] : q[0] === 'lv' ? [q[0], q[1] + 6 * done] : q; }); }
   function chapDone() { var g = chapGoals(); return !!g && g.every(function (q) { return goalV(q) >= q[1]; }); }
   function chapReward(k) { var done = SORDER.filter(function (s2) { return S.chap[s2] >= 6; }).length; return { c: nice(400 * k * (1 + 0.5 * done)), g: 3 + k }; }
   function chapUnlocks(s2, k) { return DISHES.filter(function (d) { return d.s === s2 && d.ch === k; }).map(function (d) { return d.nm; }).concat(Object.keys(IT).filter(function (i) { return IT[i].s === s2 && IT[i].ch === k; }).map(function (i) { return IT[i].nm; })).concat(k === 3 ? [STYLES[s2].nm + '员工制服'] : []); }
@@ -2091,7 +2094,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
           return cardH({ img: portrait(s.look, true), h: esc(s.nm), tag: role === 'manager' ? '' : 'Lv ' + s.lv, p: role === 'manager' ? R.nm : R.nm + (s.lv > 1 ? ' · 速度和手艺 +' + (s.lv - 1) * 5 + '%' : ''), x: st3,
             f: btn('dress', s.id, '换装', 'w') + (role === 'manager' ? '' : mx ? '<span>已满级</span>' : btn('sup', s.id, '升级 ' + fmt(uc), 'y', S.coins < uc)) + btn('fire', s.id, '解雇', 'r') }); }).join('') +
         cardH({ h: '雇一位' + R.nm, p: (have >= cap ? (cap >= R.max ? '已经满员' : byCh ? '主线再完成 ' + (chapFor(role, have + 1) - chT()) + ' 章可以多雇一位' : '餐厅 Lv' + R.next(S.lv) + ' 可以多雇一位') : '还能雇 ' + (cap - have) + ' 位') + '（最多 ' + R.max + ' 位）', lock: have >= cap, f: have >= cap ? '' : priceT(hc) + btn('hire', role, '雇用', 'y', S.coins < hc) }) + '</div>'; }
-    else if (n === 'task' && tab === 'main' && S.pro < 3) { var pg2 = PRO[S.pro], pall = pg2.every(function (q) { return goalV(q) >= q[1]; });
+    else if (n === 'task' && tab === 'main' && S.pro < 3) { var pg2 = chapGoals(), pall = pg2.every(function (q) { return goalV(q) >= q[1]; });
       ex = '序章 · 第 ' + (S.pro + 1) + ' / 3 章';
       h = '<p class="note">序章 3 章做完（餐厅到 Lv5）就能选餐厅风格：中式、西式、日式或韩式。序章也算主线章数，扩建和员工名额跟着开放。</p><div class="grid">'
         + cardH({ h: '序章第 ' + (S.pro + 1) + ' 章「' + PRONAME[S.pro] + '」', sel: pall, x: pg2.map(function (q) { var v2 = Math.min(q[1], goalV(q)); return '<p>' + (v2 >= q[1] ? '✓ ' : '') + goalTxt(q) + '　' + v2 + ' / ' + q[1] + '</p><div class="bar"><i style="width:' + Math.round(v2 / q[1] * 100) + '%"></i></div>'; }).join('') + '<p>奖励 ' + coinT(nice(200 * (S.pro + 1))) + '、' + (3 + S.pro) + ' 钻石</p>',

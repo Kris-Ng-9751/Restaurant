@@ -46,7 +46,7 @@
 - 支线任务 `S.tasks` 随时 3 个（`fillTasks()`），进度 = 累计计数（`TASKK[k].c`）减去发放时的 `t.b`，领完马上补新的；签到 `S.sign`（`n` 已签次数、`last` 日期），7 天一轮不重置（`SIGN`）。
 - 餐厅风格 `STYLES`（`cn / we / jp / kr`，顺序 `SORDER`）：每道菜有风格 `d.s`，新菜和风格家具还有章节 `ch`，`dishOpen()` / `itemOpen()` 判断解锁，`shown()` 只显示已开始的风格的东西，`lockTxt()` 写锁住原因；风格食材 `nw: 1` 由 `ingOpen()` 决定是否出现在市场、种子、奖励里（`ingPool()`）。
 - 主线先是序章 3 章（`S.pro`、`PRO` / `PRONAME`：招待客人、升级菜和装修分、餐厅到 Lv5），序章做完才弹 `mStyle` 选风格，序章也算进 `chT()`；已选风格或已到 Lv5 的旧存档由 `proMig()` 跳过序章。
-- 主线：`S.sty` 当前风格，`S.chap[s]` 已完成章数（`stCh()` = 正在做的章），`CHG` 每章目标，`S.cq` 本章起点，`S.sold[s]` 各风格累计卖出；`claimChap()` 领奖并解锁下一章；6 章做完弹 `mStyle` 选下一个。主线总章数 `chT()` 决定扩建（`expNeed()`）和员工名额（`chapCap()`，和等级取小）；旧存档由 `styleMig()` 折算 `S.legCh`。员工制服 `UNI` 在第 3 章开放。
+- 主线：`S.sty` 当前风格，`S.chap[s]` 已完成章数（`stCh()` = 正在做的章），`CHG` 每章目标，`S.cq` 本章起点，`S.sold[s]` 各风格累计卖出；`claimChap()` 领奖并解锁下一章；每章目标由 `chapGoals()` 给出：序章 `PRO`、第一个风格 `CHG`，之后每做完一个风格，卖菜和招待数量再 ×1.5、等级目标 +6；6 章做完弹 `mStyle` 选下一个。主线总章数 `chT()` 决定扩建（`expNeed()`）和员工名额（`chapCap()`，和等级取小）；旧存档由 `styleMig()` 折算 `S.legCh`。员工制服 `UNI` 在第 3 章开放。
 - 存档在 localStorage 键 `ose.restaurant.v1`。新字段先加进 `fresh()` 的默认值；`load()` 会用默认值补齐旧存档缺的字段。
 - 需要「旧存档做一次处理」时，在 `load()` 里先把字段标成特殊值（例如 `doorW = -1`），再在启动时的迁移函数里处理（参考 `doorMove()`、`doorFix()`、`bossCounter()`、`roomGrow()`、`tableGrow()`、`gardenGrow()`、`styleMig()`），不要依赖 `fresh()` 的默认值去判断是不是旧存档。
 - 任何改动都要用上一版存的档案实测一次读档。
