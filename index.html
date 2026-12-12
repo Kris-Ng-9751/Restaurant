@@ -118,7 +118,7 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .cd h3{margin:0;font-size:12px;display:flex;justify-content:space-between;gap:6px;align-items:center}
 .cd h3 em{font-style:normal;font-size:12px;background:#ffe2a8;border-radius:0;padding:0 6px;white-space:nowrap}
 .cd p{margin:0;font-size:12px;opacity:.8}
-.cd .row{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:auto;flex-wrap:wrap}
+.cd .row{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:auto;flex-wrap:wrap}.cd .row .mkp{flex-basis:100%}.cd .row .mkp~.btn{flex:1}   /* market: the price on its own line, the two buy buttons side by side under it */
 .btn{border:2px solid var(--edge);background:#7fd36b;border-radius:0;padding:4px 12px;font-weight:400;cursor:pointer;min-height:36px;white-space:nowrap}
 .btn.y{background:#ffd35a}.btn.r{background:#ff9a8a}.btn.w{background:#fff}
 .btn[disabled]{opacity:.45;cursor:default}
@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v39（2026-12-12）：市场涨价，从 100 金币起按贵贱往上（葱、面粉 100，番茄 150，土豆 250，牛肉、草莓 380，柠檬 420，约原来的 12.5 倍，取整到十位）；种子价不变。
    v38（2026-12-12）：开关经营面板时底部功能栏不再移动：功能栏、提示条、撤销条、装修条都按整个屏幕居中（删掉 --dockR 和 DOCK）；面板下边停在功能栏上面，不会盖住按钮。
    v37（2026-12-12）：支线任务同时 3 个、每天最多领 10 个（S.tq、TQMAX、tqLeft()），领满显示明天再来，0 点自动补新的；菜园作物长 10 倍久（生菜 7.5 分到柠檬 50 分），每次收成数量翻倍；指南文字跟着改。
    v36（2026-12-12）：主线放慢约 3 倍：序章改成招待 30 位客人 / 菜升 Lv2、装修分 25、招待 80 位 / 餐厅 Lv5、招待 150 位；风格主线卖菜数量 ×3（15 / 60 / 150 / 300 / 540 / 900 份，第 5 章招待 450 位）；每做完一个风格，下一个风格的卖菜和招待数量再 ×1.5、等级目标 +6（chapGoals）。
@@ -300,15 +301,15 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   /* the boss (you) is drawn from the supplied sprite sheets, male (m) or female (f): an atlas of frames [x, y, w, h, feetX, feetY, figureH] plus a full-size front picture */
 
   /* ================= content ================= */
-  var INGS = [   // g: [grow seconds, seed cost, yield, unlock level] for garden crops; p: market price
-    { k: 'tomato', nm: '番茄', g: [600, 5, 6, 1], p: 12 }, { k: 'lettuce', nm: '生菜', g: [450, 4, 6, 1], p: 10 }, { k: 'carrot', nm: '胡萝卜', g: [900, 8, 6, 2], p: 16 },
-    { k: 'corn', nm: '玉米', g: [1200, 10, 8, 3], p: 18 }, { k: 'potato', nm: '土豆', g: [1500, 12, 8, 5], p: 20 }, { k: 'strawberry', nm: '草莓', g: [2400, 20, 8, 6], p: 30 },
-    { k: 'lemon', nm: '柠檬', g: [3000, 25, 8, 8], p: 34 }, { k: 'egg', nm: '鸡蛋', p: 10 }, { k: 'flour', nm: '面粉', p: 8 }, { k: 'milk', nm: '牛奶', p: 12 },
-    { k: 'cheese', nm: '芝士', p: 22 }, { k: 'rice', nm: '大米', p: 10 }, { k: 'beef', nm: '牛肉', p: 30 }, { k: 'fish', nm: '鲜鱼', p: 32 }, { k: 'coffee', nm: '咖啡豆', p: 26 },
+  var INGS = [   // g: [grow seconds, seed cost, yield, unlock level] for garden crops; p: market price (from 100 up)
+    { k: 'tomato', nm: '番茄', g: [600, 5, 6, 1], p: 150 }, { k: 'lettuce', nm: '生菜', g: [450, 4, 6, 1], p: 120 }, { k: 'carrot', nm: '胡萝卜', g: [900, 8, 6, 2], p: 200 },
+    { k: 'corn', nm: '玉米', g: [1200, 10, 8, 3], p: 220 }, { k: 'potato', nm: '土豆', g: [1500, 12, 8, 5], p: 250 }, { k: 'strawberry', nm: '草莓', g: [2400, 20, 8, 6], p: 380 },
+    { k: 'lemon', nm: '柠檬', g: [3000, 25, 8, 8], p: 420 }, { k: 'egg', nm: '鸡蛋', p: 120 }, { k: 'flour', nm: '面粉', p: 100 }, { k: 'milk', nm: '牛奶', p: 150 },
+    { k: 'cheese', nm: '芝士', p: 280 }, { k: 'rice', nm: '大米', p: 120 }, { k: 'beef', nm: '牛肉', p: 380 }, { k: 'fish', nm: '鲜鱼', p: 400 }, { k: 'coffee', nm: '咖啡豆', p: 320 },
     // style ingredients (nw): they show up once a dish that uses them is open
-    { k: 'tofu', nm: '豆腐', p: 14, nw: 1 }, { k: 'pork', nm: '猪肉', p: 26, nw: 1 }, { k: 'scallion', nm: '葱', g: [500, 4, 6, 1], p: 8, nw: 1 }, { k: 'soy', nm: '酱油', p: 12, nw: 1 }, { k: 'shrimp', nm: '鲜虾', p: 30, nw: 1 },
-    { k: 'miso', nm: '味噌', p: 16, nw: 1 }, { k: 'nori', nm: '海苔', p: 14, nw: 1 }, { k: 'udon', nm: '乌冬面', p: 14, nw: 1 }, { k: 'matcha', nm: '抹茶粉', p: 28, nw: 1 },
-    { k: 'cabbage', nm: '白菜', g: [800, 6, 6, 1], p: 10, nw: 1 }, { k: 'gochu', nm: '辣酱', p: 16, nw: 1 }, { k: 'ricecake', nm: '年糕', p: 14, nw: 1 }, { k: 'pasta', nm: '意面', p: 12, nw: 1 }
+    { k: 'tofu', nm: '豆腐', p: 180, nw: 1 }, { k: 'pork', nm: '猪肉', p: 320, nw: 1 }, { k: 'scallion', nm: '葱', g: [500, 4, 6, 1], p: 100, nw: 1 }, { k: 'soy', nm: '酱油', p: 150, nw: 1 }, { k: 'shrimp', nm: '鲜虾', p: 380, nw: 1 },
+    { k: 'miso', nm: '味噌', p: 200, nw: 1 }, { k: 'nori', nm: '海苔', p: 180, nw: 1 }, { k: 'udon', nm: '乌冬面', p: 180, nw: 1 }, { k: 'matcha', nm: '抹茶粉', p: 350, nw: 1 },
+    { k: 'cabbage', nm: '白菜', g: [800, 6, 6, 1], p: 120, nw: 1 }, { k: 'gochu', nm: '辣酱', p: 200, nw: 1 }, { k: 'ricecake', nm: '年糕', p: 180, nw: 1 }, { k: 'pasta', nm: '意面', p: 150, nw: 1 }
   ];
   var IG = {}; INGS.forEach(function (i) { IG[i.k] = i; });
   var CATS = [['st', '前菜'], ['mn', '主菜'], ['ds', '甜点'], ['dk', '饮料']];
@@ -2088,7 +2089,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
             : cardH({ h: '菜园已经最大', p: '10 × 10，一共 100 块地' }))
           + '</div>'; } }
     else if (n === 'market') { ex = '下次进货 ' + dur(Math.max(0, (S.del - Date.now()) / 1000));
-      h = '<p class="note">菜园种不出的食材在这里买。每 10 分钟会自动进一批货。</p><div class="grid">' + INGS.filter(ingOpen).map(function (i) { return cardH({ img: IIMG[i.k], h: i.nm, tag: '有 ' + ingCnt(i.k), p: '用于：' + DISHES.filter(function (d) { return d.ing.indexOf(i.k) >= 0; }).map(function (d) { return d.nm; }).slice(0, 3).join('、'), f: priceT(i.p) + btn('mk', i.k + ':1', '买 1', 'w', S.coins < i.p) + btn('mk', i.k + ':5', '买 5', 'y', S.coins < i.p * 5) }); }).join('') + '</div>'; }
+      h = '<p class="note">菜园种不出的食材在这里买。每 10 分钟会自动进一批货。</p><div class="grid">' + INGS.filter(ingOpen).map(function (i) { return cardH({ img: IIMG[i.k], h: i.nm, tag: '有 ' + ingCnt(i.k), p: '用于：' + DISHES.filter(function (d) { return d.ing.indexOf(i.k) >= 0; }).map(function (d) { return d.nm; }).slice(0, 3).join('、'), f: '<span class="mkp">' + priceT(i.p) + '</span>' + btn('mk', i.k + ':1', '买 1', 'w', S.coins < i.p) + btn('mk', i.k + ':5', '买 5', 'y', S.coins < i.p * 5) }); }).join('') + '</div>'; }
     else if (n === 'staff') { var role = tab, R = ROLES[role], have = roleCount(role), cap = roleCap(role), hc = hireCost(role), byCh = chapCap(role) < R.cap(S.lv);
       ex = R.nm + ' ' + have + '/' + cap + (cap < R.max ? '（最多 ' + R.max + '）' : '');
       var note2 = role === 'manager' ? '经理在店里四处走动，看到举手的客人、又没有离得更近的空闲服务员，就过去点单；全店员工快 10%，每位客人满意度 +5。Lv' + ROLES.manager.at[0] + ' 起可以雇 1 位。' : role === 'chef' ? '一位厨师管一个灶台（现在有 ' + itemsOf('stove').length + ' 个灶台）。' : role === 'waiter' ? '服务员给举手的客人点单、从灶台端菜上桌，离得最近的空闲服务员先去；没有清洁工时顺手收拾。至少要留一位。你是店长，守在收银台。' : '清洁工收拾座位、捡垃圾，还会提着水桶把地上的污渍拖干净（Lv4 起地上会变脏）。Lv' + ROLES.janitor.at[0] + ' 起可以雇。';
