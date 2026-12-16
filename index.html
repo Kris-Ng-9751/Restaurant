@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v48（2026-12-16）：露台不再限制摆放：灶台、冰箱、洗碗台、售货机、收银台、娱乐设施、地毯都能摆在露台上；户外摆设也能摆进店里；家具可以跨在店和露台中间；只有店和露台以外的草地不能放；灶台站位和游玩位也可以在露台上；相关的「先建露台」「只能摆在露台上」提示一起去掉。
    v47（2026-12-16）：娱乐设施（装修里新的「娱乐」页）：游戏机、抓娃娃机、老虎机、电竞桌椅（带电竞椅）；机器前面留 1 格给客人玩，不能放东西；客人吃完结账后有 4 成机会去空着的机器玩一会，玩完付钱（游戏机 30、抓娃娃机 40、电竞 80，老虎机 0–160 看运气）再走（leaveOrPlay / toplay / play）；有人在玩时机器屏幕会亮、不能挪。
    v46（2026-12-13）：自动售货机（普通款和复古汽水机）：饮料只从售货机出，不用厨师做，服务员去机器拿；没摆售货机就不卖饮料（菜单饮料页有提示），新开档和旧存档都送一台（vendGive）；隔断 5 种（木格、矮挡板、玻璃、绿植、布帘，挡路，能转）；户外摆设 8 种（长椅、木花箱、树篱、鸟浴盆、篝火盆、小风车、花拱门、喷水池）；双开门 3 款：占左墙 2 格，门里 2 格都不能放东西，客人从两扇门中间进出；换双开门时门旁边没空位会自动挪到最近能放下的位置。
    v45（2026-12-13）：装修时画面里不显示任何人（客人、员工、头上的气泡）；服务员不再都守着第一个灶台，轮流在每个灶台前等菜；灶台后面带 1 格厨师站位（奶油色地垫，商店图标和摆放时都看得到），站位不能放东西、灶台摆放时站位要在店里且不能是门；旧存档里站位被占的灶台自动挪开，挪不开就收进仓库（stoveSpots）。
@@ -1253,11 +1254,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function fits(o, x, y) {
     if (IT[o.t].k === 'cash' && !clearOfDoor(o, x, y)) return false;
     var t = IT[o.t], d = door(), fw = FW(o), fh = FH(o); if (x < 0 || y < 0 || y + fh > GH()) return false;
-    var inside = y + fh <= RH(), outside = y >= RH(); if (!inside && !outside) return false; if (x + fw > (inside ? RW() : patW())) return false;   // indoors or on the patio, never across the edge
-    if (t.k === 'out' ? !outside : outside && (t.k === 'stove' || t.k === 'kit' || t.k === 'vend' || t.k === 'fun' || t.k === 'cash' || t.rug)) return false;   // outdoor decor only outside; stoves, counters and rugs only inside
+    for (var a1 = x; a1 < x + fw; a1++) for (var b1 = y; b1 < y + fh; b1++) if (!onLot(a1, b1)) return false;   // anything goes anywhere on the room or the patio, also across the edge between them; never on the grass
     if (!t.rug && d[0] >= x && d[0] < x + fw && d[1] + DW() > y && d[1] < y + fh) return false;   // no standing in the doorway (two tiles for a double door)
     if (!t.rug) { var sp = spots(o); for (var a0 = x; a0 < x + fw; a0++) for (var b0 = y; b0 < y + fh; b0++) if (sp[a0 + ',' + b0]) return false; }   // no standing on another stove's chef spot
-    if (t.k === 'stove' || t.k === 'fun') { var cb = t.k === 'fun' ? funSpot(o, x, y) : spotOf(o, x, y); if (cb[0] < 0 || cb[1] < 0 || cb[1] >= RH() || cb[0] >= RW() || (cb[0] === d[0] && cb[1] >= d[1] && cb[1] < d[1] + DW())) return false;   // its own spot: inside the room, not the door mat
+    if (t.k === 'stove' || t.k === 'fun') { var cb = t.k === 'fun' ? funSpot(o, x, y) : spotOf(o, x, y); if (cb[0] < 0 || cb[1] < 0 || !onLot(cb[0], cb[1]) || (cb[0] === d[0] && cb[1] >= d[1] && cb[1] < d[1] + DW())) return false;   // its own spot: in the room or on the patio, not the door mat
       if (!S.items.every(function (q) { return q === o || IT[q.t].rug || cb[0] < q.x || cb[0] >= q.x + FW(q) || cb[1] < q.y || cb[1] >= q.y + FH(q); })) return false; }
     return S.items.every(function (q) { var u = IT[q.t]; if (q === o || !!u.rug !== !!t.rug) return true; return x + fw <= q.x || q.x + FW(q) <= x || y + fh <= q.y || q.y + FH(q) <= y; });
   }
@@ -2379,7 +2379,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (t.k === 'wall') { var wa = wallAt(w); if (wa) { g.wall = wa.wall; g.p = Math.max(0, Math.round(wa.t - t.w / 2)); g.ok = wallFits(g.o, g.wall, g.p); } }
     else { var tl = tileAt(w), nx = Math.max(0, Math.min(GW() - FW(g.o), Math.floor(tl[0] - FW(g.o) / 2 + 0.5))), ny = Math.max(0, Math.min(GH() - FH(g.o), Math.floor(tl[1] - FH(g.o) / 2 + 0.5)));
       if (nx !== g.x || ny !== g.y || g.ok == null) { g.x = nx; g.y = ny; if (!g.userRot) autoFace(g.o, nx, ny); g.ok = canPut(g.o, nx, ny); } } }
-  function startPlace(id) { var t = IT[id]; if (!(S.inv[id] > 0)) return; if (t.k === 'out' && !S.patio) { note('户外装饰要摆在露台上，先去「扩建」建露台'); return; }
+  function startPlace(id) { var t = IT[id]; if (!(S.inv[id] > 0)) return;
     var o = t.k === 'wall' ? { uid: S.uid, t: id, wall: 'A', p: 0 } : { uid: S.uid, t: id, x: 0, y: 0 };
     dragG = t.k === 'wall' ? { o: o, newItem: true, wall: 'A', p: 0, ok: wallFits(o, 'A', 0) } : { o: o, newItem: true, x: 0, y: 0, ok: false };
     if (t.k !== 'wall') { var spot = null; for (var y = 0; y < GH() && !spot; y++) for (var x = 0; x < GW() && !spot; x++) if (canPut(o, x, y)) spot = [x, y]; if (spot) { dragG.x = spot[0]; dragG.y = spot[1]; dragG.ok = true; } }
@@ -2509,15 +2509,15 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (n === 'deco') {
       ex = '装修分 <b>' + decor() + '</b>';
       if (tab === 'inv') { var ks = Object.keys(S.inv).filter(function (k) { return S.inv[k] > 0; });
-        h = ks.length ? '<div class="grid">' + ks.map(function (k) { return cardH({ img: icn(k), h: IT[k].nm, tag: '×' + S.inv[k], f: IT[k].k === 'out' && !S.patio ? '<span>先建露台</span>' : btn('place', k, '摆放') }); }).join('') + '</div>' : '<p class="note">仓库是空的。在装修时点选画面里的东西，可以收进仓库。</p>'; }
+        h = ks.length ? '<div class="grid">' + ks.map(function (k) { return cardH({ img: icn(k), h: IT[k].nm, tag: '×' + S.inv[k], f: btn('place', k, '摆放') }); }).join('') + '</div>' : '<p class="note">仓库是空的。在装修时点选画面里的东西，可以收进仓库。</p>'; }
       else if (tab === 'ex') { var cur = room(), nx = EXP[S.ex + 1];
         h = '<p class="note">现在 ' + cur[0] + ' × ' + cur[1] + ' 格。最大 ' + EXP[EXP.length - 1][0] + ' × ' + EXP[EXP.length - 1][1] + ' 格。</p>' + (nx ? '<div class="grid">' + cardH({ h: '扩建到 ' + nx[0] + ' × ' + nx[1], p: '多出 ' + (nx[0] * nx[1] - cur[0] * cur[1]) + ' 格地方', lock: S.lv < nx[2] || chT() < expNeed(S.ex + 1), f: S.lv < nx[2] ? '<span>餐厅 Lv' + nx[2] + ' 解锁</span>' : chT() < expNeed(S.ex + 1) ? '<span>主线再完成 ' + (expNeed(S.ex + 1) - chT()) + ' 章</span>' : priceT(nx[3]) + btn('expand', '', '扩建', 'y', S.coins < nx[3]) }) + patioCard() + '</div>' : '<p class="note"><b>室内已经扩建到最大了。</b></p><div class="grid">' + patioCard() + '</div>'); }
       else { var list = Object.keys(IT).filter(function (k) { return (IT[k].k === tab || (tab === 'stove' && (IT[k].k === 'kit' || IT[k].k === 'vend'))) && shown(IT[k]); });
         var cu = CASHUP[S.cashLv], cupH = tab === 'cash' ? cardH({ h: '收银台升级', tag: 'Lv ' + S.cashLv + '/5', p: '在收银台付钱的客人多给 ' + Math.round(cashTip() * 100) + '% 小费，结账快 ' + Math.round(12 * (S.cashLv - 1)) + '%' + (cu ? '。升级后小费 ' + Math.round(0.06 * cu[0] * 100) + '%，结账快 ' + 12 * (cu[0] - 1) + '%' : ''), lock: cu && S.lv < cu[2],
           f: !cu ? '<span>已满级</span>' : S.lv < cu[2] ? '<span>餐厅 Lv' + cu[2] + ' 解锁</span>' : priceT(cu[1]) + btn('cashUp', '', '升级', 'y', S.coins < cu[1]) }) : '';
-        h = '<p class="note">' + (tab === 'out' ? (S.patio ? '户外装饰只能摆在露台上。坐露台的客人，附近每有一件户外装饰，满意度再 +2。' : '户外装饰要摆在露台上，先去「扩建」里建露台（Lv' + PATIO[0] + '）。') : tab === 'table' ? '椅子要朝着桌子。普通桌坐 1 位，双人长桌（2 × 1）坐 2 位，四人大餐桌（2 × 2）坐 4 位；结伴来的客人会一起坐一张桌。更好的桌子让客人更满意。' : tab === 'chair' ? '更好的椅子让客人更满意。' : tab === 'cash' ? '店长（你）守在收银台，客人吃完排队付钱。只能有 1 个收银台，可以拖动换位置，前后都要留路。' : tab === 'stove' ? '一个灶台配一位厨师，去「员工」雇厨师。冰箱放在灶台 2 格内，那个灶台出菜快 15%；有洗碗台，收桌子快 30%。' : tab === 'door' ? '门就是入口，客人进出时会自己开关，休息时挂「休息中」牌。买下后点「换上」；装修时拖动门可以换位置。' : tab === 'floor' || tab === 'wallp' ? '买下后点「换上」就会铺满整间店。' : '买下后点画面摆放；装修时可以拖动、收进仓库或卖出。') + '</p><div class="grid">' + list.map(function (k) { var t = IT[k], lk = !itemOpen(t), foot;
+        h = '<p class="note">' + (tab === 'out' ? '户外摆设店里、露台都能摆。坐露台的客人，附近每有一件户外摆设，满意度再 +2。' : tab === 'table' ? '椅子要朝着桌子。普通桌坐 1 位，双人长桌（2 × 1）坐 2 位，四人大餐桌（2 × 2）坐 4 位；结伴来的客人会一起坐一张桌。更好的桌子让客人更满意。' : tab === 'chair' ? '更好的椅子让客人更满意。' : tab === 'cash' ? '店长（你）守在收银台，客人吃完排队付钱。只能有 1 个收银台，可以拖动换位置，前后都要留路。' : tab === 'stove' ? '一个灶台配一位厨师，去「员工」雇厨师。冰箱放在灶台 2 格内，那个灶台出菜快 15%；有洗碗台，收桌子快 30%。' : tab === 'door' ? '门就是入口，客人进出时会自己开关，休息时挂「休息中」牌。买下后点「换上」；装修时拖动门可以换位置。' : tab === 'floor' || tab === 'wallp' ? '买下后点「换上」就会铺满整间店。' : '买下后点画面摆放；装修时可以拖动、收进仓库或卖出。') + '</p><div class="grid">' + list.map(function (k) { var t = IT[k], lk = !itemOpen(t), foot;
           if (tab === 'floor' || tab === 'wallp' || tab === 'door') { var cur2 = tab === 'floor' ? S.floor : tab === 'wallp' ? S.wallp : S.doorT; foot = cur2 === k ? '<span>✓ 使用中</span>' : S.ownF[k] ? btn('use', k, '换上') : lk ? '<span>' + lockTxt(t) + '</span>' : priceT(t.c) + btn('buyF', k, '买下', 'y', S.coins < t.c); }
-          else foot = t.k === 'cash' && itemsOf('cash').some(function (q) { return q.t === k; }) ? '<span>正在用</span>' : t.k === 'cash' && !itemsOf('cash').length && cashInv() ? '<span>仓库里已有 1 个</span>' : t.k === 'cash' && itemsOf('cash').length && itemOpen(t) ? priceT(t.c) + btn('swapC', k, '换上', 'y', S.coins < t.c) : lk ? '<span>' + lockTxt(t) + '</span>' : t.k === 'out' && !S.patio ? '<span>先建露台</span>' : priceT(t.c) + btn('buy', k, '买', 'y', S.coins < t.c);
+          else foot = t.k === 'cash' && itemsOf('cash').some(function (q) { return q.t === k; }) ? '<span>正在用</span>' : t.k === 'cash' && !itemsOf('cash').length && cashInv() ? '<span>仓库里已有 1 个</span>' : t.k === 'cash' && itemsOf('cash').length && itemOpen(t) ? priceT(t.c) + btn('swapC', k, '换上', 'y', S.coins < t.c) : lk ? '<span>' + lockTxt(t) + '</span>' : priceT(t.c) + btn('buy', k, '买', 'y', S.coins < t.c);
           return cardH({ img: icn(k), h: t.nm, tag: t.ap ? '装修 +' + t.ap : '', p: [t.k === 'stove' ? '出菜速度 ×' + (1 / t.sp).toFixed(2) + '，后面带 1 格厨师站位' : t.k === 'fun' ? '客人吃完可能来玩，每次 ' + (t.fee ? t.fee + ' 金币' : '0–160 金币看运气') + '，前面留 1 格' : '', t.cap ? '坐 ' + t.cap + ' 位' : '', t.fam === 'fridge' ? '旁边灶台出菜快 15%' : t.fam === 'sink' ? '收桌子快 30%' : '', t.sat ? '客人满意度 +' + t.sat : '', S.inv[k] ? '仓库里有 ' + S.inv[k] + ' 个' : ''].filter(Boolean).join(' · '), lock: lk, f: foot }); }).join('') + cupH + '</div>'; } }
     else if (n === 'menu') { var cat = tab, picked = S.menu[cat] || [];
       ex = '已选 <b>' + picked.length + '/' + slots() + '</b>';
@@ -2598,7 +2598,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   }
   function patioCard() {   // build the patio, then grow it step by step to 30 × 30, priced like the room
     if (!S.patio) { var lk = S.lv < PATIO[0], p0 = pexp(0);
-      return cardH({ img: icn('parasol'), h: '建露台', p: '在餐厅前面加 ' + p0[0] + ' × ' + p0[1] + ' 格木地板，可以摆桌椅和户外装饰。坐露台的客人更开心。', lock: lk,
+      return cardH({ img: icn('parasol'), h: '建露台', p: '在餐厅前面加 ' + p0[0] + ' × ' + p0[1] + ' 格木地板，什么家具都能摆。坐露台的客人更开心。', lock: lk,
         f: lk ? '<span>餐厅 Lv' + PATIO[0] + ' 解锁</span>' : priceT(PATIO[1]) + btn('patio', '', '建露台', 'y', S.coins < PATIO[1]) }); }
     var k = S.pex + 1, pn = k < EXP.length ? pexp(k) : null, nw = pn && Math.max(S.pw, pn[0]), nd = pn && Math.max(S.patio, pn[1]);
     if (!pn) return cardH({ img: icn('parasol'), h: '露台 ' + S.pw + ' × ' + S.patio, sel: true, p: '露台已经扩建到最大了。', f: '<span>✓ 最大</span>' });
@@ -2609,14 +2609,14 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function reached(a) { var v = a.f(), r = 0; a.tiers.forEach(function (t) { if (v >= t) r++; }); return r; }
   function dur(s) { s = Math.ceil(s); return s >= 3600 ? Math.floor(s / 3600) + ' 小时 ' + Math.round(s % 3600 / 60) + ' 分' : s >= 60 ? Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒' : s + ' 秒'; }
   function act(a, v) {
-    if (a === 'buy') { var t = IT[v]; if (S.coins < t.c || !itemOpen(t) || (t.k === 'out' && !S.patio) || (t.k === 'cash' && itemsOf('cash').length + cashInv() >= 1)) return; spend(t.c, 'deco'); S.inv[v] = (S.inv[v] || 0) + 1; save(); dirtyUI(); renderSheet(true); startPlace(v); note('买下了 ' + t.nm); }
+    if (a === 'buy') { var t = IT[v]; if (S.coins < t.c || !itemOpen(t) || (t.k === 'cash' && itemsOf('cash').length + cashInv() >= 1)) return; spend(t.c, 'deco'); S.inv[v] = (S.inv[v] || 0) + 1; save(); dirtyUI(); renderSheet(true); startPlace(v); note('买下了 ' + t.nm); }
     else if (a === 'swapC') { var tc = IT[v], co = itemsOf('cash')[0]; if (!co || !tc || tc.k !== 'cash' || co.t === v || !itemOpen(tc) || S.coins < tc.c || busy(co)) { if (co && busy(co)) note('有客人在排队结账，等一下再换'); return; }
       var back = Math.floor(IT[co.t].c / 2), oldN = IT[co.t].nm; spend(tc.c, 'deco'); earn(back, 'other'); co.t = v; bump(); save(); dirtyUI(); renderSheet(true); note('收银台换成了「' + tc.nm + '」，旧的「' + oldN + '」卖了 ' + fmt(back) + ' 金币'); }   // one counter only: a new one takes the old one's place
     else if (a === 'place') startPlace(v);
     else if (a === 'buyF') { var tf = IT[v]; if (S.coins < tf.c || !itemOpen(tf)) return; spend(tf.c, 'deco'); S.ownF[v] = 1; var was = S.doorT; useLook(v); if (tf.k !== 'door' || S.doorT === v) note('换上了 ' + tf.nm); else if (was !== v) note('买下了 ' + tf.nm + '，腾出位置后到这里点「换上」'); save(); dirtyUI(); }
     else if (a === 'use') { useLook(v); save(); dirtyUI(); }
     else if (a === 'cashUp') { var cu2 = CASHUP[S.cashLv]; if (!cu2 || S.lv < cu2[2] || S.coins < cu2[1]) return; spend(cu2[1], 'deco'); S.cashLv = cu2[0]; note('收银台升到 Lv' + S.cashLv + '，小费 +' + Math.round(cashTip() * 100) + '%', true); save(); dirtyUI(); }
-    else if (a === 'patio') { if (S.patio || S.lv < PATIO[0] || S.coins < PATIO[1]) return; spend(PATIO[1], 'expand'); var p0 = pexp(0); S.pw = p0[0]; S.patio = p0[1]; S.pex = 0; bump(); note('露台建好了！去「装修 → 户外」摆点东西吧', true); save(); dirtyUI(); }
+    else if (a === 'patio') { if (S.patio || S.lv < PATIO[0] || S.coins < PATIO[1]) return; spend(PATIO[1], 'expand'); var p0 = pexp(0); S.pw = p0[0]; S.patio = p0[1]; S.pex = 0; bump(); note('露台建好了！什么家具都能摆，「装修 → 户外」里还有专门的户外摆设', true); save(); dirtyUI(); }
     else if (a === 'pexp') { var pn = pexp(S.pex + 1); if (!S.patio || S.pex + 1 >= EXP.length || S.lv < pn[2] || chT() < expNeed(S.pex + 1) || S.coins < pn[3]) return;
       spend(pn[3], 'expand'); S.pex++; S.pw = Math.max(S.pw, pn[0]); S.patio = Math.max(S.patio, pn[1]); garden(); bump(); note('露台扩建到 ' + S.pw + ' × ' + S.patio + '！', true); save(); dirtyUI(); }
     else if (a === 'expand') { var nx = EXP[S.ex + 1]; if (!nx || S.lv < nx[2] || chT() < expNeed(S.ex + 1) || S.coins < nx[3]) return; spend(nx[3], 'expand'); growRoom(); bump(); note('餐厅扩建到 ' + nx[0] + ' × ' + nx[1] + '！', true); save(); dirtyUI(); }
