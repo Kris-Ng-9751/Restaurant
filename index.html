@@ -130,9 +130,17 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .gemp{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.gemp::before{content:"";width:11px;height:11px;background:#5ab4f0;transform:rotate(45deg);box-shadow:inset -2px -2px 0 #2f7fc0}
 .coin{display:inline-flex;align-items:center;gap:3px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}.coin::before{content:"";width:13px;height:13px;border-radius:0;background:var(--gold);box-shadow:inset -2px -2px 0 #c9921c}
 .ings{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px}.ings span{display:inline-flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums}.ings img{width:20px;height:20px}.ings i{font-style:normal;font-size:11px;margin-left:3px;padding:0 3px;color:#fff}.ings i.tr1{background:#3878c8}.ings i.tr2{background:#a050c8}.ings .no{color:#c0392b;font-weight:400}
-.rep{grid-auto-columns:minmax(190px,230px)}.rep .cd{gap:2px}.rl{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.5}.rl span{opacity:.8}.rl b{white-space:nowrap}.rl.up b,.wk .up{color:#2e8b42}.rl.dn b,.wk .dn{color:#c63b2f}
+.rl{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.7;align-items:center}.rl span{opacity:.85}.rl b{white-space:nowrap}.rl.tot{border-top:2px solid #d0d8e8;margin-top:4px;padding-top:2px}.rl.tot span{opacity:1;font-weight:700}.wk .up,.kpi.up b,.rbox.up .big{color:#2e8b42}.wk .dn,.kpi.dn b,.rbox.dn .big{color:#c63b2f}
 .mini{width:20px;height:16px;vertical-align:-3px;margin-right:4px}.satbar{display:flex;height:9px;border-radius:0;overflow:hidden;background:#f0e2c8;margin:3px 0}.satbar .h{background:#5ac46b}.satbar .m{background:#e0c04e}.satbar .l{background:#e0473b}
-.hrs{display:flex;align-items:flex-end;gap:1px;height:84px;border-bottom:2px solid #d0d8e8}.hrs i{flex:1;background:#e0a92e;border-radius:0}.hrs i.now{background:#e0473b}.hrl{display:flex;justify-content:space-between;font-size:12px;opacity:.7}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px;padding-top:4px}.kpi{display:flex;flex-direction:column;gap:2px;padding:8px 10px}.kpi span{font-size:12px;opacity:.8}.kpi b{font-size:24px;line-height:1.2}.kpi em{font-style:normal;font-size:12px;opacity:.7}
+.rbox{padding:8px 10px;margin-bottom:8px;display:block}.rbox h3{margin:0 0 6px}.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.rhead h3{margin:0}.rhead .seg{display:flex;gap:6px}.rcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rcols .rbox{margin-bottom:8px}
+.chart{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;margin-top:6px}.cy{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;opacity:.7;text-align:right;height:120px}.bars{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:2px solid #d0d8e8;border-left:2px solid #d0d8e8;padding:0 2px}
+.bars i{flex:1;background:#e0a92e;min-width:0}.bars.out i{background:#c63b2f}.bars.cust i{background:#4a86c5}.bars.sat i{background:#5ac46b}.bars i.now{outline:2px solid #383838;outline-offset:-2px}
+.bars.pair{gap:8px}.bars .pr{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}.bars .pr i{flex:1}.bars i.in{background:#5ac46b}.bars i.out{background:#c63b2f}
+.cx{display:flex;font-size:12px;opacity:.7;padding:2px 2px 0}.cx span{flex:1;text-align:center;white-space:nowrap;overflow:visible;min-width:0}.lg{font-size:12px}.lg i{display:inline-block;width:10px;height:10px;margin:0 3px 0 8px;vertical-align:-1px}.lg i.in{background:#5ac46b}.lg i.out{background:#c63b2f}
+.kmini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}.kmini div{display:flex;flex-direction:column;align-items:center;background:#fff;box-shadow:inset 0 0 0 2px #d0d8e8;padding:4px}.kmini b{font-size:20px}.kmini span{font-size:12px;opacity:.8}
+.rank{display:grid;grid-template-columns:22px 24px minmax(0,1fr) auto;align-items:center;gap:4px;font-size:12px;position:relative;padding:3px 0}.rank em{font-style:normal;font-weight:700;text-align:center}.rank i{position:absolute;left:50px;bottom:0;height:3px;background:#e0a92e;max-width:calc(100% - 50px)}.rbox .big{font-size:20px;margin:0}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rcols{grid-template-columns:1fr}.kpi b{font-size:20px}}
 .wk{border-collapse:collapse;width:100%;background:#fff;border-radius:0;overflow:hidden;font-size:12px}.wk th,.wk td{padding:5px 8px;text-align:right;border-bottom:1px solid #f0e2c8;white-space:nowrap}.wk th:first-child,.wk td:first-child{text-align:left}.wk th{background:#f6e7c8}
 .bar{height:7px;border-radius:0;background:#f0e2c8;overflow:hidden}.bar i{display:block;height:100%;background:#e0a92e}
 .note{font-size:12px;opacity:.8;margin:0 0 8px}
@@ -245,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   <section class="card"><h3><img id="icC1" alt="">今日经营</h3><div class="cb"><div id="rc1"></div><button class="cbtn go" id="bOpen">开始营业</button><div id="rc1o"></div></div></section>
   <section class="card"><h3><img id="icC2" alt="">员工团队</h3><div class="cb"><div id="rc2"></div><button class="cbtn" id="bHire">＋ 招募员工</button></div></section>
   <section class="card"><h3><img id="icC4" alt="">餐厅动态<button id="bAllMsg" aria-label="打开消息中心">全部消息</button></h3><div class="cb"><ul class="feed" id="rc4"></ul></div></section>
+   v54（2026-12-16）：经营报表改成仪表盘：「今天」顶部 4 张数据卡（收入、支出、净利润、客人和平均满意度），每小时图表能切换收入 / 支出（新记 D.hro 每小时支出），收入来源和支出项目分开、带图标、金额右对齐、有合计，客人表现（客人、满意度、流失）和今日畅销排行（前 5 名带名次和比例条）；「近 7 天」顶部累计收入 / 支出 / 净利润 / 客人，每日收入和支出对比柱状图、每日客人和每日平均满意度图、最佳和最差营业日、每日经营数据表。
   <section class="card"><h3><img id="icC3" alt="">人气与装修</h3><div class="cb" id="rc3"></div></section>
 </div></aside>
 <nav class="tools" id="tools" aria-label="工具栏"></nav>
@@ -777,10 +786,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function dayKey(t) { var d = t ? new Date(t) : new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function newDay(k) { var sp = {}; SPC.forEach(function (c) { sp[c[0]] = 0; }); var hr = []; for (var i = 0; i < 24; i++) hr.push(0);
-    return { d: k, sales: 0, tips: 0, other: 0, cust: 0, lost: 0, angry: 0, h: 0, m: 0, l: 0, sat: 0, sp: sp, dish: {}, hr: hr }; }
+    return { d: k, sales: 0, tips: 0, other: 0, cust: 0, lost: 0, angry: 0, h: 0, m: 0, l: 0, sat: 0, sp: sp, dish: {}, hr: hr, hro: hr.slice() }; }
   function day() { var k = dayKey(); if (!S.day || S.day.d !== k) { if (S.day && S.day.d) S.hist = (S.hist || []).concat([S.day]).slice(-6); S.day = newDay(k); } return S.day; }
   function earn(v, cat, tip) { S.coins += v; var D = day(); if (cat === 'sales') { D.sales += v - (tip || 0); D.tips += tip || 0; } else D.other += v; D.hr[new Date().getHours()] += v; }
-  function spend(v, cat) { S.coins -= v; var D = day(); D.sp[cat] = (D.sp[cat] || 0) + v; }
+  function spend(v, cat) { S.coins -= v; var D = day(); D.sp[cat] = (D.sp[cat] || 0) + v; if (!D.hro) { D.hro = []; for (var i = 0; i < 24; i++) D.hro.push(0); } D.hro[new Date().getHours()] += v; }   // days from before v54 start counting spending per hour when they first spend
   function spentOf(D) { var t = 0; for (var k in D.sp) t += D.sp[k]; return t; }
   function nice(n) { var m = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 1)); return Math.max(10, Math.round(n / m) * m); }
   // ---- side quests: always three; claim one and a new one comes. Progress counts from the moment it was handed out
@@ -2586,6 +2595,15 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   $('shBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (!b || b.disabled) return; act(b.dataset.act, b.dataset.v); });
   function cardH(o) { return '<div class="cd' + (o.lock ? ' lock' : '') + (o.sel ? ' sel' : '') + '">' + (o.img ? '<img class="ic" alt="" src="' + o.img + '">' : '') + '<h3>' + o.h + (o.tag ? '<em>' + o.tag + '</em>' : '') + '</h3>' + (o.p ? '<p>' + o.p + '</p>' : '') + (o.x || '') + '<div class="row">' + (o.f || '') + '</div></div>'; }
   function btn(a, v, label, cls, dis) { return '<button class="btn ' + (cls || '') + '" data-act="' + a + '" data-v="' + esc(v) + '"' + (dis ? ' disabled title="现在还不能' + label + '"' : '') + '>' + label + '</button>'; }
+  var rep2 = { hr: 'in' };   // the report's hourly chart: income or spending
+  var SPICON = {}; (function () { var house = toURL(40, 40, 2, function () { ctx.translate(20, 34); ctx.scale(2, 2); EMB.house(0, 0, ['#f2c14e', '#d98a3a', '#7a4b28']); }); SPICON = { deco: ICON.deco, expand: house, staff: ICON.staff, dress: ICON.dress, seed: ICON.garden, market: ICON.market }; })();
+  function barsH(vals, tip, cls, hi, ticks, labs, top) {   // a bar chart: one bar per value, its top value on the left, labels under the bars (or only the ticks given)
+    var mx = top || Math.max.apply(null, vals.concat([1]));
+    return '<div class="chart"><div class="cy"><span>' + fmt(mx) + '</span><span>0</span></div><div class="cb"><div class="bars ' + cls + '">' + vals.map(function (v, i) { return '<i title="' + tip(i) + (cls === 'in' || cls === 'out' ? '：' + fmt(v) + ' 金币' : '') + '"' + (i === hi ? ' class="now"' : '') + ' style="height:' + (v ? Math.max(2, Math.round(v / mx * 100)) : 0) + '%"></i>'; }).join('') + '</div>' +
+      '<div class="cx">' + (labs ? labs.map(function (l) { return '<span>' + l + '</span>'; }).join('') : vals.map(function (v, i) { return '<span>' + (ticks.indexOf(i) >= 0 ? i + ' 点' : '') + '</span>'; }).join('')) + '</div></div></div>'; }
+  function pairH(dv) { var mx = Math.max.apply(null, dv.map(function (q) { return Math.max(q.inc, q.out); }).concat([1]));   // income and spending side by side for each day
+    return '<div class="chart"><div class="cy"><span>' + fmt(mx) + '</span><span>0</span></div><div class="cb"><div class="bars pair">' + dv.map(function (q) { return '<div class="pr" title="' + q.lab + '：收入 ' + fmt(q.inc) + '，支出 ' + fmt(q.out) + '"><i class="in" style="height:' + (q.inc ? Math.max(2, Math.round(q.inc / mx * 100)) : 0) + '%"></i><i class="out" style="height:' + (q.out ? Math.max(2, Math.round(q.out / mx * 100)) : 0) + '%"></i></div>'; }).join('') + '</div>' +
+      '<div class="cx">' + dv.map(function (q) { return '<span>' + q.lab + '</span>'; }).join('') + '</div></div></div>'; }
   function coinT(n) { return '<span class="coin">' + fmt(n) + '</span>'; }
   function priceT(n) { return coinT(n) + (S.coins < n ? '<small class="short">还差 ' + fmt(n - S.coins) + '</small>' : ''); }   // a price next to a buy button: when the money is short, say by how much
   var ICC = {};
@@ -2682,22 +2700,32 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
         + (S.tasks.length ? '' : '<p class="note">今天的 ' + TQMAX + ' 个支线都领完了。明天 0 点会有新的支线，先去签到或者做主线吧。</p>') + '<div class="grid">' + S.tasks.map(function (t, i) { var v = taskV(t), ok = v >= t.n;
         return cardH({ img: t.k === 'dish' && DM[t.dish] ? DIMG[DM[t.dish].i] : IIMG[t.ing.k], h: taskTxt(t), sel: ok, p: fmt(v) + ' / ' + fmt(t.n), x: '<div class="bar"><i style="width:' + Math.round(v / t.n * 100) + '%"></i></div><p>奖励 ' + rewardTxt(t) + '</p>',
           f: btn('tclaim', i, ok ? '领取奖励' : '还没完成', 'y', !ok) }); }).join('') + '</div>'; }
-    else if (n === 'report') { var D = day();
-      if (tab === 'today') { var inc = D.sales + D.tips + D.other, out = spentOf(D), net = inc - out, avg = D.cust ? D.sat / D.cust : 0, mx = Math.max.apply(null, D.hr.concat([1])), nowH = new Date().getHours();
-        var top = Object.keys(D.dish).filter(function (k) { return DM[k]; }).sort(function (a, b) { return D.dish[b] - D.dish[a]; }).slice(0, 5);
-        var row = function (a, b, cls) { return '<div class="rl' + (cls ? ' ' + cls : '') + '"><span>' + a + '</span><b>' + b + '</b></div>'; };
+    else if (n === 'report') { var D = day(), sgn = function (v) { return (v < 0 ? '-' : v > 0 ? '+' : '') + fmt(Math.abs(v)); };
+      var kpi = function (t, v, sub, cls) { return '<div class="cd kpi' + (cls ? ' ' + cls : '') + '"><span>' + t + '</span><b>' + v + '</b><em>' + sub + '</em></div>'; };
+      var line = function (img, a, b) { return '<div class="rl"><span>' + (img ? '<img class="mini" alt="" src="' + img + '">' : '') + a + '</span><b>' + b + '</b></div>'; };
+      if (tab === 'today') { var inc = D.sales + D.tips + D.other, out = spentOf(D), net = inc - out, avg = D.cust ? Math.round(D.sat / D.cust) : 0, nowH = new Date().getHours();
+        var top = Object.keys(D.dish).filter(function (k) { return DM[k]; }).sort(function (a, b) { return D.dish[b] - D.dish[a]; }).slice(0, 5), topMax = top.length ? D.dish[top[0]] : 1;
+        var series = rep2.hr === 'out' ? (D.hro || D.hr.map(function () { return 0; })) : D.hr;
         ex = D.d;
-        h = '<div class="grid rep">' +
-          cardH({ h: '今天收支', x: row('收入', coinT(inc)) + row('支出', coinT(out)) + row(net >= 0 ? '净赚' : '亏了', coinT(Math.abs(net)), net >= 0 ? 'up' : 'dn') }) +
-          cardH({ h: '收入明细', x: row('卖菜', coinT(D.sales)) + row('小费', coinT(D.tips)) + row('其他（任务、奖杯、卖家具等）', coinT(D.other)) }) +
-          cardH({ h: '支出明细', x: SPC.map(function (c) { return row(c[1], coinT(D.sp[c[0]] || 0)); }).join('') }) +
-          cardH({ h: '客人', x: row('招待', D.cust + ' 位') + row('平均满意度', D.cust ? Math.round(avg) : '—') + '<div class="satbar">' + (D.cust ? '<i class="h" style="flex:' + D.h + '"></i><i class="m" style="flex:' + D.m + '"></i><i class="l" style="flex:' + D.l + '"></i>' : '') + '</div>' +
-            row('很满意 · 一般 · 不满', D.h + ' · ' + D.m + ' · ' + D.l) + row('等太久气走', D.angry) + row('在门外没等到', D.lost) }) +
-          cardH({ h: '卖得最好', x: top.length ? top.map(function (k) { return '<div class="rl"><span><img class="mini" alt="" src="' + DIMG[DM[k].i] + '">' + DM[k].nm + '</span><b>' + D.dish[k] + ' 份</b></div>'; }).join('') : '<p>今天还没卖出菜</p>' }) +
-          cardH({ h: '每小时收入', x: '<div class="hrs">' + D.hr.map(function (v, i) { return '<i title="' + i + ' 点：' + fmt(v) + '" class="' + (i === nowH ? 'now' : '') + '" style="height:' + Math.max(2, Math.round(v / mx * 100)) + '%"></i>'; }).join('') + '</div><div class="hrl"><span>0 点</span><span>12 点</span><span>23 点</span></div>' }) + '</div>'; }
-      else { var days = (S.hist || []).concat([D]).slice().reverse(); ex = '共 ' + days.length + ' 天';
-        h = '<table class="wk"><thead><tr><th>日期</th><th>客人</th><th>收入</th><th>支出</th><th>净赚</th><th>满意度</th><th>流失</th></tr></thead><tbody>' + days.map(function (d) { var i2 = d.sales + d.tips + d.other, o2 = spentOf(d), n2 = i2 - o2;
-          return '<tr><td>' + d.d.slice(5).replace('-', '/') + (d === D ? ' 今天' : '') + '</td><td>' + d.cust + '</td><td>' + fmt(i2) + '</td><td>' + fmt(o2) + '</td><td class="' + (n2 >= 0 ? 'up' : 'dn') + '">' + (n2 < 0 ? '-' : '') + fmt(Math.abs(n2)) + '</td><td>' + (d.cust ? Math.round(d.sat / d.cust) : '—') + '</td><td>' + (d.angry + d.lost) + '</td></tr>'; }).join('') + '</tbody></table>'; } }
+        h = '<div class="kpis">' + kpi('今日收入', fmt(inc), '卖菜、小费和其他') + kpi('今日支出', fmt(out), '装修、员工、食材等') + kpi('今日净利润', sgn(net), '收入 − 支出', net > 0 ? 'up' : net < 0 ? 'dn' : '') + kpi('今日客人', D.cust + ' 位', D.cust ? '平均满意度 ' + avg : '还没有客人') + '</div>' +
+          '<section class="cd rbox"><div class="rhead"><h3>每小时' + (rep2.hr === 'out' ? '支出' : '收入') + '</h3><div class="seg" role="group" aria-label="图表内容">' + [['in', '收入'], ['out', '支出']].map(function (q) { return '<button class="btn' + (rep2.hr === q[0] ? ' y' : ' w') + '" data-act="repHr" data-v="' + q[0] + '" aria-pressed="' + (rep2.hr === q[0]) + '">' + q[1] + '</button>'; }).join('') + '</div></div>' +
+            barsH(series, function (i) { return i + ' 点'; }, rep2.hr === 'out' ? 'out' : 'in', nowH, [0, 6, 12, 18, 23]) + '</section>' +
+          '<div class="rcols"><section class="cd rbox"><h3>收入来源</h3>' + line(ICON.menu, '卖菜', coinT(D.sales)) + line(ICON.coin, '小费', coinT(D.tips)) + line(ICON.task, '其他（任务、奖杯、卖家具等）', coinT(D.other)) + '<div class="rl tot"><span>合计</span><b>' + coinT(inc) + '</b></div></section>' +
+            '<section class="cd rbox"><h3>支出项目</h3>' + SPC.map(function (c) { return line(SPICON[c[0]], c[1], coinT(D.sp[c[0]] || 0)); }).join('') + '<div class="rl tot"><span>合计</span><b>' + coinT(out) + '</b></div></section></div>' +
+          '<div class="rcols"><section class="cd rbox"><h3>客人表现</h3><div class="kmini"><div><b>' + D.cust + '</b><span>今日客人</span></div><div><b>' + (D.cust ? avg : '—') + '</b><span>平均满意度</span></div><div><b>' + (D.angry + D.lost) + '</b><span>流失</span></div></div>' +
+              '<div class="satbar">' + (D.cust ? '<i class="h" style="flex:' + D.h + '"></i><i class="m" style="flex:' + D.m + '"></i><i class="l" style="flex:' + D.l + '"></i>' : '') + '</div>' + line('', '很满意 · 一般 · 不满', D.h + ' · ' + D.m + ' · ' + D.l) + line('', '等太久气走', D.angry + ' 位') + line('', '在门外没等到', D.lost + ' 位') + '</section>' +
+            '<section class="cd rbox"><h3>今日畅销排行</h3>' + (top.length ? top.map(function (k, i) { return '<div class="rank"><em>' + (i + 1) + '</em><img class="mini" alt="" src="' + DIMG[DM[k].i] + '"><span>' + DM[k].nm + '</span><b>' + D.dish[k] + ' 份</b><i style="width:' + Math.round(D.dish[k] / topMax * 100) + '%"></i></div>'; }).join('') : '<p class="note">今天还没卖出菜。开始营业后，卖得最多的 5 道菜会排在这里。</p>') + '</section></div>'; }
+      else { var days = (S.hist || []).concat([D]), tin = 0, tout = 0, tc = 0;
+        var dv = days.map(function (d) { var i2 = d.sales + d.tips + d.other, o2 = spentOf(d); tin += i2; tout += o2; tc += d.cust; return { d: d, inc: i2, out: o2, net: i2 - o2, sat: d.cust ? Math.round(d.sat / d.cust) : 0, lab: d.d.slice(5).replace('-', '/') }; });
+        var best = dv.length > 1 ? dv.slice().sort(function (a, b) { return b.net - a.net; })[0] : null, worst = dv.length > 1 ? dv.slice().sort(function (a, b) { return a.net - b.net; })[0] : null;
+        ex = '共 ' + days.length + ' 天';
+        h = '<div class="kpis">' + kpi('累计收入', fmt(tin), '近 ' + days.length + ' 天') + kpi('累计支出', fmt(tout), '近 ' + days.length + ' 天') + kpi('累计净利润', sgn(tin - tout), '收入 − 支出', tin - tout > 0 ? 'up' : tin - tout < 0 ? 'dn' : '') + kpi('累计客人', tc + ' 位', '每天平均 ' + Math.round(tc / days.length)) + '</div>' +
+          '<section class="cd rbox"><div class="rhead"><h3>每日收入和支出</h3><span class="lg"><i class="in"></i>收入 <i class="out"></i>支出</span></div>' + pairH(dv) + '</section>' +
+          '<div class="rcols"><section class="cd rbox"><h3>每日客人</h3>' + barsH(dv.map(function (q) { return q.d.cust; }), function (i) { return dv[i].lab + '：' + dv[i].d.cust + ' 位'; }, 'cust', dv.length - 1, null, dv.map(function (q) { return q.lab; })) + '</section>' +
+            '<section class="cd rbox"><h3>每日平均满意度</h3>' + barsH(dv.map(function (q) { return q.sat; }), function (i) { return dv[i].lab + '：' + (dv[i].d.cust ? dv[i].sat : '没有客人'); }, 'sat', dv.length - 1, null, dv.map(function (q) { return q.lab; }), 100) + '</section></div>' +
+          (best ? '<div class="rcols"><section class="cd rbox up"><h3>最佳营业日</h3><p class="big">' + best.lab + '</p><p>净利润 ' + sgn(best.net) + ' · 客人 ' + best.d.cust + ' 位</p></section><section class="cd rbox dn"><h3>最差营业日</h3><p class="big">' + worst.lab + '</p><p>净利润 ' + sgn(worst.net) + ' · 客人 ' + worst.d.cust + ' 位</p></section></div>' : '<p class="note">营业满 2 天后，这里会比较最佳和最差的营业日。</p>') +
+          '<section class="cd rbox"><h3>每日经营数据</h3><table class="wk"><thead><tr><th>日期</th><th>客人</th><th>收入</th><th>支出</th><th>净利润</th><th>满意度</th><th>流失</th></tr></thead><tbody>' + dv.slice().reverse().map(function (q) {
+            return '<tr><td>' + q.lab + (q.d === D ? ' 今天' : '') + '</td><td>' + q.d.cust + '</td><td>' + fmt(q.inc) + '</td><td>' + fmt(q.out) + '</td><td class="' + (q.net >= 0 ? 'up' : 'dn') + '">' + sgn(q.net) + '</td><td>' + (q.d.cust ? q.sat : '—') + '</td><td>' + (q.d.angry + q.d.lost) + '</td></tr>'; }).join('') + '</tbody></table></section>'; } }
     else if (n === 'awards') { var got = 0, total = AW.length * 3; AW.forEach(function (a) { got += reached(a); }); ex = '已获得 <b>' + got + '/' + total + '</b>';
       h = '<div class="grid rows">' + AW.map(function (a) { var r = reached(a), v = a.f(), nextT = a.tiers[Math.min(2, r)], cl = S.aw[a.id] || 0;
         return '<div class="award">' + (r ? '<img class="tro" alt="" src="' + awIcon('tr_' + a.id + '_' + r) + '">' : '<img alt="" src="' + TGREY + '">') + '<div><h3>' + a.nm + (r ? '（' + AWN[r - 1] + '）' : '') + '</h3><p>' + a.d + ' ' + fmt(v) + (r < 3 ? ' / ' + fmt(nextT) : ' · 全部完成') + '</p><div class="bar"><i style="width:' + Math.min(100, v / nextT * 100).toFixed(0) + '%"></i></div></div>' +
@@ -2787,6 +2815,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'suniR') { stf.scope = v; renderSheet(true); }
     else if (a === 'spick') { if (stf.pick[v]) delete stf.pick[v]; else stf.pick[v] = 1; renderSheet(true); }
     else if (a === 'suniGo') { askUni(); }
+    else if (a === 'repHr') { rep2.hr = v; renderSheet(true); }
     else if (a === 'dress') openDress(v);
     else if (a === 'sign') { doSign(); }
     else if (a === 'chap') { claimChap(); }
