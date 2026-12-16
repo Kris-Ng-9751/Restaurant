@@ -173,8 +173,17 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .opt img{width:56px;height:56px}.opt[aria-pressed=true]{border-color:#3ccf7d;box-shadow:0 0 0 2px #3ccf7d inset}
 .opt .pr{position:absolute;left:2px;right:2px;top:1px;font-size:12px;font-weight:400;background:rgba(255,226,168,.95);border-radius:0}
 .sw{width:40px;height:40px;border-radius:0;border:2px solid rgba(0,0,0,.2);cursor:pointer;padding:0}.sw[aria-pressed=true]{outline:3px solid var(--edge);outline-offset:2px}
-.award{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:2px solid #d0d8e8;border-radius:0;padding:6px 10px}
-.award img{width:48px;height:48px}
+.awhero{display:grid;grid-template-columns:1fr 1.2fr 1.4fr;gap:10px;align-items:center;padding:10px;margin:4px 0 8px}.awpct span{font-size:12px;opacity:.8}.awpct b{display:block;font-size:26px}
+.awms{display:flex;flex-direction:column;gap:4px;font-size:12px}.awms b{font-size:13px}.awms em{font-style:normal;opacity:.75}.awms .btn{align-self:flex-start}
+.awbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:8px}.awbar .seg{display:flex;flex-wrap:wrap;gap:4px}
+.awgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.awc{display:flex;flex-direction:column;gap:3px;padding:8px}.awc p{margin:0;font-size:12px}
+.awhd{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.awhd img{width:72px;height:72px;image-rendering:pixelated}.awhd b{display:block;font-size:14px}
+.tier{font-style:normal;font-size:12px;padding:1px 6px;background:#e8eef4}.tier.t1{background:#e8a868}.tier.t2{background:#d8dde2}.tier.t3{background:#f2c14e}
+.awv{font-size:16px!important;font-weight:700}.awc .btn{margin-top:auto}.awc.claim{box-shadow:inset 0 0 0 3px #f2c14e;background:#fff8dc}.awc.done .awok{color:#9a6a10;font-weight:700}.bar.gold i{background:#f2c14e}.awr{opacity:.85}
+.awtiers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.awtiers div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;background:#fff;box-shadow:inset 0 0 0 2px #d0d8e8;font-size:12px;text-align:center}.awtiers div.ok{box-shadow:inset 0 0 0 2px #f2c14e}.awtiers img{width:72px;height:72px;image-rendering:pixelated}.awtiers em{font-style:normal;font-weight:700}
+#mAwd .ubig{font-size:22px;margin:4px 0}#mAwd .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+@media(max-width:900px){.awgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.awhero{grid-template-columns:1fr 1fr}.awms{grid-column:1/-1}}
+@media(max-width:560px){.awgrid{grid-template-columns:1fr}}
 #sheet.stf #shTabs{display:none}
 .stv{display:grid;grid-template-columns:112px minmax(0,1fr) 250px;gap:10px;align-items:start;padding-top:4px}
 .srole{display:flex;flex-direction:column;gap:6px;position:sticky;top:0}.srole .btn{justify-content:space-between;display:flex;width:100%}
@@ -244,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .ostate,.ost.on{color:#307838}.ost.off{color:#c83830}.kv .on{color:#307838}.kv .off{color:#c83830}
 </style>
 <canvas id="cv" aria-label="餐厅画面"></canvas><canvas id="cvT" aria-hidden="true"></canvas>
+   v56（2026-12-16）：奖杯页改成「成就收藏馆」：顶部收藏进度（百分比、已获得 / 待领取 / 未完成）和收藏里程碑（每 10 个奖杯一个，共 11 个，msReward() 给金币和钻石，S.msc 已领数）；页签按分类（全部、餐厅经营、菜品料理、员工管理、客人服务、装修建设、特殊成就，AWCAT）；状态筛选（进行中 / 可领取 / 已完成）和排序（默认、即将完成、最近获得 S.awt、可领取优先、按等级）；三列卡片分三种状态（可领取金框、已获得、进行中），没拿到的显示自己奖杯的灰色样子；点奖杯打开详情窗口（三级目标、奖励、奖杯和装修分，可直接领取）；新增成就「员工培养」（员工升级次数 S.st.staffup，奖杯图案 chev）。顺带修了：弹窗关掉时如果打开它的按钮已经重画，焦点不再跳到功能栏。
 <section class="prof" aria-label="店长资料"><button class="ava" id="hAva" aria-label="给店长换装" title="给店长换装"><img id="hAvaImg" alt=""><i id="hLvB">1</i></button>
   <div class="pinfo"><div class="pname"><span>店长</span><em id="hTitle">新手店主</em></div><div class="pxp" id="hLvRow"><span id="hLv">Lv.1</span><div class="lvbar"><i id="hXp"></i></div><small id="hXpT">0/30</small></div></div></section>
 <div class="shopname" id="hShop"><span id="hRname">我的小餐厅</span><span class="ost off" id="hState">● 休息中</span><button class="cbtn go" id="bOpen2">开始营业</button></div>
@@ -266,6 +276,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 </div></aside>
 <nav class="tools" id="tools" aria-label="工具栏"></nav>
 <div class="modal" id="mSheet" role="dialog" aria-modal="true" aria-labelledby="shT"><section class="box sheet" id="sheet"><div class="sh-top"><h2 class="fun" id="shT"></h2><span id="shExtra"></span><button class="rb x" id="shX" aria-label="关闭">×</button></div><div class="tabs" id="shTabs" role="tablist"></div><div class="sh-body" id="shBody"></div></section></div>
+<div class="modal" id="mAwd" role="dialog" aria-modal="true" aria-labelledby="awdT"><div class="box" style="width:min(100%,560px)"><h2 class="fun" id="awdT"></h2><div id="awdB"></div><div class="row" id="awdR"></div></div></div>
 <div class="modal" id="mUni" role="dialog" aria-modal="true" aria-labelledby="unT"><div class="box" style="width:min(100%,440px)"><h2 class="fun" id="unT">更换制服</h2><div id="unB"></div><div class="row" id="unR"></div></div></div>
 <div class="decobar" id="decoBar" role="region" aria-label="装修"><button class="sellz" id="dbSell" aria-label="卖家具：把家具拖到这里卖掉，卖回一半价钱"><img id="dbSellI" alt=""><span>卖家具</span></button><div class="dbin"><span id="dbT"></span><button class="btn" id="dbShop">买家具</button><button class="btn y" id="dbDone"></button></div></div>
 <div class="modal" id="mStart" role="alertdialog" aria-modal="true" aria-labelledby="sgT" aria-describedby="sgD"><div class="box" style="width:min(100%,420px)"><h2 class="fun" id="sgT">装修好了吗？</h2><p id="sgD">开始营业后时间开始走：客人上门，菜园生长，进货开始倒数。之后想再装修，先暂停营业就行。</p><div class="gnav"><button class="btn" data-close data-autofocus>继续装修</button><button class="btn y" id="sgGo">开始营业</button></div></div></div>
@@ -764,6 +775,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     { id: 'decor', nm: '装修品味', d: '装修分达到', tiers: [40, 150, 400], em: 'chair', base: 'star', f: function () { return decor(); } },
     { id: 'expand', nm: '越开越大', d: '扩建次数', tiers: [3, 8, 16], em: 'house', base: 'blk', f: function () { return S.ex; } },
     { id: 'staff', nm: '团队壮大', d: '员工人数（不算你）', tiers: [4, 8, 14], em: 'duo', base: 'ped', f: function () { return S.staff.length; } },
+    { id: 'train', nm: '员工培养', d: '员工升级次数', tiers: [5, 30, 100], em: 'chev', base: 'star', f: function () { return S.st.staffup; } },
     { id: 'seats', nm: '座无虚席', d: '可用座位', tiers: [8, 40, 120], em: 'cloche', base: 'col', f: function () { return seats().length; } },
     { id: 'level', nm: '步步高升', d: '餐厅等级', tiers: [5, 15, 30], em: 'arrow', wall: 1, f: function () { return S.lv; } },
     { id: 'menu', nm: '满汉全席', d: '解锁的菜', tiers: [6, 12, 18], em: 'book', wall: 1, f: function () { return DISHES.filter(dishOpen).length; } },
@@ -786,9 +798,13 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   ].concat([['cn', '中华名厨', 'bun'], ['we', '西餐大师', 'fork'], ['jp', '寿司之神', 'sushi'], ['kr', '韩味达人', 'pot'], ['th', '泰味十足', 'chili'], ['it', '意式风情', 'pizza'], ['us', '快餐之王', 'burger'], ['in', '咖喱大师', 'curry']].map(function (q) {   // one per style, hung on the wall
     return { id: 'sty_' + q[0], nm: q[1], d: '卖出' + STYLES[q[0]].nm + '菜', tiers: [100, 1000, 10000], em: q[2], wall: 1, f: function () { return S.sold[q[0]] || 0; } }; }));
   var AWR = [300, 3000, 30000], AWC = ['#cd7f32', '#c0c6cc', '#f2c14e'], AWN = ['铜', '银', '金'];
-  var TMET = [['#e8a868', '#cd7f32', '#8a5020'], ['#f0f4f8', '#c0c6cc', '#7c848c'], ['#f8e070', '#f2c14e', '#b8862a']];   // trophy metal per tier: light, mid, dark
+  var TMET = [['#e8a868', '#cd7f32', '#8a5020'], ['#f0f4f8', '#c0c6cc', '#7c848c'], ['#f8e070', '#f2c14e', '#b8862a'], ['#e0e0e0', '#b8b8b8', '#888888']];   // the last one: a trophy not won yet, shown in grey   // trophy metal per tier: light, mid, dark
   AW.forEach(function (a) { [1, 2, 3].forEach(function (r) { IT['tr_' + a.id + '_' + r] = { nm: a.nm + (a.wall ? '奖牌' : '奖杯') + '（' + AWN[r - 1] + '）', k: a.wall ? 'wall' : 'tro', c: 0, ap: [3, 6, 12][r - 1], lv: 1, tro: r, aw: a.id, w: 1, h: 1, id: 'tr_' + a.id + '_' + r }; }); });   // trophies are earned, never bought
   var AWI = {}; AW.forEach(function (a) { AWI[a.id] = a; });
+  var AWCAT = [['biz', '餐厅经营', ['earned', 'bank', 'fun', 'expand', 'patio', 'garden']], ['dish', '菜品料理', ['dishup', 'maxdish', 'menu', 'harvest', 'rare', 'sty_cn', 'sty_we', 'sty_jp', 'sty_kr', 'sty_th', 'sty_it', 'sty_us', 'sty_in']],
+    ['staff', '员工管理', ['staff', 'train']], ['guest', '客人服务', ['served', 'critic', 'regulars', 'groups', 'pop', 'play', 'trash']], ['deco', '装修建设', ['decor', 'furn', 'tiles', 'outdoor', 'seats']], ['special', '特殊成就', ['sign', 'tasks', 'level', 'chap']]];
+  AWCAT.forEach(function (c) { c[2].forEach(function (id) { AWI[id].cat = c[0]; AWI[id].catN = c[1]; }); });
+  function msReward(k) { return { c: nice(1000 * k * k), g: 3 + 2 * k }; }   // the k-th collection milestone, one for every 10 trophies
 
   /* ================= state ================= */
   var uidN = 1;
@@ -796,7 +812,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], sp: [], mn: [], sf: ['noodle'], sn: [], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, trg: 1, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0, tasks: 0, fun: 0, play: 0, rare: 0, groups: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, trg: 1, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0, tasks: 0, fun: 0, play: 0, rare: 0, groups: 0, staffup: 0 }, aw: {}, awt: {}, msc: 0, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
     add('st', 1, 1); add('vend', 7, 0); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
@@ -1954,6 +1970,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function starPts(cx, cy, r1, r2) { var p = []; for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i & 1 ? r2 : r1; p.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } return p; }
   function domePts(cx, cy, rx, ry) { var p = []; for (var i = 0; i <= 8; i++) { var a = Math.PI + i * Math.PI / 8; p.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); } return p; }
   var EMB = {   // trophy emblems: drawn upward from the point (x, y), about 14 pixels tall, in the tier's metal m = [light, mid, dark]
+    chev: function (x, y, m) { [0, 5].forEach(function (d) { poly([[x - 6, y - 3 - d], [x, y - 9 - d], [x + 6, y - 3 - d], [x + 6, y - 1 - d], [x, y - 7 - d], [x - 6, y - 1 - d]], d ? m[0] : m[1], m[2]); }); rr(x - 1, y - 2, 2, 2, 0, m[2]); },
     cup: function (x, y, m) { rr(x - 3, y - 2, 6, 2, 0, m[2]); rr(x - 1, y - 5, 2, 3, 0, m[2]); poly([[x - 5, y - 13], [x + 5, y - 13], [x + 3, y - 6], [x - 3, y - 6]], m[1], m[2]); ell(x - 5, y - 10, 2, 2, null, m[2]); ell(x + 5, y - 10, 2, 2, null, m[2]); rr(x - 3, y - 12, 1, 4, 0, m[0]); },
     coin: function (x, y, m) { ell(x + 1, y - 7, 5, 6, m[2]); ell(x, y - 7, 5, 6, m[1], m[2]); ell(x, y - 7, 3, 4, null, m[2]); rr(x - 2, y - 10, 1, 3, 0, m[0]); },
     broom: function (x, y, m) { line([x + 4, y - 14], [x, y - 5], m[2]); poly([[x - 4, y - 5], [x + 3, y - 5], [x + 2, y], [x - 5, y]], m[1], m[2]); rr(x - 3, y - 4, 1, 3, 0, m[0]); },
@@ -1991,7 +2008,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     burger: function (x, y, m) { poly(domePts(x, y - 8, 6, 5), m[0], m[2]); rr(x - 6, y - 8, 12, 2, 0, m[2]); rr(x - 6, y - 6, 12, 2, 0, m[1]); rr(x - 6, y - 4, 12, 3, 1, m[0], m[2]); },
     curry: function (x, y, m) { poly(domePts(x, y - 6, 6, 5).reverse(), m[1], m[2]); ell(x, y - 6, 6, 2, m[2]); ell(x, y - 6, 4.5, 1.3, m[0]); line([x - 2, y - 9], [x - 1, y - 13], m[1]); line([x + 2, y - 9], [x + 3, y - 13], m[1]); }
   };
-  function drawTrophy(o, x, y) { var t = IT[o.t], a = AWI[t.aw], m = TMET[t.tro - 1], c = P(x + 0.5, y + 0.5, 0), top;   // a pedestal, then the emblem on top
+  function drawTrophy(o, x, y) { var t = IT[o.t], a = AWI[t.aw], m = TMET[o.grey ? 3 : t.tro - 1], c = P(x + 0.5, y + 0.5, 0), top;   // a pedestal, then the emblem on top
     if (a.base === 'ped') { cyl(c, 0, 4, 7, '#c8c8c8', '#e8e8e8'); cyl(c, 4, 12, 5, '#e0e0e0', '#f8f8f8'); top = 12; }
     else if (a.base === 'col') { cyl(c, 0, 3, 7, '#c8c8c8', '#e8e8e8'); cyl(c, 3, 17, 4, '#d8d8d8', '#f0f0f0'); cyl(c, 17, 20, 6, '#c8c8c8', '#f0f0f0'); top = 20; }
     else if (a.base === 'star') { box3(x + 0.24, y + 0.24, x + 0.76, y + 0.76, 0, 12, '#a8703f', '#8a5a32', '#6b4426', OLC); var sf = P(x + 0.5, y + 0.76, 6); poly(starPts(sf[0], sf[1], 3, 1.3), m[1]); var sr = P(x + 0.76, y + 0.5, 6); poly(starPts(sr[0], sr[1], 3, 1.3), m[1]); top = 12; }
@@ -2002,7 +2019,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     poly([P(x + 0.3, y + 0.3), P(x + t.w - 0.3, y + 0.3), P(x + t.w - 0.3, y + t.h - 0.3), P(x + 0.3, y + t.h - 0.3)], '#cf5a4c', '#e8b84a'); }
   function drawWallItem(o, wall, p, now) {
     var t = IT[o.t], p1 = p + t.w, m = p + t.w / 2;
-    if (t.tro) { var pc = wp(wall, m, 31), mt = TMET[t.tro - 1]; rr(pc[0] - 1, pc[1] - 13, 2, 3, 0, '#5e3b1e'); ell(pc[0], pc[1], 10, 11, '#7a4b28', OLC); ell(pc[0], pc[1], 8.5, 9.5, '#2e3a5c', mt[2]);   // a round wooden plaque on a nail, dark velvet inside a metal rim, the emblem in the middle
+    if (t.tro) { var pc = wp(wall, m, 31), mt = TMET[o.grey ? 3 : t.tro - 1]; rr(pc[0] - 1, pc[1] - 13, 2, 3, 0, '#5e3b1e'); ell(pc[0], pc[1], 10, 11, '#7a4b28', OLC); ell(pc[0], pc[1], 8.5, 9.5, '#2e3a5c', mt[2]);   // a round wooden plaque on a nail, dark velvet inside a metal rim, the emblem in the middle
       EMB[AWI[t.aw].em](Math.round(pc[0]), Math.round(pc[1] + 6), mt); return; }
     if (o.t === 'win') {   // always a daytime view: blue sky over green hills
       poly(wq(wall, p + 0.1, p1 - 0.1, 15, 42), '#fff', OLC); poly(wq(wall, p + 0.22, p1 - 0.22, 17, 40), '#bfe3f5'); poly(wq(wall, p + 0.22, p1 - 0.22, 17, 22), '#a9d7a0');
@@ -2609,7 +2626,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     awards: null
   };
   function trophy(c) { return toURL(40, 40, 2, function () { ctx.beginPath(); ctx.arc(20, 10, 11, 0, Math.PI); fs(c, OLC); rr(17, 20, 6, 8, 1, c, OLC); rr(12, 28, 16, 5, 1.5, shade(c, 0.8), OLC); ctx.beginPath(); ctx.arc(9, 14, 4, Math.PI * 0.5, Math.PI * 1.5); fs(null, c, 2); ctx.beginPath(); ctx.arc(31, 14, 4, -Math.PI * 0.5, Math.PI * 0.5); fs(null, c, 2); }); }
-  ICON.awards = trophy('#f2c14e'); var TGREY = trophy('#d8d2c4');
+  ICON.awards = trophy('#f2c14e');
   $('hiCoin').src = ICON.coin; $('hiPop').src = ICON.pop; $('hiGem').src = ICON.gem; $('icMsg').src = ICON.mail; $('icHelp').src = ICON.help; $('icSet').src = ICON.gear;
   $('icC1').src = ICON.task; $('icC2').src = ICON.staff; $('icC3').src = ICON.report; $('icC4').src = ICON.mail;
   var TOOLS = [['deco', '装修'], ['dress', '服装'], '|', ['menu', '菜单'], ['staff', '员工'], ['market', '市场'], ['garden', '菜园'], '|', ['task', '任务'], ['report', '报表'], ['awards', '奖杯']];   // groups: the place, running it, how it is going
@@ -2630,8 +2647,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   $('dbShop').onclick = function () { openSheet('deco'); };
   $('dbSell').onclick = function () { note('把画面里的家具拖到这个收银机上放手，就能卖掉，卖回一半价钱'); };
   $('dbDone').onclick = function () { if (S.started) exitDeco(); else $('bOpen').onclick(); };
-  var TABS = { deco: SHOPTABS, menu: CATS, garden: [['plots', '菜地'], ['seeds', '种子']], market: [['buy', '买食材']], staff: [['chef', '厨师'], ['waiter', '服务员'], ['janitor', '清洁工'], ['manager', '经理']], task: [['all', '全部'], ['main', '主线'], ['side', '支线'], ['sign', '签到']], report: [['today', '今天'], ['week', '近 7 天']], awards: [['all', '全部奖杯']] };
-  var TITLE = { deco: '装修', menu: '菜单', garden: '菜园', market: '市场', staff: '员工', task: '任务', report: '经营报表', awards: '奖杯' };
+  var TABS = { deco: SHOPTABS, menu: CATS, garden: [['plots', '菜地'], ['seeds', '种子']], market: [['buy', '买食材']], staff: [['chef', '厨师'], ['waiter', '服务员'], ['janitor', '清洁工'], ['manager', '经理']], task: [['all', '全部'], ['main', '主线'], ['side', '支线'], ['sign', '签到']], report: [['today', '今天'], ['week', '近 7 天']], awards: [['all', '全部']].concat(AWCAT.map(function (c) { return [c[0], c[1]]; })) };
+  var TITLE = { deco: '装修', menu: '菜单', garden: '菜园', market: '市场', staff: '员工', task: '任务', report: '经营报表', awards: '成就收藏馆' };
   $('shTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b) return; sheet.tab[sheet.on] = b.dataset.tab; cancelPlace(); renderSheet(true); });
   $('shBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (!b || b.disabled) return; act(b.dataset.act, b.dataset.v); });
   function cardH(o) { return '<div class="cd' + (o.lock ? ' lock' : '') + (o.sel ? ' sel' : '') + '">' + (o.img ? '<img class="ic" alt="" src="' + o.img + '">' : '') + '<h3>' + o.h + (o.tag ? '<em>' + o.tag + '</em>' : '') + '</h3>' + (o.p ? '<p>' + o.p + '</p>' : '') + (o.x || '') + '<div class="row">' + (o.f || '') + '</div></div>'; }
@@ -2650,7 +2667,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var ICC = {};
   function cashInv() { var n = 0; Object.keys(S.inv).forEach(function (k) { if (IT[k] && IT[k].k === 'cash') n += S.inv[k]; }); return n; }   // counters of any style waiting in the store room
   var AWIC = {};
-  function awIcon(id) { return AWIC[id] || (AWIC[id] = toURL(36, 36, 1, function () { if (IT[id].k === 'wall') { ctx.translate(10, 45); drawWallItem({ t: id }, 'A', 0, 0); } else { ctx.translate(18, 26); drawTrophy({ t: id }, 0, 0); } })); }   // the trophy itself, life size, for the trophy list
+  function awIcon(id, grey) { var key = id + (grey ? '|g' : ''); return AWIC[key] || (AWIC[key] = toURL(36, 36, 1, function () { if (IT[id].k === 'wall') { ctx.translate(10, 45); drawWallItem({ t: id, grey: grey }, 'A', 0, 0); } else { ctx.translate(18, 26); drawTrophy({ t: id, grey: grey }, 0, 0); } })); }   // grey: the shape of a trophy not won yet   // the trophy itself, life size, for the trophy list
   function icn(id) { return ICC[id] || (ICC[id] = itemIcon(id)); }
   var IIMG = {}; INGS.forEach(function (i) { IIMG[i.k] = IPNG[i.k] ? IPNG[i.k][0] : toURL(12, 12, 3, function () { ISPR[i.k](1, 1); }); });
   var DIMG = DISHES.map(function (d) { return toURL(20, 16, 3, function () { DSPR[d.id](10, 11); }); });
@@ -2749,10 +2766,18 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
           (best ? '<div class="rcols"><section class="cd rbox up"><h3>最佳营业日</h3><p class="big">' + best.lab + '</p><p>净利润 ' + sgn(best.net) + ' · 客人 ' + best.d.cust + ' 位</p></section><section class="cd rbox dn"><h3>最差营业日</h3><p class="big">' + worst.lab + '</p><p>净利润 ' + sgn(worst.net) + ' · 客人 ' + worst.d.cust + ' 位</p></section></div>' : '<p class="note">营业满 2 天后，这里会比较最佳和最差的营业日。</p>') +
           '<section class="cd rbox"><h3>每日经营数据</h3><table class="wk"><thead><tr><th>日期</th><th>客人</th><th>收入</th><th>支出</th><th>净利润</th><th>满意度</th><th>流失</th></tr></thead><tbody>' + dv.slice().reverse().map(function (q) {
             return '<tr><td>' + q.lab + (q.d === D ? ' 今天' : '') + '</td><td>' + q.d.cust + '</td><td>' + fmt(q.inc) + '</td><td>' + fmt(q.out) + '</td><td class="' + (q.net >= 0 ? 'up' : 'dn') + '">' + sgn(q.net) + '</td><td>' + (q.d.cust ? q.sat : '—') + '</td><td>' + (q.d.angry + q.d.lost) + '</td></tr>'; }).join('') + '</tbody></table></section>'; } }
-    else if (n === 'awards') { var got = 0, total = AW.length * 3; AW.forEach(function (a) { got += reached(a); }); ex = '已获得 <b>' + got + '/' + total + '</b>';
-      h = '<div class="grid rows">' + AW.map(function (a) { var r = reached(a), v = a.f(), nextT = a.tiers[Math.min(2, r)], cl = S.aw[a.id] || 0;
-        return '<div class="award">' + (r ? '<img class="tro" alt="" src="' + awIcon('tr_' + a.id + '_' + r) + '">' : '<img alt="" src="' + TGREY + '">') + '<div><h3>' + a.nm + (r ? '（' + AWN[r - 1] + '）' : '') + '</h3><p>' + a.d + ' ' + fmt(v) + (r < 3 ? ' / ' + fmt(nextT) : ' · 全部完成') + '</p><div class="bar"><i style="width:' + Math.min(100, v / nextT * 100).toFixed(0) + '%"></i></div></div>' +
-          (cl < r ? btn('claim', a.id, '领 ' + fmt(AWR[cl]), 'y') : '<span></span>') + '</div>'; }).join('') + '</div>'; }
+    else if (n === 'awards') { var got = awGot(), total = AW.length * 3, pend = 0; AW.forEach(function (a) { pend += Math.max(0, reached(a) - (S.aw[a.id] || 0)); });
+      var msN = Math.floor(total / 10), nextMs = S.msc + 1, msAt = nextMs * 10, rw0 = msReward(nextMs);
+      ex = '已获得 <b>' + got + ' / ' + total + '</b>';
+      var hero = '<section class="cd awhero"><div class="awpct"><span>收藏进度</span><b>' + (got / total * 100).toFixed(1) + '%</b><div class="bar"><i style="width:' + (got / total * 100).toFixed(1) + '%"></i></div></div>' +
+        '<div class="kmini"><div><b>' + got + '</b><span>已获得</span></div><div><b>' + pend + '</b><span>待领取</span></div><div><b>' + (total - got) + '</b><span>未完成</span></div></div>' +
+        '<div class="awms"><span>收藏里程碑 ' + S.msc + ' / ' + msN + '</span>' + (S.msc >= msN ? '<b>全部里程碑都完成了！</b>' : got >= msAt ? '<b>第 ' + nextMs + ' 个里程碑达成</b>' + btn('msClaim', '', '领取 ' + fmt(rw0.c) + ' 金币 + ' + rw0.g + ' 钻石', 'y') : '<b>再拿 ' + (msAt - got) + ' 个奖杯到第 ' + nextMs + ' 个里程碑</b><em>奖励 ' + fmt(rw0.c) + ' 金币 + ' + rw0.g + ' 钻石</em>') + '</div></section>';
+      var list = AW.filter(function (a) { return tab === 'all' || a.cat === tab; }).filter(function (a) { var st = awState(a); return aw2.st === 'all' || aw2.st === st || (aw2.st === 'prog' && st === 'claim' && reached(a) < 3); });
+      var ord = { near: function (a) { var r = reached(a); return r >= 3 ? -1 : Math.min(1, a.f() / a.tiers[r]); }, recent: function (a) { return S.awt[a.id] || 0; }, claim: function (a) { return awState(a) === 'claim' ? 1 : 0; }, tier: function (a) { return reached(a); } }[aw2.sort];
+      if (ord) list = list.map(function (a, i) { return [a, i]; }).sort(function (p, q) { return ord(q[0]) - ord(p[0]) || p[1] - q[1]; }).map(function (p) { return p[0]; });
+      var segs = '<div class="awbar"><div class="seg" role="group" aria-label="完成状态">' + [['all', '全部状态'], ['prog', '进行中'], ['claim', '可领取'], ['done', '已完成']].map(function (q) { return '<button class="btn' + (aw2.st === q[0] ? ' y' : ' w') + '" data-act="awSt" data-v="' + q[0] + '" aria-pressed="' + (aw2.st === q[0]) + '">' + q[1] + '</button>'; }).join('') + '</div>' +
+        '<div class="seg" role="group" aria-label="排序">' + [['def', '默认'], ['near', '即将完成'], ['recent', '最近获得'], ['claim', '可领取优先'], ['tier', '按等级']].map(function (q) { return '<button class="btn' + (aw2.sort === q[0] ? ' y' : ' w') + '" data-act="awSort" data-v="' + q[0] + '" aria-pressed="' + (aw2.sort === q[0]) + '">' + q[1] + '</button>'; }).join('') + '</div></div>';
+      h = hero + segs + (list.length ? '<div class="awgrid">' + list.map(awCard).join('') + '</div>' : '<p class="note">这个分类里没有符合的奖杯。换个状态看看，或者继续经营，达成后会出现在这里。</p>'); }
     $('shExtra').innerHTML = ex; $('shBody').innerHTML = h;
     if (sheet.last === n + tab) $('shBody').scrollTop = sy; sheet.last = n + tab;   // a refresh keeps the scroll place; a new tab starts at the top
     if (fk) { var m = fk.split(':'), el = m[0] === 'act' ? $('shBody').querySelector('[data-act="' + m[1] + '"][data-v="' + m.slice(2).join(':') + '"]') : $('shTabs').querySelector('[data-tab="' + m[1] + '"]'); if (el) el.focus({ preventScroll: true }); }
@@ -2794,6 +2819,22 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       '<p>体力 ' + en + ' / 100</p><div class="bar en"><i style="width:' + en + '%"></i></div>' + up +
       '<div class="sact">' + btn('dress', q.id, '换装', 'w') + (mgr || mx ? '' : (full ? priceT(uc) : '') + btn('sup', q.id, '升级', 'y', !full || S.coins < uc)) + (fireAsk === q.id ? '<span class="short">解雇后等级和经验不会保留</span>' + btn('fireNo', '', '留下', 'w') + btn('fire', q.id, '确定解雇', 'r') : btn('fireAsk', q.id, '解雇', 'r')) + '</div>'; }
   function starH(n) { return '<span class="st">' + '★★★★★'.slice(0, n) + '<i>' + '★★★★★'.slice(0, 3 - Math.min(3, n)) + '</i></span>'; }
+  var aw2 = { st: 'all', sort: 'def' };   // the trophy page's status filter and order
+  function awGot() { var g = 0; AW.forEach(function (a) { g += reached(a); }); return g; }
+  function msReady() { var k = 0, got = awGot(); while (S.msc + k < Math.floor(AW.length * 3 / 10) && got >= (S.msc + k + 1) * 10) k++; return k; }
+  function awState(a) { var r = reached(a), cl = S.aw[a.id] || 0; return cl < r ? 'claim' : r >= 3 ? 'done' : 'prog'; }   // waiting to be claimed, all three tiers won and claimed, or still going
+  function awCard(a) { var r = reached(a), cl = S.aw[a.id] || 0, v = a.f(), st = awState(a), nextT = a.tiers[Math.min(2, r)], pct = Math.min(100, v / nextT * 100);
+    return '<div class="cd awc ' + st + '"><button class="awhd" data-act="awDet" data-v="' + a.id + '" aria-label="' + a.nm + '：查看详情"><img alt="" src="' + awIcon('tr_' + a.id + '_' + Math.max(1, r), !r) + '"><span><b>' + a.nm + '</b><em class="tier t' + r + '">' + (r ? AWN[r - 1] + '奖' : '未获得') + '</em></span></button>' +
+      '<p>' + a.d + '</p><p class="awv">' + fmt(Math.min(v, nextT)) + ' / ' + fmt(nextT) + '</p><div class="bar' + (st === 'done' ? ' gold' : '') + '"><i style="width:' + pct.toFixed(0) + '%"></i></div>' +
+      (st === 'claim' ? '<p class="awr">' + AWN[cl] + '奖奖励 ' + coinT(AWR[cl]) + ' + ' + AWG[cl] + ' 钻石' + (r - cl > 1 ? '（还有 ' + (r - cl - 1) + ' 级可领）' : '') + '</p>' + btn('claim', a.id, '领取奖励', 'y') : st === 'done' ? '<p class="awok">✓ 已获得 · 奖励已领取</p>' : '<p class="awr">下一级：' + AWN[r] + '奖，奖励 ' + coinT(AWR[r]) + ' + ' + AWG[r] + ' 钻石</p>') + '</div>'; }
+  function awDetail(id) { var a = AWI[id], r = reached(a), cl = S.aw[a.id] || 0, v = a.f();   // the details window: goal, progress, the three tiers and their rewards
+    $('awdT').textContent = a.nm; $('awdB').innerHTML = '<p>' + (r ? AWN[r - 1] + '级成就' : '还没获得') + ' · ' + a.catN + '</p><div class="awtiers">' + [1, 2, 3].map(function (t) { var ok = r >= t, got2 = cl >= t;
+        return '<div class="' + (ok ? 'ok' : '') + '"><img alt="" src="' + awIcon('tr_' + a.id + '_' + t, !ok) + '"><b>' + AWN[t - 1] + '奖</b><span>' + a.d + ' ' + fmt(a.tiers[t - 1]) + '</span><span>' + coinT(AWR[t - 1]) + ' + ' + AWG[t - 1] + ' 钻石</span><em>' + (got2 ? '✓ 已领' : ok ? '可以领取' : '未达成') + '</em><span>' + (a.wall ? '挂墙奖牌' : '奖杯') + '，装修 +' + [3, 6, 12][t - 1] + '</span></div>'; }).join('') + '</div>' +
+      '<p class="ubig">' + fmt(v) + (r < 3 ? ' / ' + fmt(a.tiers[r]) : '') + '</p><p class="note">' + (r < 3 ? '目标：' + a.d + ' ' + fmt(a.tiers[r]) + '，达到就能拿到' + AWN[r] + (a.wall ? '奖牌' : '奖杯') + '。' : '三级都拿到了。') + ' 每拿到一级，那一级的' + (a.wall ? '奖牌' : '奖杯') + '会放进仓库，装修时可以摆出来。</p>';
+    $('awdR').innerHTML = '<button class="btn w" id="awdX">关闭详情</button>' + (cl < r ? '<button class="btn y" id="awdC">领取奖励</button>' : '');
+    $('mAwd').classList.add('on'); $('awdX').focus(); $('awdX').onclick = closeAwd; if ($('awdC')) $('awdC').onclick = function () { act('claim', id); awDetail(id); }; awdFrom = id; }
+  var awdFrom = null;
+  function closeAwd() { $('mAwd').classList.remove('on'); var b = document.querySelector('#shBody [data-act=awDet][data-v="' + awdFrom + '"]'); if (b) b.focus(); }
   function reached(a) { var v = a.f(), r = 0; a.tiers.forEach(function (t) { if (v >= t) r++; }); return r; }
   function dur(s) { s = Math.ceil(s); return s >= 3600 ? Math.floor(s / 3600) + ' 小时 ' + Math.round(s % 3600 / 60) + ' 分' : s >= 60 ? Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒' : s + ' 秒'; }
   function act(a, v) {
@@ -2823,7 +2864,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       var look = defLook(v); if (v !== 'chef') { look.sk = rnd(SKINS.slice(0, 9)); look.hr = rnd(HAIRS); look.hs = Math.floor(Math.random() * 3); }
       var r3 = function () { return 1 + Math.floor(Math.random() * 3); }, ns = { id: 's' + S.uid++, role: v, nm: nm, look: look, lv: 1, xp: 0, spd: r3(), skl: r3(), sta: r3() };
       S.staff.push(ns); rebuildStaff(); note(nm + ' 加入了，当' + R.nm + (v === 'manager' ? '' : '（速度 ' + ns.spd + ' 星 · 手艺 ' + ns.skl + ' 星 · 体力 ' + ns.sta + ' 星）')); save(); dirtyUI(); }
-    else if (a === 'sup') { var su = S.staff.filter(function (x) { return x.id === v; })[0]; if (!su || su.lv >= MAXSLV || (su.xp || 0) < xpNeed(su.lv)) return; var ucst = upCost(su); if (S.coins < ucst) return; spend(ucst, 'staff'); su.lv++; su.xp = 0; note(su.nm + ' 升到 Lv' + su.lv); save(); dirtyUI(); }
+    else if (a === 'sup') { var su = S.staff.filter(function (x) { return x.id === v; })[0]; if (!su || su.lv >= MAXSLV || (su.xp || 0) < xpNeed(su.lv)) return; var ucst = upCost(su); if (S.coins < ucst) return; spend(ucst, 'staff'); su.lv++; su.xp = 0; S.st.staffup++; note(su.nm + ' 升到 Lv' + su.lv); save(); dirtyUI(); }
     else if (a === 'fire') { var s = S.staff.filter(function (x) { return x.id === v; })[0]; if (!s) return; if (s.role === 'waiter' && roleCount('waiter') <= 1) { note('至少要留一位服务员，不然没人端菜'); return; } var w = staffRT[v]; if (w && w.carry) dropOrder(w.carry); if (w && w.clean) rt(w.clean.uid).claim = null; if (w && w.tr) w.tr.by = null;
       if (w && w.job) { if (w.job.tr) w.job.tr.by = null; if (w.job.sp) w.job.sp.by = null; if (w.job.t) rt(w.job.t.uid).claim = null; if (w.job.uid != null && rt(w.job.uid).claim === w) rt(w.job.uid).claim = null; }
       fireAsk = null; S.staff.splice(S.staff.indexOf(s), 1); rebuildStaff(); note(s.nm + '（' + ROLES[s.role].nm + ' Lv' + s.lv + '）离开了'); save(); dirtyUI(); }
@@ -2839,6 +2880,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'spick') { if (stf.pick[v]) delete stf.pick[v]; else stf.pick[v] = 1; renderSheet(true); }
     else if (a === 'suniGo') { askUni(); }
     else if (a === 'repHr') { rep2.hr = v; renderSheet(true); }
+    else if (a === 'awSt') { aw2.st = v; renderSheet(true); }
+    else if (a === 'awSort') { aw2.sort = v; renderSheet(true); }
+    else if (a === 'awDet') { awDetail(v); }
+    else if (a === 'msClaim') { if (!msReady()) return; var mk = ++S.msc, mr = msReward(mk); earn(mr.c, 'other'); S.gem += mr.g; renderGem(); note('收藏里程碑 ' + mk + ' 达成！+' + fmt(mr.c) + ' 金币 +' + mr.g + ' 钻石', true); save(); dirtyUI(); }
     else if (a === 'dress') openDress(v);
     else if (a === 'sign') { doSign(); }
     else if (a === 'chap') { claimChap(); }
@@ -2899,7 +2944,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     $('syLater').style.display = ''; $('mStyle').classList.add('on'); }
   $('syBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act=pickSty]'); if (!b) return; $('mStyle').classList.remove('on'); pickStyle(b.dataset.v); });
   $('syLater').onclick = function () { $('mStyle').classList.remove('on'); note('想好了去「任务」→「主线」选风格'); };
-  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mUni', 'mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mAwd', 'mUni', 'mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { if (om === 'mAwd') closeAwd(); else if (om === 'mUni') closeUni(); else $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
 
   /* ================= HUD, trophies, deliveries ================= */
   function setT(id, t) { var e = $(id); if (e.textContent !== t) e.textContent = t; }
@@ -2914,7 +2959,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     $('hXp').style.width = S.lv >= MAXLV ? '100%' : Math.min(100, S.xp / needXp(S.lv) * 100).toFixed(1) + '%'; setT('hXpT', S.lv >= MAXLV ? '满级' : fmt(S.xp) + '/' + fmt(needXp(S.lv)));
     setT('hRname', (S.rname || '我的小餐厅') + (S.sty ? ' · ' + STYLES[S.sty].nm : '')); var stx = S.open ? '● 营业中' : '● 休息中'; if ($('hState').textContent !== stx) { $('hState').textContent = stx; $('hState').className = 'ost ' + (S.open ? 'on' : 'off'); $('hShop').classList.toggle('open', !!S.open); }
     $('msgDot').classList.toggle('on', !!(S.inbox[0] && S.inbox[0].ts > S.msgSeen));
-    var un = 0; AW.forEach(function (a) { un += Math.max(0, reached(a) - (S.aw[a.id] || 0)); }); var d = document.querySelector('[data-dot=awards]'); d.textContent = un; d.classList.toggle('on', un > 0);
+    var un = msReady(); AW.forEach(function (a) { un += Math.max(0, reached(a) - (S.aw[a.id] || 0)); }); var d = document.querySelector('[data-dot=awards]'); d.textContent = un; d.classList.toggle('on', un > 0);
     var ready = 0; for (var i = 0; i < plots(); i++) if (plotState(i).s === 'ready') ready++; var g = document.querySelector('[data-dot=garden]'); g.textContent = ready; g.classList.toggle('on', ready > 0);
     var tdn = claimable(), td = document.querySelector('[data-dot=task]'); if (lastTdn != null && tdn > lastTdn && sheet.on !== 'task') note('有任务完成了，去「任务」领奖励'); lastTdn = tdn; td.textContent = tdn; td.classList.toggle('on', tdn > 0);
     var ups = DISHES.filter(function (x) { return x.lv <= S.lv && canLevel(x); }).length, m = document.querySelector('[data-dot=menu]'); m.textContent = ups; m.classList.toggle('on', ups > 0);
@@ -2923,7 +2968,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function tick1s() {
     garden(); if (S.tq.d !== dayKey()) { fillTasks(); dirtyUI(); }   // a new day: today's ten side quests
     if (Date.now() >= S.del) { deliver(2); S.del = Date.now() + 600000; }
-    AW.forEach(function (a) { var r = reached(a), r0 = S.awn[a.id] || 0; if (r > r0) { for (var tr = r0 + 1; tr <= r; tr++) S.inv['tr_' + a.id + '_' + tr] = (S.inv['tr_' + a.id + '_' + tr] || 0) + 1; S.awn[a.id] = r; note('获得奖杯：' + a.nm + '（' + AWN[r - 1] + '），' + (a.wall ? '奖牌' : '奖杯') + '放进了仓库，装修时可以摆出来', true); dirtyUI(); } });
+    AW.forEach(function (a) { var r = reached(a), r0 = S.awn[a.id] || 0; if (r > r0) { for (var tr = r0 + 1; tr <= r; tr++) S.inv['tr_' + a.id + '_' + tr] = (S.inv['tr_' + a.id + '_' + tr] || 0) + 1; S.awn[a.id] = r; S.awt[a.id] = Date.now(); note('获得奖杯：' + a.nm + '（' + AWN[r - 1] + '），' + (a.wall ? '奖牌' : '奖杯') + '放进了仓库，装修时可以摆出来', true); dirtyUI(); } });
     if (sheet.on === 'garden' || sheet.on === 'market' || sheet.on === 'awards' || sheet.on === 'staff' || sheet.on === 'task' || sheet.on === 'report' || (sheet.on && S.coins !== lastCoins)) dirtyUI(); lastCoins = S.coins;
     renderSheet(false); posSel();
   }
@@ -3108,7 +3153,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   document.querySelectorAll('.modal').forEach(function (m) { new MutationObserver(function () { var on = m.classList.contains('on');
       if (on && !m.__on) { MODALFROM[m.id] = document.activeElement; setTimeout(function () { var f = m.querySelector('[data-autofocus]') || m.querySelector('.box button:not([disabled]), .box input, .box [tabindex]'); if (f && !m.contains(document.activeElement)) f.focus(); }, 0); }
       if (!on && m.__on) { var back = MODALFROM[m.id]; if (back && document.contains(back) && back.offsetParent !== null && back.focus) back.focus();
-        else { var nb = [$('bOpen2'), document.querySelector('[data-tool=deco]')].filter(function (x) { return x && x.offsetParent !== null; })[0]; if (nb) nb.focus(); } }   /* the button that opened it is gone: the next step instead */
+        else if (!(document.activeElement && document.activeElement.closest && document.activeElement.closest('.modal.on'))) { var nb = [$('bOpen2'), document.querySelector('[data-tool=deco]')].filter(function (x) { return x && x.offsetParent !== null; })[0]; if (nb) nb.focus(); } }   /* the button that opened it is gone: the next step instead, unless focus already went back into a dialog still open */
       m.__on = on; }).observe(m, { attributes: true, attributeFilter: ['class'] }); });
   document.addEventListener('keydown', function (e) { if (e.key !== 'Tab') return; var m = Array.prototype.filter.call(document.querySelectorAll('.modal.on'), function () { return true; }).pop(); if (!m) return;
     var fs = Array.prototype.filter.call(m.querySelectorAll('button:not([disabled]), input, select, [tabindex]:not([tabindex="-1"])'), function (x) { return x.offsetParent !== null; }); if (!fs.length) return;
