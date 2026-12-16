@@ -139,6 +139,13 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .itags{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:18px}.itags i{font-style:normal;font-size:11px;padding:0 4px;background:#f0e2c8}.ibtn{display:flex;gap:4px;align-items:center;margin-top:auto;padding-top:4px}.iq{min-width:22px;font-weight:700}
 .cartbar{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:8px 10px;background:#fff8dc;box-shadow:inset 0 0 0 2px #f2c14e;font-size:12px}.cartbar>span{margin-right:auto}
 #mBuy .byq{white-space:nowrap}#mBuy .byq .btn{padding:0 6px;margin:0 4px;min-height:24px}#mBuy .ubig{font-size:20px;margin:8px 0 2px}#mBuy .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}#mBuy .wk{max-height:50vh}
+.gtip{position:fixed;z-index:40;pointer-events:none;display:none;background:#fff;box-shadow:0 0 0 2px #383838;padding:3px 8px;font-size:12px;max-width:250px}.gtip.on{display:block}
+.gcurt{display:flex;align-items:center;gap:10px}.gcurt img{width:48px;height:48px;image-rendering:pixelated}.gcurt h3{margin:0}.gcurt p{margin:2px 0 0;font-size:12px}.gcurt .btn{margin-left:auto}.gauto{display:flex;align-items:center;gap:4px;font-size:12px;cursor:pointer}
+.gwrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:8px}.gmap{display:grid;gap:2px}.gp{position:relative;aspect-ratio:1;border:0;padding:0;background:#8a5a32;cursor:pointer;display:grid;place-items:center;min-width:0}.gp i{position:absolute;top:0;left:2px;font-style:normal;font-size:10px;color:#fff;opacity:.8}
+.gp img{width:70%;height:70%;image-rendering:pixelated}.gp.grow{background:#5f8a3a}.gp.grow img{opacity:.55}.gp.ready{background:#e0a92e}.gp u{position:absolute;left:0;bottom:0;height:3px;background:#a6f08a;text-decoration:none}.gp.on{outline:3px solid #383838;outline-offset:-3px}
+.kmini{display:flex;gap:6px;margin:4px 0}.kmini div{flex:1;background:#f0f4f8;box-shadow:inset 0 0 0 2px #c8d8e8;padding:4px 8px}.kmini b{display:block;font-size:20px}.kmini span{font-size:12px;color:#606060}
+.gdet h3{margin:0 0 4px}.gdet p{font-size:12px;margin:4px 0}.seedc.on{outline:3px solid #5ac46b;outline-offset:-5px}.seedc.lock{opacity:.6}.sgain{color:#2e8b42;font-weight:700}
+@media(max-width:700px){.gwrap{grid-template-columns:1fr}.gcurt{flex-wrap:wrap}}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}.mcard{display:flex;flex-direction:column;gap:3px;padding:8px;position:relative}.mcard p{margin:0;font-size:12px}.mcard.on{outline:3px solid #5ac46b;outline-offset:-5px}.mcard.lock{opacity:.6}
 .mhd{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.mhd img{width:80px;height:64px;image-rendering:pixelated}.mhd b{font-size:14px}.mlv{position:absolute;top:6px;right:6px;font-style:normal;font-size:12px;background:#f2c14e;padding:1px 6px}
 .mtag{text-align:center}.mtag i{font-style:normal;padding:1px 6px;background:#e8eef4}.mtag i.onT{background:#5ac46b;color:#fff}.mpt{display:flex;justify-content:space-between;align-items:center}.mst{font-weight:700}.mst.ok{color:#2e8b42}.mst.no{color:#c63b2f}
@@ -253,6 +260,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .pp[aria-pressed=true],.bpick button[aria-pressed=true]{background:#c0e8f8}
 .grid{padding:3px 3px 6px}
 
+   v60（2026-12-16）：菜园改版：两个页签顶上都有成熟 / 生长中 / 空地 / 菜园数据卡；「菜地」页有当前种子（换种子、空地全种、全部收成、收成并补种、自动补种开关 S.gAuto）、带编号的菜地图（点一块看进度，单独种或收成）、今天的菜园（种下、收成、收成值、收到什么、正在长什么，记在 S.day 的 gp / gh / gy）；「种子」页卡片写每块收成、每块赚多少、每小时赚多少、用在几道菜，能按每小时最赚 / 成熟最快排序；画面里成熟的菜地会闪一下，鼠标停在菜地上显示是第几块地、种的什么、还要多久。
    v59（2026-12-16）：服装间改成员工造型管理：顶部统计（员工、自选搭配、套装）；左边人员名单可按职业筛选、搜索名字，每人写职业、等级和现在穿的（默认工作服 / X制服 / 自选搭配）；中间预览加正面 / 背面、全身 / 放大 / 特写和「原始造型」（先问一次）；右边 8 个分类（发型、眼睛、嘴巴、帽子、上衣、下装、肤色、发色），上衣和下装下面直接选颜色，还能自由取色；每个选项标「穿着 / 已拥有 / 价钱」；下面「套装」：默认工作服、开放的风格制服和自己存的套装（最多 12 套，可起名、可删），能「穿上」或「批量更换」（全部员工 / 按职业 / 选中员工，先预览再确认，完成后显示结果）。员工界面的「制服管理」搬到服装间，那里只留「去服装间」按钮。
 /* ===== design pass ===== */
 .note{max-width:72ch;opacity:1;color:#585868}
@@ -295,6 +303,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   <section class="card"><h3><img id="icC3" alt="">人气与装修</h3><div class="cb" id="rc3"></div></section>
 </div></aside>
 <nav class="tools" id="tools" aria-label="工具栏"></nav>
+<div class="gtip" id="gTip" role="tooltip"></div>
 <div class="modal" id="mSheet" role="dialog" aria-modal="true" aria-labelledby="shT"><section class="box sheet" id="sheet"><div class="sh-top"><h2 class="fun" id="shT"></h2><span id="shExtra"></span><button class="rb x" id="shX" aria-label="关闭">×</button></div><div class="tabs" id="shTabs" role="tablist"></div><div class="sh-body" id="shBody"></div></section></div>
 <div class="modal" id="mBuy" role="dialog" aria-modal="true" aria-labelledby="byT"><div class="box" style="width:min(100%,560px)"><h2 class="fun" id="byT">确认采购</h2><div id="byB"></div><div class="row" id="byR"></div></div></div>
 <div class="modal" id="mDish" role="dialog" aria-modal="true" aria-labelledby="dwT"><div class="box" style="width:min(100%,520px)"><h2 class="fun" id="dwT"></h2><div id="dwB"></div><div class="row" id="dwR"></div></div></div>
@@ -836,7 +845,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], sp: [], mn: [], sf: ['noodle'], sn: [], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, trg: 1, outfits: [], bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0, tasks: 0, fun: 0, play: 0, rare: 0, groups: 0, staffup: 0 }, aw: {}, awt: {}, msc: 0, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, trg: 1, outfits: [], gAuto: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0, tasks: 0, fun: 0, play: 0, rare: 0, groups: 0, staffup: 0 }, aw: {}, awt: {}, msc: 0, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
     add('st', 1, 1); add('vend', 7, 0); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
@@ -867,7 +876,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function dayKey(t) { var d = t ? new Date(t) : new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function newDay(k) { var sp = {}; SPC.forEach(function (c) { sp[c[0]] = 0; }); var hr = []; for (var i = 0; i < 24; i++) hr.push(0);
-    return { d: k, sales: 0, tips: 0, other: 0, cust: 0, lost: 0, angry: 0, h: 0, m: 0, l: 0, sat: 0, sp: sp, dish: {}, hr: hr, hro: hr.slice() }; }
+    return { d: k, sales: 0, tips: 0, other: 0, cust: 0, lost: 0, angry: 0, h: 0, m: 0, l: 0, sat: 0, sp: sp, dish: {}, hr: hr, hro: hr.slice(), gp: 0, gh: 0, gy: {} }; }
   function day() { var k = dayKey(); if (!S.day || S.day.d !== k) { if (S.day && S.day.d) S.hist = (S.hist || []).concat([S.day]).slice(-6); S.day = newDay(k); } return S.day; }
   function earn(v, cat, tip) { S.coins += v; var D = day(); if (cat === 'sales') { D.sales += v - (tip || 0); D.tips += tip || 0; } else D.other += v; D.hr[new Date().getHours()] += v; }
   function spend(v, cat) { S.coins -= v; var D = day(); D.sp[cat] = (D.sp[cat] || 0) + v; if (!D.hro) { D.hro = []; for (var i = 0; i < 24; i++) D.hro.push(0); } D.hro[new Date().getHours()] += v; }   // days from before v54 start counting spending per hour when they first spend
@@ -1751,8 +1760,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 
   /* ================= garden, market, deliveries ================= */
   function plotState(i) { var p = S.garden[i]; if (!p) return { s: 'empty' }; var g = IG[p.k].g, left = g[0] - (Date.now() - p.t0) / 1000; return left <= 0 ? { s: 'ready', k: p.k } : { s: 'grow', k: p.k, left: left, f: 1 - left / g[0] }; }
-  function plant(i, k) { k = k || S.seed; var g = IG[k].g; if (i >= plots() || S.garden[i] || S.lv < g[3]) return false; if (S.coins < g[1]) { note('金币不够买种子'); return false; } spend(g[1], 'seed'); S.garden[i] = { k: k, t0: Date.now() }; dirtyUI(); return true; }
-  function harvest(i) { var st = plotState(i); if (st.s !== 'ready') return false; var n = IG[st.k].g[2] + Math.floor(S.lv / 6), gr = ingRoll(st.k, n); S.garden[i] = null; S.st.harvest++; S.st.rare += gr[1] + gr[2]; if (gr[2]) note('收到超稀有' + IG[st.k].nm + ' ×' + gr[2] + '！', true); else if (gr[1]) note('收到稀有' + IG[st.k].nm + ' ×' + gr[1]);
+  function plant(i, k) { k = k || S.seed; var g = IG[k].g; if (i >= plots() || S.garden[i] || S.lv < g[3]) return false; if (S.coins < g[1]) { note('金币不够买种子'); return false; } spend(g[1], 'seed'); S.garden[i] = { k: k, t0: Date.now() }; var D = day(); D.gp = (D.gp || 0) + 1; dirtyUI(); return true; }
+  function harvest(i, again) { var st = plotState(i); if (st.s !== 'ready') return false; var n = IG[st.k].g[2] + Math.floor(S.lv / 6), gr = ingRoll(st.k, n); S.garden[i] = null; S.st.harvest++; var D = day(); D.gh = (D.gh || 0) + 1; D.gy = D.gy || {}; D.gy[st.k] = (D.gy[st.k] || 0) + n; if (again || (again !== false && S.gAuto)) plant(i, st.k);   /* again: plant the same crop straight back (the switch does it for every harvest) */ S.st.rare += gr[1] + gr[2]; if (gr[2]) note('收到超稀有' + IG[st.k].nm + ' ×' + gr[2] + '！', true); else if (gr[1]) note('收到稀有' + IG[st.k].nm + ' ×' + gr[1]);
     var p = plotXY(i), q = P(p[0] + 0.5, p[1] + 0.5, 14); pops.push({ k: 'ing', ing: st.k, x: q[0] - 6, y: q[1] - 10, a: 1.4 }); pops.push({ k: 'txt', x: q[0], y: q[1] - 14, t: '+' + n, a: 1.2 }); dirtyUI(); return true; }
   function deliver(n, quiet) { var pool = ingPool(), got = {};
     for (var i = 0; i < n; i++) { var k = rnd(pool).k; S.ing[k] = (S.ing[k] || 0) + 1; got[k] = (got[k] || 0) + 1; }
@@ -2329,7 +2338,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ord.forEach(function (i) { var pq = plotXY(i), st = plotState(i); tileAt2(roadTile('soil', 0), pq[0], pq[1]); });
     ord.forEach(function (i) { var pq = plotXY(i), st = plotState(i), cc = P(pq[0] + 0.5, pq[1] + 0.5), spr = st.s === 'grow' ? sprout(st.f < 0.34 ? 0 : st.f < 0.67 ? 1 : 2) : st.s === 'ready' ? sprout(2) : null;
       if (spr) [-6, 0, 6].forEach(function (dx2, k) { ctx.drawImage(spr, Math.round(cc[0] + dx2 - spr.width / 2), Math.round(cc[1] - spr.height + (k === 1 ? 1 : -1))); });
-      if (st.s === 'ready') { ctx.save(); ctx.translate(Math.round(cc[0] - 6), Math.round(cc[1] - 17 + (RM() ? 0 : Math.round(Math.sin(now * 3 + i))))); ISPR[st.k](0, 0); ctx.restore(); } });   // ripe: the crop itself, life size, just above the leaves
+      if (st.s === 'ready') { ctx.save(); ctx.translate(Math.round(cc[0] - 6), Math.round(cc[1] - 17 + (RM() ? 0 : Math.round(Math.sin(now * 3 + i))))); ISPR[st.k](0, 0); ctx.restore(); if (!RM() && ((now * 2 + i * 0.37) % 3) < 0.5) { var sx = Math.round(cc[0] + 5), sy2 = Math.round(cc[1] - 20); ctx.fillStyle = '#fffbe0'; ctx.fillRect(sx, sy2 - 2, 1, 5); ctx.fillRect(sx - 2, sy2, 5, 1); } } });   // ripe: the crop itself, life size, just above the leaves, with a twinkle now and then
     rail([fx1, fy0], [fx1, fy1]); rail([fx0, fy1], [fx1, fy1]); posts([fx1, fy0], [fx1, fy1]); posts([fx0, fy1], [fx1, fy1]);   // the near sides last
     // the room: a soft shadow on the grass, the floor slab, the floor, the patio deck
     var pw = patW(); ctx.globalAlpha = 0.22; pfill([P(0.5, h + 0.5), P(w + 0.5, h + 0.5), P(w + 0.5, 0.5), P(w, 0), P(0, h)], '#24401c'); if (hp > h) pfill([P(0.5, hp + 0.5), P(pw + 0.5, hp + 0.5), P(pw + 0.5, h + 0.5), P(pw, h), P(0, hp)], '#24401c'); ctx.globalAlpha = 1;
@@ -2525,6 +2534,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function hitSpill(w) { for (var i = 0; i < spills.length; i++) { var q = spills[i], c = P(q.x + 0.5 + q.jx, q.y + 0.5 + q.jy); if (Math.abs(c[0] - w[0]) < 10 * q.s && Math.abs(c[1] - w[1]) < 5 * q.s) return i; } return -1; }
   function hitTrash(w) { for (var i = 0; i < trash.length; i++) { var t = trash[i], q = P(t.x + 0.5 + t.jx, t.y + 0.5 + t.jy); if (Math.abs(q[0] - w[0]) < 8 && Math.abs(q[1] - 2 - w[1]) < 7) return i; } return -1; }
   function hitItem(w) { for (var i = hitList.length - 1; i >= 0; i--) if (inPoly(w, hitList[i].ps)) return hitList[i].o; for (i = wallHit.length - 1; i >= 0; i--) if (inPoly(w, wallHit[i].ps)) return wallHit[i].o; return null; }
+  function plotTip(i, e) { var t = $('gTip'); if (i < 0 || e.pointerType === 'touch') { t.classList.remove('on'); return; } var st = plotState(i), g2 = st.k ? IG[st.k] : null, n2 = g2 ? g2.g[2] + Math.floor(S.lv / 6) : 0;   // what a plot holds, under the mouse
+    t.textContent = '第 ' + (i + 1) + ' 块地 · ' + (st.s === 'empty' ? '空地，点一下种「' + IG[S.seed].nm + '」' : st.s === 'ready' ? g2.nm + '成熟了，点一下收成 ' + n2 + ' 个' : g2.nm + '，还要 ' + dur(st.left) + '，收成 ' + n2 + ' 个');
+    t.style.left = Math.min(window.innerWidth - 260, e.clientX + 14) + 'px'; t.style.top = (e.clientY + 16) + 'px'; t.classList.add('on'); }
+  cv.addEventListener('pointerleave', function () { $('gTip').classList.remove('on'); });
   function hitPlot(w) { var t = tileAt(w), x = Math.floor(t[0]), y = Math.floor(t[1]); for (var i = 0; i < plots(); i++) { var p = plotXY(i); if (p[0] === x && p[1] === y) return i; } return -1; }
   function hitWorker(w) { for (var i = 0; i < WK.length; i++) { var s = P(WK[i].x, WK[i].y); if (Math.abs(w[0] - s[0]) < 10 && w[1] < s[1] + 2 && w[1] > s[1] - 44) return WK[i]; } return null; }
   var ptr = null;
@@ -2538,7 +2551,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   });
   cv.addEventListener('pointermove', function (e) {
     var w = world(e);
-    if (!ptr) { if (dragG && dragG.newItem) moveGhost(w); else cv.style.cursor = editing ? (onDoor(w) || hitItem(w) ? 'grab' : 'default') : (hitTrash(w) >= 0 || hitSpill(w) >= 0 || hitPlot(w) >= 0 || hitDirty(w) ? 'pointer' : 'default'); return; }
+    if (!ptr) { if (dragG && dragG.newItem) moveGhost(w); else cv.style.cursor = editing ? (onDoor(w) || hitItem(w) ? 'grab' : 'default') : (hitTrash(w) >= 0 || hitSpill(w) >= 0 || hitPlot(w) >= 0 || hitDirty(w) ? 'pointer' : 'default'); plotTip(editing ? -1 : hitPlot(w), e); return; }
     if (!ptr.moved && Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy) > 6) ptr.moved = true;
     if (ptr.mode === 'place') moveGhost(w);
     else if (ptr.mode === 'door') { if (ptr.moved) { var dy = Math.max(0, Math.min(RH() - DW(), Math.round(ptr.dy0 + tileAt(w)[1] - ptr.ty0))); if (dy !== doorG.y) doorG = { y: dy, ok: doorOk(dy) }; cv.style.cursor = 'grabbing'; } }
@@ -2724,6 +2737,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function icn(id) { return ICC[id] || (ICC[id] = itemIcon(id)); }
   var IIMG = {}; INGS.forEach(function (i) { IIMG[i.k] = IPNG[i.k] ? IPNG[i.k][0] : toURL(12, 12, 3, function () { ISPR[i.k](1, 1); }); });
   var DIMG = DISHES.map(function (d) { return toURL(20, 16, 3, function () { DSPR[d.id](10, 11); }); });
+  var gd = { sel: null, sort: 'def' };   // the garden page: the plot picked on the map, the seed order
   var mn2 = { f: 'all', sort: 'def', help: false };   // the menu page's filter, order and folded rules
   function ingMini(d) { var q = ingNeed(dLv(d)); return '<div class="imini">' + d.ing.map(function (k) { var n = ingHave(k); return '<span class="' + (n >= q ? 'ok' : 'no') + '" title="' + IG[k].nm + '：有 ' + n + '，升级要 ' + q + '"><img alt="' + IG[k].nm + '" src="' + IIMG[k] + '">' + n + '/' + q + '</span>'; }).join('') + '</div>'; }
   function dishCard(d, picked) { var lk = !dishOpen(d), on = picked.indexOf(d.id) >= 0, L = dLv(d), full = picked.length >= slots(), short = L < DMAX ? d.ing.filter(function (k) { return ingHave(k) < ingNeed(L); }).length : 0;
@@ -2780,18 +2794,35 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
           '<div class="seg" role="group" aria-label="排序">' + [['def', '默认'], ['price', '售价最高'], ['lv', '等级最高'], ['fast', '做得最快']].map(function (q) { return '<button class="btn' + (mn2.sort === q[0] ? ' y' : ' w') + '" data-act="mnS" data-v="' + q[0] + '" aria-pressed="' + (mn2.sort === q[0]) + '">' + q[1] + '</button>'; }).join('') + btn('mnHelp', '', mn2.help ? '收起说明' : '？说明', 'w') + '</div></div>' +
         (mn2.help ? '<p class="note">每类能上架 ' + slots() + ' 道（Lv' + SLOTLV.join(' / Lv') + ' 各加 1 道，最多 ' + (SLOTLV.length + 1) + ' 道），客人只点菜单上的菜。做菜不用食材；凑够食材可以升级，售价和客人满意度跟着涨，最高 Lv' + DMAX + '。稀有食材算 3 个，超稀有算 10 个。</p>' : '') +
         (list.length ? '<div class="mgrid">' + list.map(function (d) { return dishCard(d, picked); }).join('') + '</div>' : '<p class="note">这一类里没有符合的菜。换个筛选看看；升级餐厅和推进主线会解锁更多菜。</p>'); }
-    else if (n === 'garden') { ex = '种子：<b>' + IG[S.seed].nm + '</b>';
-      if (tab === 'seeds') h = '<p class="note">选好种子，再点画面里的空菜地或下面的「种下」。</p><div class="grid">' + INGS.filter(function (i) { return i.g && ingOpen(i); }).map(function (i) { var lk = S.lv < i.g[3];
-          return cardH({ img: IIMG[i.k], h: i.nm, sel: S.seed === i.k, lock: lk, p: lk ? '餐厅 Lv' + i.g[3] + ' 解锁' : '成熟 ' + dur(i.g[0]) + ' · 收成 ' + (i.g[2] + Math.floor(S.lv / 6)) + ' 个', f: lk ? '' : coinT(i.g[1]) + (S.seed === i.k ? '<span>✓ 已选</span>' : btn('seed', i.k, '选这个', 'w')) }); }).join('') + '</div>';
-      else { var cnt = { empty: 0, grow: 0, ready: 0 }, soon = 1e9; for (var i = 0; i < plots(); i++) { var st = plotState(i); cnt[st.s]++; if (st.s === 'grow') soon = Math.min(soon, st.left); }
-        var z = gSize(S.gex), k1 = S.gex + 1, e = GEXP[k1], z1 = e ? gSize(k1) : null, short = e && (e[1] ? S.coins < e[1] : S.gem < e[2]);
-        h = '<p class="note">点画面里的空菜地种下选好的种子，成熟了点一下收成。</p><div class="grid">'
-          + cardH({ img: IIMG[S.seed], h: '菜园 ' + z[0] + ' × ' + z[1], p: plots() + ' 块地：空着 ' + cnt.empty + ' · 在长 ' + cnt.grow + ' · 成熟 ' + cnt.ready + (cnt.grow ? '<br>最快 ' + dur(soon) + ' 后成熟' : ''),
-            f: btn('plantAll', '', '空地全种「' + IG[S.seed].nm + '」', 'y', !cnt.empty || S.coins < IG[S.seed].g[1]) + btn('harvestAll', '', '全部收成', '', !cnt.ready) })
-          + (e ? cardH({ h: '扩建到 ' + z1[0] + ' × ' + z1[1], lock: S.lv < e[0], p: '多 ' + (z1[0] * z1[1] - plots()) + ' 块地' + (S.lv < e[0] ? '<br>餐厅 Lv' + e[0] + ' 解锁' : ''),
+    else if (n === 'garden') { var cnt = { empty: 0, grow: 0, ready: 0 }, soon = 1e9, growing = {}; for (var i = 0; i < plots(); i++) { var st = plotState(i); cnt[st.s]++; if (st.s === 'grow') { soon = Math.min(soon, st.left); growing[st.k] = (growing[st.k] || 0) + 1; } }
+      var z = gSize(S.gex), k1 = S.gex + 1, e = GEXP[k1], z1 = e ? gSize(k1) : null, short = e && (e[1] ? S.coins < e[1] : S.gem < e[2]), sd = IG[S.seed], sdN = sd.g[2] + Math.floor(S.lv / 6);
+      h = '<div class="kpis"><div class="cd kpi' + (cnt.ready ? ' up' : '') + '"><span>成熟</span><b>' + cnt.ready + ' 块</b><em>' + (cnt.ready ? '可以收成了' : '还没有') + '</em></div><div class="cd kpi"><span>生长中</span><b>' + cnt.grow + ' 块</b><em>' + (cnt.grow ? '最快 ' + dur(soon) + ' 后成熟' : '没有在长的') + '</em></div>' +
+          '<div class="cd kpi"><span>空地</span><b>' + cnt.empty + ' 块</b><em>' + (cnt.empty ? '可以种「' + sd.nm + '」' : '都种上了') + '</em></div><div class="cd kpi"><span>菜园</span><b>' + plots() + ' 块</b><em>' + z[0] + ' × ' + z[1] + '，最大 100 块</em></div></div>';
+      if (tab === 'seeds') { var seeds = INGS.filter(function (i2) { return i2.g && ingOpen(i2); }), gain = function (i2) { return (i2.g[2] + Math.floor(S.lv / 6)) * i2.p - i2.g[1]; };
+        var sk = { hour: function (i2) { return S.lv < i2.g[3] ? -1 : gain(i2) / (i2.g[0] / 3600); }, fast: function (i2) { return S.lv < i2.g[3] ? -1e9 : -i2.g[0]; } }[gd.sort];
+        if (sk) seeds = seeds.map(function (i2, k) { return [i2, k]; }).sort(function (p, q) { return sk(q[0]) - sk(p[0]) || p[1] - q[1]; }).map(function (p) { return p[0]; });
+        h += '<div class="awbar"><p class="note">选好种子，再点画面里的空菜地或「菜地」里的按钮种下。收益按市场价算，扣掉种子钱。</p><div class="seg" role="group" aria-label="排序">' + [['def', '默认'], ['hour', '每小时最赚'], ['fast', '成熟最快']].map(function (q) { return '<button class="btn' + (gd.sort === q[0] ? ' y' : ' w') + '" data-act="gSort" data-v="' + q[0] + '" aria-pressed="' + (gd.sort === q[0]) + '">' + q[1] + '</button>'; }).join('') + '</div></div><div class="igrid">' +
+          seeds.map(function (i2) { var lk = S.lv < i2.g[3], n2 = i2.g[2] + Math.floor(S.lv / 6), on = S.seed === i2.k, uses = DISHES.filter(function (d) { return d.ing.indexOf(i2.k) >= 0 && shown(d); }).length;
+            return '<div class="cd icard seedc' + (on ? ' on' : '') + (lk ? ' lock' : '') + '">' + (lk || on ? '<em class="itier">' + (lk ? '餐厅 Lv' + i2.g[3] + ' 解锁' : '已选') + '</em>' : '') + '<img alt="" src="' + IIMG[i2.k] + '"><b>' + i2.nm + '</b>' +
+              '<p>成熟 ' + dur(i2.g[0]) + '</p><p>每块收成 <b>' + n2 + '</b> 个</p><p>种子 ' + coinT(i2.g[1]) + '</p><p class="sgain">每块赚 ' + fmt(gain(i2)) + ' · 每小时 ' + fmt(Math.round(gain(i2) / (i2.g[0] / 3600))) + '</p><p class="ineed">用在 ' + uses + ' 道菜</p>' +
+              (lk || on ? '' : '<div class="ibtn">' + btn('seed', i2.k, '选这个种子', 'w') + '</div>') + '</div>'; }).join('') + '</div>'; }
+      else { var sel = gd.sel != null && gd.sel < plots() ? gd.sel : -1, D = day(), gy = D.gy || {}, gyK = Object.keys(gy).sort(function (a, b) { return gy[b] - gy[a]; }), worth = 0; gyK.forEach(function (k) { worth += gy[k] * IG[k].p; });
+        var cur = '<section class="cd rbox gcur"><div class="gcurt"><img alt="" src="' + IIMG[S.seed] + '"><div><h3>当前种子：' + sd.nm + '</h3><p>成熟 ' + dur(sd.g[0]) + ' · 每块收成 ' + sdN + ' 个 · 种子 ' + coinT(sd.g[1]) + '</p></div>' + btn('gTab', 'seeds', '换种子', 'w') + '</div><div class="mkqb">' +
+          btn('plantAll', '', '空地全种（' + cnt.empty + ' 块）', 'y', !cnt.empty || S.coins < sd.g[1]) + btn('harvestAll', '', '全部收成（' + cnt.ready + ' 块）', '', !cnt.ready) + btn('harvestRe', '', '收成并补种', '', !cnt.ready && !cnt.empty) +
+          '<label class="gauto"><input type="checkbox" data-act="gAuto" data-v=""' + (S.gAuto ? ' checked' : '') + '>自动补种</label></div><p class="note">「收成并补种」收完成熟的地，种回同一种作物，再把空地种上「' + sd.nm + '」。打开「自动补种」后，在画面里点一块地收成也会马上种回去。</p></section>';
+        var cols = z[0], rows = z[1], cells = [];
+        for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) cells.push(null);
+        for (var j = 0; j < plots(); j++) { var pq = plotXY(j); cells[(-5 - pq[1]) * cols + (pq[0] - 2)] = j; }
+        var map = '<div class="gmap" style="grid-template-columns:repeat(' + cols + ',minmax(0,46px))" role="group" aria-label="菜地编号">' + cells.map(function (j) { if (j == null) return '<span></span>'; var st = plotState(j);
+          return '<button class="gp ' + st.s + (j === sel ? ' on' : '') + '" data-act="gSel" data-v="' + j + '" aria-label="第 ' + (j + 1) + ' 块地：' + (st.s === 'empty' ? '空地' : st.s === 'ready' ? IG[st.k].nm + '成熟了' : IG[st.k].nm + '，还要 ' + dur(st.left)) + '"><i>' + (j + 1) + '</i>' + (st.k ? '<img alt="" src="' + IIMG[st.k] + '">' : '') + (st.s === 'grow' ? '<u style="width:' + Math.round(st.f * 100) + '%"></u>' : '') + '</button>'; }).join('') + '</div>';
+        var det = sel < 0 ? '<p class="note">点左边的一块地，看它的进度，或者单独种、单独收成。</p>' : (function () { var st = plotState(sel), g2 = st.k ? IG[st.k] : null;
+          return '<h3>第 ' + (sel + 1) + ' 块地</h3>' + (st.s === 'empty' ? '<p>空地</p>' + btn('plant', sel, '种下「' + sd.nm + '」', 'y', S.coins < sd.g[1]) : st.s === 'grow' ? '<p><img class="mini" alt="" src="' + IIMG[st.k] + '">' + g2.nm + ' · 生长中</p><div class="bar"><i style="width:' + Math.round(st.f * 100) + '%"></i></div><p>还要 ' + dur(st.left) + ' 成熟，会收成 ' + (g2.g[2] + Math.floor(S.lv / 6)) + ' 个</p>'
+            : '<p><img class="mini" alt="" src="' + IIMG[st.k] + '">' + g2.nm + ' · 成熟了</p><p>能收成 ' + (g2.g[2] + Math.floor(S.lv / 6)) + ' 个（有机会是稀有的）</p>' + btn('harvest', sel, '收成这块地', 'y')); })();
+        var stats = '<section class="cd rbox"><h3>今天的菜园</h3><div class="kmini"><div><b>' + (D.gp || 0) + '</b><span>种下</span></div><div><b>' + (D.gh || 0) + '</b><span>收成的地</span></div><div><b>' + fmt(worth) + '</b><span>收成值（市场价）</span></div></div>' +
+          '<p class="note">种子花了 ' + fmt((D.sp && D.sp.seed) || 0) + ' 金币。' + (gyK.length ? '今天收到：' + gyK.map(function (k) { return IG[k].nm + ' ' + gy[k]; }).join('、') + '。' : '今天还没收成。') + (Object.keys(growing).length ? ' 正在长：' + Object.keys(growing).map(function (k) { return IG[k].nm + ' ' + growing[k] + ' 块'; }).join('、') + '。' : '') + '</p></section>';
+        h += cur + '<div class="gwrap"><section class="cd rbox"><h3>菜地（' + plots() + ' 块）</h3>' + map + '</section><section class="cd rbox gdet">' + det + '</section></div>' + stats + '<div class="grid">' + (e ? cardH({ h: '扩建到 ' + z1[0] + ' × ' + z1[1], lock: S.lv < e[0], p: '多 ' + (z1[0] * z1[1] - plots()) + ' 块地' + (S.lv < e[0] ? '<br>餐厅 Lv' + e[0] + ' 解锁' : ''),
               f: S.lv < e[0] ? '' : (e[1] ? priceT(e[1]) : '<span class="gemp">' + e[2] + ' 钻石</span>' + (S.gem < e[2] ? '<small class="short">还差 ' + (e[2] - S.gem) + '</small>' : '')) + btn('gardenUp', '', '扩建菜园', 'y', short) })
-            : cardH({ h: '菜园已经最大', p: '10 × 10，一共 100 块地' }))
-          + '</div>'; } }
+            : cardH({ h: '菜园已经最大', p: '10 × 10，一共 100 块地' })) + '</div>'; } }
     else if (n === 'market') { var open = INGS.filter(ingOpen), lowN = open.filter(function (i) { var st = ingState(i.k); return st === 'low' || st === 'out'; }).length, cs = cartSum();
       var q0 = mk2.q.trim(), list = open.filter(function (i) { return (tab === 'all' || MKC[i.k] === tab) && (!q0 || i.nm.indexOf(q0) >= 0); });
       h = '<div class="kpis"><div class="cd kpi"><span>下次进货</span><b>' + dur(Math.max(0, (S.del - Date.now()) / 1000)) + '</b><em>每 10 分钟自动送来一批</em></div><div class="cd kpi"><span>食材种类</span><b>' + open.length + ' 种</b><em>菜园种不出的也能买</em></div>' +
@@ -2933,7 +2964,12 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'gardenUp') { gardenUp(); }
     else if (a === 'plantAll') { var n = 0; for (var i = 0; i < plots(); i++) if (!S.garden[i] && plant(i)) n++; if (n) note('种下了 ' + n + ' 块' + IG[S.seed].nm); save(); }
     else if (a === 'harvest') { harvest(+v); save(); }
-    else if (a === 'harvestAll') { var h2 = 0; for (i = 0; i < plots(); i++) if (harvest(i)) h2++; note(h2 ? '收成了 ' + h2 + ' 块地' : '还没有成熟的'); save(); }
+    else if (a === 'harvestAll') { var h2 = 0; for (i = 0; i < plots(); i++) if (harvest(i)) h2++; note(h2 ? '收成了 ' + h2 + ' 块地' + (S.gAuto ? '，都种回去了' : '') : '还没有成熟的'); save(); }
+    else if (a === 'harvestRe') { var h3 = 0, p3 = 0; for (i = 0; i < plots(); i++) if (harvest(i, true)) h3++; for (i = 0; i < plots(); i++) if (!S.garden[i] && plant(i)) p3++; note('收成了 ' + h3 + ' 块地，种回同样的作物' + (p3 ? '，空地种上了 ' + p3 + ' 块' + IG[S.seed].nm : '')); save(); }
+    else if (a === 'gAuto') { S.gAuto = S.gAuto ? 0 : 1; note(S.gAuto ? '自动补种打开了：收成后马上种回同一种作物' : '自动补种关掉了'); save(); }
+    else if (a === 'gSel') { gd.sel = +v; }
+    else if (a === 'gSort') { gd.sort = v; }
+    else if (a === 'gTab') { sheet.tab.garden = v; }
     else if (a === 'mkAdd') { var p = v.split(':'); cartAdd(p[0], +p[1]); renderSheet(true); }
     else if (a === 'mkDec') { cartAdd(v, -1); renderSheet(true); }
     else if (a === 'mkClear') { mk2.cart = {}; renderSheet(true); }
