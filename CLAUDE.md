@@ -50,6 +50,7 @@
 - 经营报表（`n === 'report'`）：每天一条 `S.day`（`newDay()`：收入 sales / tips / other、支出 `sp`（`SPC` 各项）、客人、满意度、`dish` 卖出数、`hr` 每小时收入、`hro` 每小时支出），旧的 6 天在 `S.hist`；「今天」是数据卡 `.kpi` + 每小时图（`rep2.hr` 切换收入 / 支出，`barsH()`）+ 收入 / 支出明细（`SPICON` 图标）+ 客人表现 + 畅销排行；「近 7 天」是累计数据卡 + `pairH()` 收支对比 + 客人和满意度图 + 最佳 / 最差营业日 + 表格。
 - 任务中心（`n === 'task'`，页签 all / main / side / sign 是筛选）：顶部 `.kpi` 数据卡（`mainStat()`、支线 `tqLeft()`、签到、`claimable()` +「一键领取」`claimAll()`），下面 `mainH()` / `sideH()` / `signH()` 三块；领取走 `claimChap()`、`claimTask(i, quiet)`、`doSign(quiet)`，三种任务的进度和规则各自独立；章节完成后 `taskFx` 在顶部显示下一章开始；`lastTdn` 记可领数，变多且任务窗口没开时提示一次。
 - 菜单界面（`n === 'menu'`，页签是 7 个分类）：顶部 `.kpi` 数据卡，`mn2` 记筛选、排序和「？说明」是否展开；卡片 `dishCard()`（`ingMini()` 精简食材，够的绿、不够的红）；「升级」和点菜图都开 `mDish` 窗口（`dishWin(id, 'up' | 'det')`），升级只在窗口里的「确认升级」执行（`levelDish()`）。做菜不用食材，食材只用来升级。
+- 市场（`n === 'market'`，页签是食材分类 `MKCAT`）：需求 = 上架菜下一次升级要的食材（`ingNeedMenu(k, lv)`），状态 `ingState()`：ok / low（够一半）/ out / none；采购单 `mk2.cart`（`cartAdd()`、`cartSum()`），快捷采购 `fillCart(1 | 2)` 先填进采购单；一切购买都走确认窗口 `mBuy`（`openBuy()`），搜索框 `#mkQ` 打字时不被定时刷新打断（中文输入法组字时也不重画）。卡片上的高亮边框用 `outline`（`.cd` 的外框是带 `!important` 的 `box-shadow`，用 `box-shadow` 会被盖掉）。
 - 双人长桌 `tbl4` 2 × 1、四人大餐桌 `tbl5` 2 × 2：多格桌子不和邻桌拼接，盘子画在椅子朝向的那一格；方桌不能转，长桌能转。
 - 门在左墙上：`door()` 返回门里那格 `[0, S.doorW]`；客人路线用 `routeIn / routeTo / routeOut`，门外排队点 `entSpot()`。
 

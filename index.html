@@ -132,7 +132,14 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .ings{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px}.ings span{display:inline-flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums}.ings img{width:20px;height:20px}.ings i{font-style:normal;font-size:11px;margin-left:3px;padding:0 3px;color:#fff}.ings i.tr1{background:#3878c8}.ings i.tr2{background:#a050c8}.ings .no{color:#c0392b;font-weight:400}
 .rl{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.7;align-items:center}.rl span{opacity:.85}.rl b{white-space:nowrap}.rl.tot{border-top:2px solid #d0d8e8;margin-top:4px;padding-top:2px}.rl.tot span{opacity:1;font-weight:700}.wk .up,.kpi.up b,.rbox.up .big{color:#2e8b42}.wk .dn,.kpi.dn b,.rbox.dn .big{color:#c63b2f}
 .mini{width:20px;height:16px;vertical-align:-3px;margin-right:4px}.satbar{display:flex;height:9px;border-radius:0;overflow:hidden;background:#f0e2c8;margin:3px 0}.satbar .h{background:#5ac46b}.satbar .m{background:#e0c04e}.satbar .l{background:#e0473b}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}.mcard{display:flex;flex-direction:column;gap:3px;padding:8px;position:relative}.mcard p{margin:0;font-size:12px}.mcard.on{box-shadow:inset 0 0 0 3px #5ac46b}.mcard.lock{opacity:.6}
+.mkq .mkqb{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.mksearch{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12px}.mksearch input{flex:1;max-width:280px;font:inherit;padding:6px 8px;border:2px solid #d0d8e8;background:#fff}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding-bottom:6px}.icard{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;position:relative;text-align:center}.icard p{margin:0;font-size:12px}.icard img{width:48px;height:48px;image-rendering:pixelated}
+.icard.out{outline:3px solid #c63b2f;outline-offset:-5px}.icard.low{outline:3px solid #e0803a;outline-offset:-5px}.itier{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;padding:0 4px;background:#e8eef4}.itier.rare{background:#3878d8;color:#fff}.istk span{font-size:18px;font-weight:700}
+.ist{font-style:normal;padding:0 5px;margin-left:4px}.ist.ok{background:#5ac46b;color:#fff}.ist.low{background:#e0803a;color:#fff}.ist.out{background:#c63b2f;color:#fff}.ist.none{background:#e8eef4}.ineed{opacity:.75}
+.itags{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:18px}.itags i{font-style:normal;font-size:11px;padding:0 4px;background:#f0e2c8}.ibtn{display:flex;gap:4px;align-items:center;margin-top:auto;padding-top:4px}.iq{min-width:22px;font-weight:700}
+.cartbar{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:8px 10px;background:#fff8dc;box-shadow:inset 0 0 0 2px #f2c14e;font-size:12px}.cartbar>span{margin-right:auto}
+#mBuy .byq{white-space:nowrap}#mBuy .byq .btn{padding:0 6px;margin:0 4px;min-height:24px}#mBuy .ubig{font-size:20px;margin:8px 0 2px}#mBuy .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}#mBuy .wk{max-height:50vh}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}.mcard{display:flex;flex-direction:column;gap:3px;padding:8px;position:relative}.mcard p{margin:0;font-size:12px}.mcard.on{outline:3px solid #5ac46b;outline-offset:-5px}.mcard.lock{opacity:.6}
 .mhd{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.mhd img{width:80px;height:64px;image-rendering:pixelated}.mhd b{font-size:14px}.mlv{position:absolute;top:6px;right:6px;font-style:normal;font-size:12px;background:#f2c14e;padding:1px 6px}
 .mtag{text-align:center}.mtag i{font-style:normal;padding:1px 6px;background:#e8eef4}.mtag i.onT{background:#5ac46b;color:#fff}.mpt{display:flex;justify-content:space-between;align-items:center}.mst{font-weight:700}.mst.ok{color:#2e8b42}.mst.no{color:#c63b2f}
 .imini{display:flex;flex-wrap:wrap;gap:4px}.imini span{display:inline-flex;align-items:center;gap:1px;font-size:12px;padding:0 3px;background:#eef7ee;color:#2e8b42}.imini span.no{background:#fbeceb;color:#c63b2f}.imini img{width:20px;height:20px}
@@ -185,7 +192,7 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .awgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.awc{display:flex;flex-direction:column;gap:3px;padding:8px}.awc p{margin:0;font-size:12px}
 .awhd{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.awhd img{width:72px;height:72px;image-rendering:pixelated}.awhd b{display:block;font-size:14px}
 .tier{font-style:normal;font-size:12px;padding:1px 6px;background:#e8eef4}.tier.t1{background:#e8a868}.tier.t2{background:#d8dde2}.tier.t3{background:#f2c14e}
-.awv{font-size:16px!important;font-weight:700}.awc .btn{margin-top:auto}.awc.claim{box-shadow:inset 0 0 0 3px #f2c14e;background:#fff8dc}.awc.done .awok{color:#9a6a10;font-weight:700}.bar.gold i{background:#f2c14e}.awr{opacity:.85}
+.awv{font-size:16px!important;font-weight:700}.awc .btn{margin-top:auto}.awc.claim{outline:3px solid #f2c14e;outline-offset:-5px;background:#fff8dc}.awc.done .awok{color:#9a6a10;font-weight:700}.bar.gold i{background:#f2c14e}.awr{opacity:.85}
 .awtiers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.awtiers div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;background:#fff;box-shadow:inset 0 0 0 2px #d0d8e8;font-size:12px;text-align:center}.awtiers div.ok{box-shadow:inset 0 0 0 2px #f2c14e}.awtiers img{width:72px;height:72px;image-rendering:pixelated}.awtiers em{font-style:normal;font-weight:700}
 #mAwd .ubig{font-size:22px;margin:4px 0}#mAwd .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 @media(max-width:900px){.awgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.awhero{grid-template-columns:1fr 1fr}.awms{grid-column:1/-1}}
@@ -195,7 +202,7 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .srole{display:flex;flex-direction:column;gap:6px;position:sticky;top:0}.srole .btn{justify-content:space-between;display:flex;width:100%}
 .suni{margin:0 0 8px}.suni .seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
-.scard{display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 8px;align-content:start;position:relative}.scard.on{box-shadow:inset 0 0 0 3px #f2c14e}
+.scard{display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 8px;align-content:start;position:relative}.scard.on{outline:3px solid #f2c14e;outline-offset:-5px}
 .scard>img{width:60px;height:88px;image-rendering:pixelated;align-self:center}.scard h3{margin:0}.scard p{margin:0;font-size:12px}.scard>.btn{grid-column:1/-1}
 .scard .sdo{color:#2d5a9a}.spick{grid-column:1/-1;font-size:12px;display:flex;gap:4px;align-items:center}
 .sdet{position:sticky;top:0;padding:8px;background:#fff;box-shadow:inset 0 0 0 2px #d0d8e8}.sdet p{margin:2px 0;font-size:12px}.sdet h3{margin:4px 0 0}
@@ -237,7 +244,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .gdots i{border:0;box-shadow:0 0 0 2px var(--pkO);background:#f8f8f8}.gdots i.on{background:#e86048}
 .rd{border:0;box-shadow:0 0 0 2px #f8f8f8;background:#e86048}
 .dot{border:0!important;box-shadow:0 0 0 2px #f8f8f8;background:#e86048}
-.cd,.pp,.opt,.award,.bpick button{border:0!important;box-shadow:0 -2px 0 0 var(--pkO),0 2px 0 0 var(--pkO),-2px 0 0 0 var(--pkO),2px 0 0 0 var(--pkO),inset 0 0 0 2px #e0e8f0!important}
+.cd,.pp,.opt,.bpick button{border:0!important;box-shadow:0 -2px 0 0 var(--pkO),0 2px 0 0 var(--pkO),-2px 0 0 0 var(--pkO),2px 0 0 0 var(--pkO),inset 0 0 0 2px #e0e8f0!important}
 .cd.sel,.opt[aria-pressed=true]{box-shadow:0 -2px 0 0 var(--pkO),0 2px 0 0 var(--pkO),-2px 0 0 0 var(--pkO),2px 0 0 0 var(--pkO),inset 0 0 0 3px #48a048!important}
 .pp[aria-pressed=true],.bpick button[aria-pressed=true]{background:#c0e8f8}
 .grid{padding:3px 3px 6px}
@@ -246,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .note{max-width:72ch;opacity:1;color:#585868}
 .rp small{opacity:1;color:#686870}
 :focus-visible{outline:3px solid #e86048!important;outline-offset:2px}
+   v58（2026-12-16）：市场改成采购中心：顶部数据卡（下次进货、食材种类、库存不足、采购单）；快捷采购「补充不足食材」和「按上架菜单备货（够升 2 级）」；页签按食材分类（蔬菜、水果、肉蛋、海鲜、乳制品、谷物豆类、调味料，MKCAT）和搜索框；卡片统一：大图、右上角稀有度、库存数字和状态（充足 / 偏低 / 缺货 / 菜单用不到，按上架菜下一次升级的需求算 ingNeedMenu()；偏低橙框、缺货红框）、单价、用在哪些菜的小标签、+1 / +5 加进采购单；底部采购单合计，「结算」先弹确认窗口（每样单价、数量可加减、小计、买后库存、合计，金币不够不能买）。顺带修了：卡片的高亮边框被统一外框样式盖住，改用 outline（菜单已上架、员工选中、奖杯可领取的框现在都看得见了）。
 @media(max-width:899px){:root{--toastT:254px}.plus{width:32px;height:32px}}
 .card h3 button{min-height:28px;padding:0 10px}
 /* the right panel: quieter headings, so the restaurant stays the thing you look at */
@@ -283,6 +291,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 </div></aside>
 <nav class="tools" id="tools" aria-label="工具栏"></nav>
 <div class="modal" id="mSheet" role="dialog" aria-modal="true" aria-labelledby="shT"><section class="box sheet" id="sheet"><div class="sh-top"><h2 class="fun" id="shT"></h2><span id="shExtra"></span><button class="rb x" id="shX" aria-label="关闭">×</button></div><div class="tabs" id="shTabs" role="tablist"></div><div class="sh-body" id="shBody"></div></section></div>
+<div class="modal" id="mBuy" role="dialog" aria-modal="true" aria-labelledby="byT"><div class="box" style="width:min(100%,560px)"><h2 class="fun" id="byT">确认采购</h2><div id="byB"></div><div class="row" id="byR"></div></div></div>
 <div class="modal" id="mDish" role="dialog" aria-modal="true" aria-labelledby="dwT"><div class="box" style="width:min(100%,520px)"><h2 class="fun" id="dwT"></h2><div id="dwB"></div><div class="row" id="dwR"></div></div></div>
 <div class="modal" id="mAwd" role="dialog" aria-modal="true" aria-labelledby="awdT"><div class="box" style="width:min(100%,560px)"><h2 class="fun" id="awdT"></h2><div id="awdB"></div><div class="row" id="awdR"></div></div></div>
 <div class="modal" id="mUni" role="dialog" aria-modal="true" aria-labelledby="unT"><div class="box" style="width:min(100%,440px)"><h2 class="fun" id="unT">更换制服</h2><div id="unB"></div><div class="row" id="unR"></div></div></div>
@@ -896,6 +905,31 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function ingAdd(k, n, t) { var m = ingMap(t || 0); m[k] = (m[k] || 0) + n; }
   function ingUse(k, q) { var n = Math.min(S.ing[k] || 0, q); S.ing[k] = (S.ing[k] || 0) - n; q -= n;   // ordinary first, then rare, super-rare last
     while (q > 0 && (S.ingR[k] || 0) > 0) { S.ingR[k]--; q -= 3; } while (q > 0 && (S.ingS[k] || 0) > 0) { S.ingS[k]--; q -= 10; } }
+  var MKCAT = [['veg', '蔬菜', ['lettuce', 'carrot', 'corn', 'potato', 'scallion', 'cabbage', 'basil']], ['fruit', '水果', ['tomato', 'strawberry', 'lemon', 'mango', 'coconut']], ['meat', '肉蛋', ['egg', 'beef', 'pork', 'sausage', 'chicken']], ['sea', '海鲜', ['fish', 'shrimp', 'nori']],
+    ['dairy', '乳制品', ['milk', 'cheese', 'yogurt']], ['grain', '谷物豆类', ['flour', 'rice', 'udon', 'ricecake', 'pasta', 'tofu', 'chickpea']], ['spice', '调味料', ['soy', 'miso', 'gochu', 'chili', 'olive', 'syrup', 'spice', 'matcha', 'coffee']]];
+  var MKC = {}; MKCAT.forEach(function (c) { c[2].forEach(function (k) { MKC[k] = c[0]; }); });   // the market's ingredient groups
+  var mk2 = { q: '', cart: {} };   // the market: search text and the purchase list (ingredient -> how many)
+  function ingNeedMenu(k, lv) { var n = 0; menuList().forEach(function (d) { if (d.ing.indexOf(k) < 0) return; for (var L = dLv(d); L < Math.min(DMAX, dLv(d) + (lv || 1)); L++) n += ingNeed(L); }); return n; }   // what the dishes on the menu need for their next upgrade (or the next lv upgrades)
+  function ingState(k) { var need = ingNeedMenu(k), have = ingHave(k); return !need ? 'none' : have >= need ? 'ok' : have * 2 >= need ? 'low' : 'out'; }
+  var ISTN = { ok: '充足', low: '偏低', out: '缺货', none: '菜单用不到' };
+  function cartAdd(k, q) { mk2.cart[k] = Math.max(0, (mk2.cart[k] || 0) + q); if (!mk2.cart[k]) delete mk2.cart[k]; }
+  function cartSum() { var n = 0, c = 0, t = 0; Object.keys(mk2.cart).forEach(function (k) { n++; c += mk2.cart[k]; t += mk2.cart[k] * IG[k].p; }); return { n: n, c: c, t: t }; }
+  function fillCart(lv) { var n = 0; INGS.filter(ingOpen).forEach(function (i) { var lack = ingNeedMenu(i.k, lv) - ingHave(i.k) - (mk2.cart[i.k] || 0); if (lack > 0) { cartAdd(i.k, lack); n++; } }); return n; }   // quick buying: put what is missing into the list
+  function ingCard(i) { var st = ingState(i.k), q = mk2.cart[i.k] || 0, uses = DISHES.filter(function (d) { return d.ing.indexOf(i.k) >= 0 && shown(d); }), need = ingNeedMenu(i.k);
+    return '<div class="cd icard ' + st + '"><em class="itier' + (S.ingS[i.k] || S.ingR[i.k] ? ' rare' : '') + '">' + (S.ingS[i.k] ? '有超稀有' : S.ingR[i.k] ? '有稀有' : '普通') + '</em><img alt="" src="' + IIMG[i.k] + '"><b>' + i.nm + '</b>' +
+      '<p class="istk"><span>' + (S.ing[i.k] || 0) + '</span> 个' + (S.ingR[i.k] ? ' + 稀有 ' + S.ingR[i.k] : '') + (S.ingS[i.k] ? ' + 超稀有 ' + S.ingS[i.k] : '') + ' <i class="ist ' + st + '">' + ISTN[st] + '</i></p>' + (need ? '<p class="ineed">菜单升级要 ' + need + '</p>' : '') + '<p class="iprice">' + coinT(i.p) + ' / 个</p>' +
+      '<div class="itags">' + uses.slice(0, 3).map(function (d) { return '<i>' + d.nm + '</i>'; }).join('') + (uses.length > 3 ? '<i>还有 ' + (uses.length - 3) + ' 道</i>' : '') + '</div>' +
+      '<div class="ibtn">' + (q ? btn('mkDec', i.k, '−', 'w') + '<span class="iq" aria-label="采购单里 ' + q + ' 个">' + q + '</span>' : '') + btn('mkAdd', i.k + ':1', '+1', 'w') + btn('mkAdd', i.k + ':5', '+5', 'y') + '</div></div>'; }
+  function openBuy() { var c = cartSum(); if (!c.n) return; var short = S.coins < c.t;   // the purchase confirmation: every line, the total, the stock afterwards
+    $('byB').innerHTML = '<table class="wk"><thead><tr><th>食材</th><th>单价</th><th>数量</th><th>小计</th><th>买后库存</th></tr></thead><tbody>' + Object.keys(mk2.cart).map(function (k) { var q = mk2.cart[k];
+        return '<tr><td><img class="mini" alt="" src="' + IIMG[k] + '">' + IG[k].nm + '</td><td>' + fmt(IG[k].p) + '</td><td class="byq"><button class="btn w" data-by="dec:' + k + '" aria-label="少买 1 个' + IG[k].nm + '">−</button>' + q + '<button class="btn w" data-by="inc:' + k + '" aria-label="多买 1 个' + IG[k].nm + '">+</button></td><td>' + fmt(q * IG[k].p) + '</td><td>' + ((S.ing[k] || 0) + q) + ' 个</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="ubig">合计 ' + coinT(c.t) + '</p><p class="note">' + c.n + ' 种、共 ' + c.c + ' 个，买完马上放进库存。' + (short ? '<span class="short">金币还差 ' + fmt(c.t - S.coins) + '</span>' : '') + '</p>';
+    $('byR').innerHTML = '<button class="btn w" id="byNo">取消</button><button class="btn y" id="byGo"' + (short ? ' disabled' : '') + '>确认购买</button>';
+    var was = $('mBuy').classList.contains('on'); $('mBuy').classList.add('on'); if (!was) $('byNo').focus();
+    $('byNo').onclick = closeBuy; $('byGo').onclick = function () { var c2 = cartSum(); if (S.coins < c2.t) return; spend(c2.t, 'market'); var got = Object.keys(mk2.cart).map(function (k) { S.ing[k] = (S.ing[k] || 0) + mk2.cart[k]; return IG[k].nm + '×' + mk2.cart[k]; });
+      mk2.cart = {}; note('买了 ' + got.join('、') + '，花了 ' + fmt(c2.t) + ' 金币'); save(); closeBuy(); dirtyUI(); renderSheet(true); }; }
+  $('byB').addEventListener('click', function (e) { var b = e.target.closest('[data-by]'); if (!b) return; var p = b.dataset.by.split(':'); cartAdd(p[1], p[0] === 'inc' ? 1 : -1); if (!cartSum().n) { closeBuy(); return; } openBuy(); var nb = $('byB').querySelector('[data-by="' + b.dataset.by + '"]'); if (nb) nb.focus(); });
+  function closeBuy() { $('mBuy').classList.remove('on'); var b = document.querySelector('#shBody [data-act=mkPay]'); if (b) b.focus(); renderSheet(true); }
   function ingCnt(k) { var a = [(S.ing[k] || 0) + ' 个']; if (S.ingR[k]) a.push('稀有 ' + S.ingR[k]); if (S.ingS[k]) a.push('超稀有 ' + S.ingS[k]); return a.join(' · '); }
   function ingRoll(k, n) { var g = [0, 0, 0]; for (var i = 0; i < n; i++) { var r = Math.random(); g[r < 0.02 ? 2 : r < 0.12 ? 1 : 0]++; } g.forEach(function (c, t) { if (c) ingAdd(k, c, t); }); return g; }   // a harvest: each one may come out rare (10%) or super-rare (2%)
   function menuList() { var a = [], dk = itemsOf('vend').length; CATS.forEach(function (c) { if (c[0] === 'dk' && !dk) return; (S.menu[c[0]] || []).forEach(function (id) { if (DM[id] && dishOpen(DM[id])) a.push(DM[id]); }); }); return a; }   // no vending machine: no drinks
@@ -2655,9 +2689,13 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   $('dbShop').onclick = function () { openSheet('deco'); };
   $('dbSell').onclick = function () { note('把画面里的家具拖到这个收银机上放手，就能卖掉，卖回一半价钱'); };
   $('dbDone').onclick = function () { if (S.started) exitDeco(); else $('bOpen').onclick(); };
-  var TABS = { deco: SHOPTABS, menu: CATS, garden: [['plots', '菜地'], ['seeds', '种子']], market: [['buy', '买食材']], staff: [['chef', '厨师'], ['waiter', '服务员'], ['janitor', '清洁工'], ['manager', '经理']], task: [['all', '全部'], ['main', '主线'], ['side', '支线'], ['sign', '签到']], report: [['today', '今天'], ['week', '近 7 天']], awards: [['all', '全部']].concat(AWCAT.map(function (c) { return [c[0], c[1]]; })) };
+  var TABS = { deco: SHOPTABS, menu: CATS, garden: [['plots', '菜地'], ['seeds', '种子']], market: [['all', '全部']].concat(MKCAT.map(function (c) { return [c[0], c[1]]; })), staff: [['chef', '厨师'], ['waiter', '服务员'], ['janitor', '清洁工'], ['manager', '经理']], task: [['all', '全部'], ['main', '主线'], ['side', '支线'], ['sign', '签到']], report: [['today', '今天'], ['week', '近 7 天']], awards: [['all', '全部']].concat(AWCAT.map(function (c) { return [c[0], c[1]]; })) };
   var TITLE = { deco: '装修', menu: '菜单', garden: '菜园', market: '市场', staff: '员工', task: '任务', report: '经营报表', awards: '成就收藏馆' };
   $('shTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b) return; sheet.tab[sheet.on] = b.dataset.tab; cancelPlace(); renderSheet(true); });
+  var mkComp = false;
+  $('shBody').addEventListener('compositionstart', function () { mkComp = true; }); $('shBody').addEventListener('compositionend', function (e) { mkComp = false; if (e.target.id === 'mkQ') mkSearch(e.target); });
+  $('shBody').addEventListener('input', function (e) { if (e.target.id === 'mkQ' && !mkComp) mkSearch(e.target); });
+  function mkSearch(el) { mk2.q = el.value; renderSheet(true); var n2 = $('mkQ'); if (n2) { n2.focus(); n2.setSelectionRange(n2.value.length, n2.value.length); } }
   $('shBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (!b || b.disabled) return; act(b.dataset.act, b.dataset.v); });
   function cardH(o) { return '<div class="cd' + (o.lock ? ' lock' : '') + (o.sel ? ' sel' : '') + '">' + (o.img ? '<img class="ic" alt="" src="' + o.img + '">' : '') + '<h3>' + o.h + (o.tag ? '<em>' + o.tag + '</em>' : '') + '</h3>' + (o.p ? '<p>' + o.p + '</p>' : '') + (o.x || '') + '<div class="row">' + (o.f || '') + '</div></div>'; }
   function btn(a, v, label, cls, dis) { return '<button class="btn ' + (cls || '') + '" data-act="' + a + '" data-v="' + esc(v) + '"' + (dis ? ' disabled title="现在还不能' + label + '"' : '') + '>' + label + '</button>'; }
@@ -2703,7 +2741,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var sheetPress = false;
   $('sheet').addEventListener('pointerdown', function () { sheetPress = true; }); window.addEventListener('pointerup', function () { setTimeout(function () { sheetPress = false; }, 0); });
   function renderSheet(force) {
-    var n = sheet.on; if (!n) return; if (!force && (!uiDirty || sheetPress)) return; uiDirty = false;
+    var n = sheet.on; if (!n) return; if (!force && (!uiDirty || sheetPress || (document.activeElement && document.activeElement.id === 'mkQ'))) return; uiDirty = false;
     var fe = document.activeElement, fk = fe && fe.dataset && (fe.dataset.act ? 'act:' + fe.dataset.act + ':' + fe.dataset.v : fe.dataset.tab ? 'tab:' + fe.dataset.tab : null), sy = $('shBody').scrollTop;   /* the dialog body scrolls up and down */
     var tabs = TABS[n], tab = sheet.tab[n] || tabs[0][0]; sheet.tab[n] = tab;
     $('shT').textContent = TITLE[n]; $('sheet').classList.toggle('stf', n === 'staff');
@@ -2747,8 +2785,14 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
               f: S.lv < e[0] ? '' : (e[1] ? priceT(e[1]) : '<span class="gemp">' + e[2] + ' 钻石</span>' + (S.gem < e[2] ? '<small class="short">还差 ' + (e[2] - S.gem) + '</small>' : '')) + btn('gardenUp', '', '扩建菜园', 'y', short) })
             : cardH({ h: '菜园已经最大', p: '10 × 10，一共 100 块地' }))
           + '</div>'; } }
-    else if (n === 'market') { ex = '下次进货 ' + dur(Math.max(0, (S.del - Date.now()) / 1000));
-      h = '<p class="note">菜园种不出的食材在这里买。每 10 分钟会自动进一批货。</p><div class="grid">' + INGS.filter(ingOpen).map(function (i) { return cardH({ img: IIMG[i.k], h: i.nm, tag: '有 ' + ingCnt(i.k), p: '用于：' + DISHES.filter(function (d) { return d.ing.indexOf(i.k) >= 0; }).map(function (d) { return d.nm; }).slice(0, 3).join('、'), f: '<span class="mkp">' + priceT(i.p) + '</span>' + btn('mk', i.k + ':1', '买 1', 'w', S.coins < i.p) + btn('mk', i.k + ':5', '买 5', 'y', S.coins < i.p * 5) }); }).join('') + '</div>'; }
+    else if (n === 'market') { var open = INGS.filter(ingOpen), lowN = open.filter(function (i) { var st = ingState(i.k); return st === 'low' || st === 'out'; }).length, cs = cartSum();
+      var q0 = mk2.q.trim(), list = open.filter(function (i) { return (tab === 'all' || MKC[i.k] === tab) && (!q0 || i.nm.indexOf(q0) >= 0); });
+      h = '<div class="kpis"><div class="cd kpi"><span>下次进货</span><b>' + dur(Math.max(0, (S.del - Date.now()) / 1000)) + '</b><em>每 10 分钟自动送来一批</em></div><div class="cd kpi"><span>食材种类</span><b>' + open.length + ' 种</b><em>菜园种不出的也能买</em></div>' +
+          '<div class="cd kpi' + (lowN ? ' dn' : '') + '"><span>库存不足</span><b>' + lowN + ' 种</b><em>按上架菜下一次升级算</em></div><div class="cd kpi"><span>采购单</span><b>' + cs.c + ' 个</b><em>' + (cs.n ? '合计 ' + fmt(cs.t) + ' 金币' : '还没加东西') + '</em></div></div>' +
+        '<section class="cd rbox mkq"><h3>快捷采购</h3><div class="mkqb">' + btn('mkFill', '1', '补充不足食材（' + lowN + ' 种）', 'y', !lowN) + btn('mkFill', '2', '按上架菜单备货（够升 2 级）', 'w') + '</div><p class="note">会先放进采购单，结算时还能改数量。</p></section>' +
+        '<div class="mksearch"><label for="mkQ">搜索食材</label><input type="text" id="mkQ" data-act="mkQ" data-v="" value="' + esc(mk2.q) + '" placeholder="输入名字，比如 番茄" autocomplete="off"></div>' +
+        (list.length ? '<div class="igrid">' + list.map(ingCard).join('') + '</div>' : '<p class="note">没有找到「' + esc(q0) + '」。换个名字或者看「全部」。</p>') +
+        (cs.n ? '<div class="cartbar"><span>采购单：' + cs.n + ' 种 · ' + cs.c + ' 个 · 合计 ' + coinT(cs.t) + (S.coins < cs.t ? ' <span class="short">还差 ' + fmt(cs.t - S.coins) + '</span>' : '') + '</span>' + btn('mkClear', '', '清空', 'w') + btn('mkPay', '', '结算', 'y') + '</div>' : ''); }
     else if (n === 'staff') { var role = tab, R = ROLES[role], have = roleCount(role), cap = roleCap(role), hc = hireCost(role), byCh = chapCap(role) < R.cap(S.lv);
       var capAll = 0; Object.keys(ROLES).forEach(function (r2) { capAll += roleCap(r2); }); ex = '员工 <b>' + S.staff.length + '/' + capAll + '</b>' + (capAll > S.staff.length ? ' · 还能雇 ' + (capAll - S.staff.length) + ' 位' : '');
       var mine = S.staff.filter(function (q) { return q.role === role; }), cur = S.staff.filter(function (q) { return q.id === stf.sel; })[0];
@@ -2898,7 +2942,11 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'plantAll') { var n = 0; for (var i = 0; i < plots(); i++) if (!S.garden[i] && plant(i)) n++; if (n) note('种下了 ' + n + ' 块' + IG[S.seed].nm); save(); }
     else if (a === 'harvest') { harvest(+v); save(); }
     else if (a === 'harvestAll') { var h2 = 0; for (i = 0; i < plots(); i++) if (harvest(i)) h2++; note(h2 ? '收成了 ' + h2 + ' 块地' : '还没有成熟的'); save(); }
-    else if (a === 'mk') { var p = v.split(':'), ig = IG[p[0]], q = +p[1]; if (S.coins < ig.p * q) return; spend(ig.p * q, 'market'); S.ing[p[0]] = (S.ing[p[0]] || 0) + q; note('买了 ' + ig.nm + '×' + q); save(); dirtyUI(); }
+    else if (a === 'mkAdd') { var p = v.split(':'); cartAdd(p[0], +p[1]); renderSheet(true); }
+    else if (a === 'mkDec') { cartAdd(v, -1); renderSheet(true); }
+    else if (a === 'mkClear') { mk2.cart = {}; renderSheet(true); }
+    else if (a === 'mkPay') { openBuy(); }
+    else if (a === 'mkFill') { var nf = fillCart(+v); renderSheet(true); if (cartSum().n) openBuy(); else note(+v === 1 ? '没有不足的食材' : '菜单上的菜要的食材都够了'); }
     else if (a === 'hire') { var R = ROLES[v], c = hireCost(v); if (roleCount(v) >= roleCap(v) || S.coins < c) return; spend(c, 'staff');
       var used = {}; S.staff.forEach(function (s) { used[s.nm] = 1; }); var nm = NAMES.filter(function (x) { return !used[x]; })[0] || ('员工' + S.uid);
       var look = defLook(v); if (v !== 'chef') { look.sk = rnd(SKINS.slice(0, 9)); look.hr = rnd(HAIRS); look.hs = Math.floor(Math.random() * 3); }
@@ -2984,7 +3032,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     $('syLater').style.display = ''; $('mStyle').classList.add('on'); }
   $('syBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act=pickSty]'); if (!b) return; $('mStyle').classList.remove('on'); pickStyle(b.dataset.v); });
   $('syLater').onclick = function () { $('mStyle').classList.remove('on'); note('想好了去「任务」→「主线」选风格'); };
-  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mDish', 'mAwd', 'mUni', 'mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { if (om === 'mDish') closeDish(); else if (om === 'mAwd') closeAwd(); else if (om === 'mUni') closeUni(); else $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mBuy', 'mDish', 'mAwd', 'mUni', 'mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { if (om === 'mBuy') closeBuy(); else if (om === 'mDish') closeDish(); else if (om === 'mAwd') closeAwd(); else if (om === 'mUni') closeUni(); else $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
 
   /* ================= HUD, trophies, deliveries ================= */
   function setT(id, t) { var e = $(id); if (e.textContent !== t) e.textContent = t; }
