@@ -48,6 +48,7 @@
 - 奖杯：成就 `AW`（36 个，每个铜银金 3 级，`reached()`，`S.awn` 已达到、`S.aw` 已领奖励）；每个成就一种奖杯造型：`em` 是 `EMB` 里的图案，`base` 是底座（ped / col / star / blk，`drawTrophy()`），`wall: 1` 是挂墙的圆木牌（`drawWallItem` 里画）；奖杯家具由 `AW` 自动生成 `tr_<成就>_<级>`（`k: 'tro'` 或 `'wall'`，`tro` = 级，`TMET` 换金属色，装修分 3 / 6 / 12），达到一级就放进仓库，不能卖、不在商店出现、不能转；旧存档由 `trophyGive()`（`S.trg = -1` 标记）补发。加新成就时给出 `em` 和 `base` 或 `wall`，需要新计数就加进 `fresh()` 的 `st`。
 - 员工界面（`n === 'staff'`，状态在 `stf`）：不显示上面的页签，左边 `.srole` 职业列表，中间 `.scard` 卡片（`staffImg()` 30×44 头像按 2 倍显示，`staffDoing()` 写正在做什么），右边 `.sdet` 详情（`staffDetail()`；900px 以下变成全屏面板，「← 返回员工列表」）。经验 `s.xp`：干活加（`gainXp()`：做完菜 2、端菜 2、点单 1、打扫 2、捡垃圾 1），满 `xpNeed(lv)` 才能付钱升级，升级后清零；经理不分等级。制服 `UNI[风格][职业]` 四个职业都有，「制服管理」选制服和范围（`uniTargets()`：all / role / pick），`askUni()` 在 `mUni` 里先确认再换、换完显示结果；`uniOf()` 按外观判断穿的是哪套。
 - 经营报表（`n === 'report'`）：每天一条 `S.day`（`newDay()`：收入 sales / tips / other、支出 `sp`（`SPC` 各项）、客人、满意度、`dish` 卖出数、`hr` 每小时收入、`hro` 每小时支出），旧的 6 天在 `S.hist`；「今天」是数据卡 `.kpi` + 每小时图（`rep2.hr` 切换收入 / 支出，`barsH()`）+ 收入 / 支出明细（`SPICON` 图标）+ 客人表现 + 畅销排行；「近 7 天」是累计数据卡 + `pairH()` 收支对比 + 客人和满意度图 + 最佳 / 最差营业日 + 表格。
+- 任务中心（`n === 'task'`，页签 all / main / side / sign 是筛选）：顶部 `.kpi` 数据卡（`mainStat()`、支线 `tqLeft()`、签到、`claimable()` +「一键领取」`claimAll()`），下面 `mainH()` / `sideH()` / `signH()` 三块；领取走 `claimChap()`、`claimTask(i, quiet)`、`doSign(quiet)`，三种任务的进度和规则各自独立；章节完成后 `taskFx` 在顶部显示下一章开始；`lastTdn` 记可领数，变多且任务窗口没开时提示一次。
 - 双人长桌 `tbl4` 2 × 1、四人大餐桌 `tbl5` 2 × 2：多格桌子不和邻桌拼接，盘子画在椅子朝向的那一格；方桌不能转，长桌能转。
 - 门在左墙上：`door()` 返回门里那格 `[0, S.doorW]`；客人路线用 `routeIn / routeTo / routeOut`，门外排队点 `entSpot()`。
 

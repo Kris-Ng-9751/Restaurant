@@ -132,6 +132,13 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .ings{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px}.ings span{display:inline-flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums}.ings img{width:20px;height:20px}.ings i{font-style:normal;font-size:11px;margin-left:3px;padding:0 3px;color:#fff}.ings i.tr1{background:#3878c8}.ings i.tr2{background:#a050c8}.ings .no{color:#c0392b;font-weight:400}
 .rl{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.7;align-items:center}.rl span{opacity:.85}.rl b{white-space:nowrap}.rl.tot{border-top:2px solid #d0d8e8;margin-top:4px;padding-top:2px}.rl.tot span{opacity:1;font-weight:700}.wk .up,.kpi.up b,.rbox.up .big{color:#2e8b42}.wk .dn,.kpi.dn b,.rbox.dn .big{color:#c63b2f}
 .mini{width:20px;height:16px;vertical-align:-3px;margin-right:4px}.satbar{display:flex;height:9px;border-radius:0;overflow:hidden;background:#f0e2c8;margin:3px 0}.satbar .h{background:#5ac46b}.satbar .m{background:#e0c04e}.satbar .l{background:#e0473b}
+.tfx{background:#f8d848;padding:8px 12px;margin:4px 0 8px;font-weight:700;box-shadow:inset 0 0 0 2px #c9921c;animation:tfx .6s steps(4)}@keyframes tfx{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.tfx{animation:none}}
+.tsec h3{margin:0}.tsec>p{margin:6px 0;font-size:12px}.tag{font-style:normal;font-size:12px;padding:2px 8px;background:#e8eef4}.tag.ok{background:#5ac46b;color:#fff}
+.tgoal{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}.tgoal li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:12px}.tgoal li .bar{grid-column:1/-1}.tgoal li.ok span{color:#2e8b42}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.tcard{display:flex;flex-direction:column;gap:3px;padding:8px}.tcard h3{font-size:12px;margin:0}.tcard p{margin:0;font-size:12px}.tcard .btn{margin-top:auto}
+.signs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0}.sday{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;background:#fff;box-shadow:inset 0 0 0 2px #d0d8e8;font-size:12px;text-align:center}.sday span{min-height:30px}.sday em{font-style:normal;min-height:14px}.sday.done{opacity:.55}.sday.today{box-shadow:inset 0 0 0 3px #f2c14e;background:#fff8dc}
+@media(max-width:700px){.signs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi .btn{margin-top:4px;align-self:flex-start}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px;padding-top:4px}.kpi{display:flex;flex-direction:column;gap:2px;padding:8px 10px}.kpi span{font-size:12px;opacity:.8}.kpi b{font-size:24px;line-height:1.2}.kpi em{font-style:normal;font-size:12px;opacity:.7}
 .rbox{padding:8px 10px;margin-bottom:8px;display:block}.rbox h3{margin:0 0 6px}.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.rhead h3{margin:0}.rhead .seg{display:flex;gap:6px}.rcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rcols .rbox{margin-bottom:8px}
 .chart{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;margin-top:6px}.cy{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;opacity:.7;text-align:right;height:120px}.bars{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:2px solid #d0d8e8;border-left:2px solid #d0d8e8;padding:0 2px}
@@ -246,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   <div class="rp"><img id="hiPop" alt=""><span><small>人气</small><b><span id="hPop" style="display:inline">0</span><small id="hPopMax"></small></b></span></div>
 </div>
 <div class="corner"><button class="sq" id="bMsg" aria-label="消息中心"><img id="icMsg" alt=""><i class="rd" id="msgDot"></i></button><button class="sq" id="bHelp" aria-label="新手指南"><img id="icHelp" alt=""></button><button class="sq" id="bSet" aria-label="设置"><img id="icSet" alt=""></button></div>
+   v55（2026-12-16）：「任务」改成任务中心：一页里放主线、支线、签到，上面用「全部 / 主线 / 支线 / 签到」筛选（默认全部）；顶部 4 张数据卡（主线章节、支线今天还能领、签到本轮第几天、可以领奖几项 +「一键领取」）；主线显示目标进度、奖励、这一章能用的东西和后续章节；支线 3 张卡；签到 7 天一排（已领 / 今天）；「一键领取」一次领完支线、今天的签到和主线章节（claimAll()）；完成章节后任务中心顶部出现下一章开始的提示；有任务新完成时（任务窗口没开）提示去领。三种任务各自的规则不变（签到漏签不重置）。
 <div class="zoom"><button class="rb" id="zIn" aria-label="放大" title="放大">+</button><button class="rb" id="zOut" aria-label="缩小" title="缩小">−</button><button class="rb" id="zFit" aria-label="回到餐厅" title="回到餐厅" style="font-size:12px">⌂</button><button class="rb" id="zDev" aria-label="开发者模式" aria-expanded="false" style="font-size:12px;display:none">DEV</button></div>
 <section class="devp" id="devP" aria-label="开发者模式"></section><div class="devfps" id="devFps" aria-hidden="true"></div>
 <div class="toast fun" id="toast" role="status"></div>
@@ -397,12 +405,45 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function chapDone() { var g = chapGoals(); return !!g && g.every(function (q) { return goalV(q) >= q[1]; }); }
   function chapReward(k) { var done = SORDER.filter(function (s2) { return S.chap[s2] >= 6; }).length; return { c: nice(400 * k * (1 + 0.5 * done)), g: 3 + k }; }
   function chapUnlocks(s2, k) { return DISHES.filter(function (d) { return d.s === s2 && d.ch === k; }).map(function (d) { return d.nm; }).concat(Object.keys(IT).filter(function (i) { return IT[i].s === s2 && IT[i].ch === k && IT[i].k !== 'tile'; }).map(function (i) { return IT[i].nm; })).concat(k === 3 ? [STYLES[s2].nm + '员工制服'] : []); }
+  var taskFx = null, lastTdn = null;   // the banner shown in the task centre right after a chapter is finished
+  function claimable() { return S.tasks.filter(function (t) { return taskV(t) >= t.n; }).length + (canSign() && S.started ? 1 : 0) + (chapDone() ? 1 : 0); }
+  function mainStat() { if (S.pro < 3) return ['序章 ' + (S.pro + 1) + ' / 3', PRONAME[S.pro]]; var sty = S.sty, ck = sty ? S.chap[sty] : 0;
+    return !sty ? ['选风格', '序章完成了'] : ck >= 6 ? [STYLES[sty].nm + '完成', '选下一个风格'] : ['第 ' + (ck + 1) + ' / 6 章', STYLES[sty].nm + '「' + CHNAME[ck + 1] + '」']; }
+  function goalsH(gl) { return '<ul class="tgoal">' + gl.map(function (q) { var v2 = Math.min(q[1], goalV(q)), ok = v2 >= q[1]; return '<li' + (ok ? ' class="ok"' : '') + '><span>' + (ok ? '✓ ' : '') + goalTxt(q) + '</span><b>' + fmt(v2) + ' / ' + fmt(q[1]) + '</b><div class="bar"><i style="width:' + Math.round(v2 / q[1] * 100) + '%"></i></div></li>'; }).join('') + '</ul>'; }
+  function mainH() {   // the main quest: one chapter at a time, its goals, its reward, what comes next
+    if (S.pro < 3) { var pg2 = chapGoals(), pall = pg2.every(function (q) { return goalV(q) >= q[1]; }), done2 = pg2.filter(function (q) { return goalV(q) >= q[1]; }).length;
+      return '<section class="cd rbox tsec"><div class="rhead"><h3>主线 · 序章第 ' + (S.pro + 1) + ' 章「' + PRONAME[S.pro] + '」</h3><em class="tag' + (pall ? ' ok' : '') + '">' + (pall ? '可以领取' : '进行中 ' + done2 + ' / ' + pg2.length) + '</em></div>' + goalsH(pg2) +
+        '<p>奖励：' + coinT(nice(200 * (S.pro + 1))) + ' · ' + (3 + S.pro) + ' 钻石</p><p class="note">后续：' + PRONAME.map(function (nm, i) { return (i < S.pro ? '✓ ' : i === S.pro ? '▶ ' : '') + '第 ' + (i + 1) + ' 章 ' + nm; }).join(' → ') + ' → Lv5 选择餐厅风格</p>' + btn('chap', '', pall ? '完成本章' : '还没完成', 'y', !pall) + '</section>'; }
+    var sty = S.sty, ck = sty ? S.chap[sty] : 0, left = SORDER.filter(function (s2) { return !(S.chap[s2] >= 6); });
+    if (!sty || ck >= 6) return '<section class="cd rbox tsec"><h3>主线</h3><p>' + (!sty ? '序章完成了！选一个餐厅风格，主线就会朝这个方向推进。' : left.length ? STYLES[sty].nm + '主线全部完成！选下一个风格继续，已经解锁的菜和家具都会保留。' : '所有风格的主线全部完成，你的餐厅是真正的名店了！') + '</p>' + (left.length ? btn('styleOpen', '', !sty ? '选择风格' : '选下一个风格', 'y') : '') + '</section>';
+    var gl = chapGoals(), all = gl.every(function (q) { return goalV(q) >= q[1]; }), dn = gl.filter(function (q) { return goalV(q) >= q[1]; }).length, rw = chapReward(ck + 1), now2 = chapUnlocks(sty, ck + 1), nx = chapUnlocks(sty, ck + 2);
+    return '<section class="cd rbox tsec"><div class="rhead"><h3>主线 · ' + STYLES[sty].nm + '第 ' + (ck + 1) + ' 章「' + CHNAME[ck + 1] + '」</h3><em class="tag' + (all ? ' ok' : '') + '">' + (all ? '可以领取' : '进行中 ' + dn + ' / ' + gl.length) + '</em></div>' + goalsH(gl) +
+      '<p>奖励：' + coinT(rw.c) + ' · ' + rw.g + ' 钻石' + (nx.length && ck < 5 ? ' · 解锁 ' + nx.join('、') : '') + '</p>' + (now2.length ? '<p class="note">这一章已经可以用：' + now2.join('、') + '</p>' : '') +
+      '<p class="note">章节：' + CHNAME.slice(1).map(function (nm, i) { return (i < ck ? '✓ ' : i === ck ? '▶ ' : '') + '第 ' + (i + 1) + ' 章 ' + nm; }).join(' → ') + '。主线一共完成 ' + chT() + ' 章，扩建和员工名额跟着开放。</p>' + btn('chap', '', all ? '完成本章' : '还没完成', 'y', !all) + '</section>'; }
+  function sideH(tl) {   // side quests: up to three at once, a new one after each claim, ten a day
+    return '<section class="cd rbox tsec"><div class="rhead"><h3>支线任务 · 今天还能领 ' + tl + ' / ' + TQMAX + ' 个</h3></div><p class="note">同时最多 3 个，领完奖励自动补一个新的；0 点重新开始。奖励里有食材，有时是稀有或超稀有的。</p>' +
+      (S.tasks.length ? '<div class="tgrid">' + S.tasks.map(function (t, i) { var v = taskV(t), ok = v >= t.n;
+        return '<div class="cd tcard' + (ok ? ' sel' : '') + '"><img class="mini" alt="" src="' + (t.k === 'dish' && DM[t.dish] ? DIMG[DM[t.dish].i] : IIMG[t.ing.k]) + '"><h3>' + taskTxt(t) + '</h3><p><b>' + fmt(v) + ' / ' + fmt(t.n) + '</b></p><div class="bar"><i style="width:' + Math.round(v / t.n * 100) + '%"></i></div><p>奖励：' + rewardTxt(t) + '</p>' + btn('tclaim', i, ok ? '领取奖励' : '还没完成', 'y', !ok) + '</div>'; }).join('') + '</div>'
+        : '<p class="note">今天的 ' + TQMAX + ' 个支线都领完了。明天 0 点会有新的支线。</p>') + '</section>'; }
+  function signH(can, cur) {   // sign in once a day: a round of seven days, missing a day does not start it over
+    return '<section class="cd rbox tsec"><div class="rhead"><h3>每日签到 · 本轮第 ' + (can ? cur + 1 : cur || 7) + ' / 7 天</h3></div><div class="signs">' + SIGN.map(function (r, i) { var done = i < cur || (!can && cur === 0 && S.sign.n > 0), today = i === cur && can;
+        return '<div class="sday' + (done ? ' done' : '') + (today ? ' today' : '') + '"><b>第 ' + (i + 1) + ' 天</b><span>' + signTxt(r) + '</span><em>' + (done ? '✓ 已领' : today ? '今天' : '') + '</em></div>'; }).join('') + '</div>' +
+      '<p class="note">每天签到一次，7 天一轮，第 7 天有大奖；漏签不会从头开始。</p>' + (can ? btn('sign', '', '签到领取', 'y') : '<p>今天签过了，明天再来。</p>') + '</section>'; }
+  function claimTask(i, quiet) { var tk = S.tasks[i]; if (!tk || taskV(tk) < tk.n) return false; tqLeft(); S.tq.n++; S.st.tasks++; S.tasks.splice(i, 1); earn(tk.coin, 'other'); S.gem += 2; addXp(tk.xp); var ig = tk.ing; ingAdd(ig.k, ig.n, 0); if (ig.r) ingAdd(ig.k, ig.r, 1); if (ig.s) ingAdd(ig.k, ig.s, 2); fillTasks();
+    if (!quiet) note('支线完成！' + rewardTxt(tk).replace(/<span class="coin">([^<]*)<\/span>/, '$1 金币').replace(/<[^>]+>/g, ''), true); return true; }
+  function claimAll() {   // everything that can be claimed: side quests, today's sign-in, then the chapter (which may move on to choosing a style)
+    var c0 = S.coins, g0 = S.gem, n = 0, side = 0, i;
+    for (i = S.tasks.length - 1; i >= 0; i--) if (claimTask(i, true)) side++;
+    var signed = canSign() && S.started; if (signed) { doSign(true); }
+    var chap = chapDone(); n = side + (signed ? 1 : 0) + (chap ? 1 : 0); if (!n) return; if (chap) claimChap();   // the chapter last: finishing a style moves on to choosing the next one
+    note('一键领取了 ' + n + ' 项（' + [side ? side + ' 个支线' : '', signed ? '签到' : '', chap ? '主线章节' : ''].filter(Boolean).join('、') + '）：共 +' + fmt(S.coins - c0) + ' 金币 +' + (S.gem - g0) + ' 钻石，还有食材和经验', true);
+    renderGem(); save(); dirtyUI(); }
   function claimChap() { if (!chapDone()) return;
-    if (S.pro < 3) { var pk = ++S.pro, pc = nice(200 * pk); S.cq = { sold: 0, served: S.st.served }; earn(pc, 'other'); S.gem += 2 + pk; renderGem();
+    if (S.pro < 3) { var pk = ++S.pro, pc = nice(200 * pk); if (pk < 3) taskFx = { t: '序章第 ' + pk + ' 章完成！第 ' + (pk + 1) + ' 章「' + PRONAME[pk] + '」开始', at: Date.now() }; S.cq = { sold: 0, served: S.st.served }; earn(pc, 'other'); S.gem += 2 + pk; renderGem();
       note('序章第 ' + pk + ' 章「' + PRONAME[pk - 1] + '」完成！+' + fmt(pc) + ' 金币 +' + (2 + pk) + ' 钻石' + (pk === 3 ? '。现在可以选餐厅风格了' : ''), true);
       if (pk === 3) { closeSheet(); setTimeout(function () { openStyle(); }, 800); } save(); dirtyUI(); return; }
     var s2 = S.sty, k = S.chap[s2] + 1, rw = chapReward(k), nx = chapUnlocks(s2, k + 1);
-    S.chap[s2] = k; S.cq = { sold: S.sold[s2] || 0, served: S.st.served }; earn(rw.c, 'other'); S.gem += rw.g; renderGem();
+    S.chap[s2] = k; S.cq = { sold: S.sold[s2] || 0, served: S.st.served }; if (k < 6) taskFx = { t: '第 ' + k + ' 章「' + CHNAME[k] + '」完成！第 ' + (k + 1) + ' 章「' + CHNAME[k + 1] + '」开始' + (nx.length ? '，解锁 ' + nx.join('、') : ''), at: Date.now() }; earn(rw.c, 'other'); S.gem += rw.g; renderGem();
     note(STYLES[s2].nm + '主线第 ' + k + ' 章「' + CHNAME[k] + '」完成！+' + fmt(rw.c) + ' 金币 +' + rw.g + ' 钻石' + (k < 6 && nx.length ? '。解锁：' + nx.join('、') : ''), true);
     if (k >= 6) { closeSheet(); setTimeout(function () { openStyle(); }, 800); } save(); dirtyUI(); }   // the style is done: close the task dialog and offer the next style
   function pickStyle(s2) { if (S.pro < 3 || (S.sty && S.chap[S.sty] < 6)) return; S.sty = s2; if (S.chap[s2] == null) S.chap[s2] = 0; S.cq = { sold: S.sold[s2] || 0, served: S.st.served };
@@ -818,10 +859,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function signC(c) { return nice(c * (1 + (S.lv - 1) * 0.15)); }
   function canSign() { return S.sign.last !== dayKey(); }
   function signTxt(r) { var a = []; if (r.c) a.push(coinT(signC(r.c))); if (r.g) a.push(r.g + ' 钻石'); if (r.q) a.push((r.t ? TIERN[r.t] : '') + '食材 ×' + r.q); return a.join('<br>'); }
-  function doSign() { if (!canSign()) return; var r = SIGN[S.sign.n % 7], got = [], pool = ingPool();
+  function doSign(quiet) { if (!canSign()) return; var r = SIGN[S.sign.n % 7], got = [], pool = ingPool();
     if (r.c) { earn(signC(r.c), 'other'); got.push(fmt(signC(r.c)) + ' 金币'); } if (r.g) { S.gem += r.g; renderGem(); got.push(r.g + ' 钻石'); }
     if (r.q) { var k = rnd(pool).k; ingAdd(k, r.q, r.t); got.push((r.t ? TIERN[r.t] : '') + IG[k].nm + ' ×' + r.q); }
-    S.sign.n++; S.sign.last = dayKey(); note('签到第 ' + (((S.sign.n - 1) % 7) + 1) + ' 天：' + got.join('、'), true); save(); dirtyUI(); }
+    S.sign.n++; S.sign.last = dayKey(); if (!quiet) note('签到第 ' + (((S.sign.n - 1) % 7) + 1) + ' 天：' + got.join('、'), true); save(); dirtyUI(); }
   function taskTxt(t) { return TASKK[t.k].t.replace('{n}', fmt(t.n)).replace('{d}', t.dish != null && DM[t.dish] ? DM[t.dish].nm : ''); }
   function price(d, l) { return Math.round(d.p * (1 + 0.2 * ((l || dLv(d)) - 1))); }
   function ingNeed(L) { return Math.ceil(2 * Math.pow(L, 1.5)); }   // each ingredient, to go from Lv L to L+1
@@ -2589,7 +2630,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   $('dbShop').onclick = function () { openSheet('deco'); };
   $('dbSell').onclick = function () { note('把画面里的家具拖到这个收银机上放手，就能卖掉，卖回一半价钱'); };
   $('dbDone').onclick = function () { if (S.started) exitDeco(); else $('bOpen').onclick(); };
-  var TABS = { deco: SHOPTABS, menu: CATS, garden: [['plots', '菜地'], ['seeds', '种子']], market: [['buy', '买食材']], staff: [['chef', '厨师'], ['waiter', '服务员'], ['janitor', '清洁工'], ['manager', '经理']], task: [['main', '主线'], ['side', '支线'], ['sign', '签到']], report: [['today', '今天'], ['week', '近 7 天']], awards: [['all', '全部奖杯']] };
+  var TABS = { deco: SHOPTABS, menu: CATS, garden: [['plots', '菜地'], ['seeds', '种子']], market: [['buy', '买食材']], staff: [['chef', '厨师'], ['waiter', '服务员'], ['janitor', '清洁工'], ['manager', '经理']], task: [['all', '全部'], ['main', '主线'], ['side', '支线'], ['sign', '签到']], report: [['today', '今天'], ['week', '近 7 天']], awards: [['all', '全部奖杯']] };
   var TITLE = { deco: '装修', menu: '菜单', garden: '菜园', market: '市场', staff: '员工', task: '任务', report: '经营报表', awards: '奖杯' };
   $('shTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b) return; sheet.tab[sheet.on] = b.dataset.tab; cancelPlace(); renderSheet(true); });
   $('shBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (!b || b.disabled) return; act(b.dataset.act, b.dataset.v); });
@@ -2676,30 +2717,12 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       var hire = have >= R.max ? '' : cardH({ h: '雇一位' + R.nm, p: (have >= cap ? (byCh ? '主线再完成 ' + (chapFor(role, have + 1) - chT()) + ' 章可以多雇一位' : '餐厅 Lv' + R.next(S.lv) + ' 可以多雇一位') : '还能雇 ' + (cap - have) + ' 位') + '（最多 ' + R.max + ' 位）', lock: have >= cap, f: have >= cap ? '' : priceT(hc) + btn('hire', role, '雇用', 'y', S.coins < hc) });
       h = '<div class="stv' + (stf.det ? ' det' : '') + '">' + nav + '<div class="smain"><p class="note">' + brief + ' ' + btn('shelp', '', stf.help ? '收起说明' : '？说明', 'w') + (stf.help ? '<br>' + help + ' 点画面里的员工也能直接换装。' : '') + '</p>' + uni +
         '<div class="sgrid">' + cards + hire + '</div></div><aside class="sdet" aria-label="员工详情">' + staffDetail(cur) + '</aside></div>'; }
-    else if (n === 'task' && tab === 'main' && S.pro < 3) { var pg2 = chapGoals(), pall = pg2.every(function (q) { return goalV(q) >= q[1]; });
-      ex = '序章 · 第 ' + (S.pro + 1) + ' / 3 章';
-      h = '<p class="note">序章 3 章做完（餐厅到 Lv5）就能选餐厅风格：中式、西式、日式、韩式、泰式、意式、美式快餐或印度。序章也算主线章数，扩建和员工名额跟着开放。</p><div class="grid">'
-        + cardH({ h: '序章第 ' + (S.pro + 1) + ' 章「' + PRONAME[S.pro] + '」', sel: pall, x: pg2.map(function (q) { var v2 = Math.min(q[1], goalV(q)); return '<p>' + (v2 >= q[1] ? '✓ ' : '') + goalTxt(q) + '　' + v2 + ' / ' + q[1] + '</p><div class="bar"><i style="width:' + Math.round(v2 / q[1] * 100) + '%"></i></div>'; }).join('') + '<p>奖励 ' + coinT(nice(200 * (S.pro + 1))) + '、' + (3 + S.pro) + ' 钻石</p>',
-            f: btn('chap', '', pall ? '完成本章' : '还没完成', 'y', !pall) })
-        + cardH({ h: '序章', x: PRONAME.map(function (nm, i) { return '<p>' + (i < S.pro ? '✓ ' : i === S.pro ? '▶ ' : '　 ') + '第 ' + (i + 1) + ' 章 ' + nm + '</p>'; }).join('') + '<p>　 Lv5：选择餐厅风格</p>' }) + '</div>'; }
-    else if (n === 'task' && tab === 'main') { var sty = S.sty, ck = sty ? S.chap[sty] : 0, gl = chapGoals(), left = SORDER.filter(function (s2) { return !(S.chap[s2] >= 6); });
-      ex = sty ? STYLES[sty].nm + ' · ' + (ck >= 6 ? '全部完成' : '第 ' + (ck + 1) + ' / 6 章') : '还没选风格';
-      if (!sty || ck >= 6) h = '<p class="note">' + (!sty ? '序章完成了！选一个餐厅风格，主线就会朝这个方向推进。' : left.length ? STYLES[sty].nm + '主线全部完成！选下一个风格继续，已经解锁的菜和家具都会保留。' : '四种风格的主线全部完成，你的餐厅是真正的名店了！') + '</p>' + (left.length ? '<p class="note">' + btn('styleOpen', '', !sty ? '选择风格' : '选下一个风格', 'y') + '</p>' : '');
-      else { var all = gl.every(function (q) { return goalV(q) >= q[1]; }), rw = chapReward(ck + 1), now2 = chapUnlocks(sty, ck + 1), nx = chapUnlocks(sty, ck + 2);
-        h = '<p class="note">做完这一章的目标就能领奖励、解锁下一批菜和家具。主线一共完成 ' + chT() + ' 章：扩建和员工名额也跟着主线开放。</p><div class="grid">'
-          + cardH({ h: '第 ' + (ck + 1) + ' 章「' + CHNAME[ck + 1] + '」', sel: all, x: gl.map(function (q) { var v2 = Math.min(q[1], goalV(q)); return '<p>' + (v2 >= q[1] ? '✓ ' : '') + goalTxt(q) + '　' + v2 + ' / ' + q[1] + '</p><div class="bar"><i style="width:' + Math.round(v2 / q[1] * 100) + '%"></i></div>'; }).join('') + '<p>奖励 ' + coinT(rw.c) + '、' + rw.g + ' 钻石</p>',
-              f: btn('chap', '', all ? '完成本章' : '还没完成', 'y', !all) })
-          + cardH({ h: '现在可以用', p: now2.length ? now2.join('、') : '这一章没有新东西', x: nx.length && ck < 5 ? '<p>下一章解锁：' + nx.join('、') + '</p>' : '' })
-          + cardH({ h: STYLES[sty].nm + '主线', x: CHNAME.slice(1).map(function (nm, i) { return '<p>' + (i < ck ? '✓ ' : i === ck ? '▶ ' : '　 ') + '第 ' + (i + 1) + ' 章 ' + nm + '</p>'; }).join('') })
-          + '</div>'; } }
-    else if (n === 'task' && tab === 'sign') { var cur = S.sign.n % 7, can = canSign(); ex = can ? '今天还没签到' : '今天签过了';
-      h = '<p class="note">每天签到一次，7 天一轮，第 7 天有大奖；漏签不会从头开始。</p><div class="grid">' + SIGN.map(function (r, i) { var done = i < cur, today = i === cur;
-        return cardH({ h: '第 ' + (i + 1) + ' 天', sel: today && can, tag: done ? '✓ 已领' : '', p: signTxt(r), f: today ? (can ? btn('sign', '', '签到领取', 'y') : '<span>明天再来</span>') : '' }); }).join('') + '</div>'; }
-    else if (n === 'task') { var tl = tqLeft(); ex = '今天还能领 ' + tl + ' / ' + TQMAX + ' 个';
-      h = '<p class="note">支线任务同时有 3 个，领完奖励补一个新的，每天最多领 ' + TQMAX + ' 个，0 点重新开始。奖励里有食材，有时是稀有或超稀有的。</p>'
-        + (S.tasks.length ? '' : '<p class="note">今天的 ' + TQMAX + ' 个支线都领完了。明天 0 点会有新的支线，先去签到或者做主线吧。</p>') + '<div class="grid">' + S.tasks.map(function (t, i) { var v = taskV(t), ok = v >= t.n;
-        return cardH({ img: t.k === 'dish' && DM[t.dish] ? DIMG[DM[t.dish].i] : IIMG[t.ing.k], h: taskTxt(t), sel: ok, p: fmt(v) + ' / ' + fmt(t.n), x: '<div class="bar"><i style="width:' + Math.round(v / t.n * 100) + '%"></i></div><p>奖励 ' + rewardTxt(t) + '</p>',
-          f: btn('tclaim', i, ok ? '领取奖励' : '还没完成', 'y', !ok) }); }).join('') + '</div>'; }
+    else if (n === 'task') { var tl = tqLeft(), can = canSign(), cur = S.sign.n % 7, tdn = claimable(), ms = mainStat();
+      ex = tdn ? '可以领 <b>' + tdn + '</b> 项' : '';
+      h = (taskFx && Date.now() - taskFx.at < 6000 ? '<div class="tfx" role="status">' + taskFx.t + '</div>' : '') +
+        '<div class="kpis">' + '<div class="cd kpi"><span>主线</span><b>' + ms[0] + '</b><em>' + ms[1] + '</em></div><div class="cd kpi"><span>支线</span><b>' + tl + ' / ' + TQMAX + '</b><em>今天还能领</em></div>' +
+          '<div class="cd kpi"><span>签到</span><b>第 ' + (can ? cur + 1 : cur || 7) + ' / 7 天</b><em>' + (can ? '今天还没签到' : '今天签过了') + '</em></div><div class="cd kpi' + (tdn ? ' up' : '') + '"><span>可以领奖</span><b>' + tdn + ' 项</b>' + btn('claimAll', '', '一键领取', 'y', !tdn) + '</div></div>' +
+        (tab === 'all' || tab === 'main' ? mainH() : '') + (tab === 'all' || tab === 'side' ? sideH(tl) : '') + (tab === 'all' || tab === 'sign' ? signH(can, cur) : ''); }
     else if (n === 'report') { var D = day(), sgn = function (v) { return (v < 0 ? '-' : v > 0 ? '+' : '') + fmt(Math.abs(v)); };
       var kpi = function (t, v, sub, cls) { return '<div class="cd kpi' + (cls ? ' ' + cls : '') + '"><span>' + t + '</span><b>' + v + '</b><em>' + sub + '</em></div>'; };
       var line = function (img, a, b) { return '<div class="rl"><span>' + (img ? '<img class="mini" alt="" src="' + img + '">' : '') + a + '</span><b>' + b + '</b></div>'; };
@@ -2820,8 +2843,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'sign') { doSign(); }
     else if (a === 'chap') { claimChap(); }
     else if (a === 'styleOpen') { closeSheet(); openStyle(); }
-    else if (a === 'tclaim') { var tk = S.tasks[+v]; if (!tk || taskV(tk) < tk.n) return; tqLeft(); S.tq.n++; S.st.tasks++; S.tasks.splice(+v, 1); earn(tk.coin, 'other'); S.gem += 2; addXp(tk.xp); var ig = tk.ing; ingAdd(ig.k, ig.n, 0); if (ig.r) ingAdd(ig.k, ig.r, 1); if (ig.s) ingAdd(ig.k, ig.s, 2); fillTasks();
-      note('支线完成！' + rewardTxt(tk).replace(/<span class="coin">([^<]*)<\/span>/, '$1 金币').replace(/<[^>]+>/g, ''), true); save(); dirtyUI(); }
+    else if (a === 'tclaim') { if (claimTask(+v)) { save(); dirtyUI(); } }
+    else if (a === 'claimAll') { claimAll(); }
     else if (a === 'claim') { var aw = AW.filter(function (x) { return x.id === v; })[0], cl = S.aw[v] || 0; if (cl >= reached(aw)) return; earn(AWR[cl], 'other'); S.gem += AWG[cl]; S.aw[v] = cl + 1; note('领到奖杯奖励 +' + fmt(AWR[cl]) + ' 金币 +' + AWG[cl] + ' 钻石', true); save(); dirtyUI(); }
     renderSheet(true);
   }
@@ -2893,7 +2916,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     $('msgDot').classList.toggle('on', !!(S.inbox[0] && S.inbox[0].ts > S.msgSeen));
     var un = 0; AW.forEach(function (a) { un += Math.max(0, reached(a) - (S.aw[a.id] || 0)); }); var d = document.querySelector('[data-dot=awards]'); d.textContent = un; d.classList.toggle('on', un > 0);
     var ready = 0; for (var i = 0; i < plots(); i++) if (plotState(i).s === 'ready') ready++; var g = document.querySelector('[data-dot=garden]'); g.textContent = ready; g.classList.toggle('on', ready > 0);
-    var tdn = S.tasks.filter(function (t) { return taskV(t) >= t.n; }).length + (canSign() && S.started ? 1 : 0) + (chapDone() ? 1 : 0), td = document.querySelector('[data-dot=task]'); td.textContent = tdn; td.classList.toggle('on', tdn > 0);
+    var tdn = claimable(), td = document.querySelector('[data-dot=task]'); if (lastTdn != null && tdn > lastTdn && sheet.on !== 'task') note('有任务完成了，去「任务」领奖励'); lastTdn = tdn; td.textContent = tdn; td.classList.toggle('on', tdn > 0);
     var ups = DISHES.filter(function (x) { return x.lv <= S.lv && canLevel(x); }).length, m = document.querySelector('[data-dot=menu]'); m.textContent = ups; m.classList.toggle('on', ups > 0);
   }
   var lastCoins = -1;
