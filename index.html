@@ -34,7 +34,6 @@ img{image-rendering:pixelated}
 .tools{position:fixed;left:0;right:0;bottom:0;padding:8px 8px max(8px,env(safe-area-inset-bottom));display:flex;gap:6px;justify-content:safe center;overflow-x:auto;z-index:6;background:linear-gradient(transparent,rgba(60,90,40,.35))}
 .tb{flex:none;width:74px;border:3px solid var(--edge);background:var(--cream);border-radius:0;padding:4px 2px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;box-shadow:0 3px 0 rgba(0,0,0,.22);position:relative}
 .tb img{width:44px;height:44px}.tb span{font-size:12px;font-weight:400;white-space:nowrap}
-.tb.pri{background:#ffd76a}.tb.pri.on{background:#ffb84d}
 .tsep{flex:none;width:10px;align-self:stretch;position:relative}.tsep::after{content:'';position:absolute;left:4px;top:10px;bottom:10px;width:2px;background:rgba(74,51,38,.35)}
 :root{--topH:128px;--rpW:300px}
 /* top left: who you are */
@@ -48,7 +47,7 @@ img{image-rendering:pixelated}
 .lvbar{flex:1;min-width:40px;height:10px;border:2px solid var(--edge);background:#e6d3ad}.lvbar i{display:block;height:100%;background:#7fbf5a;width:0}
 .pxp small{opacity:.8;white-space:nowrap}
 .shopname{position:fixed;left:max(10px,env(safe-area-inset-left));top:calc(max(10px,env(safe-area-inset-top)) + 86px);z-index:5;background:var(--cream);border:3px solid var(--edge);box-shadow:0 3px 0 rgba(74,46,18,.3);padding:3px 10px;white-space:nowrap;max-width:calc(100vw - 20px);overflow:hidden;text-overflow:ellipsis}
-.shopname .ost{margin-left:6px}.shopname .cbtn{display:inline-block;width:auto;margin:0 0 0 8px;padding:2px 10px;min-height:28px;border-width:2px}.shopname.open .cbtn{display:none}.shopname{pointer-events:auto}.ost.on{color:#3f8f4a}.ost.off{color:#c0392b}
+.shopname .ost{margin-left:6px}.shopname .cbtn{display:inline-block;width:auto;margin:0 0 0 8px;padding:2px 10px;min-height:28px;border-width:2px}.shopname{pointer-events:auto}.ost.on{color:#3f8f4a}.ost.off{color:#c0392b}
 /* top right: money and popularity, then mail, help, settings */
 .res{position:fixed;right:calc(max(10px,env(safe-area-inset-right)) + 172px);top:max(10px,env(safe-area-inset-top));z-index:5;display:flex;gap:8px}
 .rp{display:flex;align-items:center;gap:8px;background:var(--cream);border:3px solid var(--edge);box-shadow:0 4px 0 rgba(74,46,18,.35);padding:5px 6px 5px 8px;min-width:150px;height:56px}
@@ -91,6 +90,15 @@ img{image-rendering:pixelated}
   .rpanel{top:calc(max(10px,env(safe-area-inset-top)) + var(--topH));bottom:auto;max-height:calc(100vh - var(--topH) - 110px);width:min(var(--rpW),calc(100vw - 80px))}
   .rpanel.open .rp-tog{display:block}
 }
+/* v63 HUD: one look for the four edges */
+@media(min-width:1260px){.shopname{left:calc(max(10px,env(safe-area-inset-left)) + 312px);top:max(10px,env(safe-area-inset-top));height:62px;display:flex;align-items:center;gap:4px;padding:0 12px;font-size:12px}.shopname #hRname{font-size:12px}}
+.res{gap:0;background:#f8f8f8;padding:0}.res .rp{box-shadow:none!important;background:transparent;height:56px;min-width:0;padding:5px 8px}@media(min-width:900px){.res .rp b{font-size:20px}}@media(max-width:899px){.res .rp{padding:3px 4px}}.res .rp+.rp{border-left:2px dashed #c8d0dc!important}
+.tools{gap:4px}.tgrp{display:flex;gap:4px;flex:none}.tb{width:70px}.tb.on{background:#ffe9a0}
+@media(hover:hover){.tb[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:220px;white-space:normal;background:#f8f8f8;color:var(--ink);font-size:12px;padding:4px 8px;box-shadow:0 0 0 2px #383840;z-index:8;pointer-events:none;text-align:left}}
+.rb img{width:28px;height:28px}.rb[aria-pressed=true]{background:#ffe9a0}
+.rmini .mline{display:none;white-space:nowrap;margin:0 0 4px}.rmini{display:none;background:#f8f8f8;padding:8px 10px;min-width:200px;font-size:12px}.rpanel:not(.open) .rmini{display:block}.rpanel:not(.open) .rp-tog{display:none!important}
+.rmini .on{color:#3f8f4a}.rmini .off{color:#c0392b}.rmini h3{margin:0 0 4px;font-size:12px}.rmini .kv{padding:2px 0}.rmini .pend{display:flex;flex-direction:column;gap:3px;margin-top:4px}.rmini .pend button{text-align:left;font-size:12px;min-height:26px;padding:2px 6px}.rmini .cbtn{margin-top:6px;min-height:30px;padding:3px}
+@media(max-width:899px){.rmini{min-width:0;padding:4px 8px}.rmini h3,.rmini .kv,.rmini .pend{display:none}.rmini .mline{display:block}.rmini .cbtn{margin:0;display:inline-block;width:auto;padding:2px 8px;min-height:30px}}
 @media(max-width:520px){.prof{width:calc(100vw - 196px);padding:5px 8px 5px 5px;gap:8px}.ava{width:48px;height:48px}.ava img{width:36px;height:46px}.pname span{font-size:12px}.pname em{display:none}.corner{gap:4px}.sq{width:44px;height:48px}.res{gap:4px}
   :root{--topH:190px}.res{top:calc(max(10px,env(safe-area-inset-top)) + 118px)}.shopname{top:calc(max(10px,env(safe-area-inset-top)) + 78px)}}
 .tb.on{background:#ffe08a}.tb:active{transform:translateY(2px)}
@@ -234,14 +242,14 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
   .stv.det .sdet{display:block;position:fixed;inset:0;z-index:30;overflow:auto;background:#f8f8f8;padding:14px}.stv.det .sback{display:inline-flex;margin-bottom:8px}}.award img.tro{width:36px;height:36px;justify-self:center}.award h3{margin:0;font-size:12px}.award p{margin:0;font-size:12px;opacity:.8}
 .off h3{font-size:24px;color:#b8860b;margin:4px 0}
 @media(max-width:640px){.tb{width:58px}.tb img{width:32px;height:32px}}
-@media(max-width:560px){.tsep{width:3px}.tsep::after{left:0;width:2px}.tools{gap:3px;padding-left:4px;padding-right:4px}.tb{flex:1 1 0;min-width:0;width:auto;max-width:62px;border-width:2px;border-radius:0;padding:3px 0 2px}.tb img{width:26px;height:26px}.tb span{font-size:12px}.dot{top:-7px;right:-5px;min-width:17px;height:17px;font-size:12px;padding:0 3px}}
+@media(max-width:560px){.tgrp{flex:3 1 0;min-width:0;gap:0}.tsep{width:3px}.tsep::after{left:0;width:2px}.tools{gap:3px;padding-left:4px;padding-right:4px}.tb{flex:1 1 0;min-width:0;width:auto;max-width:62px;border-width:2px;border-radius:0;padding:3px 0 2px}.tb img{width:26px;height:26px}.tb span{font-size:12px}.dot{top:-7px;right:-5px;min-width:17px;height:17px;font-size:12px;padding:0 3px}}
 
 /* ===== GBA menus (Pokémon FireRed/Emerald style): white boxes, a dark outer frame with clipped corners, a light blue inner line, shadowed text ===== */
 :root{--ink:#383840;--cream:#f8f8f8;--edge:#484858;--pkO:#484858;--pkI:#88c8f0;--pkS:#d0d0c8;--pkH:#3870c0;--pkHd:#183058}
 body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
-.prof,.shopname,.rp,.sq,.rb,.tb,.card,.rp-body,.modal .box,.toast,.btn,.cbtn,.plus,.rp-tog,.selbar,.decobar,.tab,.devp,.seg button,.setrow input[type=text],.ava{border:0!important;border-radius:0!important;
+.prof,.shopname,.rp,.res,.rmini,.sq,.rb,.tb,.card,.rp-body,.modal .box,.toast,.btn,.cbtn,.plus,.rp-tog,.selbar,.decobar,.tab,.devp,.seg button,.setrow input[type=text],.ava{border:0!important;border-radius:0!important;
   box-shadow:0 -3px 0 0 var(--pkO),0 3px 0 0 var(--pkO),-3px 0 0 0 var(--pkO),3px 0 0 0 var(--pkO),inset 0 0 0 2px var(--pkI),3px 6px 0 0 rgba(24,16,24,.3)!important}
-.prof,.shopname,.rp,.sq,.rb,.tb,.card,.modal .box,.toast,.plus,.rp-tog,.selbar,.decobar,.devp{background:#f8f8f8}
+.prof,.shopname,.rp,.res,.rmini,.sq,.rb,.tb,.card,.modal .box,.toast,.plus,.rp-tog,.selbar,.decobar,.devp{background:#f8f8f8}.res .rp{background:transparent}
 .rp-body{background:#c0e8f8;padding:12px}
 .card h3{background:var(--pkH);color:#f8f8f8;text-shadow:1px 1px 0 var(--pkHd);margin:2px 2px 0}
 .card h3 button{border:0;box-shadow:0 0 0 2px #f8f8f8;text-shadow:none}
@@ -254,7 +262,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .lvbar,.bar2{border:0!important;background:#505860;box-shadow:0 0 0 2px var(--pkO);height:8px}
 .lvbar i{background:#58a0e0}
 .ord .pb{background:#505860;box-shadow:0 0 0 1px var(--pkO)}
-.tb{margin:3px}.tb.pri{background:#f8f0a0}.tb.on{background:#c0e8f8}.tb:hover{background:#e8f4fb}
+.tb{margin:3px}.tb.on{background:#ffe9a0}.tb:hover{background:#e8f4fb}
 .tb:hover span::before,.tab:hover::before,.tb.on span::before{content:'▶';color:#e86048;margin-right:2px}
 .tsep::after{background:var(--pkO)}
 .tab[aria-selected=true]{background:var(--pkH);color:#f8f8f8;text-shadow:1px 1px 0 var(--pkHd)}
@@ -271,15 +279,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .pp[aria-pressed=true],.bpick button[aria-pressed=true]{background:#c0e8f8}
 .grid{padding:3px 3px 6px}
 
-   v62（2026-12-16）：装修改成家具商城：左边分组的分类（餐厅家具 / 室内装饰 / 建筑设施 / 室外装饰，旁边写已有几件），顶上装修分（人气上限进度）、摆出来的家具、仓库、看摆放效果；中间家具卡片（装修分、满意度、已有几件、价格或状态），能按价格、装修分、已拥有排序；右边详情（占地、效果、摆放限制、已摆几个），在详情里「买下」（放进仓库）或「买下并摆放」，手机上详情是全屏；娱乐设施每次有人玩 5% 会坏，坏了头上有扳手、客人不玩、不能收进仓库，营业时点它修理（机器价的 10%，支出记在「维修娱乐设施」）；菜单能升级的菜在「升级」按钮和分类页签上有红点，卡片外框按等级变色（白 1–2、绿 3–4、蓝 5–6、紫 7–8、橙 9、金 10），上架的绿色改在按钮上（✓ 已上架）；设置里显示版本号。
-   v61（2026-12-16）：作物改成 1 到 8 小时成熟（生菜 1 小时到柠檬 8 小时，顺序不变，种子价和收成不变；旧存档已经种下的按原来的进度换算，成熟的还是成熟，cropMig / S.gT）；厨师最多 5 位（Lv1、6、12、18、25）；服务员可以分工（员工详情里「负责」：全部 / 端菜 / 拿饮料，s.wk；大家都照常点单和收桌子，某一种没人负责时谁都会去拿），卡片上写分工。
-   v60（2026-12-16）：菜园改版：两个页签顶上都有成熟 / 生长中 / 空地 / 菜园数据卡；「菜地」页有当前种子（换种子、空地全种、全部收成、收成并补种、自动补种开关 S.gAuto）、带编号的菜地图（点一块看进度，单独种或收成）、今天的菜园（种下、收成、收成值、收到什么、正在长什么，记在 S.day 的 gp / gh / gy）；「种子」页卡片写每块收成、每块赚多少、每小时赚多少、用在几道菜，能按每小时最赚 / 成熟最快排序；画面里成熟的菜地会闪一下，鼠标停在菜地上显示是第几块地、种的什么、还要多久。
-   v59（2026-12-16）：服装间改成员工造型管理：顶部统计（员工、自选搭配、套装）；左边人员名单可按职业筛选、搜索名字，每人写职业、等级和现在穿的（默认工作服 / X制服 / 自选搭配）；中间预览加正面 / 背面、全身 / 放大 / 特写和「原始造型」（先问一次）；右边 8 个分类（发型、眼睛、嘴巴、帽子、上衣、下装、肤色、发色），上衣和下装下面直接选颜色，还能自由取色；每个选项标「穿着 / 已拥有 / 价钱」；下面「套装」：默认工作服、开放的风格制服和自己存的套装（最多 12 套，可起名、可删），能「穿上」或「批量更换」（全部员工 / 按职业 / 选中员工，先预览再确认，完成后显示结果）。员工界面的「制服管理」搬到服装间，那里只留「去服装间」按钮。
 /* ===== design pass ===== */
 .note{max-width:72ch;opacity:1;color:#585868}
 .rp small{opacity:1;color:#686870}
 :focus-visible{outline:3px solid #e86048!important;outline-offset:2px}
-   v58（2026-12-16）：市场改成采购中心：顶部数据卡（下次进货、食材种类、库存不足、采购单）；快捷采购「补充不足食材」和「按上架菜单备货（够升 2 级）」；页签按食材分类（蔬菜、水果、肉蛋、海鲜、乳制品、谷物豆类、调味料，MKCAT）和搜索框；卡片统一：大图、右上角稀有度、库存数字和状态（充足 / 偏低 / 缺货 / 菜单用不到，按上架菜下一次升级的需求算 ingNeedMenu()；偏低橙框、缺货红框）、单价、用在哪些菜的小标签、+1 / +5 加进采购单；底部采购单合计，「结算」先弹确认窗口（每样单价、数量可加减、小计、买后库存、合计，金币不够不能买）。顺带修了：卡片的高亮边框被统一外框样式盖住，改用 outline（菜单已上架、员工选中、奖杯可领取的框现在都看得见了）。
 @media(max-width:899px){:root{--toastT:254px}.plus{width:32px;height:32px}}
 .card h3 button{min-height:28px;padding:0 10px}
 /* the right panel: quieter headings, so the restaurant stays the thing you look at */
@@ -287,32 +290,28 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .card h3 button{box-shadow:0 0 0 2px var(--pkO);color:var(--ink);background:#f8f8f8}
 .rp-body{gap:10px}
 .rpanel .rp-tog{display:block;margin-bottom:8px}   /* the panel folds away on every screen size */
-   v57（2026-12-16）：菜单改版：顶部 4 张数据卡（已解锁菜品、本类上架、可以升级、升级缺食材）；规则收进「？说明」；菜品筛选（全部 / 已上架 / 未上架 / 可以升级 / 缺食材）和排序（默认 / 售价最高 / 等级最高 / 做得最快）；卡片统一大小：菜图放大 4 倍、右上角等级、上架状态、售价和做菜时间、精简食材（够的绿色、不够的红色）、底部上架 / 升级按钮；点「升级」打开升级窗口（现在和升级后的售价、做菜时间、满意度、等级，升级消耗，确认升级）；点菜图打开详情（料理风格、分类、售价、时间、今天卖出、配方、升级消耗，能直接上架 / 下架、去升级）。规则不变：做菜不用食材，升级只用食材。
 .short{display:block;color:#c83830;font-size:12px}
 /* icons at whole multiples of their pixel size */
 .tb img{width:40px;height:40px}.rp img,.sq img{width:26px;height:26px}.card h3 img{width:20px;height:20px}.srow img{width:30px;height:30px}.ord img{width:20px;height:16px}
 .ostate,.ost.on{color:#307838}.ost.off{color:#c83830}.kv .on{color:#307838}.kv .off{color:#c83830}
 </style>
 <canvas id="cv" aria-label="餐厅画面"></canvas><canvas id="cvT" aria-hidden="true"></canvas>
-   v56（2026-12-16）：奖杯页改成「成就收藏馆」：顶部收藏进度（百分比、已获得 / 待领取 / 未完成）和收藏里程碑（每 10 个奖杯一个，共 11 个，msReward() 给金币和钻石，S.msc 已领数）；页签按分类（全部、餐厅经营、菜品料理、员工管理、客人服务、装修建设、特殊成就，AWCAT）；状态筛选（进行中 / 可领取 / 已完成）和排序（默认、即将完成、最近获得 S.awt、可领取优先、按等级）；三列卡片分三种状态（可领取金框、已获得、进行中），没拿到的显示自己奖杯的灰色样子；点奖杯打开详情窗口（三级目标、奖励、奖杯和装修分，可直接领取）；新增成就「员工培养」（员工升级次数 S.st.staffup，奖杯图案 chev）。顺带修了：弹窗关掉时如果打开它的按钮已经重画，焦点不再跳到功能栏。
 <section class="prof" aria-label="店长资料"><button class="ava" id="hAva" aria-label="给店长换装" title="给店长换装"><img id="hAvaImg" alt=""><i id="hLvB">1</i></button>
   <div class="pinfo"><div class="pname"><span>店长</span><em id="hTitle">新手店主</em></div><div class="pxp" id="hLvRow"><span id="hLv">Lv.1</span><div class="lvbar"><i id="hXp"></i></div><small id="hXpT">0/30</small></div></div></section>
 <div class="shopname" id="hShop"><span id="hRname">我的小餐厅</span><span class="ost off" id="hState">● 休息中</span><button class="cbtn go" id="bOpen2">开始营业</button></div>
-<div class="res" aria-live="polite">
+<div class="res" aria-label="资源" aria-live="polite">
   <div class="rp"><img id="hiCoin" alt=""><span><small>金币</small><b id="hCoins">0</b></span><button class="plus" id="pCoin" aria-label="怎么赚金币">+</button></div>
   <div class="rp"><img id="hiGem" alt=""><span><small>钻石</small><b id="hGem">0</b></span><button class="plus" id="pGem" aria-label="用钻石加速">+</button></div>
   <div class="rp"><img id="hiPop" alt=""><span><small>人气</small><b><span id="hPop" style="display:inline">0</span><small id="hPopMax"></small></b></span></div>
 </div>
 <div class="corner"><button class="sq" id="bMsg" aria-label="消息中心"><img id="icMsg" alt=""><i class="rd" id="msgDot"></i></button><button class="sq" id="bHelp" aria-label="新手指南"><img id="icHelp" alt=""></button><button class="sq" id="bSet" aria-label="设置"><img id="icSet" alt=""></button></div>
-   v55（2026-12-16）：「任务」改成任务中心：一页里放主线、支线、签到，上面用「全部 / 主线 / 支线 / 签到」筛选（默认全部）；顶部 4 张数据卡（主线章节、支线今天还能领、签到本轮第几天、可以领奖几项 +「一键领取」）；主线显示目标进度、奖励、这一章能用的东西和后续章节；支线 3 张卡；签到 7 天一排（已领 / 今天）；「一键领取」一次领完支线、今天的签到和主线章节（claimAll()）；完成章节后任务中心顶部出现下一章开始的提示；有任务新完成时（任务窗口没开）提示去领。三种任务各自的规则不变（签到漏签不重置）。
-<div class="zoom"><button class="rb" id="zIn" aria-label="放大" title="放大">+</button><button class="rb" id="zOut" aria-label="缩小" title="缩小">−</button><button class="rb" id="zFit" aria-label="回到餐厅" title="回到餐厅" style="font-size:12px">⌂</button><button class="rb" id="zDev" aria-label="开发者模式" aria-expanded="false" style="font-size:12px;display:none">DEV</button></div>
+<div class="zoom"><button class="rb" id="zIn" aria-label="放大" title="放大">+</button><button class="rb" id="zOut" aria-label="缩小" title="缩小">−</button><button class="rb" id="zFit" aria-label="回到餐厅" title="回到餐厅：重置视角" style="font-size:12px">⌂</button><button class="rb" id="zGrid" aria-pressed="false" aria-label="网格" title="网格：在地上画出格子，方便摆家具"><img id="icGrid" alt=""></button><button class="rb" id="zDeco" aria-label="装修" title="装修：摆家具、换地板墙纸、扩建"><img id="icDeco2" alt=""></button><button class="rb" id="zDev" aria-label="开发者模式" aria-expanded="false" style="font-size:12px;display:none">DEV</button></div>
 <section class="devp" id="devP" aria-label="开发者模式"></section><div class="devfps" id="devFps" aria-hidden="true"></div>
 <div class="toast fun" id="toast" role="status"></div>
-<aside class="rpanel" id="side" aria-label="经营面板"><button class="rp-tog" id="sideH" aria-expanded="false" aria-controls="sideB"><span id="sideN">经营</span></button><div class="rp-body" id="sideB">
+<aside class="rpanel" id="side" aria-label="经营面板"><section class="rmini" id="sideMini" aria-label="餐厅实时状态"></section><button class="rp-tog" id="sideH" aria-expanded="false" aria-controls="sideB"><span id="sideN">经营</span></button><div class="rp-body" id="sideB">
   <section class="card"><h3><img id="icC1" alt="">今日经营</h3><div class="cb"><div id="rc1"></div><button class="cbtn go" id="bOpen">开始营业</button><div id="rc1o"></div></div></section>
   <section class="card"><h3><img id="icC2" alt="">员工团队</h3><div class="cb"><div id="rc2"></div><button class="cbtn" id="bHire">＋ 招募员工</button></div></section>
   <section class="card"><h3><img id="icC4" alt="">餐厅动态<button id="bAllMsg" aria-label="打开消息中心">全部消息</button></h3><div class="cb"><ul class="feed" id="rc4"></ul></div></section>
-   v54（2026-12-16）：经营报表改成仪表盘：「今天」顶部 4 张数据卡（收入、支出、净利润、客人和平均满意度），每小时图表能切换收入 / 支出（新记 D.hro 每小时支出），收入来源和支出项目分开、带图标、金额右对齐、有合计，客人表现（客人、满意度、流失）和今日畅销排行（前 5 名带名次和比例条）；「近 7 天」顶部累计收入 / 支出 / 净利润 / 客人，每日收入和支出对比柱状图、每日客人和每日平均满意度图、最佳和最差营业日、每日经营数据表。
   <section class="card"><h3><img id="icC3" alt="">人气与装修</h3><div class="cb" id="rc3"></div></section>
 </div></aside>
 <nav class="tools" id="tools" aria-label="工具栏"></nav>
@@ -324,8 +323,6 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <div class="decobar" id="decoBar" role="region" aria-label="装修"><button class="sellz" id="dbSell" aria-label="卖家具：把家具拖到这里卖掉，卖回一半价钱"><img id="dbSellI" alt=""><span>卖家具</span></button><div class="dbin"><span id="dbT"></span><button class="btn" id="dbShop">买家具</button><button class="btn y" id="dbDone"></button></div></div>
 <div class="modal" id="mStart" role="alertdialog" aria-modal="true" aria-labelledby="sgT" aria-describedby="sgD"><div class="box" style="width:min(100%,420px)"><h2 class="fun" id="sgT">装修好了吗？</h2><p id="sgD">开始营业后时间开始走：客人上门，菜园生长，进货开始倒数。之后想再装修，先暂停营业就行。</p><div class="gnav"><button class="btn" data-close data-autofocus>继续装修</button><button class="btn y" id="sgGo">开始营业</button></div></div></div>
 <div class="modal" id="mPause" role="alertdialog" aria-modal="true" aria-labelledby="paT" aria-describedby="paD"><div class="box" style="width:min(100%,420px)"><h2 class="fun" id="paT">装修要先暂停营业</h2><p id="paD">暂停后不再来新客人，店里的客人吃完再走；有人在用的桌椅、正在做菜的灶台要等一下才能动。</p><div class="gnav"><button class="btn" data-close data-autofocus>继续营业</button><button class="btn y" id="paGo">暂停营业并装修</button></div></div></div>
-   v53（2026-12-16）：员工界面里职业已经雇满（到最多人数）时不再显示「雇一位…」卡片。
-   v52（2026-12-16）：员工界面改版：左边职业列表（人数 / 名额），中间统一大小的员工卡片（放大头像、正在做什么、经验条、速度和手艺、体力数字和条），电脑右侧详情栏、手机点「查看详情」全屏看（服装、属性、等级加成、升级、换装、解雇）；职业说明收成一行，点「？说明」展开；员工加经验（干活攒经验 xpNeed()，满了才能付金币升级，旧存档从 0 起）；「制服管理」收起来，选制服和范围（全部员工 / 当前职业 / 选中员工）后「应用制服」先确认人数再换、换完显示结果，每人换自己职业那套；清洁工和经理也有每个风格的制服；去掉原来的「全员换上…制服」按钮。
 <div class="selbar" id="selbar"></div>
 <div class="modal" id="mDress" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="box dbox"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h2 class="fun" id="dT">服装间</h2><span class="dstat" id="dStat"></span><span class="coin" id="dCoins" style="margin-left:auto"></span><button class="rb" data-close aria-label="关闭服装间">×</button></div>
   <div class="dress3"><aside class="dleft"><div class="seg" id="dRole" role="group" aria-label="按职业看"></div><input type="text" id="dQ" placeholder="搜索名字" aria-label="搜索员工" autocomplete="off"><div class="people" id="dPeople"></div></aside>
@@ -343,6 +340,18 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v63（2026-12-16）：界面统一：顶上左边资料卡，店名牌（店名 · 风格、营业状态、开始 / 暂停营业一个按钮）在宽屏排在资料卡右边，金币 / 钻石 / 人气合成一条资源栏，旁边是消息 / 指南 / 设置；底部功能栏分三组（餐厅管理：装修 菜单 员工；资源管理：服装 市场 菜园；成长与成就：任务 报表 奖杯），按钮一样大，打开的是浅黄色，鼠标停下显示说明；左边工具栏多了网格开关（装修时默认开，营业时默认关，S.gridE / S.grid）和装修入口；右边经营面板默认收起成「餐厅实时状态」小卡（营业状态、店里 / 排队客人、订单、待处理：奖励可领、菜能升级、菜地成熟、设施坏了，点一项直接打开），「展开经营面板」看完整面板，设置里只剩展开 / 收起；户外新加陶土花盆、欢迎牌、向日葵丛、装饰灯串；修好了从 v52 起误插进样式和页面里的更新记录（几条样式因此失效）。
+   v62（2026-12-16）：装修改成家具商城：左边分组的分类（餐厅家具 / 室内装饰 / 建筑设施 / 室外装饰，旁边写已有几件），顶上装修分（人气上限进度）、摆出来的家具、仓库、看摆放效果；中间家具卡片（装修分、满意度、已有几件、价格或状态），能按价格、装修分、已拥有排序；右边详情（占地、效果、摆放限制、已摆几个），在详情里「买下」（放进仓库）或「买下并摆放」，手机上详情是全屏；娱乐设施每次有人玩 5% 会坏，坏了头上有扳手、客人不玩、不能收进仓库，营业时点它修理（机器价的 10%，支出记在「维修娱乐设施」）；菜单能升级的菜在「升级」按钮和分类页签上有红点，卡片外框按等级变色（白 1–2、绿 3–4、蓝 5–6、紫 7–8、橙 9、金 10），上架的绿色改在按钮上（✓ 已上架）；设置里显示版本号。
+   v61（2026-12-16）：作物改成 1 到 8 小时成熟（生菜 1 小时到柠檬 8 小时，顺序不变，种子价和收成不变；旧存档已经种下的按原来的进度换算，成熟的还是成熟，cropMig / S.gT）；厨师最多 5 位（Lv1、6、12、18、25）；服务员可以分工（员工详情里「负责」：全部 / 端菜 / 拿饮料，s.wk；大家都照常点单和收桌子，某一种没人负责时谁都会去拿），卡片上写分工。
+   v60（2026-12-16）：菜园改版：两个页签顶上都有成熟 / 生长中 / 空地 / 菜园数据卡；「菜地」页有当前种子（换种子、空地全种、全部收成、收成并补种、自动补种开关 S.gAuto）、带编号的菜地图（点一块看进度，单独种或收成）、今天的菜园（种下、收成、收成值、收到什么、正在长什么，记在 S.day 的 gp / gh / gy）；「种子」页卡片写每块收成、每块赚多少、每小时赚多少、用在几道菜，能按每小时最赚 / 成熟最快排序；画面里成熟的菜地会闪一下，鼠标停在菜地上显示是第几块地、种的什么、还要多久。
+   v59（2026-12-16）：服装间改成员工造型管理：顶部统计（员工、自选搭配、套装）；左边人员名单可按职业筛选、搜索名字，每人写职业、等级和现在穿的（默认工作服 / X制服 / 自选搭配）；中间预览加正面 / 背面、全身 / 放大 / 特写和「原始造型」（先问一次）；右边 8 个分类（发型、眼睛、嘴巴、帽子、上衣、下装、肤色、发色），上衣和下装下面直接选颜色，还能自由取色；每个选项标「穿着 / 已拥有 / 价钱」；下面「套装」：默认工作服、开放的风格制服和自己存的套装（最多 12 套，可起名、可删），能「穿上」或「批量更换」（全部员工 / 按职业 / 选中员工，先预览再确认，完成后显示结果）。员工界面的「制服管理」搬到服装间，那里只留「去服装间」按钮。
+   v58（2026-12-16）：市场改成采购中心：顶部数据卡（下次进货、食材种类、库存不足、采购单）；快捷采购「补充不足食材」和「按上架菜单备货（够升 2 级）」；页签按食材分类（蔬菜、水果、肉蛋、海鲜、乳制品、谷物豆类、调味料，MKCAT）和搜索框；卡片统一：大图、右上角稀有度、库存数字和状态（充足 / 偏低 / 缺货 / 菜单用不到，按上架菜下一次升级的需求算 ingNeedMenu()；偏低橙框、缺货红框）、单价、用在哪些菜的小标签、+1 / +5 加进采购单；底部采购单合计，「结算」先弹确认窗口（每样单价、数量可加减、小计、买后库存、合计，金币不够不能买）。顺带修了：卡片的高亮边框被统一外框样式盖住，改用 outline（菜单已上架、员工选中、奖杯可领取的框现在都看得见了）。
+   v57（2026-12-16）：菜单改版：顶部 4 张数据卡（已解锁菜品、本类上架、可以升级、升级缺食材）；规则收进「？说明」；菜品筛选（全部 / 已上架 / 未上架 / 可以升级 / 缺食材）和排序（默认 / 售价最高 / 等级最高 / 做得最快）；卡片统一大小：菜图放大 4 倍、右上角等级、上架状态、售价和做菜时间、精简食材（够的绿色、不够的红色）、底部上架 / 升级按钮；点「升级」打开升级窗口（现在和升级后的售价、做菜时间、满意度、等级，升级消耗，确认升级）；点菜图打开详情（料理风格、分类、售价、时间、今天卖出、配方、升级消耗，能直接上架 / 下架、去升级）。规则不变：做菜不用食材，升级只用食材。
+   v56（2026-12-16）：奖杯页改成「成就收藏馆」：顶部收藏进度（百分比、已获得 / 待领取 / 未完成）和收藏里程碑（每 10 个奖杯一个，共 11 个，msReward() 给金币和钻石，S.msc 已领数）；页签按分类（全部、餐厅经营、菜品料理、员工管理、客人服务、装修建设、特殊成就，AWCAT）；状态筛选（进行中 / 可领取 / 已完成）和排序（默认、即将完成、最近获得 S.awt、可领取优先、按等级）；三列卡片分三种状态（可领取金框、已获得、进行中），没拿到的显示自己奖杯的灰色样子；点奖杯打开详情窗口（三级目标、奖励、奖杯和装修分，可直接领取）；新增成就「员工培养」（员工升级次数 S.st.staffup，奖杯图案 chev）。顺带修了：弹窗关掉时如果打开它的按钮已经重画，焦点不再跳到功能栏。
+   v55（2026-12-16）：「任务」改成任务中心：一页里放主线、支线、签到，上面用「全部 / 主线 / 支线 / 签到」筛选（默认全部）；顶部 4 张数据卡（主线章节、支线今天还能领、签到本轮第几天、可以领奖几项 +「一键领取」）；主线显示目标进度、奖励、这一章能用的东西和后续章节；支线 3 张卡；签到 7 天一排（已领 / 今天）；「一键领取」一次领完支线、今天的签到和主线章节（claimAll()）；完成章节后任务中心顶部出现下一章开始的提示；有任务新完成时（任务窗口没开）提示去领。三种任务各自的规则不变（签到漏签不重置）。
+   v54（2026-12-16）：经营报表改成仪表盘：「今天」顶部 4 张数据卡（收入、支出、净利润、客人和平均满意度），每小时图表能切换收入 / 支出（新记 D.hro 每小时支出），收入来源和支出项目分开、带图标、金额右对齐、有合计，客人表现（客人、满意度、流失）和今日畅销排行（前 5 名带名次和比例条）；「近 7 天」顶部累计收入 / 支出 / 净利润 / 客人，每日收入和支出对比柱状图、每日客人和每日平均满意度图、最佳和最差营业日、每日经营数据表。
+   v53（2026-12-16）：员工界面里职业已经雇满（到最多人数）时不再显示「雇一位…」卡片。
+   v52（2026-12-16）：员工界面改版：左边职业列表（人数 / 名额），中间统一大小的员工卡片（放大头像、正在做什么、经验条、速度和手艺、体力数字和条），电脑右侧详情栏、手机点「查看详情」全屏看（服装、属性、等级加成、升级、换装、解雇）；职业说明收成一行，点「？说明」展开；员工加经验（干活攒经验 xpNeed()，满了才能付金币升级，旧存档从 0 起）；「制服管理」收起来，选制服和范围（全部员工 / 当前职业 / 选中员工）后「应用制服」先确认人数再换、换完显示结果，每人换自己职业那套；清洁工和经理也有每个风格的制服；去掉原来的「全员换上…制服」按钮。
    v51（2026-12-16）：奖杯成就从 12 个加到 36 个（新增主线章节、签到、支线任务、娱乐收入和次数、菜园扩建、露台、常客、单块地板、家具、户外摆设、人气、存款、稀有食材、结伴客人、满级菜，以及每个风格一个；新计数 S.st.tasks / fun / play / rare / groups）；每个成就一种奖杯造型（EMB 图案 + 底座，或挂墙的圆木牌），铜银金换颜色；每升一级就把那一级的奖杯放进仓库，摆出来加装修分（3 / 6 / 12），不能卖、不在商店出现；旧存档由 trophyGive() 补发已经拿到的奖杯；奖杯列表显示自己的奖杯图。「老顾客」改叫「常客」。
    v50（2026-12-16）：去掉 v49 的「单块铺」刷地板，改成单块地板家具：每种地板都有 1 × 1 的单块版（商店「单块地板」，价钱是地板价的 1/50，最少 5），像家具一样摆、拖动、收进仓库、卖掉；单块地板在最底层（rug: 2），桌椅、地毯都能压在上面，上面有家具时按到的是家具；买一块后可以一直摆，每摆一块收一块的钱；v49 存档里刷过的格子由 flMig() 变成单块地板。装修条最左边加「卖家具」收银机：把家具拖上去放手就卖掉（半价，收银台不能卖）。去掉撤销条：卖家具直接卖、消息中心留记录；解雇员工先在卡片里问一次（「留下」在前、默认聚焦）。
    v49（2026-12-16）：地板可以一块一块铺：装修里地板卡片的「单块铺」进入刷地板，在店里或露台上点、按住拖动都能铺，每块收一点钱（地板价的 1/50，最少 5），一笔可在 10 秒内撤销并退钱；「清除单块地板」免费恢复原样；单块地板存在 S.fl（"x,y" → 地板），扩建店面时露台上的跟着挪；Esc、「铺好了」都会结束并回到弹窗。
@@ -765,6 +774,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     bench_o: { nm: '户外长椅', k: 'out', c: 900, ap: 3, lv: 6, w: 2 }, planter_o: { nm: '木花箱', k: 'out', c: 700, ap: 2, lv: 6 }, hedge: { nm: '树篱', k: 'out', c: 1100, ap: 3, lv: 7, w: 2 },
     birdbath: { nm: '鸟浴盆', k: 'out', c: 1600, ap: 4, lv: 8 }, firepit: { nm: '篝火盆', k: 'out', c: 2400, ap: 5, lv: 10 }, windmill: { nm: '小风车', k: 'out', c: 3000, ap: 6, lv: 12 },
     arch: { nm: '花拱门', k: 'out', c: 4200, ap: 8, lv: 14, w: 2 }, fountain_o: { nm: '喷水池', k: 'out', c: 9000, ap: 12, lv: 18, w: 2, h: 2 },
+    pot_o: { nm: '陶土花盆', k: 'out', c: 400, ap: 1, lv: 6 }, welcome_o: { nm: '欢迎牌', k: 'out', c: 600, ap: 2, lv: 6 }, sunfl_o: { nm: '向日葵丛', k: 'out', c: 900, ap: 3, lv: 7 }, lights_o: { nm: '装饰灯串', k: 'out', c: 2800, ap: 7, lv: 9, w: 2 },
     door_dbl: { nm: '双开木门', k: 'door', c: 2000, ap: 5, lv: 6, dbl: 1, fr: '#5a3a1e', lf: '#a8703f', pn: '#8f5d33' }, door_dblg: { nm: '双开玻璃门', k: 'door', c: 5000, ap: 9, lv: 12, dbl: 1, fr: '#3a3a40', lf: '#e8f0f4', gl: 1 },
     door_dblr: { nm: '双开朱红门', k: 'door', c: 8000, ap: 12, lv: 16, dbl: 1, fr: '#3a2010', lf: '#c0302a', pn: '#8a2020', stud: 1 },
     /* v47: things guests play with after their meal, for a fee */
@@ -855,10 +865,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   /* ================= state ================= */
   var uidN = 1;
   function fresh() {
-    var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
+    var s = { v: 1, side: 0, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], sp: [], mn: [], sf: ['noodle'], sn: [], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, trg: 1, outfits: [], gAuto: 0, gT: 1, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0, tasks: 0, fun: 0, play: 0, rare: 0, groups: 0, staffup: 0, fix: 0 }, aw: {}, awt: {}, msc: 0, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, trg: 1, outfits: [], gAuto: 0, gT: 1, grid: 0, gridE: 1, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0, tasks: 0, fun: 0, play: 0, rare: 0, groups: 0, staffup: 0, fix: 0 }, aw: {}, awt: {}, msc: 0, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
     add('st', 1, 1); add('vend', 7, 0); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
@@ -1974,6 +1984,15 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (id === 'planter_o') { box3(x + 0.16, y + 0.16, x + 0.84, y + 0.84, 0, 10, '#a8703f', '#8f5d33', '#74492c', OLC); box3(x + 0.22, y + 0.22, x + 0.78, y + 0.78, 10, 16, '#6fbf6b', '#4f9a5c', '#3f7a4a');   // a wooden flower box
       c = P(x + 0.5, y + 0.5, 16); [[-4, -1, '#e0475b'], [2, -2, '#f2c14e'], [-1, 1, '#f6a8c8'], [4, 1, '#ffffff']].forEach(function (f2) { circ(c[0] + f2[0], c[1] + f2[1], 1.6, f2[2], OLC); }); }
     else if (id === 'hedge') { box3(x + 0.06, y + 0.2, x + 1.94, y + 0.8, 0, 18, '#5aa56b', '#4f9a5c', '#3f7a4a', OLC); for (var hk = 0; hk < 6; hk++) { var hq = P(x + 0.2 + hk * 0.3, y + 0.5, 18); circ(hq[0], hq[1], 2, '#6fbf6b'); } }   // a clipped hedge
+    else if (id === 'pot_o') { box3(x + 0.3, y + 0.3, x + 0.7, y + 0.7, 0, 11, '#d0804a', '#b0643a', '#8c4a26', OLC); c = P(x + 0.5, y + 0.5, 11); ell(c[0], c[1], 5.4, 2.4, '#5a3a22');   // a clay pot of flowers
+      [[-3, -6, '#e0475b'], [2, -8, '#f6a8c8'], [0, -4, '#f2c14e'], [4, -5, '#e0475b']].forEach(function (f2) { line([c[0] + f2[0] * 0.4, c[1]], [c[0] + f2[0], c[1] + f2[1]], '#4f9a5c', 1.2); circ(c[0] + f2[0], c[1] + f2[1], 1.9, f2[2], OLC); }); }
+    else if (id === 'welcome_o') { c = P(x + 0.5, y + 0.5, 0); line([c[0] - 6, c[1] + 1], [c[0] - 3, c[1] - 26], '#8f5d33', 2); line([c[0] + 6, c[1] + 1], [c[0] + 3, c[1] - 26], '#8f5d33', 2);   // a chalkboard on an easel
+      rr(c[0] - 8, c[1] - 26, 16, 16, 0, '#a8703f', OLC); rr(c[0] - 6.5, c[1] - 24.5, 13, 13, 0, '#3f5a48'); [[-4, -21, 8], [-4, -18, 6], [-4, -15, 7]].forEach(function (l2) { rr(c[0] + l2[0], c[1] + l2[1], l2[2], 1, 0, '#f4f0e6'); }); circ(c[0] + 3.5, c[1] - 14.6, 1.3, '#e0475b'); }
+    else if (id === 'sunfl_o') { c = P(x + 0.5, y + 0.5, 0); ell(c[0], c[1], 7, 3, '#4f7a3a', OLC); [[-4, 24, -1], [1, 30, 0], [5, 22, 1]].forEach(function (s2) {   // sunflowers, three tall heads
+        line([c[0] + s2[0] * 0.5, c[1]], [c[0] + s2[0], c[1] - s2[1]], '#4f9a5c', 1.6); ell(c[0] + s2[0] - 2.5, c[1] - s2[1] * 0.5, 2.6, 1.2, '#5aa56b'); circ(c[0] + s2[0], c[1] - s2[1], 4, '#f2c14e', OLC); circ(c[0] + s2[0], c[1] - s2[1], 1.7, '#7a4b28'); }); }
+    else if (id === 'lights_o') { [0.12, 1.88].forEach(function (lx) { box3(x + lx - 0.05, y + 0.45, x + lx + 0.05, y + 0.55, 0, 36, '#6a5a4a', '#5a4a3a', '#4a3a2e', OLC); });   // two posts with a string of bulbs
+      var lp = []; for (var lk2 = 0; lk2 <= 8; lk2++) { var lt = lk2 / 8; lp.push(P(x + 0.12 + lt * 1.76, y + 0.5, 34 - Math.sin(lt * Math.PI) * 7)); }
+      for (lk2 = 0; lk2 < 8; lk2++) line(lp[lk2], lp[lk2 + 1], '#3a3a40', 1); for (lk2 = 1; lk2 < 8; lk2++) circ(lp[lk2][0], lp[lk2][1] + 2, 1.6, ['#f2c14e', '#e0475b', '#7fc4e0', '#5ac46b'][lk2 % 4], OLC); }
     else if (id === 'birdbath') { c = P(x + 0.5, y + 0.5, 0); ell(c[0], c[1], 5, 2, '#a8a8a4', OLC); rr(c[0] - 1.6, c[1] - 12, 3.2, 12, 0.8, '#c9c4b8', OLC); ell(c[0], c[1] - 13, 8, 3.2, '#c9c4b8', OLC); ell(c[0], c[1] - 13.4, 6.4, 2.2, '#7fc4e0');   // a stone bird bath
       ell(c[0] + 3, c[1] - 17, 2.2, 1.6, '#7a5a3a', OLC); circ(c[0] + 4.8, c[1] - 18.4, 1.2, '#7a5a3a', OLC); }
     else if (id === 'firepit') { box3(x + 0.16, y + 0.16, x + 0.84, y + 0.84, 0, 6, '#8a8a90', '#6a6a70', '#55555b', OLC); poly([P(x + 0.26, y + 0.26, 6), P(x + 0.74, y + 0.26, 6), P(x + 0.74, y + 0.74, 6), P(x + 0.26, y + 0.74, 6)], '#2a2a30');   // a fire pit
@@ -2138,7 +2157,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (o.t === 'neon') { var on = RM() || Math.sin(now * 6) > -0.9; poly(wq(wall, p + 0.05, p1 - 0.05, 30, 44), '#2c2440', OLC);
       onWall(wall, wp(wall, wall === 'A' ? p + 0.3 : p1 - 0.3, 33.5), function () { ctx.shadowColor = '#ff5fa2'; ctx.shadowBlur = on ? 8 : 0; T('好吃', 0, 0, on ? '#ff7ab8' : '#a35a7a', 'bold 12px system-ui'); ctx.shadowBlur = 0; }); }
   }
-  var MIRROR = { plant: 1, plant2: 1, lampf: 1, parasol: 1, tree: 1, slamp: 1, lantern: 1, andon: 1, bonsai: 1, jar: 1, hanlamp: 1, candle: 1, vase: 1, cactus: 1, vase_cn: 1, bamboo: 1, celadon: 1, tourou: 1, lotus: 1, orchid: 1, birdbath: 1, firepit: 1, windmill: 1, fountain_o: 1, bananap: 1, olivetree: 1, barrel: 1, fountain: 1, gumball: 1, brassl: 1, palm: 1 };   // round things: turning just mirrors them
+  var MIRROR = { plant: 1, plant2: 1, lampf: 1, parasol: 1, tree: 1, slamp: 1, lantern: 1, andon: 1, bonsai: 1, jar: 1, hanlamp: 1, candle: 1, vase: 1, cactus: 1, vase_cn: 1, bamboo: 1, celadon: 1, tourou: 1, lotus: 1, orchid: 1, birdbath: 1, firepit: 1, pot_o: 1, welcome_o: 1, sunfl_o: 1, windmill: 1, fountain_o: 1, bananap: 1, olivetree: 1, barrel: 1, fountain: 1, gumball: 1, brassl: 1, palm: 1 };   // round things: turning just mirrors them
   function inFrame(o, x, y, fn) { var r = o.r || 0, t = IT[o.t];
     if (!r || t.k === 'table' || t.k === 'chair') { fn(); return; }
     if (MIRROR[o.t]) { if (r & 1) { var c = P(x + 0.5, y + 0.5, 0); ctx.save(); ctx.translate(c[0], 0); ctx.scale(-1, 1); ctx.translate(-c[0], 0); fn(); ctx.restore(); } else fn(); return; }
@@ -2159,7 +2178,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ctx.drawImage(img, Math.round(q[0] - ax), Math.round(q[1] - ay));
     if (IT[o.t].k === 'table') drawTable(o, x, y, false, 'plates'); }
   function drawObj(o, x, y, now) { var k = IT[o.t].k; inFrame(o, x, y, function () { if (k === 'tro') drawTrophy(o, x, y); else if (k === 'table') drawTable(o, x, y); else if (k === 'chair') drawChair(o, x, y); else if (k === 'stove') drawStove(o, x, y, now); else if (k === 'cash') drawCash(o, x, y, now); else if (k === 'vend') drawVend(o, x, y, now); else drawDecor(o, x, y, now); }); }
-  var HT = { tile: 1, tro: 34, gamebox: 42, claw: 44, slot: 40, esport: 32, vend: 44, part_wood: 32, part_low: 14, part_glass: 34, part_green: 30, part_cloth: 34, bench_o: 16, planter_o: 18, hedge: 20, birdbath: 18, firepit: 18, windmill: 46, arch: 46, fountain_o: 26, elephant: 20, lotus: 18, orchid: 28, bananap: 44, olivetree: 36, barrel: 24, pizzaoven: 26, fountain: 24, gumball: 30, soda: 42, arcade: 42, surfb: 44, brassl: 30, spicejar: 32, peacock: 32, palm: 40, vase: 22, cactus: 30, vase_cn: 26, bamboo: 40, cakec: 30, gclock: 46, neko: 20, tourou: 34, celadon: 24, kchest: 30, lantern: 44, screen: 34, andon: 26, bonsai: 28, jar: 20, hanlamp: 44, candle: 30, wine: 36, fridge: 44, sink: 26, sofa: 24, table: 16, chair: 20, stove: 20, cash: 24, plant: 22, plant2: 36, lampf: 38, shelf: 36, juke: 30, aqua: 26, statue: 36, rug: 0, flowerbed: 12, parasol: 48, tree: 46, slamp: 58 };
+  var HT = { tile: 1, tro: 34, gamebox: 42, claw: 44, slot: 40, esport: 32, vend: 44, part_wood: 32, part_low: 14, part_glass: 34, part_green: 30, part_cloth: 34, bench_o: 16, planter_o: 18, pot_o: 18, welcome_o: 28, sunfl_o: 34, lights_o: 40, hedge: 20, birdbath: 18, firepit: 18, windmill: 46, arch: 46, fountain_o: 26, elephant: 20, lotus: 18, orchid: 28, bananap: 44, olivetree: 36, barrel: 24, pizzaoven: 26, fountain: 24, gumball: 30, soda: 42, arcade: 42, surfb: 44, brassl: 30, spicejar: 32, peacock: 32, palm: 40, vase: 22, cactus: 30, vase_cn: 26, bamboo: 40, cakec: 30, gclock: 46, neko: 20, tourou: 34, celadon: 24, kchest: 30, lantern: 44, screen: 34, andon: 26, bonsai: 28, jar: 20, hanlamp: 44, candle: 30, wine: 36, fridge: 44, sink: 26, sofa: 24, table: 16, chair: 20, stove: 20, cash: 24, plant: 22, plant2: 36, lampf: 38, shelf: 36, juke: 30, aqua: 26, statue: 36, rug: 0, flowerbed: 12, parasol: 48, tree: 46, slamp: 58 };
   Object.keys(IT).forEach(function (k) { var fm = IT[k].fam; if (fm && HT[k] == null) HT[k] = HT[fm]; });   // style kitchen pieces are as tall as the plain ones
   function outline(o, x, y) { var t = IT[o.t], h = HT[o.t] != null ? HT[o.t] : HT[t.k] != null ? HT[t.k] : 20, fw = FW(o), fh = FH(o); return [P(x, y, h), P(x + fw, y, h), P(x + fw, y, 0), P(x + fw, y + fh, 0), P(x, y + fh, 0), P(x, y + t.h, h)]; }
   function inPoly(pt, ps) { var c = false; for (var i = 0, j = ps.length - 1; i < ps.length; j = i++) { var a = ps[i], b = ps[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
@@ -2374,6 +2393,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var A = wallImg('A', w), Bw = wallImg('B', h); ctx.drawImage(A, 0, -(WALLH + 4)); ctx.drawImage(Bw, -16 * h, -(WALLH + 4));
     doorFrame(dv[1]);
     if (editing) for (x = 0; x < GW(); x++) for (y = 0; y < hp; y++) if (onLot(x, y)) tileAt2(roadTile('grid', 0), x, y); }
+  function drawGrid(w, h, hp) { ctx.globalAlpha = 0.2; var c = '#30486a', pw = patW();   // thin lines along every tile edge of the room and the patio
+    for (var x = 0; x <= w; x++) line(P(x, 0), P(x, h), c, 1); for (var y = 0; y <= h; y++) line(P(0, y), P(w, y), c, 1);
+    if (hp > h) { for (x = 0; x <= pw; x++) line(P(x, h), P(x, hp), c, 1); for (y = h + 1; y <= hp; y++) line(P(0, y), P(pw, y), c, 1); }
+    ctx.globalAlpha = 1; }
   function drawGhostTiles() { if (!dragG || dragG.wall) return; var img = roadTile(dragG.ok ? 'ok' : 'bad', 0);
     for (var x = dragG.x; x < dragG.x + FW(dragG.o); x++) for (var y = dragG.y; y < dragG.y + FH(dragG.o); y++) tileAt2(img, x, y);
     var kd = IT[dragG.o.t].k; if (kd === 'stove' || kd === 'fun') { var b = kd === 'fun' ? funSpot(dragG.o, dragG.x, dragG.y) : spotOf(dragG.o, dragG.x, dragG.y); tileAt2(img, b[0], b[1]); standTile(b[0], b[1]); } }   // the chef's spot moves with the stove
@@ -2456,6 +2479,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     S.items.forEach(function (o) { if (IT[o.t].rug !== 1) return; var p = posOf(o); inFrame(o, p[0], p[1], function () { drawRug(o, p[0], p[1]); }); hitList.push({ o: o, ps: outline(o, p[0], p[1]) }); });
     spills.forEach(function (q) { var c = P(q.x + 0.5 + q.jx, q.y + 0.5 + q.jy), k = q.s;
       ell(c[0], c[1], 9 * k, 4 * k, 'rgba(110,80,45,.42)'); ell(c[0] + 6 * k, c[1] + 1.5 * k, 3.4 * k, 1.6 * k, 'rgba(110,80,45,.42)'); ell(c[0] - 6.5 * k, c[1] - 1 * k, 2.6 * k, 1.3 * k, 'rgba(110,80,45,.4)'); ell(c[0] - 2 * k, c[1] - 1.2 * k, 3 * k, 1 * k, 'rgba(255,255,255,.35)'); });
+    if (gridOn()) drawGrid(w, h, hp);
     drawGhostTiles();
     if (dragG && dragG.wall && dragG.newItem) { ctx.globalAlpha = 0.8; drawWallItem(dragG.o, dragG.wall, dragG.p, now); ctx.globalAlpha = 1; }
     if (dragG && dragG.wall) poly(wq(dragG.wall, dragG.p, dragG.p + IT[dragG.o.t].w, 12, 44), dragG.ok ? 'rgba(60,200,110,.3)' : 'rgba(230,70,60,.35)');
@@ -2610,6 +2634,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   document.getElementById('zIn').onclick = function () { zoomStep(1); };
   document.getElementById('zOut').onclick = function () { zoomStep(-1); };
   document.getElementById('zFit').onclick = function () { cam.z = 1; cam.px = 0; cam.py = 0; };
+  function gridOn() { return editing ? !!S.gridE : !!S.grid; }   // the grid: its own switch while decorating (on by default) and while running the place (off by default)
+  function gridUI() { $('zGrid').setAttribute('aria-pressed', String(gridOn())); }
+  document.getElementById('zGrid').onclick = function () { if (editing) S.gridE = S.gridE ? 0 : 1; else S.grid = S.grid ? 0 : 1; gridUI(); save(); note(gridOn() ? '网格打开了' : '网格关掉了'); };
+  document.getElementById('zDeco').onclick = function () { if (editing) { openSheet('deco'); return; } toolGo('deco'); };
   function hitDirty(w) {   // the chair or table under the pointer, by its drawn outline, so clicking a tabletop works
     var o = null, pr = pairs(); for (var j = hitList.length - 1; j >= 0; j--) if (inPoly(w, hitList[j].ps)) { o = hitList[j].o; break; } if (!o) return null; if (IT[o.t].k === 'chair' && rt(o.uid).dirty) return o;
     if (IT[o.t].k === 'table') { var a = itemsOf('chair'); for (var i = 0; i < a.length; i++) if (pr[a[i].uid] && pr[a[i].uid].t === o && rt(a[i].uid).dirty) return a[i]; } return null; }
@@ -2712,13 +2740,16 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   };
   function trophy(c) { return toURL(40, 40, 2, function () { ctx.beginPath(); ctx.arc(20, 10, 11, 0, Math.PI); fs(c, OLC); rr(17, 20, 6, 8, 1, c, OLC); rr(12, 28, 16, 5, 1.5, shade(c, 0.8), OLC); ctx.beginPath(); ctx.arc(9, 14, 4, Math.PI * 0.5, Math.PI * 1.5); fs(null, c, 2); ctx.beginPath(); ctx.arc(31, 14, 4, -Math.PI * 0.5, Math.PI * 0.5); fs(null, c, 2); }); }
   ICON.awards = trophy('#f2c14e');
-  $('hiCoin').src = ICON.coin; $('hiPop').src = ICON.pop; $('hiGem').src = ICON.gem; $('icMsg').src = ICON.mail; $('icHelp').src = ICON.help; $('icSet').src = ICON.gear;
+  $('hiCoin').src = ICON.coin; $('hiPop').src = ICON.pop; $('hiGem').src = ICON.gem; $('icMsg').src = ICON.mail; $('icHelp').src = ICON.help; $('icSet').src = ICON.gear; $('icDeco2').src = ICON.deco; $('icGrid').src = toURL(28, 28, 1, function () { for (var g = 0; g < 4; g++) { ctx.fillStyle = '#4a5a70'; ctx.fillRect(3 + g * 7, 3, 2, 23); ctx.fillRect(3, 3 + g * 7, 23, 2); } }); if (S.side !== 1) S.side = 0; gridUI();   /* the old 'auto' panel setting folds now */
   $('icC1').src = ICON.task; $('icC2').src = ICON.staff; $('icC3').src = ICON.report; $('icC4').src = ICON.mail;
-  var TOOLS = [['deco', '装修'], ['dress', '服装'], '|', ['menu', '菜单'], ['staff', '员工'], ['market', '市场'], ['garden', '菜园'], '|', ['task', '任务'], ['report', '报表'], ['awards', '奖杯']];   // groups: the place, running it, how it is going
-  $('tools').innerHTML = TOOLS.map(function (t) { if (t === '|') return '<i class="tsep" aria-hidden="true"></i>'; return '<button class="tb' + (t[0] === 'deco' ? ' pri' : '') + '" data-tool="' + t[0] + '"><img alt="" src="' + ICON[t[0]] + '"><span>' + t[1] + '</span><i class="dot" data-dot="' + t[0] + '"></i></button>'; }).join('');
-  $('tools').addEventListener('click', function (e) { var b = e.target.closest('[data-tool]'); if (!b) return; var t = b.dataset.tool; if (t === 'dress') { openDress('me'); return; }
-    if (t === 'deco') { if (S.open) { $('mPause').classList.add('on'); return; } enterDeco(); }   /* decorating only while the shop is closed */
-    openSheet(t); });
+  var TOOLS = [['餐厅管理', [['deco', '装修', '摆家具、换地板墙纸、扩建（营业中要先暂停）'], ['menu', '菜单', '选每类上架的菜，用食材升级菜'], ['staff', '员工', '雇人、升级、分工']]],
+    ['资源管理', [['dress', '服装', '给店长和员工换装、换制服'], ['market', '市场', '买食材，用来升级菜'], ['garden', '菜园', '种菜、收成、扩建菜园']]],
+    ['成长与成就', [['task', '任务', '主线、支线和签到，领奖励'], ['report', '报表', '今天和近 7 天的收支、客人'], ['awards', '奖杯', '成就和奖杯收藏']]]];   // three groups: running the place, what it needs, how it is growing
+  $('tools').innerHTML = TOOLS.map(function (g, gi) { return (gi ? '<i class="tsep" aria-hidden="true"></i>' : '') + '<div class="tgrp" role="group" aria-label="' + g[0] + '">' + g[1].map(function (t) { return '<button class="tb" data-tool="' + t[0] + '" data-tip="' + t[1] + '：' + t[2] + '" aria-describedby="tt_' + t[0] + '"><img alt="" src="' + ICON[t[0]] + '"><span>' + t[1] + '</span><i class="dot" data-dot="' + t[0] + '"></i><span class="vh" id="tt_' + t[0] + '">' + t[2] + '</span></button>'; }).join('') + '</div>'; }).join('');
+  function toolGo(t) { if (t === 'dress') { openDress('me'); return; }
+    if (t === 'deco') { if (S.open) { $('mPause').classList.add('on'); return; } enterDeco(); }
+    openSheet(t); }
+  $('tools').addEventListener('click', function (e) { var b = e.target.closest('[data-tool]'); if (b) toolGo(b.dataset.tool); });   /* decorating only while the shop is closed */
   var sheet = { on: null, tab: {} }, uiDirty = true;
   function dirtyUI() { uiDirty = true; }
   function toolsH() { document.documentElement.style.setProperty('--toolsH', $('tools').offsetHeight + 'px'); }   // the decorating bar and the side panel sit just above the toolbar
@@ -2726,8 +2757,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function openSheet(name) { if (name === 'deco' && !editing) return; cancelPlace(); placeBack = null; sheet.on = name; sel = null; hideSel(); $('mSheet').classList.add('on'); toolOn(); renderSheet(true); }   // every toolbar function opens in the dialog in the middle
   function closeSheet() { sheet.on = null; fireAsk = null; $('mSheet').classList.remove('on'); toolOn(); }
   $('shX').onclick = closeSheet;
-  function enterDeco() { if (S.open) return; editing = true; sel = null; hideSel(); toolsH(); $('decoBar').classList.add('on'); decoBarUI(); toolOn(); rpUI(); }   // the scene becomes editable: drag, turn, store and sell; only while the shop is closed
-  function exitDeco() { cancelPlace(); placeBack = null; editing = false; sel = null; hideSel(); if (sheet.on === 'deco') closeSheet(); $('decoBar').classList.remove('on'); toolOn(); rpUI(); }
+  function enterDeco() { if (S.open) return; editing = true; sel = null; hideSel(); toolsH(); $('decoBar').classList.add('on'); decoBarUI(); toolOn(); rpUI(); gridUI(); }   // the scene becomes editable: drag, turn, store and sell; only while the shop is closed
+  function exitDeco() { cancelPlace(); placeBack = null; editing = false; sel = null; hideSel(); if (sheet.on === 'deco') closeSheet(); $('decoBar').classList.remove('on'); toolOn(); rpUI(); gridUI(); }
   function decoBarUI() { setT('dbT', S.started ? '装修中：拖动家具换位置，点一下可以旋转、收进仓库或卖出' : '新店装修中：摆好后点「开始营业」'); setT('dbDone', S.started ? '完成装修' : '开始营业'); }
   $('dbShop').onclick = function () { openSheet('deco'); };
   $('dbSell').onclick = function () { note('把画面里的家具拖到这个收银机上放手，就能卖掉，卖回一半价钱'); };
@@ -3189,7 +3220,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var un = msReady(); AW.forEach(function (a) { un += Math.max(0, reached(a) - (S.aw[a.id] || 0)); }); var d = document.querySelector('[data-dot=awards]'); d.textContent = un; d.classList.toggle('on', un > 0);
     var ready = 0; for (var i = 0; i < plots(); i++) if (plotState(i).s === 'ready') ready++; var g = document.querySelector('[data-dot=garden]'); g.textContent = ready; g.classList.toggle('on', ready > 0);
     var tdn = claimable(), td = document.querySelector('[data-dot=task]'); if (lastTdn != null && tdn > lastTdn && sheet.on !== 'task') note('有任务完成了，去「任务」领奖励'); lastTdn = tdn; td.textContent = tdn; td.classList.toggle('on', tdn > 0);
-    var ups = DISHES.filter(function (x) { return x.lv <= S.lv && canLevel(x); }).length, m = document.querySelector('[data-dot=menu]'); m.textContent = ups; m.classList.toggle('on', ups > 0);
+    var ups = upDishes(), m = document.querySelector('[data-dot=menu]'); m.textContent = ups; m.classList.toggle('on', ups > 0);
   }
   var lastCoins = -1;
   function tick1s() {
@@ -3342,7 +3373,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 
   /* ================= the right panel: today, staff, growth, news ================= */
   function wide() { return innerWidth >= 900; }
-  function rpOpen() { return S.side === -1 ? wide() : !!S.side; }
+  function rpOpen() { return S.side === 1; }   // folded by default: a small live card, the full panel on request
   function wkPlace(w) { var r = w.s.role;
     if (w.rest > 0) return '休息中';
     if (r === 'boss') return '收银台'; if (r === 'manager') return '巡店';
@@ -3360,7 +3391,11 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     el.classList.toggle('hide', editing); el.classList.toggle('open', open); $('sideH').setAttribute('aria-expanded', String(open));
     var ow = custs.filter(function (c) { return c.st === 'think' || c.st === 'wait'; }), inside = custs.filter(function (c) { return c.ch && /^(in|think|wait|eat|done)$/.test(c.st); }).length;
     setT('sideN', open ? '收起面板 ▶' : '◀ 经营 · 订单 ' + ow.length + (entQ.length ? ' · 排队 ' + entQ.length : ''));   /* open: a bar to fold it away; folded: a tab with the live numbers */
-    var b = $('bOpen'), bt = S.open ? '暂停营业' : '开始营业'; if (b.textContent !== bt) { b.textContent = bt; b.className = 'cbtn ' + (S.open ? 'stop' : 'go'); }
+    var bt = S.open ? '暂停营业' : '开始营业'; ['bOpen', 'bOpen2'].forEach(function (id) { var b = $(id); if (b.textContent !== bt) { b.textContent = bt; b.className = 'cbtn ' + (S.open ? 'stop' : 'go'); } });
+    var pend = pending(), pn = pend.reduce(function (a, q) { return a + q[1]; }, 0);
+    if (!open) setH('sideMini', '<h3>餐厅实时状态</h3><div class="kv"><span>' + (S.open ? '营业中' : '休息中') + '</span><b class="' + (S.open ? 'on' : 'off') + '">●</b></div><div class="kv"><span>店里客人</span><b>' + inside + '</b></div><div class="kv"><span>排队客人</span><b>' + entQ.length + '</b></div><div class="kv"><span>订单</span><b>' + ow.length + '</b></div>' +
+      '<div class="kv"><span>待处理</span><b>' + (pn ? pend.length + ' 项' : '没有') + '</b></div>' + (pend.length ? '<div class="pend">' + pend.map(function (q) { return '<button class="btn w" data-pend="' + q[0] + '">' + q[2] + '</button>'; }).join('') + '</div>' : '') +
+      '<p class="mline"><b class="' + (S.open ? 'on' : 'off') + '">●</b> 排队 ' + entQ.length + ' · 订单 ' + ow.length + (pend.length ? ' · 待处理 ' + pend.length : '') + ' </p><button class="cbtn" id="sideOpen">展开经营面板</button>');
     if (!open || editing) return; var D = day();
     setH('rc1', '<div class="kv"><span>营业状态</span><b class="' + (S.open ? 'on' : 'off') + '">● ' + (S.open ? '营业中' : inside ? '休息中（还有 ' + inside + ' 位在吃）' : '休息中') + '</b></div>' +
       '<div class="kv"><span>收入</span><b>' + fmt(D.sales + D.tips) + ' 金币</b></div><div class="kv"><span>客人</span><b>' + D.cust + ' 人</b></div>' +
@@ -3377,7 +3412,12 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     setH('rc4', S.inbox.length ? S.inbox.slice(0, 4).map(function (m) { return '<li>' + esc(m.t) + '</li>'; }).join('') : '<li>欢迎来到' + esc(S.rname) + '！点「开始营业」，迎接第一批客人。</li>'); }
   function viewRect() {   // where the restaurant is centred: the whole width, below the top bar, above the toolbar. The UI is a layer on top: opening or closing a panel never moves the restaurant
     var top = wide() ? 76 : 200;   /* on a phone the profile card, name row and money row take the top */ return { l: 0, r: W, t: Math.min(top, H * 0.3), b: H - 100 }; }
-  $('sideH').onclick = function () { S.side = rpOpen() ? 0 : 1; save(); rpUI(); };
+  $('sideH').onclick = function () { S.side = rpOpen() ? 0 : 1; save(); rpUI(); var ob = $('sideOpen'); if (ob && !rpOpen()) ob.focus(); };
+  $('sideMini').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.id === 'sideOpen') { S.side = 1; save(); rpUI(); $('sideH').focus(); return; }
+    var k = b.dataset.pend; if (k === 'fix') { var m = itemsOf('fun').filter(function (o) { return o.brk; })[0]; if (m) { note(IT[m.t].nm + ' 坏了：点画面里的它修理（' + fixCost(IT[m.t]) + ' 金币）'); } return; } if (k) toolGo(k); });
+  function upDishes() { return DISHES.filter(function (d) { return shown(d) && dishOpen(d) && dLv(d) < DMAX && canLevel(d); }).length; }   // dishes with enough ingredients to level up now
+  function pending() { var r = [], tk = claimable(), up = upDishes(), rp = 0, br = itemsOf('fun').filter(function (o) { return o.brk; }).length; for (var i = 0; i < plots(); i++) if (plotState(i).s === 'ready') rp++;   // what is waiting for you
+    if (tk) r.push(['task', tk, tk + ' 个奖励可以领']); if (up) r.push(['menu', up, up + ' 道菜可以升级']); if (rp) r.push(['garden', rp, rp + ' 块菜地成熟了']); if (br) r.push(['fix', br, br + ' 台娱乐设施坏了']); return r; }
   var MODALFROM = {};
   document.querySelectorAll('.modal').forEach(function (m) { new MutationObserver(function () { var on = m.classList.contains('on');
       if (on && !m.__on) { MODALFROM[m.id] = document.activeElement; setTimeout(function () { var f = m.querySelector('[data-autofocus]') || m.querySelector('.box button:not([disabled]), .box input, .box [tabindex]'); if (f && !m.contains(document.activeElement)) f.focus(); }, 0); }
@@ -3387,7 +3427,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   document.addEventListener('keydown', function (e) { if (e.key !== 'Tab') return; var m = Array.prototype.filter.call(document.querySelectorAll('.modal.on'), function () { return true; }).pop(); if (!m) return;
     var fs = Array.prototype.filter.call(m.querySelectorAll('button:not([disabled]), input, select, [tabindex]:not([tabindex="-1"])'), function (x) { return x.offsetParent !== null; }); if (!fs.length) return;
     var i = fs.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === fs.length - 1) { e.preventDefault(); fs[e.shiftKey ? fs.length - 1 : 0].focus(); } });   /* Tab stays inside an open dialog */
-  $('bOpen2').onclick = function () { if (!S.open) $('bOpen').onclick(); };
+  $('bOpen2').onclick = function () { $('bOpen').onclick(); };
   $('bOpen').onclick = function () { if (S.open) setOpen(0); else if (!S.started) $('mStart').classList.add('on'); else setOpen(1); };   /* the very first opening asks first: the clock starts with it */
   function setOpen(on) { S.open = on ? 1 : 0; if (on) { S.started = 1; if (spawn > 3) spawn = 1.5; exitDeco(); }
     note(on ? '开始营业，客人马上就来' : '暂停营业：不再来新客人，店里的客人吃完再走', true); save(); rpUI(); dirtyUI(); }
@@ -3423,10 +3463,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   /* ---- settings ---- */
   var RESET = 0;
   function seg(k, opts) { return '<div class="seg">' + opts.map(function (o) { return '<button data-set="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (String(S[k]) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
-  var VER = 'v62', VERD = '2026-12-16';   // the version shown in the settings
+  var VER = 'v63', VERD = '2026-12-16';   // the version shown in the settings
   function renderSet() { $('stBody').innerHTML =
     '<div class="setrow"><span>餐厅名字</span><input type="text" id="stName" data-autofocus maxlength="8" value="' + esc(S.rname) + '" aria-label="餐厅名字"><button class="btn y" id="stNameOk">保存</button></div>' +
-    '<div class="setrow"><span>经营面板</span>' + seg('side', [[-1, '自动'], [1, '展开'], [0, '收起']]) + '</div>' +
+    '<div class="setrow"><span>经营面板</span>' + seg('side', [[1, '展开'], [0, '收起']]) + '</div>' +
     '<div class="setrow"><span>GBA 调色</span>' + seg('gba', [[1, '开'], [0, '关']]) + '</div>' +
     '<div class="setrow"><span>减少动画</span>' + seg('rm', [[0, '关'], [1, '开']]) + '</div>' +
     '<div class="setrow"><span>开发者模式</span>' + seg('dev', [[0, '关'], [1, '开']]) + '</div>' +
