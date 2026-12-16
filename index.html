@@ -340,6 +340,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v64（2026-12-17）：装修商城的家具详情去掉摆放说明（桌椅、灶台站位、娱乐设施、单块地板、户外、墙饰、地板墙纸门那些说明文字），只留装修分、价格、占地和效果数值。
    v63（2026-12-16）：界面统一：顶上左边资料卡，店名牌（店名 · 风格、营业状态、开始 / 暂停营业一个按钮）在宽屏排在资料卡右边，金币 / 钻石 / 人气合成一条资源栏，旁边是消息 / 指南 / 设置；底部功能栏分三组（餐厅管理：装修 菜单 员工；资源管理：服装 市场 菜园；成长与成就：任务 报表 奖杯），按钮一样大，打开的是浅黄色，鼠标停下显示说明；左边工具栏多了网格开关（装修时默认开，营业时默认关，S.gridE / S.grid）和装修入口；右边经营面板默认收起成「餐厅实时状态」小卡（营业状态、店里 / 排队客人、订单、待处理：奖励可领、菜能升级、菜地成熟、设施坏了，点一项直接打开），「展开经营面板」看完整面板，设置里只剩展开 / 收起；户外新加陶土花盆、欢迎牌、向日葵丛、装饰灯串；修好了从 v52 起误插进样式和页面里的更新记录（几条样式因此失效）。
    v62（2026-12-16）：装修改成家具商城：左边分组的分类（餐厅家具 / 室内装饰 / 建筑设施 / 室外装饰，旁边写已有几件），顶上装修分（人气上限进度）、摆出来的家具、仓库、看摆放效果；中间家具卡片（装修分、满意度、已有几件、价格或状态），能按价格、装修分、已拥有排序；右边详情（占地、效果、摆放限制、已摆几个），在详情里「买下」（放进仓库）或「买下并摆放」，手机上详情是全屏；娱乐设施每次有人玩 5% 会坏，坏了头上有扳手、客人不玩、不能收进仓库，营业时点它修理（机器价的 10%，支出记在「维修娱乐设施」）；菜单能升级的菜在「升级」按钮和分类页签上有红点，卡片外框按等级变色（白 1–2、绿 3–4、蓝 5–6、紫 7–8、橙 9、金 10），上架的绿色改在按钮上（✓ 已上架）；设置里显示版本号。
    v61（2026-12-16）：作物改成 1 到 8 小时成熟（生菜 1 小时到柠檬 8 小时，顺序不变，种子价和收成不变；旧存档已经种下的按原来的进度换算，成熟的还是成熟，cropMig / S.gT）；厨师最多 5 位（Lv1、6、12、18、25）；服务员可以分工（员工详情里「负责」：全部 / 端菜 / 拿饮料，s.wk；大家都照常点单和收桌子，某一种没人负责时谁都会去拿），卡片上写分工。
@@ -2806,15 +2807,14 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function fixCost(t) { return Math.max(1, Math.round(t.c * 0.1)); }   // repairing a game machine costs a tenth of its price
   function dDetail(k, tab) { var t = IT[k], lk = !itemOpen(t), look = tab === 'floor' || tab === 'wallp' || tab === 'door', placed = S.items.concat(S.wall).filter(function (o) { return o.t === k; }), brk = placed.filter(function (o) { return o.brk; }).length, foot;
     var nm = {}; TABS.deco.forEach(function (q) { nm[q[0]] = q[1]; }); var grp = DGROUPS.filter(function (g) { return g[1].indexOf(tab) >= 0; })[0];
-    var eff = [t.k === 'stove' ? '出菜速度 ×' + (1 / t.sp).toFixed(2) : '', t.k === 'vend' ? '自己出饮料，服务员来拿' : '', t.k === 'fun' ? '客人吃完可能来玩，每次 ' + (t.fee ? t.fee + ' 金币' : '0–160 金币看运气') : '', t.cap ? '坐 ' + t.cap + ' 位客人' : '', t.fam === 'fridge' ? '2 格内的灶台出菜快 15%' : t.fam === 'sink' ? '收桌子快 30%' : '', t.sat ? '客人满意度 +' + t.sat : ''].filter(Boolean);
-    var lim = { table: '配椅子用，椅子要朝着桌子；结伴的客人会一起坐一张桌', chair: '要朝着一张桌子才会有人坐', stove: '后面 1 格是厨师站位，不能放东西；一个灶台配一位厨师', cash: '只能有 1 个收银台，前后都要留路', fun: '前面 1 格是玩的位置，不能放东西；每次有人玩有 5% 会坏，坏了在营业时点画面里的它修理（' + fixCost(t) + ' 金币）', tile: '一块一块摆，可以一直摆，每块都收钱；桌椅、地毯都能压在上面', out: '店里、露台都能摆；坐露台的客人，附近每件户外摆设满意度 +2', wall: '挂在墙上', floor: '换上后铺满整间店', wallp: '换上后贴满四面墙', door: '换上后在装修时拖动门可以换位置' }[t.k === 'kit' || t.k === 'vend' ? 'stove' : t.k];
+    var eff = [t.k === 'stove' ? '出菜速度 ×' + (1 / t.sp).toFixed(2) : '', t.k === 'fun' ? '每次 ' + (t.fee ? t.fee + ' 金币' : '0–160 金币') : '', t.cap ? '坐 ' + t.cap + ' 位' : '', t.fam === 'fridge' ? '2 格内的灶台出菜快 15%' : t.fam === 'sink' ? '收桌子快 30%' : '', t.sat ? '客人满意度 +' + t.sat : ''].filter(Boolean);
     if (look) { var cur2 = tab === 'floor' ? S.floor : tab === 'wallp' ? S.wallp : S.doorT; foot = cur2 === k ? '<span>✓ 使用中</span>' : S.ownF[k] || k === 'door_wood' ? btn('use', k, '换上', 'y') : lk ? '<span>' + lockTxt(t) + '</span>' : priceT(t.c) + btn('buyF', k, '买下并换上', 'y', S.coins < t.c); }
     else if (t.k === 'cash') foot = itemsOf('cash').some(function (q) { return q.t === k; }) ? '<span>✓ 正在用</span>' : !itemsOf('cash').length && cashInv() ? '<span>仓库里已有 1 个收银台</span>' : lk ? '<span>' + lockTxt(t) + '</span>' : itemsOf('cash').length ? priceT(t.c) + btn('swapC', k, '换上这个收银台', 'y', S.coins < t.c) : priceT(t.c) + btn('buy', k, '买下并摆放', 'y', S.coins < t.c);
     else if (lk) foot = '<span>' + lockTxt(t) + '</span>';
     else foot = priceT(t.c) + (t.k === 'tile' ? '' : btn('buyInv', k, '买下', 'w', S.coins < t.c)) + btn('buy', k, '买下并摆放', 'y', S.coins < t.c) + (S.inv[k] ? btn('place', k, '摆放仓库里的', 'w') : '');
     return '<button class="btn w sback" data-act="dback" data-v="">← 返回家具列表</button><img class="dbig" alt="" src="' + icn(k) + '"><h3>' + t.nm + '</h3><p>' + (grp ? grp[0] + ' · ' : '') + nm[tab] + '</p>' +
       '<div class="dstat"><div><span>装修分</span><b>+' + (t.ap || 0) + '</b></div><div><span>价格</span><b>' + fmt(t.c) + '</b></div>' + (look || t.k === 'wall' ? '' : '<div><span>占地</span><b>' + t.w + ' × ' + t.h + '</b></div>') + '</div>' +
-      (eff.length ? '<p>' + eff.join('；') + '</p>' : '') + (lim ? '<p class="note">' + lim + '</p>' : '') +
+      (eff.length ? '<p>' + eff.join('；') + '</p>' : '') +
       (look ? '' : '<p>已摆 ' + placed.length + ' 个' + (S.inv[k] ? '，仓库里 ' + S.inv[k] + ' 个' : '') + (brk ? '，<b class="bad">' + brk + ' 台坏了</b>' : '') + '</p>') + '<div class="sact">' + foot + '</div>'; }
   var dishFrom = null;
   function dishWin(id, mode) {   // one window for a dish: its details, or the upgrade with what changes and what it costs
@@ -3463,7 +3463,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   /* ---- settings ---- */
   var RESET = 0;
   function seg(k, opts) { return '<div class="seg">' + opts.map(function (o) { return '<button data-set="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (String(S[k]) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
-  var VER = 'v63', VERD = '2026-12-16';   // the version shown in the settings
+  var VER = 'v64', VERD = '2026-12-17';   // the version shown in the settings
   function renderSet() { $('stBody').innerHTML =
     '<div class="setrow"><span>餐厅名字</span><input type="text" id="stName" data-autofocus maxlength="8" value="' + esc(S.rname) + '" aria-label="餐厅名字"><button class="btn y" id="stNameOk">保存</button></div>' +
     '<div class="setrow"><span>经营面板</span>' + seg('side', [[1, '展开'], [0, '收起']]) + '</div>' +
