@@ -144,6 +144,7 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .gwrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:8px}.gmap{display:grid;gap:2px}.gp{position:relative;aspect-ratio:1;border:0;padding:0;background:#8a5a32;cursor:pointer;display:grid;place-items:center;min-width:0}.gp i{position:absolute;top:0;left:2px;font-style:normal;font-size:10px;color:#fff;opacity:.8}
 .gp img{width:70%;height:70%;image-rendering:pixelated}.gp.grow{background:#5f8a3a}.gp.grow img{opacity:.55}.gp.ready{background:#e0a92e}.gp u{position:absolute;left:0;bottom:0;height:3px;background:#a6f08a;text-decoration:none}.gp.on{outline:3px solid #383838;outline-offset:-3px}
 .kmini{display:flex;gap:6px;margin:4px 0}.kmini div{flex:1;background:#f0f4f8;box-shadow:inset 0 0 0 2px #c8d8e8;padding:4px 8px}.kmini b{display:block;font-size:20px}.kmini span{font-size:12px;color:#606060}
+.swk{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0}.swk>span{font-size:12px}.swt{font-size:11px;background:#e8f0f8;box-shadow:inset 0 0 0 1px #8098b0;padding:0 4px;font-weight:400}
 .gdet h3{margin:0 0 4px}.gdet p{font-size:12px;margin:4px 0}.seedc.on{outline:3px solid #5ac46b;outline-offset:-5px}.seedc.lock{opacity:.6}.sgain{color:#2e8b42;font-weight:700}
 @media(max-width:700px){.gwrap{grid-template-columns:1fr}.gcurt{flex-wrap:wrap}}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}.mcard{display:flex;flex-direction:column;gap:3px;padding:8px;position:relative}.mcard p{margin:0;font-size:12px}.mcard.on{outline:3px solid #5ac46b;outline-offset:-5px}.mcard.lock{opacity:.6}
@@ -260,6 +261,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .pp[aria-pressed=true],.bpick button[aria-pressed=true]{background:#c0e8f8}
 .grid{padding:3px 3px 6px}
 
+   v61（2026-12-16）：作物改成 1 到 8 小时成熟（生菜 1 小时到柠檬 8 小时，顺序不变，种子价和收成不变；旧存档已经种下的按原来的进度换算，成熟的还是成熟，cropMig / S.gT）；厨师最多 5 位（Lv1、6、12、18、25）；服务员可以分工（员工详情里「负责」：全部 / 端菜 / 拿饮料，s.wk；大家都照常点单和收桌子，某一种没人负责时谁都会去拿），卡片上写分工。
    v60（2026-12-16）：菜园改版：两个页签顶上都有成熟 / 生长中 / 空地 / 菜园数据卡；「菜地」页有当前种子（换种子、空地全种、全部收成、收成并补种、自动补种开关 S.gAuto）、带编号的菜地图（点一块看进度，单独种或收成）、今天的菜园（种下、收成、收成值、收到什么、正在长什么，记在 S.day 的 gp / gh / gy）；「种子」页卡片写每块收成、每块赚多少、每小时赚多少、用在几道菜，能按每小时最赚 / 成熟最快排序；画面里成熟的菜地会闪一下，鼠标停在菜地上显示是第几块地、种的什么、还要多久。
    v59（2026-12-16）：服装间改成员工造型管理：顶部统计（员工、自选搭配、套装）；左边人员名单可按职业筛选、搜索名字，每人写职业、等级和现在穿的（默认工作服 / X制服 / 自选搭配）；中间预览加正面 / 背面、全身 / 放大 / 特写和「原始造型」（先问一次）；右边 8 个分类（发型、眼睛、嘴巴、帽子、上衣、下装、肤色、发色），上衣和下装下面直接选颜色，还能自由取色；每个选项标「穿着 / 已拥有 / 价钱」；下面「套装」：默认工作服、开放的风格制服和自己存的套装（最多 12 套，可起名、可删），能「穿上」或「批量更换」（全部员工 / 按职业 / 选中员工，先预览再确认，完成后显示结果）。员工界面的「制服管理」搬到服装间，那里只留「去服装间」按钮。
 /* ===== design pass ===== */
@@ -391,16 +393,16 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 
   /* ================= content ================= */
   var INGS = [   // g: [grow seconds, seed cost, yield, unlock level] for garden crops; p: market price (from 100 up)
-    { k: 'tomato', nm: '番茄', g: [600, 5, 6, 1], p: 150 }, { k: 'lettuce', nm: '生菜', g: [450, 4, 6, 1], p: 120 }, { k: 'carrot', nm: '胡萝卜', g: [900, 8, 6, 2], p: 200 },
-    { k: 'corn', nm: '玉米', g: [1200, 10, 8, 3], p: 220 }, { k: 'potato', nm: '土豆', g: [1500, 12, 8, 5], p: 250 }, { k: 'strawberry', nm: '草莓', g: [2400, 20, 8, 6], p: 380 },
-    { k: 'lemon', nm: '柠檬', g: [3000, 25, 8, 8], p: 420 }, { k: 'egg', nm: '鸡蛋', p: 120 }, { k: 'flour', nm: '面粉', p: 100 }, { k: 'milk', nm: '牛奶', p: 150 },
+    { k: 'tomato', nm: '番茄', g: [5100, 5, 6, 1], p: 150 }, { k: 'lettuce', nm: '生菜', g: [3600, 4, 6, 1], p: 120 }, { k: 'carrot', nm: '胡萝卜', g: [8100, 8, 6, 2], p: 200 },
+    { k: 'corn', nm: '玉米', g: [11100, 10, 8, 3], p: 220 }, { k: 'potato', nm: '土豆', g: [14100, 12, 8, 5], p: 250 }, { k: 'strawberry', nm: '草莓', g: [22800, 20, 8, 6], p: 380 },
+    { k: 'lemon', nm: '柠檬', g: [28800, 25, 8, 8], p: 420 }, { k: 'egg', nm: '鸡蛋', p: 120 }, { k: 'flour', nm: '面粉', p: 100 }, { k: 'milk', nm: '牛奶', p: 150 },
     { k: 'cheese', nm: '芝士', p: 280 }, { k: 'rice', nm: '大米', p: 120 }, { k: 'beef', nm: '牛肉', p: 380 }, { k: 'fish', nm: '鲜鱼', p: 400 }, { k: 'coffee', nm: '咖啡豆', p: 320 },
     // style ingredients (nw): they show up once a dish that uses them is open
-    { k: 'tofu', nm: '豆腐', p: 180, nw: 1 }, { k: 'pork', nm: '猪肉', p: 320, nw: 1 }, { k: 'scallion', nm: '葱', g: [500, 4, 6, 1], p: 100, nw: 1 }, { k: 'soy', nm: '酱油', p: 150, nw: 1 }, { k: 'shrimp', nm: '鲜虾', p: 380, nw: 1 },
+    { k: 'tofu', nm: '豆腐', p: 180, nw: 1 }, { k: 'pork', nm: '猪肉', p: 320, nw: 1 }, { k: 'scallion', nm: '葱', g: [4200, 4, 6, 1], p: 100, nw: 1 }, { k: 'soy', nm: '酱油', p: 150, nw: 1 }, { k: 'shrimp', nm: '鲜虾', p: 380, nw: 1 },
     { k: 'miso', nm: '味噌', p: 200, nw: 1 }, { k: 'nori', nm: '海苔', p: 180, nw: 1 }, { k: 'udon', nm: '乌冬面', p: 180, nw: 1 }, { k: 'matcha', nm: '抹茶粉', p: 350, nw: 1 },
-    { k: 'cabbage', nm: '白菜', g: [800, 6, 6, 1], p: 120, nw: 1 }, { k: 'gochu', nm: '辣酱', p: 200, nw: 1 }, { k: 'ricecake', nm: '年糕', p: 180, nw: 1 }, { k: 'pasta', nm: '意面', p: 150, nw: 1 },
-    { k: 'coconut', nm: '椰浆', p: 220, nw: 1 }, { k: 'chili', nm: '辣椒', g: [700, 6, 6, 1], p: 150, nw: 1 }, { k: 'mango', nm: '芒果', g: [2000, 18, 8, 1], p: 320, nw: 1 },
-    { k: 'basil', nm: '罗勒', g: [600, 5, 6, 1], p: 120, nw: 1 }, { k: 'olive', nm: '橄榄油', p: 280, nw: 1 },
+    { k: 'cabbage', nm: '白菜', g: [7200, 6, 6, 1], p: 120, nw: 1 }, { k: 'gochu', nm: '辣酱', p: 200, nw: 1 }, { k: 'ricecake', nm: '年糕', p: 180, nw: 1 }, { k: 'pasta', nm: '意面', p: 150, nw: 1 },
+    { k: 'coconut', nm: '椰浆', p: 220, nw: 1 }, { k: 'chili', nm: '辣椒', g: [6000, 6, 6, 1], p: 150, nw: 1 }, { k: 'mango', nm: '芒果', g: [18900, 18, 8, 1], p: 320, nw: 1 },
+    { k: 'basil', nm: '罗勒', g: [5100, 5, 6, 1], p: 120, nw: 1 }, { k: 'olive', nm: '橄榄油', p: 280, nw: 1 },
     { k: 'sausage', nm: '香肠', p: 260, nw: 1 }, { k: 'chicken', nm: '鸡肉', p: 300, nw: 1 }, { k: 'syrup', nm: '枫糖浆', p: 240, nw: 1 },
     { k: 'spice', nm: '香料', p: 220, nw: 1 }, { k: 'yogurt', nm: '酸奶', p: 160, nw: 1 }, { k: 'chickpea', nm: '鹰嘴豆', p: 140, nw: 1 }
   ];
@@ -768,7 +770,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var EXP0H = [6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 18, 20, 22, 24, 26, 28, 30];   // room depth per step before v27, so roomGrow() can move an old patio forward
   var CASHUP = [[1, 0, 0], [2, 3000, 6], [3, 12000, 11], [4, 40000, 16], [5, 120000, 22]];   // counter level: [level, cost, restaurant level]; each level adds 6% tip at the counter
   // staff slots open with the restaurant's level: each number is the level at which one more can be hired
-  var ROLES = { chef: { nm: '厨师', base: 300, g: 1.9, at: [1, 8, 16, 25] },
+  var ROLES = { chef: { nm: '厨师', base: 300, g: 1.9, at: [1, 6, 12, 18, 25] },
                 waiter: { nm: '服务员', base: 500, g: 1.9, at: [1, 5, 10, 15, 20, 28] },
                 janitor: { nm: '清洁工', base: 400, g: 2.4, at: [6, 16, 26] },
                 manager: { nm: '经理', base: 6000, g: 1, at: [8] } };
@@ -845,7 +847,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], sp: [], mn: [], sf: ['noodle'], sn: [], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, trg: 1, outfits: [], gAuto: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0, tasks: 0, fun: 0, play: 0, rare: 0, groups: 0, staffup: 0 }, aw: {}, awt: {}, msc: 0, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, trg: 1, outfits: [], gAuto: 0, gT: 1, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0, tasks: 0, fun: 0, play: 0, rare: 0, groups: 0, staffup: 0 }, aw: {}, awt: {}, msc: 0, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
     add('st', 1, 1); add('vend', 7, 0); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
@@ -854,7 +856,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     s.bossC = 0; return s;
   }
   function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.stv == null) o.stv = -1; if (o.vnd == null) o.vnd = -1; if (o.pw == null) o.pw = -1; if (o.started == null) o.started = 1; if (o.tbl2 == null) o.tbl2 = -1; if (o.gex == null) o.gex = -1; if (o.chap == null) o.legCh = -1; if (o.pro == null) o.pro = -1; if (o.trg == null) o.trg = -1; /* saves from before placeable trophies: trophyGive() hands over the ones already won */ /* saves from before the prologue: proMig() decides whether it is already behind them */ /* saves from before styles: styleMig() credits chapters for what they already have */ /* saves from before the expandable garden: gardenGrow() keeps at least the plots they had */ /* saves from before the 2-tile and 4-tile tables: tableGrow() makes room */ /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } if (s.xp == null) s.xp = 0; }); return o; } } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.stv == null) o.stv = -1; if (o.vnd == null) o.vnd = -1; if (o.pw == null) o.pw = -1; if (o.started == null) o.started = 1; if (o.tbl2 == null) o.tbl2 = -1; if (o.gex == null) o.gex = -1; if (o.chap == null) o.legCh = -1; if (o.pro == null) o.pro = -1; if (o.trg == null) o.trg = -1; if (o.gT == null) o.gT = -1; /* saves from before placeable trophies: trophyGive() hands over the ones already won */ /* saves from before the prologue: proMig() decides whether it is already behind them */ /* saves from before styles: styleMig() credits chapters for what they already have */ /* saves from before the expandable garden: gardenGrow() keeps at least the plots they had */ /* saves from before the 2-tile and 4-tile tables: tableGrow() makes room */ /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } if (s.xp == null) s.xp = 0; }); return o; } } catch (e) {}
     return fresh();
   }
   var S = load();
@@ -1612,12 +1614,16 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
         free.forEach(function (t) { if (HOMES.indexOf(t) >= 0) return; var d = Math.hypot(t[0] + 0.5 - c0[0], t[1] + 0.5 - c0[1]); if (d < bd) { bd = d; best = t; } }); if (best) HOMES.push(best); }
       JHOMES = fl.slice().sort(function (a, b) { return Math.hypot(a[0] - w + 1.5, a[1] - h + 0.5) - Math.hypot(b[0] - w + 1.5, b[1] - h + 0.5); }).slice(0, 4); HV = layoutVer; } }
   function wDist(o, w) { return Math.abs(o.x + (o.fw || 1) / 2 - w.x) + Math.abs(o.y + (o.fh || 1) / 2 - w.y); }
-  function bestW(o, w) {   // is w the free waiter who should take this job: the nearest, and among equals the one who has waited longest
+  var WKIND = { all: '全部', dish: '端菜', drink: '拿饮料' };
+  function pkKind(o) { return IT[o.t].k === 'vend' ? 'drink' : 'dish'; }
+  function canPick(w, o) { var k = pkKind(o), m = w.s.wk || 'all'; return m === 'all' || m === k || !waitersL().some(function (v) { var m2 = v.s.wk || 'all'; return m2 === 'all' || m2 === k; }); }   // a waiter carries their own kind; if nobody carries a kind, everyone does
+  function bestW(o, w, pick) {   // is w the free waiter who should take this job: the nearest, and among equals the one who has waited longest (pickups: only waiters who carry that kind)
+    if (pick && !canPick(w, o)) return false;
     var sc = function (v) { return wDist(o, v) - Math.min(4, v.idleT || 0) * 0.5; }, me = sc(w);
-    return !waitersL().concat(WK.filter(function (v) { return v.s.role === 'manager'; })).some(function (v) { return v !== w && (v.st === 'idle' || (v.s.role === 'manager' && v.st === 'walk')) && !(v.rest > 0) && sc(v) < me - 1e-6; }); }   // a strolling manager counts as free too
+    return !(pick ? waitersL().filter(function (v) { return canPick(v, o); }) : waitersL().concat(WK.filter(function (v) { return v.s.role === 'manager'; }))).some(function (v) { return v !== w && (v.st === 'idle' || (v.s.role === 'manager' && v.st === 'walk')) && !(v.rest > 0) && sc(v) < me - 1e-6; }); }   // a strolling manager counts as free too
   function takeOrder(w, c) {   // one visit takes the whole table's order, and any raised hand right next to it
     (c.g ? c.g.m : [c]).concat(custs.filter(function (o) { return Math.abs(o.x - w.x) + Math.abs(o.y - w.y) <= 2.2; })).forEach(function (o) { if (o.st === 'think' && o.call && (!o.taker || o.taker === w)) { o.call = 0; o.taker = null; o.st = 'wait'; orders.push(o); } }); w.oc = null; gainXp(w.s, 1); }
-  function hasJob(w) { return pickups().some(function (s) { var r = rt(s.uid); return r.ready && !r.claim && bestW(s, w); }) || custs.some(function (c) { return c.st === 'think' && c.call && !c.taker && bestW(c, w); }); }
+  function hasJob(w) { return pickups().some(function (s) { var r = rt(s.uid); return r.ready && !r.claim && bestW(s, w, true); }) || custs.some(function (c) { return c.st === 'think' && c.call && !c.taker && bestW(c, w); }); }
   function homeOf(w) { homes(); var i = waitersL().indexOf(w); return HOMES.length ? HOMES[Math.max(0, i) % HOMES.length] : null; }
   function janHome(w) { homes(); var i = jansL().indexOf(w); return JHOMES.length ? JHOMES[Math.max(0, i) % JHOMES.length] : null; }
   function goHome(w) { goTo(w, function () { var h = w.s.role === 'janitor' ? janHome(w) : homeOf(w); return h ? [h] : []; }); }
@@ -1708,7 +1714,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     waitersL().forEach(function (w) {
       if (tired(w, dt, w.st !== 'idle')) return; var wsp = WSPD * mvM(w);
       if (w.st === 'idle') { var h = homeOf(w); w.idleT = (w.idleT || 0) + dt;
-        var st = pickups().filter(function (s) { var r = rt(s.uid); return r.ready && !r.claim && bestW(s, w); }).sort(function (a, b) { return wDist(a, w) - wDist(b, w); })[0];   // food first; the nearest free waiter goes, so the work is shared
+        var st = pickups().filter(function (s) { var r = rt(s.uid); return r.ready && !r.claim && bestW(s, w, true); }).sort(function (a, b) { return wDist(a, w) - wDist(b, w); })[0];   // food first; the nearest free waiter goes, so the work is shared
         var oc = st ? null : custs.filter(function (c) { return c.st === 'think' && c.call && !c.taker && bestW(c, w); }).sort(function (a, b) { return wDist(a, w) - wDist(b, w); })[0];
         if (st || oc) w.idleT = 0;
         if (st) { rt(st.uid).claim = w; w.job = st; w.st = 'topick'; goTo(w, function () { return around(w.job, true); }); }
@@ -2841,7 +2847,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       var uni = '<p class="note">换衣服、换制服、批量换装都在服装间。 ' + btn('dress', cur ? cur.id : 'me', '去服装间', 'w') + '</p>';
       var cards = mine.map(function (q) { var w = staffRT[q.id], en = w && w.en != null ? Math.round(w.en) : 100, need = xpNeed(q.lv);
         return '<div class="card scard' + (cur === q ? ' on' : '') + '">' +
-          '<img alt="" src="' + staffImg(q.look) + '"><div class="sinfo"><h3>' + esc(q.nm) + '</h3><p>' + (role === 'manager' ? R.nm : 'Lv ' + q.lv + ' · ' + R.nm) + '</p><p class="sdo">' + staffDoing(q) + '</p>' +
+          '<img alt="" src="' + staffImg(q.look) + '"><div class="sinfo"><h3>' + esc(q.nm) + '</h3><p>' + (role === 'manager' ? R.nm : 'Lv ' + q.lv + ' · ' + R.nm) + '</p><p class="sdo">' + (q.role === 'waiter' && q.wk && q.wk !== 'all' ? '<b class="swt">' + WKIND[q.wk] + '</b> ' : '') + staffDoing(q) + '</p>' +
           (role === 'manager' ? '' : '<p class="stars">速度 ' + starH(q.spd) + ' 手艺 ' + starH(q.skl) + '</p>' + (q.lv >= MAXSLV ? '<p>经验 已满级</p>' : '<p>经验 ' + (q.xp || 0) + ' / ' + need + '</p><div class="bar"><i style="width:' + Math.round((q.xp || 0) / need * 100) + '%"></i></div>')) +
           '<p>体力 ' + en + ' / 100</p><div class="bar en"><i style="width:' + en + '%"></i></div></div>' + btn('sdet', q.id, '查看详情', 'w') + '</div>'; }).join('');
       var hire = have >= R.max ? '' : cardH({ h: '雇一位' + R.nm, p: (have >= cap ? (byCh ? '主线再完成 ' + (chapFor(role, have + 1) - chT()) + ' 章可以多雇一位' : '餐厅 Lv' + R.next(S.lv) + ' 可以多雇一位') : '还能雇 ' + (cap - have) + ' 位') + '（最多 ' + R.max + ' 位）', lock: have >= cap, f: have >= cap ? '' : priceT(hc) + btn('hire', role, '雇用', 'y', S.coins < hc) });
@@ -2910,7 +2916,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (w.rest > 0) return '在休息，体力恢复中'; if (!S.open) return '店没营业，在待命';
     var tir = w.en != null && w.en < 25 ? '（累了，动作变慢）' : '', d;
     if (q.role === 'chef') { var st = stoves().filter(function (o) { return chefOf(o) === w; })[0]; d = !st ? '没有空灶台' : rt(st.uid).cook ? '正在做菜' : at(w, standOf(st)) ? '等着接单' : '走去灶台'; }
-    else if (q.role === 'waiter') d = { topick: '去取菜', serve: '正在端菜', toord: '去点单', ord: '正在点单', tocl: '去收桌子', cl: '正在收桌子', totr: '去捡垃圾' }[w.st] || '待命';
+    else if (q.role === 'waiter') d = { topick: w.job && pkKind(w.job) === 'drink' ? '去拿饮料' : '去取菜', serve: w.job && pkKind(w.job) === 'drink' ? '正在送饮料' : '正在端菜', toord: '去点单', ord: '正在点单', tocl: '去收桌子', cl: '正在收桌子', totr: '去捡垃圾' }[w.st] || '待命';
     else if (q.role === 'janitor') d = { go: '去打扫', work: '正在打扫' }[w.st] || '待命';
     else d = { toord: '去点单', ord: '正在点单' }[w.st] || '在店里巡视';
     return d + tir; }
@@ -2918,6 +2924,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var R = ROLES[q.role], w = staffRT[q.id], en = w && w.en != null ? Math.round(w.en) : 100, need = xpNeed(q.lv), full = (q.xp || 0) >= need, uc = upCost(q), mx = q.lv >= MAXSLV, mgr = q.role === 'manager';
     var up = mgr ? '' : mx ? '<p>已经满级（Lv' + MAXSLV + '）。</p>' : '<p>经验 ' + (q.xp || 0) + ' / ' + need + '</p><div class="bar"><i style="width:' + Math.round((q.xp || 0) / need * 100) + '%"></i></div><p>' + (full ? '经验满了，升到 Lv' + (q.lv + 1) + ' 后速度和手艺再 +5%。' : '干活攒经验，还差 ' + (need - (q.xp || 0)) + ' 点才能升级。') + '</p>';
     return '<button class="btn w sback" data-act="sback" data-v="">← 返回员工列表</button><img class="sbig" alt="" src="' + staffImg(q.look) + '"><h3>' + esc(q.nm) + '</h3><p>' + (mgr ? R.nm : 'Lv ' + q.lv + ' · ' + R.nm) + '</p><p>正在：' + staffDoing(q) + '</p><p>服装：' + uniOf(q) + '</p>' +
+      (q.role === 'waiter' ? '<div class="swk"><span>负责</span><div class="seg" role="group" aria-label="负责">' + ['all', 'dish', 'drink'].map(function (k) { var on = (q.wk || 'all') === k; return '<button class="btn' + (on ? ' y' : ' w') + '" data-act="swk" data-v="' + q.id + ':' + k + '" aria-pressed="' + on + '">' + WKIND[k] + '</button>'; }).join('') + '</div></div><p class="note">大家都会点单和收桌子。' + (vends().length ? '' : '店里还没有售货机，拿饮料的服务员暂时没东西拿。') + '</p>' : '') +
       (mgr ? '' : '<p class="stars">速度 ' + starH(q.spd) + '</p><p class="stars">手艺 ' + starH(q.skl) + '</p><p class="stars">体力 ' + starH(q.sta) + '</p>' + (q.lv > 1 ? '<p>等级加成：速度和手艺 +' + (q.lv - 1) * 5 + '%</p>' : '')) +
       '<p>体力 ' + en + ' / 100</p><div class="bar en"><i style="width:' + en + '%"></i></div>' + up +
       '<div class="sact">' + btn('dress', q.id, '换装', 'w') + (mgr || mx ? '' : (full ? priceT(uc) : '') + btn('sup', q.id, '升级', 'y', !full || S.coins < uc)) + (fireAsk === q.id ? '<span class="short">解雇后等级和经验不会保留</span>' + btn('fireNo', '', '留下', 'w') + btn('fire', q.id, '确定解雇', 'r') : btn('fireAsk', q.id, '解雇', 'r')) + '</div>'; }
@@ -2939,7 +2946,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var awdFrom = null;
   function closeAwd() { $('mAwd').classList.remove('on'); var b = document.querySelector('#shBody [data-act=awDet][data-v="' + awdFrom + '"]'); if (b) b.focus(); }
   function reached(a) { var v = a.f(), r = 0; a.tiers.forEach(function (t) { if (v >= t) r++; }); return r; }
-  function dur(s) { s = Math.ceil(s); return s >= 3600 ? Math.floor(s / 3600) + ' 小时 ' + Math.round(s % 3600 / 60) + ' 分' : s >= 60 ? Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒' : s + ' 秒'; }
+  function dur(s) { s = Math.ceil(s); return s >= 3600 ? Math.floor(s / 3600) + ' 小时 ' + Math.floor(s % 3600 / 60) + ' 分' : s >= 60 ? Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒' : s + ' 秒'; }
   function act(a, v) {
     if (a === 'buy') { var t = IT[v]; if (S.coins < t.c || !itemOpen(t) || (t.k === 'cash' && itemsOf('cash').length + cashInv() >= 1)) return; spend(t.c, 'deco'); S.inv[v] = (S.inv[v] || 0) + 1; save(); dirtyUI(); renderSheet(true); startPlace(v); note('买下了 ' + t.nm); }
     else if (a === 'swapC') { var tc = IT[v], co = itemsOf('cash')[0]; if (!co || !tc || tc.k !== 'cash' || co.t === v || !itemOpen(tc) || S.coins < tc.c || busy(co)) { if (co && busy(co)) note('有客人在排队结账，等一下再换'); return; }
@@ -2986,6 +2993,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       fireAsk = null; S.staff.splice(S.staff.indexOf(s), 1); rebuildStaff(); note(s.nm + '（' + ROLES[s.role].nm + ' Lv' + s.lv + '）离开了'); save(); dirtyUI(); }
     else if (a === 'fireAsk') { var fs = S.staff.filter(function (x) { return x.id === v; })[0]; if (fs && fs.role === 'waiter' && roleCount('waiter') <= 1) { note('至少要留一位服务员，不然没人端菜'); return; } fireAsk = v; renderSheet(true); var kb = document.querySelector('#shBody [data-act=fireNo]'); if (kb) kb.focus(); }
     else if (a === 'fireNo') { var fid = fireAsk; fireAsk = null; renderSheet(true); var fb = document.querySelector('#shBody [data-act=fireAsk][data-v="' + fid + '"]'); if (fb) fb.focus(); }
+    else if (a === 'swk') { var wp = v.split(':'), ws = S.staff.filter(function (x) { return x.id === wp[0]; })[0]; if (ws) { ws.wk = wp[1]; note(ws.nm + ' 现在负责' + WKIND[wp[1]] + (wp[1] === 'all' ? '' : '，也照常点单和收桌子')); save(); renderSheet(true); var wb = document.querySelector('#shBody [data-act=swk][data-v="' + v + '"]'); if (wb) wb.focus(); } }
     else if (a === 'srole') { sheet.tab.staff = v; stf.det = false; fireAsk = null; renderSheet(true); var rb = document.querySelector('#shBody [data-act=srole][data-v="' + v + '"]'); if (rb) rb.focus(); }
     else if (a === 'sdet') { stf.sel = v; stf.det = true; fireAsk = null; renderSheet(true); var bk = document.querySelector(window.innerWidth < 900 ? '#shBody .sback' : '#shBody .sdet [data-act=dress]'); if (bk) bk.focus(); }
     else if (a === 'sback') { var was = stf.sel; stf.det = false; renderSheet(true); var db = document.querySelector('#shBody [data-act=sdet][data-v="' + was + '"]'); if (db) db.focus(); }
@@ -3224,7 +3232,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function flMig() { if (!S.fl) return; Object.keys(S.fl).forEach(function (k) { var q = k.split(','), id = 'tl_' + String(S.fl[k]).slice(3), o = { uid: S.uid, t: id, x: +q[0], y: +q[1] }; if (IT[id] && fits(o, o.x, o.y)) { S.uid++; S.items.push(o); } }); delete S.fl; bump(); }   // v49 painted single tiles into S.fl
   $('dbSellI').src = icn('cash');   // the sell slot's cash register
   function trophyGive() { if (S.trg !== -1) return; S.trg = 1; AW.forEach(function (a) { for (var r = 1; r <= (S.awn[a.id] || 0); r++) S.inv['tr_' + a.id + '_' + r] = (S.inv['tr_' + a.id + '_' + r] || 0) + 1; }); }
-  roomGrow(); patioMig(); flMig(); trophyGive(); menuMig(); stoveSpots(); vendGive(); tableGrow(); gardenGrow(); styleMig(); proMig(); fillTasks(); chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
+  function cropMig() { if (S.gT !== -1) return; S.gT = 1; var old = { lettuce: 450, scallion: 500, tomato: 600, basil: 600, chili: 700, cabbage: 800, carrot: 900, corn: 1200, potato: 1500, mango: 2000, strawberry: 2400, lemon: 3000 }, now = Date.now();   // v61 crops grow 1-8 hours: crops already in the ground keep how far along they were, ripe ones stay ripe
+    (S.garden || []).forEach(function (g) { if (!g || !old[g.k] || !IG[g.k]) return; var f = Math.min(1, (now - g.t0) / 1000 / old[g.k]); g.t0 = now - f * IG[g.k].g[0] * 1000; }); }
+  roomGrow(); patioMig(); flMig(); trophyGive(); cropMig(); menuMig(); stoveSpots(); vendGive(); tableGrow(); gardenGrow(); styleMig(); proMig(); fillTasks(); chairFacing(); garden(); rebuildStaff(); bossCounter(); doorMove(); doorFix(); capStaff(); resize(); day(); offline(); askBoss();
   if (!S.started && S.bossG && S.guided) enterDeco();   /* reloaded before the first opening: still decorating */
   if (S.bossG && !S.sty && S.pro >= 3) setTimeout(openStyle, 300);   /* past the prologue but no style yet (an old save, or one that chose later): choose now */
   if (!S.st.served && !S.tip) { S.tip = 1; setTimeout(function () { note('欢迎来到你的小餐厅！点「装修」买桌椅，点「菜单」选菜', true); }, 600); }
@@ -3397,7 +3407,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   document.addEventListener('visibilitychange', function () { if (document.hidden) save(); else { var away = (Date.now() - S.last) / 1000; if (away > 60 || !S.started) offline(); prev = 0; } });
   window.addEventListener('pagehide', save);
   requestAnimationFrame(frame);
-  window.__resto = { icn: icn, dimg: function (id) { return DIMG[DM[id].i]; }, iimg: function (k) { return IIMG[k]; }, plotXY: plotXY, glOff: function () { if (GLP) GLP.c.style.display = 'none'; GLP = false; }, glOn: function () { return !!GLP; }, S: S, step: step, tick: tick1s, P: P, view: function () { return view; }, act: act, seats: function () { return seats().length; }, rate: rateEst, rebuild: rebuildStaff,
+  window.__resto = { wks: function () { return WK.map(function (w) { return { id: w.s.id, role: w.s.role, st: w.st, k: (w.st === 'topick' || w.st === 'serve') && w.job ? pkKind(w.job) : null }; }); }, icn: icn, dimg: function (id) { return DIMG[DM[id].i]; }, iimg: function (k) { return IIMG[k]; }, plotXY: plotXY, glOff: function () { if (GLP) GLP.c.style.display = 'none'; GLP = false; }, glOn: function () { return !!GLP; }, S: S, step: step, tick: tick1s, P: P, view: function () { return view; }, act: act, seats: function () { return seats().length; }, rate: rateEst, rebuild: rebuildStaff,
     addSpill: function (x, y) { spills.push({ x: x, y: y, jx: 0, jy: 0, s: 1, by: null }); }, spills: function () { return spills.length; },
     drain: function () { WK.forEach(function (w) { if (w.s.role !== 'boss' && w.s.role !== 'manager') { w.en = 0.01; } }); },
     door: function () { return door(); },
