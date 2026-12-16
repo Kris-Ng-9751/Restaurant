@@ -340,6 +340,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v65（2026-12-17）：加三档更快的灶台：高压灶台 ×1.6（Lv15，1.5 万金币）、电磁灶台 ×2.0（Lv20，4 万金币）、主厨灶台 ×2.5（Lv26，300 钻石，卖出按 6 万金币的一半）；8 个风格灶台从 ×1.33 提到 ×1.5；家具可以用钻石标价（t.gem，canPay / payFor / costH）。
    v64（2026-12-17）：装修商城的家具详情去掉摆放说明（桌椅、灶台站位、娱乐设施、单块地板、户外、墙饰、地板墙纸门那些说明文字），只留装修分、价格、占地和效果数值。
    v63（2026-12-16）：界面统一：顶上左边资料卡，店名牌（店名 · 风格、营业状态、开始 / 暂停营业一个按钮）在宽屏排在资料卡右边，金币 / 钻石 / 人气合成一条资源栏，旁边是消息 / 指南 / 设置；底部功能栏分三组（餐厅管理：装修 菜单 员工；资源管理：服装 市场 菜园；成长与成就：任务 报表 奖杯），按钮一样大，打开的是浅黄色，鼠标停下显示说明；左边工具栏多了网格开关（装修时默认开，营业时默认关，S.gridE / S.grid）和装修入口；右边经营面板默认收起成「餐厅实时状态」小卡（营业状态、店里 / 排队客人、订单、待处理：奖励可领、菜能升级、菜地成熟、设施坏了，点一项直接打开），「展开经营面板」看完整面板，设置里只剩展开 / 收起；户外新加陶土花盆、欢迎牌、向日葵丛、装饰灯串；修好了从 v52 起误插进样式和页面里的更新记录（几条样式因此失效）。
    v62（2026-12-16）：装修改成家具商城：左边分组的分类（餐厅家具 / 室内装饰 / 建筑设施 / 室外装饰，旁边写已有几件），顶上装修分（人气上限进度）、摆出来的家具、仓库、看摆放效果；中间家具卡片（装修分、满意度、已有几件、价格或状态），能按价格、装修分、已拥有排序；右边详情（占地、效果、摆放限制、已摆几个），在详情里「买下」（放进仓库）或「买下并摆放」，手机上详情是全屏；娱乐设施每次有人玩 5% 会坏，坏了头上有扳手、客人不玩、不能收进仓库，营业时点它修理（机器价的 10%，支出记在「维修娱乐设施」）；菜单能升级的菜在「升级」按钮和分类页签上有红点，卡片外框按等级变色（白 1–2、绿 3–4、蓝 5–6、紫 7–8、橙 9、金 10），上架的绿色改在按钮上（✓ 已上架）；设置里显示版本号。
@@ -608,6 +609,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     sofa: { nm: '沙发座', k: 'chair', c: 2600, ap: 7, lv: 8, col: '#4f7fb8', sofa: 1, sat: 10 },
     st: { nm: '家用灶台', k: 'stove', c: 600, ap: 0, lv: 1, sp: 1 },
     st2: { nm: '专业灶台', k: 'stove', c: 4000, ap: 2, lv: 10, sp: 0.75 },
+    st3: { nm: '高压灶台', k: 'stove', c: 15000, ap: 4, lv: 15, sp: 0.625, pal: ['#7fa6c8', '#5f86aa', '#4a6a8c'], fp: '#d0553a' },
+    st4: { nm: '电磁灶台', k: 'stove', c: 40000, ap: 6, lv: 20, sp: 0.5, pal: ['#f2f4f6', '#d0d6dc', '#b4bcc4'], fp: '#3a8fd0' },
+    st5: { nm: '主厨灶台', k: 'stove', c: 60000, gem: 300, ap: 10, lv: 26, sp: 0.4, pal: ['#2e2a26', '#1f1c19', '#171513'], fp: '#e8b820' },   /* bought with gems; c is only what it sells back for (half) */
     fridge: { nm: '冰箱', k: 'kit', fam: 'fridge', c: 1800, ap: 2, lv: 3 }, sink: { nm: '洗碗台', k: 'kit', fam: 'sink', c: 1200, ap: 1, lv: 4 },
     cash: { nm: '收银台', k: 'cash', c: 1500, ap: 2, lv: 1, w: 2 },
     plant: { nm: '盆栽', k: 'decor', c: 120, ap: 3, lv: 1 }, plant2: { nm: '大叶绿植', k: 'decor', c: 600, ap: 5, lv: 3 },
@@ -660,7 +664,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ch2_cn: { nm: '青瓷鼓凳', k: 'chair', c: 900, ap: 4, lv: 1, s: 'cn', ch: 3, col: '#5a8aa8', cush: 1, sat: 3 },
     cash_cn: { nm: '红木柜台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'cn', ch: 4, w: 2, pal: ['#a84a2a', '#7a2a1c', '#5e2016'], fp: '#c0302a' },
     vase_cn: { nm: '青花瓷瓶', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'cn', ch: 4 },
-    st_cn: { nm: '砖砌大灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'cn', ch: 5, sp: 0.75, pal: ['#b86444', '#a8583a', '#8f4a30'], fp: '#2a2a30', brick: 1 },
+    st_cn: { nm: '砖砌大灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'cn', ch: 5, sp: 2 / 3, pal: ['#b86444', '#a8583a', '#8f4a30'], fp: '#2a2a30', brick: 1 },
     tbl5_cn: { nm: '红布大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'cn', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#e8c25a', top: '#8a3020', a: '#6a2418', b: '#521c12' },
     scroll_cn: { nm: '书法挂轴', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'cn', ch: 5, w: 1 },
     bamboo: { nm: '竹子盆景', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'cn', ch: 6 },
@@ -672,7 +676,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ch2_we: { nm: '丝绒餐椅', k: 'chair', c: 900, ap: 4, lv: 1, s: 'we', ch: 3, col: '#8a2a4a', cush: 1, sat: 3 },
     cash_we: { nm: '吧台收银', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'we', ch: 4, w: 2, pal: ['#2f2f33', '#6a4226', '#56341c'], fp: '#c8962a' },
     cakec: { nm: '甜点柜', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'we', ch: 4 },
-    st_we: { nm: '不锈钢炉灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'we', ch: 5, sp: 0.75, pal: ['#d9dcdf', '#b9bfc4', '#9aa3ab'], fp: '#2f2f33' },
+    st_we: { nm: '不锈钢炉灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'we', ch: 5, sp: 2 / 3, pal: ['#d9dcdf', '#b9bfc4', '#9aa3ab'], fp: '#2f2f33' },
     tbl5_we: { nm: '宴会长桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'we', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#fbfbf6', top: '#56341c', a: '#452a16', b: '#382210' },
     mirror_we: { nm: '金框挂镜', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'we', ch: 5, w: 1 },
     gclock: { nm: '落地钟', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'we', ch: 6 },
@@ -684,7 +688,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ch2_jp: { nm: '和式靠椅', k: 'chair', c: 900, ap: 4, lv: 1, s: 'jp', ch: 3, col: '#a05a3a', cush: 1, sat: 3 },
     cash_jp: { nm: '木格柜台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'jp', ch: 4, w: 2, pal: ['#d9b880', '#a8703f', '#8f5d33'], fp: '#3a2a1e' },
     neko: { nm: '招财猫', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'jp', ch: 4 },
-    st_jp: { nm: '炭火烤炉', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'jp', ch: 5, sp: 0.75, pal: ['#3a3a40', '#a8703f', '#8f5d33'], fp: '#e0573b' },
+    st_jp: { nm: '炭火烤炉', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'jp', ch: 5, sp: 2 / 3, pal: ['#3a3a40', '#a8703f', '#8f5d33'], fp: '#e0573b' },
     tbl5_jp: { nm: '被炉大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'jp', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#e07a6a', top: '#c99a62', a: '#a07a4a', b: '#86643a' },
     noren: { nm: '暖帘', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'jp', ch: 5, w: 1 },
     tourou: { nm: '石灯笼', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'jp', ch: 6 },
@@ -696,7 +700,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ch2_kr: { nm: '布垫靠凳', k: 'chair', c: 900, ap: 4, lv: 1, s: 'kr', ch: 3, col: '#3a6ab0', cush: 1, sat: 3 },
     cash_kr: { nm: '螺钿柜台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'kr', ch: 4, w: 2, pal: ['#3a2a22', '#2a1e1a', '#1e1612'], fp: '#7fc4c8' },
     celadon: { nm: '青瓷瓶', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'kr', ch: 4 },
-    st_kr: { nm: '石锅灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'kr', ch: 5, sp: 0.75, pal: ['#6a6a70', '#55555b', '#44444a'], fp: '#c0302a' },
+    st_kr: { nm: '石锅灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'kr', ch: 5, sp: 2 / 3, pal: ['#6a6a70', '#55555b', '#44444a'], fp: '#c0302a' },
     tbl5_kr: { nm: '韩定食大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'kr', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#7fc4c8', top: '#a86a3c', a: '#7f4f2b', b: '#6a4123' },
     minhwa: { nm: '花鸟民画', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'kr', ch: 5, w: 1 },
     kchest: { nm: '螺钿木柜', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'kr', ch: 6 },
@@ -713,7 +717,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ch2_th: { nm: '紫绸软凳', k: 'chair', c: 900, ap: 4, lv: 1, s: 'th', ch: 3, col: '#7a3a8a', cush: 1, sat: 3 },
     cash_th: { nm: '金边柜台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'th', ch: 4, w: 2, pal: ['#7a4a28', '#5e3a1e', '#4a2e16'], fp: '#c8962a' },
     orchid: { nm: '兰花盆', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'th', ch: 4 },
-    st_th: { nm: '炭炉灶台', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'th', ch: 5, sp: 0.75, pal: ['#55555b', '#a86a3c', '#8f5a32'], fp: '#e0573b' },
+    st_th: { nm: '炭炉灶台', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'th', ch: 5, sp: 2 / 3, pal: ['#55555b', '#a86a3c', '#8f5a32'], fp: '#e0573b' },
     tbl5_th: { nm: '紫绸大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'th', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#7a3a8a', top: '#a86a3c', a: '#7f4f2b', b: '#6a4123' },
     mask_th: { nm: '孔剧面具', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'th', ch: 5, w: 1 },
     bananap: { nm: '芭蕉盆栽', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'th', ch: 6 },
@@ -729,7 +733,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ch2_it: { nm: '绿绒餐椅', k: 'chair', c: 900, ap: 4, lv: 1, s: 'it', ch: 3, col: '#3f7a4a', cush: 1, sat: 3 },
     cash_it: { nm: '大理石吧台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'it', ch: 4, w: 2, pal: ['#eef0f2', '#3f7a4a', '#2f5a38'], fp: '#c0302a' },
     pizzaoven: { nm: '披萨窑', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'it', ch: 4 },
-    st_it: { nm: '意式炉灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'it', ch: 5, sp: 0.75, pal: ['#d9dcdf', '#3f7a4a', '#2f5a38'], fp: '#2f2f33' },
+    st_it: { nm: '意式炉灶', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'it', ch: 5, sp: 2 / 3, pal: ['#d9dcdf', '#3f7a4a', '#2f5a38'], fp: '#2f2f33' },
     tbl5_it: { nm: '红格子大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'it', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#fbfbf6', top: '#a8703f', a: '#8f5d33', b: '#74492c' },
     plates_it: { nm: '彩绘挂盘', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'it', ch: 5, w: 1 },
     fountain: { nm: '小喷泉', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'it', ch: 6 },
@@ -745,7 +749,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ch2_us: { nm: '铬脚吧凳', k: 'chair', c: 900, ap: 4, lv: 1, s: 'us', ch: 3, col: '#2a3a6a', cush: 1, sat: 3 },
     cash_us: { nm: '霓虹收银台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'us', ch: 4, w: 2, pal: ['#f4f4f4', '#d0302a', '#a82020'], fp: '#7fe0d0' },
     arcade: { nm: '街机', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'us', ch: 4 },
-    st_us: { nm: '铁板烤炉', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'us', ch: 5, sp: 0.75, pal: ['#3a3a40', '#c0c4c8', '#9aa3ab'], fp: '#d0302a' },
+    st_us: { nm: '铁板烤炉', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'us', ch: 5, sp: 2 / 3, pal: ['#3a3a40', '#c0c4c8', '#9aa3ab'], fp: '#d0302a' },
     tbl5_us: { nm: '卡座大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'us', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, top: '#e0473b', a: '#c0c4c8', b: '#9aa3ab' },
     plate_us: { nm: '车牌挂饰', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'us', ch: 5, w: 1 },
     surfb: { nm: '冲浪板', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'us', ch: 6 },
@@ -761,7 +765,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     ch2_in: { nm: '丝绒坐垫凳', k: 'chair', c: 900, ap: 4, lv: 1, s: 'in', ch: 3, col: '#c0302a', cush: 1, sat: 3 },
     cash_in: { nm: '铜饰柜台', k: 'cash', c: 4000, ap: 5, lv: 1, s: 'in', ch: 4, w: 2, pal: ['#d8a85a', '#8a4a2a', '#74402a'], fp: '#4aa8a0' },
     peacock: { nm: '孔雀摆件', k: 'decor', c: 2200, ap: 7, lv: 1, s: 'in', ch: 4 },
-    st_in: { nm: '馕坑烤炉', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'in', ch: 5, sp: 0.75, pal: ['#d98a5a', '#c0683f', '#a3552f'], fp: '#2a2a30' },
+    st_in: { nm: '馕坑烤炉', k: 'stove', c: 5000, ap: 4, lv: 1, s: 'in', ch: 5, sp: 2 / 3, pal: ['#d98a5a', '#c0683f', '#a3552f'], fp: '#2a2a30' },
     tbl5_in: { nm: '金丝大桌', k: 'table', c: 4500, ap: 8, lv: 1, s: 'in', ch: 5, cap: 4, w: 2, h: 2, sat: 5, big: 1, cloth: '#e0a92e', top: '#8a4a2a', a: '#6a3a20', b: '#562e18' },
     mirror_in: { nm: '嵌镜挂饰', k: 'wall', c: 2400, ap: 7, lv: 1, s: 'in', ch: 5, w: 1 },
     palm: { nm: '棕榈盆栽', k: 'decor', c: 3500, ap: 10, lv: 1, s: 'in', ch: 6 },
@@ -2783,6 +2787,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function pairH(dv) { var mx = Math.max.apply(null, dv.map(function (q) { return Math.max(q.inc, q.out); }).concat([1]));   // income and spending side by side for each day
     return '<div class="chart"><div class="cy"><span>' + fmt(mx) + '</span><span>0</span></div><div class="cb"><div class="bars pair">' + dv.map(function (q) { return '<div class="pr" title="' + q.lab + '：收入 ' + fmt(q.inc) + '，支出 ' + fmt(q.out) + '"><i class="in" style="height:' + (q.inc ? Math.max(2, Math.round(q.inc / mx * 100)) : 0) + '%"></i><i class="out" style="height:' + (q.out ? Math.max(2, Math.round(q.out / mx * 100)) : 0) + '%"></i></div>'; }).join('') + '</div>' +
       '<div class="cx">' + dv.map(function (q) { return '<span>' + q.lab + '</span>'; }).join('') + '</div></div></div>'; }
+  function canPay(t) { return t.gem ? S.gem >= t.gem : S.coins >= t.c; }   // furniture is paid in coins, or in gems when it has a gem price
+  function payFor(t) { if (t.gem) { S.gem -= t.gem; renderGem(); } else spend(t.c, 'deco'); }
+  function costH(t) { return t.gem ? '<span class="gemp">' + t.gem + ' 钻石</span>' + (S.gem < t.gem ? '<small class="short">还差 ' + (t.gem - S.gem) + '</small>' : '') : priceT(t.c); }
   function coinT(n) { return '<span class="coin">' + fmt(n) + '</span>'; }
   function priceT(n) { return coinT(n) + (S.coins < n ? '<small class="short">还差 ' + fmt(n - S.coins) + '</small>' : ''); }   // a price next to a buy button: when the money is short, say by how much
   var ICC = {};
@@ -2811,9 +2818,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (look) { var cur2 = tab === 'floor' ? S.floor : tab === 'wallp' ? S.wallp : S.doorT; foot = cur2 === k ? '<span>✓ 使用中</span>' : S.ownF[k] || k === 'door_wood' ? btn('use', k, '换上', 'y') : lk ? '<span>' + lockTxt(t) + '</span>' : priceT(t.c) + btn('buyF', k, '买下并换上', 'y', S.coins < t.c); }
     else if (t.k === 'cash') foot = itemsOf('cash').some(function (q) { return q.t === k; }) ? '<span>✓ 正在用</span>' : !itemsOf('cash').length && cashInv() ? '<span>仓库里已有 1 个收银台</span>' : lk ? '<span>' + lockTxt(t) + '</span>' : itemsOf('cash').length ? priceT(t.c) + btn('swapC', k, '换上这个收银台', 'y', S.coins < t.c) : priceT(t.c) + btn('buy', k, '买下并摆放', 'y', S.coins < t.c);
     else if (lk) foot = '<span>' + lockTxt(t) + '</span>';
-    else foot = priceT(t.c) + (t.k === 'tile' ? '' : btn('buyInv', k, '买下', 'w', S.coins < t.c)) + btn('buy', k, '买下并摆放', 'y', S.coins < t.c) + (S.inv[k] ? btn('place', k, '摆放仓库里的', 'w') : '');
+    else foot = costH(t) + (t.k === 'tile' ? '' : btn('buyInv', k, '买下', 'w', !canPay(t))) + btn('buy', k, '买下并摆放', 'y', !canPay(t)) + (S.inv[k] ? btn('place', k, '摆放仓库里的', 'w') : '');
     return '<button class="btn w sback" data-act="dback" data-v="">← 返回家具列表</button><img class="dbig" alt="" src="' + icn(k) + '"><h3>' + t.nm + '</h3><p>' + (grp ? grp[0] + ' · ' : '') + nm[tab] + '</p>' +
-      '<div class="dstat"><div><span>装修分</span><b>+' + (t.ap || 0) + '</b></div><div><span>价格</span><b>' + fmt(t.c) + '</b></div>' + (look || t.k === 'wall' ? '' : '<div><span>占地</span><b>' + t.w + ' × ' + t.h + '</b></div>') + '</div>' +
+      '<div class="dstat"><div><span>装修分</span><b>+' + (t.ap || 0) + '</b></div><div><span>价格</span><b>' + (t.gem ? t.gem + ' 钻石' : fmt(t.c)) + '</b></div>' + (look || t.k === 'wall' ? '' : '<div><span>占地</span><b>' + t.w + ' × ' + t.h + '</b></div>') + '</div>' +
       (eff.length ? '<p>' + eff.join('；') + '</p>' : '') +
       (look ? '' : '<p>已摆 ' + placed.length + ' 个' + (S.inv[k] ? '，仓库里 ' + S.inv[k] + ' 个' : '') + (brk ? '，<b class="bad">' + brk + ' 台坏了</b>' : '') + '</p>') + '<div class="sact">' + foot + '</div>'; }
   var dishFrom = null;
@@ -2858,14 +2865,14 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
         body = '<p class="note">现在 ' + cur[0] + ' × ' + cur[1] + ' 格。最大 ' + EXP[EXP.length - 1][0] + ' × ' + EXP[EXP.length - 1][1] + ' 格。</p>' + (nx ? '<div class="grid">' + cardH({ h: '扩建到 ' + nx[0] + ' × ' + nx[1], p: '多出 ' + (nx[0] * nx[1] - cur[0] * cur[1]) + ' 格地方', lock: S.lv < nx[2] || chT() < expNeed(S.ex + 1), f: S.lv < nx[2] ? '<span>餐厅 Lv' + nx[2] + ' 解锁</span>' : chT() < expNeed(S.ex + 1) ? '<span>主线再完成 ' + (expNeed(S.ex + 1) - chT()) + ' 章</span>' : priceT(nx[3]) + btn('expand', '', '扩建', 'y', S.coins < nx[3]) }) + patioCard() + '</div>' : '<p class="note"><b>室内已经扩建到最大了。</b></p><div class="grid">' + patioCard() + '</div>'); }
       else { var list = Object.keys(IT).filter(function (k) { return inTab(k, tab) && shown(IT[k]); }), look = tab === 'floor' || tab === 'wallp' || tab === 'door';
         var have = function (k) { return look ? !!S.ownF[k] || (k === 'door_wood') : (S.inv[k] || 0) + S.items.concat(S.wall).filter(function (o) { return o.t === k; }).length; };
-        var key = { cheap: function (k) { return -IT[k].c; }, ap: function (k) { return IT[k].ap || 0; }, own: function (k) { return have(k) ? 1 : 0; } }[dco.sort];
+        var key = { cheap: function (k) { return -(IT[k].gem ? IT[k].gem * 1000 : IT[k].c); }, ap: function (k) { return IT[k].ap || 0; }, own: function (k) { return have(k) ? 1 : 0; } }[dco.sort];
         if (key) list = list.map(function (k, i) { return [k, i]; }).sort(function (p, q) { return key(q[0]) - key(p[0]) || p[1] - q[1]; }).map(function (p) { return p[0]; });
         var pick = list.indexOf(dco.sel) >= 0 ? dco.sel : list[0];
         var cu = CASHUP[S.cashLv], cupH = tab === 'cash' ? cardH({ h: '收银台升级', tag: 'Lv ' + S.cashLv + '/5', p: '在收银台付钱的客人多给 ' + Math.round(cashTip() * 100) + '% 小费，结账快 ' + Math.round(12 * (S.cashLv - 1)) + '%' + (cu ? '。升级后小费 ' + Math.round(0.06 * cu[0] * 100) + '%，结账快 ' + 12 * (cu[0] - 1) + '%' : ''), lock: cu && S.lv < cu[2],
           f: !cu ? '<span>已满级</span>' : S.lv < cu[2] ? '<span>餐厅 Lv' + cu[2] + ' 解锁</span>' : priceT(cu[1]) + btn('cashUp', '', '升级', 'y', S.coins < cu[1]) }) : '';
         body = '<div class="awbar"><p class="note">点家具看详情，再在详情里买。</p><div class="seg" role="group" aria-label="排序">' + [['def', '默认'], ['cheap', '价格从低到高'], ['ap', '装修分最高'], ['own', '已拥有优先']].map(function (q) { return '<button class="btn' + (dco.sort === q[0] ? ' y' : ' w') + '" data-act="dSort" data-v="' + q[0] + '" aria-pressed="' + (dco.sort === q[0]) + '">' + q[1] + '</button>'; }).join('') + '</div></div>' +
           '<div class="dgrid">' + list.map(function (k) { var t = IT[k], lk = !itemOpen(t), hv = have(k), cur2 = tab === 'floor' ? S.floor : tab === 'wallp' ? S.wallp : tab === 'door' ? S.doorT : null;
-            var stt = lk ? '<span class="dlk">' + lockTxt(t) + '</span>' : cur2 === k ? '<span class="dok">使用中</span>' : look && hv ? '<span class="dok">已拥有</span>' : S.inv[k] ? '<span class="dok">仓库 ' + S.inv[k] + '</span>' : coinT(t.c);
+            var stt = lk ? '<span class="dlk">' + lockTxt(t) + '</span>' : cur2 === k ? '<span class="dok">使用中</span>' : look && hv ? '<span class="dok">已拥有</span>' : S.inv[k] ? '<span class="dok">仓库 ' + S.inv[k] + '</span>' : t.gem ? '<span class="gemp">' + t.gem + ' 钻石</span>' : coinT(t.c);
             return '<button class="cd dcard' + (k === pick ? ' on' : '') + (lk ? ' lock' : '') + '" data-act="dsel" data-v="' + k + '" aria-pressed="' + (k === pick) + '"><img alt="" src="' + icn(k) + '"><b>' + t.nm + '</b><span class="dchips">' + (t.ap ? '<i>装修 +' + t.ap + '</i>' : '') + (t.sat ? '<i class="sat">满意 +' + t.sat + '</i>' : '') + (!look && hv ? '<i class="own">有 ' + hv + '</i>' : '') + '</span><span class="dpr">' + stt + '</span></button>'; }).join('') + '</div>' + (cupH ? '<div class="grid">' + cupH + '</div>' : '');
         det = pick ? dDetail(pick, tab) : '<p class="note">这一类还没有家具。</p>'; }
       h = top + '<div class="stv dv' + (det ? '' : ' nodet') + (dco.det && det ? ' det' : '') + '">' + nav + '<div class="smain">' + body + '</div>' + (det ? '<aside class="sdet" aria-label="家具详情">' + det + '</aside>' : '') + '</div>'; }
@@ -3030,7 +3037,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function reached(a) { var v = a.f(), r = 0; a.tiers.forEach(function (t) { if (v >= t) r++; }); return r; }
   function dur(s) { s = Math.ceil(s); return s >= 3600 ? Math.floor(s / 3600) + ' 小时 ' + Math.floor(s % 3600 / 60) + ' 分' : s >= 60 ? Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒' : s + ' 秒'; }
   function act(a, v) {
-    if (a === 'buy' || a === 'buyInv') { var t = IT[v]; if (S.coins < t.c || !itemOpen(t) || (t.k === 'cash' && itemsOf('cash').length + cashInv() >= 1) || (a === 'buyInv' && t.k === 'tile')) return; spend(t.c, 'deco'); S.inv[v] = (S.inv[v] || 0) + 1; save(); dirtyUI(); renderSheet(true);
+    if (a === 'buy' || a === 'buyInv') { var t = IT[v]; if (!canPay(t) || !itemOpen(t) || (t.k === 'cash' && itemsOf('cash').length + cashInv() >= 1) || (a === 'buyInv' && t.k === 'tile')) return; payFor(t); S.inv[v] = (S.inv[v] || 0) + 1; save(); dirtyUI(); renderSheet(true);
       if (a === 'buy') { dco.det = false; startPlace(v); note('买下了 ' + t.nm); } else { note('买下了 ' + t.nm + '，放进了仓库（现在有 ' + S.inv[v] + ' 个）'); var pb = document.querySelector('#shBody [data-act=buyInv][data-v="' + v + '"]'); if (pb) pb.focus(); } }
     else if (a === 'dtab') { sheet.tab.deco = v; dco.det = false; renderSheet(true); var tb = document.querySelector('#shBody [data-act=dtab][data-v="' + v + '"]'); if (tb) tb.focus(); }
     else if (a === 'dsel') { dco.sel = v; dco.det = true; renderSheet(true); var db2 = document.querySelector(window.innerWidth < 900 ? '#shBody .sback' : '#shBody [data-act=dsel][data-v="' + v + '"]'); if (db2) db2.focus(); }
@@ -3463,7 +3470,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   /* ---- settings ---- */
   var RESET = 0;
   function seg(k, opts) { return '<div class="seg">' + opts.map(function (o) { return '<button data-set="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (String(S[k]) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
-  var VER = 'v64', VERD = '2026-12-17';   // the version shown in the settings
+  var VER = 'v65', VERD = '2026-12-17';   // the version shown in the settings
   function renderSet() { $('stBody').innerHTML =
     '<div class="setrow"><span>餐厅名字</span><input type="text" id="stName" data-autofocus maxlength="8" value="' + esc(S.rname) + '" aria-label="餐厅名字"><button class="btn y" id="stNameOk">保存</button></div>' +
     '<div class="setrow"><span>经营面板</span>' + seg('side', [[1, '展开'], [0, '收起']]) + '</div>' +
