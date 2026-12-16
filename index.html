@@ -132,6 +132,12 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .ings{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px}.ings span{display:inline-flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums}.ings img{width:20px;height:20px}.ings i{font-style:normal;font-size:11px;margin-left:3px;padding:0 3px;color:#fff}.ings i.tr1{background:#3878c8}.ings i.tr2{background:#a050c8}.ings .no{color:#c0392b;font-weight:400}
 .rl{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.7;align-items:center}.rl span{opacity:.85}.rl b{white-space:nowrap}.rl.tot{border-top:2px solid #d0d8e8;margin-top:4px;padding-top:2px}.rl.tot span{opacity:1;font-weight:700}.wk .up,.kpi.up b,.rbox.up .big{color:#2e8b42}.wk .dn,.kpi.dn b,.rbox.dn .big{color:#c63b2f}
 .mini{width:20px;height:16px;vertical-align:-3px;margin-right:4px}.satbar{display:flex;height:9px;border-radius:0;overflow:hidden;background:#f0e2c8;margin:3px 0}.satbar .h{background:#5ac46b}.satbar .m{background:#e0c04e}.satbar .l{background:#e0473b}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}.mcard{display:flex;flex-direction:column;gap:3px;padding:8px;position:relative}.mcard p{margin:0;font-size:12px}.mcard.on{box-shadow:inset 0 0 0 3px #5ac46b}.mcard.lock{opacity:.6}
+.mhd{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.mhd img{width:80px;height:64px;image-rendering:pixelated}.mhd b{font-size:14px}.mlv{position:absolute;top:6px;right:6px;font-style:normal;font-size:12px;background:#f2c14e;padding:1px 6px}
+.mtag{text-align:center}.mtag i{font-style:normal;padding:1px 6px;background:#e8eef4}.mtag i.onT{background:#5ac46b;color:#fff}.mpt{display:flex;justify-content:space-between;align-items:center}.mst{font-weight:700}.mst.ok{color:#2e8b42}.mst.no{color:#c63b2f}
+.imini{display:flex;flex-wrap:wrap;gap:4px}.imini span{display:inline-flex;align-items:center;gap:1px;font-size:12px;padding:0 3px;background:#eef7ee;color:#2e8b42}.imini span.no{background:#fbeceb;color:#c63b2f}.imini img{width:20px;height:20px}
+.mbtn{display:flex;gap:6px;margin-top:auto}.mbtn .btn{flex:1}.ings span.no{color:#c63b2f}.ings span.okc{color:#2e8b42}
+.dwtop{display:flex;gap:12px;align-items:center}.dwtop img{width:120px;height:96px;image-rendering:pixelated}.dwtop b{font-size:16px}.dwtop p{margin:2px 0;font-size:12px}#mDish h3{margin:10px 0 4px}#mDish .wk{margin-top:8px}#mDish .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
 .tfx{background:#f8d848;padding:8px 12px;margin:4px 0 8px;font-weight:700;box-shadow:inset 0 0 0 2px #c9921c;animation:tfx .6s steps(4)}@keyframes tfx{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.tfx{animation:none}}
 .tsec h3{margin:0}.tsec>p{margin:6px 0;font-size:12px}.tag{font-style:normal;font-size:12px;padding:2px 8px;background:#e8eef4}.tag.ok{background:#5ac46b;color:#fff}
 .tgoal{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}.tgoal li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:12px}.tgoal li .bar{grid-column:1/-1}.tgoal li.ok span{color:#2e8b42}
@@ -247,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .card h3 button{box-shadow:0 0 0 2px var(--pkO);color:var(--ink);background:#f8f8f8}
 .rp-body{gap:10px}
 .rpanel .rp-tog{display:block;margin-bottom:8px}   /* the panel folds away on every screen size */
+   v57（2026-12-16）：菜单改版：顶部 4 张数据卡（已解锁菜品、本类上架、可以升级、升级缺食材）；规则收进「？说明」；菜品筛选（全部 / 已上架 / 未上架 / 可以升级 / 缺食材）和排序（默认 / 售价最高 / 等级最高 / 做得最快）；卡片统一大小：菜图放大 4 倍、右上角等级、上架状态、售价和做菜时间、精简食材（够的绿色、不够的红色）、底部上架 / 升级按钮；点「升级」打开升级窗口（现在和升级后的售价、做菜时间、满意度、等级，升级消耗，确认升级）；点菜图打开详情（料理风格、分类、售价、时间、今天卖出、配方、升级消耗，能直接上架 / 下架、去升级）。规则不变：做菜不用食材，升级只用食材。
 .short{display:block;color:#c83830;font-size:12px}
 /* icons at whole multiples of their pixel size */
 .tb img{width:40px;height:40px}.rp img,.sq img{width:26px;height:26px}.card h3 img{width:20px;height:20px}.srow img{width:30px;height:30px}.ord img{width:20px;height:16px}
@@ -276,6 +283,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 </div></aside>
 <nav class="tools" id="tools" aria-label="工具栏"></nav>
 <div class="modal" id="mSheet" role="dialog" aria-modal="true" aria-labelledby="shT"><section class="box sheet" id="sheet"><div class="sh-top"><h2 class="fun" id="shT"></h2><span id="shExtra"></span><button class="rb x" id="shX" aria-label="关闭">×</button></div><div class="tabs" id="shTabs" role="tablist"></div><div class="sh-body" id="shBody"></div></section></div>
+<div class="modal" id="mDish" role="dialog" aria-modal="true" aria-labelledby="dwT"><div class="box" style="width:min(100%,520px)"><h2 class="fun" id="dwT"></h2><div id="dwB"></div><div class="row" id="dwR"></div></div></div>
 <div class="modal" id="mAwd" role="dialog" aria-modal="true" aria-labelledby="awdT"><div class="box" style="width:min(100%,560px)"><h2 class="fun" id="awdT"></h2><div id="awdB"></div><div class="row" id="awdR"></div></div></div>
 <div class="modal" id="mUni" role="dialog" aria-modal="true" aria-labelledby="unT"><div class="box" style="width:min(100%,440px)"><h2 class="fun" id="unT">更换制服</h2><div id="unB"></div><div class="row" id="unR"></div></div></div>
 <div class="decobar" id="decoBar" role="region" aria-label="装修"><button class="sellz" id="dbSell" aria-label="卖家具：把家具拖到这里卖掉，卖回一半价钱"><img id="dbSellI" alt=""><span>卖家具</span></button><div class="dbin"><span id="dbT"></span><button class="btn" id="dbShop">买家具</button><button class="btn y" id="dbDone"></button></div></div>
@@ -2671,7 +2679,27 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function icn(id) { return ICC[id] || (ICC[id] = itemIcon(id)); }
   var IIMG = {}; INGS.forEach(function (i) { IIMG[i.k] = IPNG[i.k] ? IPNG[i.k][0] : toURL(12, 12, 3, function () { ISPR[i.k](1, 1); }); });
   var DIMG = DISHES.map(function (d) { return toURL(20, 16, 3, function () { DSPR[d.id](10, 11); }); });
-  function ingsH(d) { var q = ingNeed(dLv(d)); return '<div class="ings">' + d.ing.map(function (k) { var n = ingHave(k), rr2 = (S.ingR[k] ? '<i class="tr1">稀' + S.ingR[k] + '</i>' : '') + (S.ingS[k] ? '<i class="tr2">超' + S.ingS[k] + '</i>' : ''); return '<span class="' + (n < q ? 'no' : '') + '" title="稀有算 3 个，超稀有算 10 个"><img alt="" src="' + IIMG[k] + '">' + IG[k].nm + ' ' + n + '/' + q + rr2 + '</span>'; }).join('') + '</div>'; }   // n counts rare ones as 3 and super-rare as 10
+  var mn2 = { f: 'all', sort: 'def', help: false };   // the menu page's filter, order and folded rules
+  function ingMini(d) { var q = ingNeed(dLv(d)); return '<div class="imini">' + d.ing.map(function (k) { var n = ingHave(k); return '<span class="' + (n >= q ? 'ok' : 'no') + '" title="' + IG[k].nm + '：有 ' + n + '，升级要 ' + q + '"><img alt="' + IG[k].nm + '" src="' + IIMG[k] + '">' + n + '/' + q + '</span>'; }).join('') + '</div>'; }
+  function dishCard(d, picked) { var lk = !dishOpen(d), on = picked.indexOf(d.id) >= 0, L = dLv(d), full = picked.length >= slots(), short = L < DMAX ? d.ing.filter(function (k) { return ingHave(k) < ingNeed(L); }).length : 0;
+    return '<div class="cd mcard' + (on ? ' on' : '') + (lk ? ' lock' : '') + '"><button class="mhd" data-act="dishDet" data-v="' + d.id + '" aria-label="' + d.nm + '：查看详情"' + (lk ? ' disabled' : '') + '><img alt="" src="' + DIMG[d.i] + '"><b>' + d.nm + '</b></button><em class="mlv">Lv ' + L + '</em>' +
+      (lk ? '<p class="note">' + lockTxt(d) + '</p>' : '<p class="mtag">' + (on ? '<i class="onT">已上架</i>' : '<i>未上架</i>') + (d.s ? ' ' + STYLES[d.s].nm : '') + '</p><p class="mpt">' + coinT(price(d)) + '<span>⏱ ' + d.t + ' 秒</span></p>' +
+        (L >= DMAX ? '<p class="mst ok">已满级</p>' : ingMini(d) + '<p class="mst ' + (short ? 'no' : 'ok') + '">' + (short ? '升级还缺 ' + short + ' 种食材' : '食材够了，可以升级') + '</p>') +
+        '<div class="mbtn">' + (on ? btn('unpick', d.id, '下架', 'w') : btn('pick', d.id, full ? '本类已满' : '上架', '', full)) + (L < DMAX ? btn('lvlAsk', d.id, '升级', 'y') : '') + '</div>') + '</div>'; }
+  var dishFrom = null;
+  function dishWin(id, mode) {   // one window for a dish: its details, or the upgrade with what changes and what it costs
+    var d = DM[id], L = dLv(d), q = ingNeed(L), ok = L < DMAX && canLevel(d), on = (S.menu[d.c] || []).indexOf(id) >= 0; dishFrom = { id: id, act: mode === 'up' ? 'lvlAsk' : 'dishDet' };
+    var cost = L >= DMAX ? '<p>已经是最高等级 Lv' + DMAX + '。</p>' : '<h3>升级消耗</h3><div class="ings">' + d.ing.map(function (k) { var n = ingHave(k); return '<span class="' + (n < q ? 'no' : 'okc') + '"><img alt="" src="' + IIMG[k] + '">' + IG[k].nm + ' ' + n + ' / ' + q + (S.ingR[k] ? '<i class="tr1">稀' + S.ingR[k] + '</i>' : '') + (S.ingS[k] ? '<i class="tr2">超' + S.ingS[k] + '</i>' : '') + '</span>'; }).join('') + '</div><p class="note">稀有食材算 3 个、超稀有算 10 个，先用普通的。不花金币。</p>';
+    $('dwT').textContent = mode === 'up' ? '菜品升级' : d.nm;
+    $('dwB').innerHTML = '<div class="dwtop"><img alt="" src="' + DIMG[d.i] + '"><div><b>' + d.nm + '</b><p>' + (d.s ? STYLES[d.s].nm + '料理 · ' : '') + CATS.filter(function (c) { return c[0] === d.c; })[0][1] + ' · ' + (on ? '已上架' : '未上架') + '</p><p>Lv ' + L + (mode === 'up' && L < DMAX ? ' → Lv ' + (L + 1) : '') + '</p></div></div>' +
+      (mode === 'up' && L < DMAX ? '<table class="wk"><thead><tr><th>属性</th><th>现在</th><th>升级后</th></tr></thead><tbody><tr><td>售价</td><td>' + price(d) + '</td><td class="up">' + price(d, L + 1) + '</td></tr><tr><td>做菜时间</td><td>' + d.t + ' 秒</td><td>' + d.t + ' 秒</td></tr><tr><td>客人满意度</td><td>+' + ((L - 1) * 1.5) + '</td><td class="up">+' + (L * 1.5) + '</td></tr><tr><td>菜品等级</td><td>Lv ' + L + '</td><td class="up">Lv ' + (L + 1) + '</td></tr></tbody></table>'
+        : '<table class="wk"><tbody><tr><td>售价</td><td>' + price(d) + ' 金币</td></tr><tr><td>做菜时间</td><td>' + d.t + ' 秒</td></tr><tr><td>今天卖出</td><td>' + ((day().dish || {})[id] || 0) + ' 份</td></tr><tr><td>配方</td><td>' + d.ing.map(function (k) { return IG[k].nm; }).join('、') + '</td></tr></tbody></table>') + cost;
+    $('dwR').innerHTML = '<button class="btn w" id="dwX">' + (mode === 'up' ? '取消' : '关闭详情') + '</button>' + (mode !== 'up' ? (on ? btn('unpick', id, '下架', 'w') : btn('pick', id, '上架', '', (S.menu[d.c] || []).length >= slots())) + (L < DMAX ? '<button class="btn y" id="dwUp">去升级</button>' : '') : '<button class="btn y" id="dwGo"' + (ok ? '' : ' disabled') + '>' + (ok ? '确认升级' : '食材还不够') + '</button>');
+    $('mDish').classList.add('on'); $('dwX').focus(); $('dwX').onclick = closeDish;
+    if ($('dwUp')) $('dwUp').onclick = function () { dishWin(id, 'up'); };
+    if ($('dwGo')) $('dwGo').onclick = function () { if (!canLevel(d)) return; levelDish(d); save(); renderSheet(true); dishWin(id, 'up'); };
+    Array.prototype.forEach.call($('dwR').querySelectorAll('[data-act]'), function (b) { b.onclick = function (e) { e.stopPropagation(); act(b.dataset.act, b.dataset.v); dishWin(id, mode); }; }); }
+  function closeDish() { $('mDish').classList.remove('on'); var b = dishFrom && document.querySelector('#shBody [data-act=' + dishFrom.act + '][data-v="' + dishFrom.id + '"]'); if (b) b.focus(); }
   var sheetPress = false;
   $('sheet').addEventListener('pointerdown', function () { sheetPress = true; }); window.addEventListener('pointerup', function () { setTimeout(function () { sheetPress = false; }, 0); });
   function renderSheet(force) {
@@ -2694,11 +2722,19 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
           if (tab === 'floor' || tab === 'wallp' || tab === 'door') { var cur2 = tab === 'floor' ? S.floor : tab === 'wallp' ? S.wallp : S.doorT; foot = cur2 === k ? '<span>✓ 使用中</span>' : S.ownF[k] ? btn('use', k, '换上') : lk ? '<span>' + lockTxt(t) + '</span>' : priceT(t.c) + btn('buyF', k, '买下', 'y', S.coins < t.c); }
           else foot = t.k === 'cash' && itemsOf('cash').some(function (q) { return q.t === k; }) ? '<span>正在用</span>' : t.k === 'cash' && !itemsOf('cash').length && cashInv() ? '<span>仓库里已有 1 个</span>' : t.k === 'cash' && itemsOf('cash').length && itemOpen(t) ? priceT(t.c) + btn('swapC', k, '换上', 'y', S.coins < t.c) : lk ? '<span>' + lockTxt(t) + '</span>' : priceT(t.c) + btn('buy', k, '买', 'y', S.coins < t.c);
           return cardH({ img: icn(k), h: t.nm, tag: t.ap ? '装修 +' + t.ap : '', p: [t.k === 'stove' ? '出菜速度 ×' + (1 / t.sp).toFixed(2) + '，后面带 1 格厨师站位' : t.k === 'fun' ? '客人吃完可能来玩，每次 ' + (t.fee ? t.fee + ' 金币' : '0–160 金币看运气') + '，前面留 1 格' : '', t.cap ? '坐 ' + t.cap + ' 位' : '', t.fam === 'fridge' ? '旁边灶台出菜快 15%' : t.fam === 'sink' ? '收桌子快 30%' : '', t.sat ? '客人满意度 +' + t.sat : '', S.inv[k] ? '仓库里有 ' + S.inv[k] + ' 个' : ''].filter(Boolean).join(' · '), lock: lk, f: foot }); }).join('') + cupH + '</div>'; } }
-    else if (n === 'menu') { var cat = tab, picked = S.menu[cat] || [];
-      ex = '已选 <b>' + picked.length + '/' + slots() + '</b>';
-      h = (cat === 'dk' && !itemsOf('vend').length ? '<p class="note"><b>饮料要从自动售货机出。</b>先在「装修 → 厨房」买一台自动售货机摆好，菜单上的饮料才会卖。</p>' : '') + '<p class="note">现在每类能上架 ' + slots() + ' 道（Lv' + SLOTLV.join(' / Lv') + ' 各加 1 道，最多 ' + (SLOTLV.length + 1) + ' 道）。凑够食材点「升级」，菜价跟着涨，最高 Lv' + DMAX + '。</p><div class="grid">' + DISHES.filter(function (d) { return d.c === cat && shown(d); }).map(function (d) { var lk = !dishOpen(d), on = picked.indexOf(d.id) >= 0, L = dLv(d);
-        return cardH({ img: DIMG[d.i], h: d.nm + (d.ch ? ' · ' + STYLES[d.s].nm : ''), tag: 'Lv ' + L, sel: on, lock: lk, p: lk ? lockTxt(d) : '售价 ' + price(d) + ' 金币 · 做菜 ' + d.t + ' 秒', x: lk || L >= DMAX ? (L >= DMAX ? '<p>已满级</p>' : '') : ingsH(d),
-          f: lk ? '' : (on ? btn('unpick', d.id, '下架', 'w') : btn('pick', d.id, '上架', '', picked.length >= slots())) + (L < DMAX ? btn('lvl', d.id, '升级', 'y', !canLevel(d)) : '') }); }).join('') + '</div>'; }
+    else if (n === 'menu') { var cat = tab, picked = S.menu[cat] || [], allD = DISHES.filter(shown), openD = allD.filter(dishOpen);
+      var upN = openD.filter(function (d) { return dLv(d) < DMAX && canLevel(d); }).length, shortN = openD.filter(function (d) { return dLv(d) < DMAX && !canLevel(d); }).length, onAll = menuList().length;
+      var list = DISHES.filter(function (d) { return d.c === cat && shown(d); }).filter(function (d) { var lk = !dishOpen(d), on = picked.indexOf(d.id) >= 0, L = dLv(d);
+        return mn2.f === 'all' || (!lk && (mn2.f === 'on' ? on : mn2.f === 'off' ? !on : mn2.f === 'up' ? L < DMAX && canLevel(d) : L < DMAX && !canLevel(d))); });
+      var key = { price: function (d) { return dishOpen(d) ? price(d) : -1; }, lv: function (d) { return dishOpen(d) ? dLv(d) : -1; }, fast: function (d) { return dishOpen(d) ? -d.t : -999; } }[mn2.sort];
+      if (key) list = list.map(function (d, i) { return [d, i]; }).sort(function (p, q) { return key(q[0]) - key(p[0]) || p[1] - q[1]; }).map(function (p) { return p[0]; });
+      h = '<div class="kpis"><div class="cd kpi"><span>已解锁菜品</span><b>' + openD.length + '</b><em>全部 ' + allD.length + ' 道</em></div><div class="cd kpi"><span>本类上架</span><b>' + picked.length + ' / ' + slots() + '</b><em>全店菜单 ' + onAll + ' 道</em></div>' +
+          '<div class="cd kpi' + (upN ? ' up' : '') + '"><span>可以升级</span><b>' + upN + '</b><em>食材已经够了</em></div><div class="cd kpi"><span>升级缺食材</span><b>' + shortN + '</b><em>去菜园种或去市场买</em></div></div>' +
+        (cat === 'dk' && !itemsOf('vend').length ? '<p class="note"><b>饮料要从自动售货机出。</b>先在「装修 → 厨房」买一台自动售货机摆好，菜单上的饮料才会卖。</p>' : '') +
+        '<div class="awbar"><div class="seg" role="group" aria-label="菜品筛选">' + [['all', '全部'], ['on', '已上架'], ['off', '未上架'], ['up', '可以升级'], ['short', '缺食材']].map(function (q) { return '<button class="btn' + (mn2.f === q[0] ? ' y' : ' w') + '" data-act="mnF" data-v="' + q[0] + '" aria-pressed="' + (mn2.f === q[0]) + '">' + q[1] + '</button>'; }).join('') + '</div>' +
+          '<div class="seg" role="group" aria-label="排序">' + [['def', '默认'], ['price', '售价最高'], ['lv', '等级最高'], ['fast', '做得最快']].map(function (q) { return '<button class="btn' + (mn2.sort === q[0] ? ' y' : ' w') + '" data-act="mnS" data-v="' + q[0] + '" aria-pressed="' + (mn2.sort === q[0]) + '">' + q[1] + '</button>'; }).join('') + btn('mnHelp', '', mn2.help ? '收起说明' : '？说明', 'w') + '</div></div>' +
+        (mn2.help ? '<p class="note">每类能上架 ' + slots() + ' 道（Lv' + SLOTLV.join(' / Lv') + ' 各加 1 道，最多 ' + (SLOTLV.length + 1) + ' 道），客人只点菜单上的菜。做菜不用食材；凑够食材可以升级，售价和客人满意度跟着涨，最高 Lv' + DMAX + '。稀有食材算 3 个，超稀有算 10 个。</p>' : '') +
+        (list.length ? '<div class="mgrid">' + list.map(function (d) { return dishCard(d, picked); }).join('') + '</div>' : '<p class="note">这一类里没有符合的菜。换个筛选看看；升级餐厅和推进主线会解锁更多菜。</p>'); }
     else if (n === 'garden') { ex = '种子：<b>' + IG[S.seed].nm + '</b>';
       if (tab === 'seeds') h = '<p class="note">选好种子，再点画面里的空菜地或下面的「种下」。</p><div class="grid">' + INGS.filter(function (i) { return i.g && ingOpen(i); }).map(function (i) { var lk = S.lv < i.g[3];
           return cardH({ img: IIMG[i.k], h: i.nm, sel: S.seed === i.k, lock: lk, p: lk ? '餐厅 Lv' + i.g[3] + ' 解锁' : '成熟 ' + dur(i.g[0]) + ' · 收成 ' + (i.g[2] + Math.floor(S.lv / 6)) + ' 个', f: lk ? '' : coinT(i.g[1]) + (S.seed === i.k ? '<span>✓ 已选</span>' : btn('seed', i.k, '选这个', 'w')) }); }).join('') + '</div>';
@@ -2851,7 +2887,11 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'expand') { var nx = EXP[S.ex + 1]; if (!nx || S.lv < nx[2] || chT() < expNeed(S.ex + 1) || S.coins < nx[3]) return; spend(nx[3], 'expand'); growRoom(); bump(); note('餐厅扩建到 ' + nx[0] + ' × ' + nx[1] + '！', true); save(); dirtyUI(); }
     else if (a === 'pick') { var d = DM[v], m = S.menu[d.c]; if (dishOpen(d) && m.length < slots() && m.indexOf(v) < 0) m.push(v); save(); dirtyUI(); }
     else if (a === 'unpick') { var dd = DM[v], mm = S.menu[dd.c]; mm.splice(mm.indexOf(v), 1); if (!menuList().length) { mm.push(v); note('菜单上至少要留一道菜'); } save(); dirtyUI(); }
-    else if (a === 'lvl') { levelDish(DM[v]); save(); }
+    else if (a === 'lvlAsk') { dishWin(v, 'up'); }
+    else if (a === 'dishDet') { dishWin(v, 'det'); }
+    else if (a === 'mnF') { mn2.f = v; renderSheet(true); }
+    else if (a === 'mnS') { mn2.sort = v; renderSheet(true); }
+    else if (a === 'mnHelp') { mn2.help = !mn2.help; renderSheet(true); }
     else if (a === 'seed') { S.seed = v; dirtyUI(); }
     else if (a === 'plant') { plant(+v); save(); }
     else if (a === 'gardenUp') { gardenUp(); }
@@ -2944,7 +2984,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     $('syLater').style.display = ''; $('mStyle').classList.add('on'); }
   $('syBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act=pickSty]'); if (!b) return; $('mStyle').classList.remove('on'); pickStyle(b.dataset.v); });
   $('syLater').onclick = function () { $('mStyle').classList.remove('on'); note('想好了去「任务」→「主线」选风格'); };
-  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mAwd', 'mUni', 'mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { if (om === 'mAwd') closeAwd(); else if (om === 'mUni') closeUni(); else $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mDish', 'mAwd', 'mUni', 'mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { if (om === 'mDish') closeDish(); else if (om === 'mAwd') closeAwd(); else if (om === 'mUni') closeUni(); else $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
 
   /* ================= HUD, trophies, deliveries ================= */
   function setT(id, t) { var e = $(id); if (e.textContent !== t) e.textContent = t; }
