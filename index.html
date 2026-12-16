@@ -173,18 +173,23 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .modal.on{display:grid}
 .box{background:var(--cream);border:4px solid var(--edge);border-radius:0;padding:14px;width:min(100%,900px);max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 10px 0 rgba(0,0,0,.2)}
 .box h2{margin:0 0 8px;font-size:24px;font-weight:400}
-.dress{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px}
-.people{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
+.people{display:flex;flex-direction:column;gap:6px;overflow:auto}
 .pp{display:flex;align-items:center;gap:6px;border:2px solid #d0d8e8;background:#fff;border-radius:0;padding:4px 8px;cursor:pointer;text-align:left;min-height:44px}
 .pp[aria-pressed=true]{border-color:var(--edge);background:#ffe08a}.pp img{width:34px;height:34px}.pp small{display:block;opacity:.7;font-size:12px}
-.stagebox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
 .preview{background:linear-gradient(#dce9f6,#c8dcef);border-radius:0;border:3px solid #b6cbe0;position:relative;width:220px;height:250px}
 .preview canvas{width:220px;height:250px;display:block;image-rendering:pixelated}
 .preview .turn{position:absolute;bottom:8px}
 .opts{display:flex;flex-wrap:wrap;gap:6px;max-height:240px;overflow:auto;padding:2px}
 .opt{width:64px;height:64px;border:2px solid #d0d8e8;border-radius:0;background:#fff;cursor:pointer;position:relative;padding:0;display:grid;place-items:center}
 .opt img{width:56px;height:56px}.opt[aria-pressed=true]{border-color:#3ccf7d;box-shadow:0 0 0 2px #3ccf7d inset}
-.opt .pr{position:absolute;left:2px;right:2px;top:1px;font-size:12px;font-weight:400;background:rgba(255,226,168,.95);border-radius:0}
+.opt .pr{position:absolute;left:2px;right:2px;top:1px;font-size:11px;font-weight:400;background:rgba(255,226,168,.95);border-radius:0}.opt .pr.own{background:rgba(220,240,220,.95)}.opt{height:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 2px}.opt img{width:48px;height:48px}.opt .onm{font-size:11px;line-height:1.2}
+#mDress .dbox{width:min(100%,1040px)}.dstat{font-size:12px;opacity:.85}.dress3{display:grid;grid-template-columns:190px auto minmax(0,1fr);gap:12px;align-items:start}.dleft{display:flex;flex-direction:column;gap:6px}.dleft .seg{display:flex;flex-wrap:wrap;gap:4px}.dleft .btn{padding:2px 6px;min-height:28px;font-size:12px}
+.people .pp{flex:none;line-height:1.3;padding:4px 6px}#dQ{font:inherit;padding:5px 8px;border:2px solid #d0d8e8;background:#fff}.people{max-height:360px}.dmid{display:flex;flex-direction:column;gap:6px;align-items:center}.dwho{margin:0;font-size:12px;text-align:center;max-width:220px}.dview{display:flex;flex-direction:column;gap:6px;align-items:center}.dview .seg{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.dview .btn{padding:2px 8px;min-height:28px;font-size:12px}
+.dcol .dlab{margin:8px 0 4px;font-size:12px}.swrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cpick{display:flex;align-items:center;gap:4px;font-size:12px;cursor:pointer}.cpick input{width:40px;height:40px;padding:0;border:2px solid #d0d8e8;background:#fff;cursor:pointer}
+.dsets{margin-top:10px;border-top:2px solid #d0d8e8;padding-top:8px}.dsets .rhead .seg{display:flex;gap:6px;align-items:center}.dsets #dSetNm{font:inherit;padding:4px 6px;border:2px solid #d0d8e8;width:130px}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:260px;overflow:auto;padding:2px}.setc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;text-align:center}.setc img{width:66px;height:87px;image-rendering:pixelated}.setc em{font-style:normal;font-size:12px;opacity:.75}.setc .seg{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.setc .btn{padding:2px 6px;min-height:28px;font-size:12px}.setc.on{outline:3px solid #5ac46b;outline-offset:-5px}
+#mUni .seg{display:flex;flex-wrap:wrap;gap:4px}.bpk{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0;max-height:120px;overflow:auto;font-size:12px}.bpk small{opacity:.7;margin-left:3px}.bprev{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.bprev figure{margin:0;text-align:center;font-size:11px}.bprev img{width:44px;height:58px;image-rendering:pixelated}
+@media(max-width:900px){.dress3{grid-template-columns:minmax(0,1fr)}.people{flex-direction:row;max-height:none;overflow-x:auto}.pp{flex:none}.preview{margin:0 auto}}
 .sw{width:40px;height:40px;border-radius:0;border:2px solid rgba(0,0,0,.2);cursor:pointer;padding:0}.sw[aria-pressed=true]{outline:3px solid var(--edge);outline-offset:2px}
 .awhero{display:grid;grid-template-columns:1fr 1.2fr 1.4fr;gap:10px;align-items:center;padding:10px;margin:4px 0 8px}.awpct span{font-size:12px;opacity:.8}.awpct b{display:block;font-size:26px}
 .awms{display:flex;flex-direction:column;gap:4px;font-size:12px}.awms b{font-size:13px}.awms em{font-style:normal;opacity:.75}.awms .btn{align-self:flex-start}
@@ -200,18 +205,17 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 #sheet.stf #shTabs{display:none}
 .stv{display:grid;grid-template-columns:112px minmax(0,1fr) 250px;gap:10px;align-items:start;padding-top:4px}
 .srole{display:flex;flex-direction:column;gap:6px;position:sticky;top:0}.srole .btn{justify-content:space-between;display:flex;width:100%}
-.suni{margin:0 0 8px}.suni .seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .scard{display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 8px;align-content:start;position:relative}.scard.on{outline:3px solid #f2c14e;outline-offset:-5px}
 .scard>img{width:60px;height:88px;image-rendering:pixelated;align-self:center}.scard h3{margin:0}.scard p{margin:0;font-size:12px}.scard>.btn{grid-column:1/-1}
-.scard .sdo{color:#2d5a9a}.spick{grid-column:1/-1;font-size:12px;display:flex;gap:4px;align-items:center}
+.scard .sdo{color:#2d5a9a}
 .sdet{position:sticky;top:0;padding:8px;background:#fff;box-shadow:inset 0 0 0 2px #d0d8e8}.sdet p{margin:2px 0;font-size:12px}.sdet h3{margin:4px 0 0}
 .sdet .sbig{width:90px;height:132px;image-rendering:pixelated;display:block}.sdet .sact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.sback{display:none}
 #mUni .ubig{font-size:24px;margin:6px 0}#mUni .ucnt{display:flex;gap:10px;flex-wrap:wrap}#mUni .ucnt div{display:flex;flex-direction:column;align-items:center;padding:4px 10px;background:#fff;box-shadow:inset 0 0 0 2px #d0d8e8}#mUni .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 @media(max-width:899px){.stv{grid-template-columns:1fr}.srole{flex-direction:row;flex-wrap:wrap;position:static}.srole .btn{width:auto}.sdet{display:none}
   .stv.det .sdet{display:block;position:fixed;inset:0;z-index:30;overflow:auto;background:#f8f8f8;padding:14px}.stv.det .sback{display:inline-flex;margin-bottom:8px}}.award img.tro{width:36px;height:36px;justify-self:center}.award h3{margin:0;font-size:12px}.award p{margin:0;font-size:12px;opacity:.8}
 .off h3{font-size:24px;color:#b8860b;margin:4px 0}
-@media(max-width:640px){.dress{grid-template-columns:minmax(0,1fr)}.people{flex-direction:row;max-height:none;overflow-x:auto}.pp{flex:none}.stagebox{grid-template-columns:minmax(0,1fr)}.preview{margin:0 auto}.tb{width:58px}.tb img{width:32px;height:32px}}
+@media(max-width:640px){.tb{width:58px}.tb img{width:32px;height:32px}}
 @media(max-width:560px){.tsep{width:3px}.tsep::after{left:0;width:2px}.tools{gap:3px;padding-left:4px;padding-right:4px}.tb{flex:1 1 0;min-width:0;width:auto;max-width:62px;border-width:2px;border-radius:0;padding:3px 0 2px}.tb img{width:26px;height:26px}.tb span{font-size:12px}.dot{top:-7px;right:-5px;min-width:17px;height:17px;font-size:12px;padding:0 3px}}
 
 /* ===== GBA menus (Pokémon FireRed/Emerald style): white boxes, a dark outer frame with clipped corners, a light blue inner line, shadowed text ===== */
@@ -249,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .pp[aria-pressed=true],.bpick button[aria-pressed=true]{background:#c0e8f8}
 .grid{padding:3px 3px 6px}
 
+   v59（2026-12-16）：服装间改成员工造型管理：顶部统计（员工、自选搭配、套装）；左边人员名单可按职业筛选、搜索名字，每人写职业、等级和现在穿的（默认工作服 / X制服 / 自选搭配）；中间预览加正面 / 背面、全身 / 放大 / 特写和「原始造型」（先问一次）；右边 8 个分类（发型、眼睛、嘴巴、帽子、上衣、下装、肤色、发色），上衣和下装下面直接选颜色，还能自由取色；每个选项标「穿着 / 已拥有 / 价钱」；下面「套装」：默认工作服、开放的风格制服和自己存的套装（最多 12 套，可起名、可删），能「穿上」或「批量更换」（全部员工 / 按职业 / 选中员工，先预览再确认，完成后显示结果）。员工界面的「制服管理」搬到服装间，那里只留「去服装间」按钮。
 /* ===== design pass ===== */
 .note{max-width:72ch;opacity:1;color:#585868}
 .rp small{opacity:1;color:#686870}
@@ -294,16 +299,18 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <div class="modal" id="mBuy" role="dialog" aria-modal="true" aria-labelledby="byT"><div class="box" style="width:min(100%,560px)"><h2 class="fun" id="byT">确认采购</h2><div id="byB"></div><div class="row" id="byR"></div></div></div>
 <div class="modal" id="mDish" role="dialog" aria-modal="true" aria-labelledby="dwT"><div class="box" style="width:min(100%,520px)"><h2 class="fun" id="dwT"></h2><div id="dwB"></div><div class="row" id="dwR"></div></div></div>
 <div class="modal" id="mAwd" role="dialog" aria-modal="true" aria-labelledby="awdT"><div class="box" style="width:min(100%,560px)"><h2 class="fun" id="awdT"></h2><div id="awdB"></div><div class="row" id="awdR"></div></div></div>
-<div class="modal" id="mUni" role="dialog" aria-modal="true" aria-labelledby="unT"><div class="box" style="width:min(100%,440px)"><h2 class="fun" id="unT">更换制服</h2><div id="unB"></div><div class="row" id="unR"></div></div></div>
 <div class="decobar" id="decoBar" role="region" aria-label="装修"><button class="sellz" id="dbSell" aria-label="卖家具：把家具拖到这里卖掉，卖回一半价钱"><img id="dbSellI" alt=""><span>卖家具</span></button><div class="dbin"><span id="dbT"></span><button class="btn" id="dbShop">买家具</button><button class="btn y" id="dbDone"></button></div></div>
 <div class="modal" id="mStart" role="alertdialog" aria-modal="true" aria-labelledby="sgT" aria-describedby="sgD"><div class="box" style="width:min(100%,420px)"><h2 class="fun" id="sgT">装修好了吗？</h2><p id="sgD">开始营业后时间开始走：客人上门，菜园生长，进货开始倒数。之后想再装修，先暂停营业就行。</p><div class="gnav"><button class="btn" data-close data-autofocus>继续装修</button><button class="btn y" id="sgGo">开始营业</button></div></div></div>
 <div class="modal" id="mPause" role="alertdialog" aria-modal="true" aria-labelledby="paT" aria-describedby="paD"><div class="box" style="width:min(100%,420px)"><h2 class="fun" id="paT">装修要先暂停营业</h2><p id="paD">暂停后不再来新客人，店里的客人吃完再走；有人在用的桌椅、正在做菜的灶台要等一下才能动。</p><div class="gnav"><button class="btn" data-close data-autofocus>继续营业</button><button class="btn y" id="paGo">暂停营业并装修</button></div></div></div>
    v53（2026-12-16）：员工界面里职业已经雇满（到最多人数）时不再显示「雇一位…」卡片。
    v52（2026-12-16）：员工界面改版：左边职业列表（人数 / 名额），中间统一大小的员工卡片（放大头像、正在做什么、经验条、速度和手艺、体力数字和条），电脑右侧详情栏、手机点「查看详情」全屏看（服装、属性、等级加成、升级、换装、解雇）；职业说明收成一行，点「？说明」展开；员工加经验（干活攒经验 xpNeed()，满了才能付金币升级，旧存档从 0 起）；「制服管理」收起来，选制服和范围（全部员工 / 当前职业 / 选中员工）后「应用制服」先确认人数再换、换完显示结果，每人换自己职业那套；清洁工和经理也有每个风格的制服；去掉原来的「全员换上…制服」按钮。
 <div class="selbar" id="selbar"></div>
-<div class="modal" id="mDress" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="box"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="dT">服装间</h2><span class="coin" id="dCoins" style="margin-left:auto"></span><button class="rb" data-close aria-label="关闭服装间">×</button></div>
-  <div class="dress"><div class="people" id="dPeople"></div><div><div class="stagebox"><div class="preview"><canvas id="dCv" width="110" height="125"></canvas><button class="rb turn" id="dL" style="left:8px" aria-label="向左转">↶</button><button class="rb turn" id="dR" style="right:8px" aria-label="向右转">↷</button></div>
-  <div><div class="tabs" id="dTabs" role="tablist" style="padding:0 0 8px;flex-wrap:wrap"></div><div class="opts" id="dOpts"></div></div></div></div></div></div></div>
+<div class="modal" id="mDress" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="box dbox"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h2 class="fun" id="dT">服装间</h2><span class="dstat" id="dStat"></span><span class="coin" id="dCoins" style="margin-left:auto"></span><button class="rb" data-close aria-label="关闭服装间">×</button></div>
+  <div class="dress3"><aside class="dleft"><div class="seg" id="dRole" role="group" aria-label="按职业看"></div><input type="text" id="dQ" placeholder="搜索名字" aria-label="搜索员工" autocomplete="off"><div class="people" id="dPeople"></div></aside>
+  <div class="dmid"><div class="preview" id="dPrev"><canvas id="dCv" width="110" height="125"></canvas><button class="rb turn" id="dL" style="left:8px" aria-label="向左转">↶</button><button class="rb turn" id="dR" style="right:8px" aria-label="向右转">↷</button></div><p class="dwho" id="dWho"></p><div class="dview" id="dView"></div></div>
+  <div class="dright"><div class="tabs" id="dTabs" role="tablist" style="padding:0 0 8px;flex-wrap:wrap"></div><div class="opts" id="dOpts"></div><div class="dcol" id="dCol"></div></div></div>
+  <section class="dsets" id="dSets" aria-label="套装"></section></div></div>
+<div class="modal" id="mUni" role="dialog" aria-modal="true" aria-labelledby="unT"><div class="box" style="width:min(100%,440px)"><h2 class="fun" id="unT">更换制服</h2><div id="unB"></div><div class="row" id="unR"></div></div></div>
 <div class="modal" id="mMsg" role="dialog" aria-modal="true" aria-labelledby="mgT"><div class="box" style="width:min(100%,460px)"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="mgT">消息中心</h2><button class="rb" data-close aria-label="关闭消息中心" style="margin-left:auto">×</button></div><ul class="mlist" id="mgList"></ul></div></div>
 <div class="modal" id="mGuide" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="box" style="width:min(100%,480px)"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="gdT">新手指南</h2><button class="rb" data-close aria-label="关闭新手指南" style="margin-left:auto">×</button></div><div class="gpage" id="gdPage"></div><div class="gdots" id="gdDots"></div><div class="gnav"><button class="btn" id="gdPrev">上一页</button><button class="btn y" id="gdNext" data-autofocus>下一页</button></div></div></div>
 <div class="modal" id="mSet" role="dialog" aria-modal="true" aria-labelledby="stT"><div class="box" style="width:min(100%,480px)"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="stT">设置</h2><button class="rb" data-close aria-label="关闭设置" style="margin-left:auto">×</button></div><div id="stBody"></div></div></div>
@@ -829,7 +836,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], sp: [], mn: [], sf: ['noodle'], sn: [], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, trg: 1, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0, tasks: 0, fun: 0, play: 0, rare: 0, groups: 0, staffup: 0 }, aw: {}, awt: {}, msc: 0, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, trg: 1, outfits: [], bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0, tasks: 0, fun: 0, play: 0, rare: 0, groups: 0, staffup: 0 }, aw: {}, awt: {}, msc: 0, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
     add('st', 1, 1); add('vend', 7, 0); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
@@ -2800,14 +2807,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       var help = { chef: '一位厨师管一个灶台（现在有 ' + itemsOf('stove').length + ' 个灶台）。手艺越高，做的菜客人越满意。', waiter: '服务员给举手的客人点单、从灶台和售货机端菜上桌，离得最近的空闲服务员先去；没有清洁工时顺手收拾。至少要留一位。你是店长，守在收银台。', janitor: '清洁工收拾座位、捡垃圾，还会提着水桶把地上的污渍拖干净（Lv4 起地上会变脏）。Lv' + ROLES.janitor.at[0] + ' 起可以雇。', manager: '经理在店里四处走动，看到举手的客人、又没有离得更近的空闲服务员，就过去点单；全店员工快 10%，每位客人满意度 +5。经理不分等级。Lv' + ROLES.manager.at[0] + ' 起可以雇 1 位。' }[role];
       var brief = { chef: '做菜，一人一个灶台', waiter: '点单、端菜，至少留一位', janitor: '收拾座位、捡垃圾、拖地', manager: '巡店点单，全员快 10%' }[role];
       var nav = '<nav class="srole" aria-label="职业">' + Object.keys(ROLES).map(function (r2) { return '<button class="btn' + (r2 === role ? ' y' : ' w') + '" data-act="srole" data-v="' + r2 + '"' + (r2 === role ? ' aria-current="true"' : '') + '>' + ROLES[r2].nm + ' <span>' + roleCount(r2) + '/' + roleCap(r2) + '</span></button>'; }).join('') + '</nav>';
-      var opens = SORDER.filter(function (s2) { return openCh(s2) >= 3; }); if (opens.indexOf(stf.uni) < 0) stf.uni = opens[0] || null;
-      var picked = S.staff.filter(function (q) { return stf.pick[q.id]; }), tgt = uniTargets(role);
-      var uni = '<section class="suni"><button class="btn w" data-act="suni" data-v="" aria-expanded="' + !!stf.uniOpen + '">制服管理 ' + (stf.uniOpen ? '▾' : '▸') + '</button>' + (!stf.uniOpen ? '' : !opens.length ? '<p class="note">主线做到任一风格的第 3 章，就能给员工换上这个风格的制服。</p>' :
-        '<div class="seg" role="group" aria-label="选择制服">' + opens.map(function (s2) { return '<button class="btn' + (s2 === stf.uni ? ' y' : ' w') + '" data-act="suniS" data-v="' + s2 + '" aria-pressed="' + (s2 === stf.uni) + '">' + STYLES[s2].nm + '制服</button>'; }).join('') + '</div>' +
-        '<div class="seg" role="group" aria-label="更换范围">' + [['all', '全部员工'], ['role', '当前职业'], ['pick', '选中员工']].map(function (q) { return '<button class="btn' + (q[0] === stf.scope ? ' y' : ' w') + '" data-act="suniR" data-v="' + q[0] + '" aria-pressed="' + (q[0] === stf.scope) + '">' + q[1] + '</button>'; }).join('') + '</div>' +
-        '<p class="note">' + (stf.scope === 'pick' ? '在卡片上勾选要换的员工，已选 ' + picked.length + ' 人。' : '会换 ' + tgt.length + ' 人。') + ' 每个人换上自己职业的那一套。</p>' + btn('suniGo', '', '应用制服', 'y', !tgt.length)) + '</section>';
+      var uni = '<p class="note">换衣服、换制服、批量换装都在服装间。 ' + btn('dress', cur ? cur.id : 'me', '去服装间', 'w') + '</p>';
       var cards = mine.map(function (q) { var w = staffRT[q.id], en = w && w.en != null ? Math.round(w.en) : 100, need = xpNeed(q.lv);
-        return '<div class="card scard' + (cur === q ? ' on' : '') + '">' + (stf.scope === 'pick' && stf.uniOpen ? '<label class="spick"><input type="checkbox" data-act="spick" data-v="' + q.id + '"' + (stf.pick[q.id] ? ' checked' : '') + '>选中</label>' : '') +
+        return '<div class="card scard' + (cur === q ? ' on' : '') + '">' +
           '<img alt="" src="' + staffImg(q.look) + '"><div class="sinfo"><h3>' + esc(q.nm) + '</h3><p>' + (role === 'manager' ? R.nm : 'Lv ' + q.lv + ' · ' + R.nm) + '</p><p class="sdo">' + staffDoing(q) + '</p>' +
           (role === 'manager' ? '' : '<p class="stars">速度 ' + starH(q.spd) + ' 手艺 ' + starH(q.skl) + '</p>' + (q.lv >= MAXSLV ? '<p>经验 已满级</p>' : '<p>经验 ' + (q.xp || 0) + ' / ' + need + '</p><div class="bar"><i style="width:' + Math.round((q.xp || 0) / need * 100) + '%"></i></div>')) +
           '<p>体力 ' + en + ' / 100</p><div class="bar en"><i style="width:' + en + '%"></i></div></div>' + btn('sdet', q.id, '查看详情', 'w') + '</div>'; }).join('');
@@ -2871,17 +2873,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var lk2 = S.lv < pn[2] || chT() < expNeed(k);
     return cardH({ img: icn('parasol'), h: '露台扩建到 ' + nw + ' × ' + nd, tag: '现在 ' + S.pw + ' × ' + S.patio, p: '多出 ' + (nw * nd - S.pw * S.patio) + ' 格露台', lock: lk2,
       f: S.lv < pn[2] ? '<span>餐厅 Lv' + pn[2] + ' 解锁</span>' : chT() < expNeed(k) ? '<span>主线再完成 ' + (expNeed(k) - chT()) + ' 章</span>' : priceT(pn[3]) + btn('pexp', '', '扩建露台', 'y', S.coins < pn[3]) }); }
-  function askUni() { var role = sheet.tab.staff || 'chef', tgt = uniTargets(role), sy = stf.uni; if (!sy || !tgt.length) return;
-    var by = {}; tgt.forEach(function (q) { by[q.role] = (by[q.role] || 0) + 1; });
-    $('unT').textContent = '更换制服'; $('unB').innerHTML = '<p>制服：<b>' + STYLES[sy].nm + '制服</b></p><p>范围：<b>' + { all: '全部员工', role: '当前职业（' + ROLES[role].nm + '）', pick: '选中员工' }[stf.scope] + '</b></p><p class="ubig">' + tgt.length + ' 人</p><div class="ucnt">' +
-      Object.keys(ROLES).filter(function (r2) { return by[r2]; }).map(function (r2) { return '<div><b>' + by[r2] + '</b><span>' + ROLES[r2].nm + '</span></div>'; }).join('') + '</div><p class="note">每个人换上自己职业的' + STYLES[sy].nm + '制服。姓名、等级、经验、属性和体力都不变；换装后还可以单独给某个人换。</p>';
-    $('unR').innerHTML = '<button class="btn w" id="unNo">取消</button><button class="btn y" id="unGo">确认更换</button>';
-    $('mUni').classList.add('on'); $('unNo').focus();
-    $('unNo').onclick = closeUni; $('unGo').onclick = function () { tgt.forEach(function (q) { Object.assign(q.look, UNI[sy][q.role]); }); save(); dirtyUI(); renderSheet(true); note(tgt.length + ' 位员工换上了' + STYLES[sy].nm + '制服');
-      $('unT').textContent = '换装完成'; $('unB').innerHTML = '<p class="ubig">' + tgt.length + ' / ' + tgt.length + '</p><p class="note">员工都穿上了自己职业的' + STYLES[sy].nm + '制服。</p>'; $('unR').innerHTML = '<button class="btn y" id="unOk">返回员工管理</button>'; $('unOk').onclick = closeUni; $('unOk').focus(); }; }
-  function closeUni() { $('mUni').classList.remove('on'); var b = document.querySelector('#shBody [data-act=suniGo]'); if (b) b.focus(); }
-  var stf = { sel: null, det: false, pick: {}, uni: null, scope: 'all', uniOpen: false, help: false };   // the staff screen: who is shown in detail, the phone's detail panel, ticked staff, uniform choices
-  function uniTargets(role) { return S.staff.filter(function (q) { return stf.scope === 'all' || (stf.scope === 'role' && q.role === role) || (stf.scope === 'pick' && stf.pick[q.id]); }); }
+  var stf = { sel: null, det: false, help: false };   // the staff screen: who is shown in detail, the phone's detail panel, the folded help
   function uniOf(q) { var hit = SORDER.filter(function (s2) { var U = UNI[s2][q.role]; return U && Object.keys(U).every(function (k) { return q.look[k] === U[k]; }); })[0]; return hit ? STYLES[hit].nm + '制服' : '自选服装'; }
   function staffDoing(q) { var w = staffRT[q.id]; if (!w) return '等待分配';   // what they are doing right now, in a few words
     if (w.rest > 0) return '在休息，体力恢复中'; if (!S.open) return '店没营业，在待命';
@@ -2962,11 +2954,6 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'sdet') { stf.sel = v; stf.det = true; fireAsk = null; renderSheet(true); var bk = document.querySelector(window.innerWidth < 900 ? '#shBody .sback' : '#shBody .sdet [data-act=dress]'); if (bk) bk.focus(); }
     else if (a === 'sback') { var was = stf.sel; stf.det = false; renderSheet(true); var db = document.querySelector('#shBody [data-act=sdet][data-v="' + was + '"]'); if (db) db.focus(); }
     else if (a === 'shelp') { stf.help = !stf.help; renderSheet(true); }
-    else if (a === 'suni') { stf.uniOpen = !stf.uniOpen; renderSheet(true); }
-    else if (a === 'suniS') { stf.uni = v; renderSheet(true); }
-    else if (a === 'suniR') { stf.scope = v; renderSheet(true); }
-    else if (a === 'spick') { if (stf.pick[v]) delete stf.pick[v]; else stf.pick[v] = 1; renderSheet(true); }
-    else if (a === 'suniGo') { askUni(); }
     else if (a === 'repHr') { rep2.hr = v; renderSheet(true); }
     else if (a === 'awSt') { aw2.st = v; renderSheet(true); }
     else if (a === 'awSort') { aw2.sort = v; renderSheet(true); }
@@ -2984,44 +2971,95 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function garden() { while (S.garden.length < plots()) S.garden.push(null); }
 
   /* ================= dressing room ================= */
-  var dr = { who: 'me', cat: 'hs', ang: PANG }, dcx = $('dCv').getContext('2d');
+  var dr = { who: 'me', cat: 'hs', ang: PANG, z: 2, rf: 'all', q: '', save: false, del: null, reset: false }, dcx = $('dCv').getContext('2d');
+  var DTABS = [['hs', '发型'], ['ey', '眼睛'], ['mo', '嘴巴'], ['hat', '帽子'], ['top', '上衣', 'tc'], ['bot', '下装', 'bc'], ['sk', '肤色'], ['hr', '发色']];   // a part, and the colour shown with it
+  var CLOTHK = ['hat', 'top', 'tc', 'bot', 'bc'];   // what an outfit changes; face, hair and skin stay
   function personOf(id) { return id === 'me' ? S.me : S.staff.filter(function (s) { return s.id === id; })[0]; }
-  function openDress(id) { closeSheet(); dr.who = personOf(id) ? id : 'me'; $('mDress').classList.add('on'); renderDress(); }
+  function outfitOf(q) { var u = uniOf(q); if (u !== '自选服装') return u; var d = defLook(q.role); return CLOTHK.every(function (k) { return q.look[k] === d[k]; }) ? '默认工作服' : '自选搭配'; }
+  function setsFor(role) {   // the outfits on offer: the role's default, each open style's uniform, then the ones you saved
+    var a = [{ id: 'def', nm: '默认工作服', sub: '预设' }].concat(SORDER.filter(function (s2) { return openCh(s2) >= 3; }).map(function (s2) { return { id: 'u:' + s2, nm: STYLES[s2].nm + '制服', sub: '预设制服' }; }));
+    return a.concat(S.outfits.map(function (o, i) { return { id: 'o:' + i, nm: o.nm, sub: '我的套装', mine: 1 }; })); }
+  function setLook(id, role) { if (id === 'def') { var d = defLook(role), r = {}; CLOTHK.forEach(function (k) { r[k] = d[k]; }); return r; } if (id.indexOf('u:') === 0) return UNI[id.slice(2)][role]; return S.outfits[+id.slice(2)].L; }
+  function setName(id) { return id === 'def' ? '默认工作服' : id.indexOf('u:') === 0 ? STYLES[id.slice(2)].nm + '制服' : S.outfits[+id.slice(2)].nm; }
+  function openDress(id) { closeSheet(); dr.who = personOf(id) ? id : 'me'; dr.save = false; dr.del = null; dr.reset = false; $('mDress').classList.add('on'); renderDress(); }
   function renderDress() {
-    if (dr.who === 'me') { renderBossDress(); return; }
-    $('dTabs').style.display = ''; var p = personOf(dr.who), L = p.look, people = [{ id: 'me', nm: S.me.nm, r: '店长' }].concat(S.staff.map(function (s) { return { id: s.id, nm: s.nm, r: ROLES[s.role].nm }; }));
+    var p = personOf(dr.who), boss = dr.who === 'me', all = [{ id: 'me', nm: S.me.nm, role: 'boss' }].concat(S.staff);
+    var custom = S.staff.filter(function (q) { return outfitOf(q) === '自选搭配'; }).length;
+    $('dStat').innerHTML = '员工 <b>' + S.staff.length + '</b> 人 · 自选搭配 <b>' + custom + '</b> 人 · 套装 <b>' + (1 + SORDER.filter(function (s2) { return openCh(s2) >= 3; }).length + S.outfits.length) + '</b> 套';
     $('dCoins').textContent = fmt(S.coins);
-    $('dPeople').innerHTML = people.map(function (q) { return '<button class="pp" data-who="' + q.id + '" aria-pressed="' + (q.id === dr.who) + '"><img alt="" src="' + (q.id === 'me' ? portrait(BOSSLOOK[S.bossG || 'm']) : portrait(personOf(q.id).look)) + '"><span>' + esc(q.nm) + '<small>' + q.r + '</small></span></button>'; }).join('');
-    var cats = WARD.map(function (w) { return [w[0], w[1]]; }).concat(DCOLS.map(function (c) { return [c[0], c[1]]; }));
-    $('dTabs').innerHTML = cats.map(function (c) { return '<button class="tab" role="tab" data-cat="' + c[0] + '" aria-selected="' + (c[0] === dr.cat) + '">' + c[1] + '</button>'; }).join('');
-    var col = DCOLS.filter(function (c) { return c[0] === dr.cat; })[0];
-    if (col) $('dOpts').innerHTML = col[2].map(function (h) { return '<button class="sw" style="background:' + h + '" data-col="' + h + '" aria-label="' + col[1] + ' ' + h + '" aria-pressed="' + (L[dr.cat] === h) + '"></button>'; }).join('');
-    else { var w = WARD.filter(function (x) { return x[0] === dr.cat; })[0];
-      $('dOpts').innerHTML = w[2].map(function (o) { var tl = JSON.parse(JSON.stringify(L)); tl[dr.cat] = o[0]; var own = !o[2] || S.own[dr.cat + ':' + o[0]], head = dr.cat !== 'top' && dr.cat !== 'bot';
-        return '<button class="opt" data-opt="' + esc(JSON.stringify(o[0])) + '" aria-label="' + o[1] + '" aria-pressed="' + (L[dr.cat] === o[0]) + '" title="' + o[1] + '"><img alt="" src="' + portrait(tl, !head) + '">' + (own ? '' : '<span class="pr">' + fmt(o[2]) + ' 金币</span>') + '</button>'; }).join(''); }
-    dressPreview(L);
+    $('dRole').innerHTML = [['all', '全部'], ['boss', '店长']].concat(Object.keys(ROLES).map(function (r) { return [r, ROLES[r].nm]; })).map(function (q) { return '<button class="btn' + (dr.rf === q[0] ? ' y' : ' w') + '" data-rf="' + q[0] + '" aria-pressed="' + (dr.rf === q[0]) + '">' + q[1] + '</button>'; }).join('');
+    var shown2 = all.filter(function (q) { return (dr.rf === 'all' || q.role === dr.rf) && (!dr.q || q.nm.indexOf(dr.q) >= 0); });
+    $('dPeople').innerHTML = shown2.length ? shown2.map(function (q) { var me = q.id === 'me';
+      return '<button class="pp" data-who="' + q.id + '" aria-pressed="' + (q.id === dr.who) + '"><img alt="" src="' + (me ? portrait(BOSSLOOK[S.bossG || 'm']) : portrait(q.look)) + '"><span>' + esc(q.nm) + '<small>' + (me ? '店长' : ROLES[q.role].nm + (q.role === 'manager' ? '' : ' · Lv' + q.lv)) + '</small><small>' + (me ? (S.bossG === 'f' ? '女店长' : '男店长') : outfitOf(q)) + '</small></span></button>'; }).join('') : '<p class="note">没有找到这个名字。</p>';
+    $('dWho').textContent = boss ? S.me.nm + ' · 店长' : p.nm + ' · ' + ROLES[p.role].nm + ' · ' + outfitOf(p);
+    $('dView').innerHTML = '<div class="seg" role="group" aria-label="预览">' + [['f', '正面'], ['b', '背面']].map(function (q) { var on = q[0] === 'f' ? isFront() : !isFront(); return '<button class="btn' + (on ? ' y' : ' w') + '" data-view="' + q[0] + '" aria-pressed="' + on + '">' + q[1] + '</button>'; }).join('') +
+      [2, 3, 4].map(function (z) { return '<button class="btn' + (dr.z === z ? ' y' : ' w') + '" data-zoom="' + z + '" aria-pressed="' + (dr.z === z) + '" aria-label="放大 ' + z / 2 + ' 倍">' + (z === 2 ? '全身' : z === 3 ? '放大' : '特写') + '</button>'; }).join('') + '</div>' +
+      (boss ? '' : dr.reset ? '<p class="short">恢复成' + ROLES[p.role].nm + '的原始造型？发型、脸、衣服都会换回去。</p><div class="seg"><button class="btn w" data-reset="no">留着现在的</button><button class="btn r" data-reset="yes">恢复原始造型</button></div>' : '<button class="btn w" data-reset="ask">原始造型</button>');
+    if (boss) { $('dTabs').style.display = 'none'; $('dCol').innerHTML = ''; $('dOpts').innerHTML = '<p class="note">店长用现成的像素形象，选男店长或女店长。</p><div class="bpick" id="dBoss" style="margin:0">' + bossPickH() + '</div>'; $('dSets').innerHTML = ''; dressPreview(BOSSLOOK[S.bossG || 'm']); return; }
+    var L = p.look, tabDef = DTABS.filter(function (t) { return t[0] === dr.cat; })[0] || DTABS[0]; dr.cat = tabDef[0]; $('dTabs').style.display = '';
+    $('dTabs').innerHTML = DTABS.map(function (c) { return '<button class="tab" role="tab" data-cat="' + c[0] + '" aria-selected="' + (c[0] === dr.cat) + '">' + c[1] + '</button>'; }).join('');
+    var colKey = tabDef[2] || (dr.cat === 'sk' || dr.cat === 'hr' ? dr.cat : null), w = WARD.filter(function (x) { return x[0] === dr.cat; })[0];
+    $('dOpts').innerHTML = w ? w[2].map(function (o) { var tl = JSON.parse(JSON.stringify(L)); tl[dr.cat] = o[0]; var own = !o[2] || S.own[dr.cat + ':' + o[0]], head = dr.cat !== 'top' && dr.cat !== 'bot';
+        return '<button class="opt" data-opt="' + esc(JSON.stringify(o[0])) + '" aria-label="' + o[1] + (own ? '' : '，' + o[2] + ' 金币') + '" aria-pressed="' + (L[dr.cat] === o[0]) + '" title="' + o[1] + '"><img alt="" src="' + portrait(tl, !head) + '"><span class="pr' + (own ? ' own' : '') + '">' + (own ? (L[dr.cat] === o[0] ? '穿着' : '已拥有') : fmt(o[2]) + ' 金币') + '</span><span class="onm">' + o[1] + '</span></button>'; }).join('') : '';
+    var cl = colKey ? DCOLS.filter(function (c) { return c[0] === colKey; })[0] : null;
+    $('dCol').innerHTML = cl ? '<p class="dlab">' + cl[1] + '</p><div class="swrow">' + cl[2].map(function (h) { return '<button class="sw" style="background:' + h + '" data-col="' + h + '" data-ck="' + colKey + '" aria-label="' + cl[1] + ' ' + h + '" aria-pressed="' + (L[colKey] === h) + '"></button>'; }).join('') +
+      '<label class="cpick" title="自己选颜色"><input type="color" data-ck="' + colKey + '" value="' + (/^#[0-9a-f]{6}$/i.test(L[colKey]) ? L[colKey] : '#888888') + '" aria-label="自定义' + cl[1] + '"><span>自定义</span></label></div>' : '';
+    var sets = setsFor(p.role);
+    $('dSets').innerHTML = '<div class="rhead"><h3>套装</h3><div class="seg">' + (dr.save ? '<input type="text" id="dSetNm" maxlength="10" value="我的套装 ' + (S.outfits.length + 1) + '" aria-label="套装名字"><button class="btn y" data-set="saveGo">保存</button><button class="btn w" data-set="saveNo">取消</button>' : '<button class="btn w" data-set="save"' + (S.outfits.length >= 12 ? ' disabled' : '') + '>保存当前搭配</button>') + '</div></div>' +
+      '<p class="note">套装只换帽子、上衣和下装（连颜色）；发型、脸和肤色不变。预设制服会按每个人的职业换成对应的那一套。' + (S.outfits.length >= 12 ? ' 我的套装最多 12 套，删掉一套才能再存。' : '') + '</p><div class="setgrid">' + sets.map(function (st) { var tl = JSON.parse(JSON.stringify(L)); Object.assign(tl, setLook(st.id, p.role)); var on = CLOTHK.every(function (k) { return L[k] === tl[k]; });
+        return '<div class="cd setc' + (on ? ' on' : '') + '"><img alt="" src="' + portrait(tl, true) + '"><b>' + esc(st.nm) + '</b><em>' + st.sub + (on ? ' · 穿着' : '') + '</em><div class="seg">' + (dr.del === st.id ? '<button class="btn w" data-set="delNo">留着</button><button class="btn r" data-set="delGo:' + st.id + '">删除</button>'
+          : '<button class="btn w" data-set="wear:' + st.id + '"' + (on ? ' disabled' : '') + '>穿上</button><button class="btn y" data-set="batch:' + st.id + '">批量更换</button>' + (st.mine ? '<button class="btn w" data-set="del:' + st.id + '" aria-label="删除套装 ' + esc(st.nm) + '">删除</button>' : '')) + '</div></div>'; }).join('') + '</div>';
+    dressPreview(L); if (dr.save && $('dSetNm') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.set === 'save') { $('dSetNm').focus(); $('dSetNm').select(); }
   }
-  function renderBossDress() {   // the boss comes from the sprite sheets: pick male or female, and turn the preview around
-    $('dTabs').style.display = 'none';
-    var people = [{ id: 'me', nm: S.me.nm, r: '店长' }].concat(S.staff.map(function (s) { return { id: s.id, nm: s.nm, r: ROLES[s.role].nm }; }));
-    $('dCoins').textContent = fmt(S.coins);
-    $('dPeople').innerHTML = people.map(function (q) { return '<button class="pp" data-who="' + q.id + '" aria-pressed="' + (q.id === dr.who) + '"><img alt="" src="' + (q.id === 'me' ? portrait(BOSSLOOK[S.bossG || 'm']) : portrait(personOf(q.id).look)) + '"><span>' + esc(q.nm) + '<small>' + q.r + '</small></span></button>'; }).join('');
-    $('dOpts').innerHTML = '<div class="bpick" id="dBoss" style="margin:0">' + bossPickH() + '</div>';
-    dressPreview(BOSSLOOK[S.bossG || 'm']); }
-  function dressPreview(L) {   // the person in the dressing room, turned by the arrows
-    var sp = personSprite(L, { ang: (2 * Math.floor(dr.ang / (Math.PI / 2)) + 1) * Math.PI / 4 }); dcx.setTransform(1, 0, 0, 1, 0, 0); dcx.clearRect(0, 0, 110, 125); dcx.imageSmoothingEnabled = false;
-    dcx.fillStyle = 'rgba(0,0,0,.12)'; dcx.fillRect(37, 112, 36, 3); dcx.fillRect(41, 111, 28, 5);
-    dcx.save(); dcx.translate(55, 113); if (sp.flip) dcx.scale(-1, 1); dcx.scale(2, 2); dcx.drawImage(sp.img, -PFX, -PFY); dcx.restore(); }
-  $('dOpts').addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (!b) return; S.bossG = b.dataset.g; save(); renderDress(); });
-  $('dPeople').addEventListener('click', function (e) { var b = e.target.closest('[data-who]'); if (b) { dr.who = b.dataset.who; renderDress(); } });
-  $('dTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) { dr.cat = b.dataset.cat; renderDress(); } });
-  $('dOpts').addEventListener('click', function (e) { var p = personOf(dr.who), b = e.target.closest('[data-col],[data-opt]'); if (!b) return;
-    if (b.dataset.col) p.look[dr.cat] = b.dataset.col;
-    else { var v = JSON.parse(b.dataset.opt), w = WARD.filter(function (x) { return x[0] === dr.cat; })[0], o = w[2].filter(function (x) { return x[0] === v; })[0], key = dr.cat + ':' + v;
-      if (o[2] && !S.own[key]) { if (S.coins < o[2]) { note('金币不够，' + o[1] + ' 要 ' + o[2] + ' 金币'); return; } spend(o[2], 'dress'); S.own[key] = 1; note('买下了 ' + o[1] + '，所有人都能穿'); }
-      p.look[dr.cat] = v; }
-    save(); renderDress(); });
-  $('dL').onclick = function () { dr.ang -= Math.PI / 2; renderDress(); }; $('dR').onclick = function () { dr.ang += Math.PI / 2; renderDress(); };   /* people face 4 diagonals */
+  function isFront() { var k = ((Math.floor(dr.ang / (Math.PI / 2)) % 4) + 4) % 4, base = ((Math.floor(PANG / (Math.PI / 2)) % 4) + 4) % 4; return k === base || k === (base + 3) % 4; }
+  function dressPreview(L) {   // the person in the dressing room: turned by the arrows, shown whole or closer up
+    var sp = personSprite(L, { ang: (2 * Math.floor(dr.ang / (Math.PI / 2)) + 1) * Math.PI / 4 }), z = dr.z; dcx.setTransform(1, 0, 0, 1, 0, 0); dcx.clearRect(0, 0, 110, 125); dcx.imageSmoothingEnabled = false;
+    var fy = z === 2 ? 113 : z === 3 ? 136 : 176;
+    if (z === 2) { dcx.fillStyle = 'rgba(0,0,0,.12)'; dcx.fillRect(37, 112, 36, 3); dcx.fillRect(41, 111, 28, 5); }
+    dcx.save(); dcx.translate(55, fy); if (sp.flip) dcx.scale(-1, 1); dcx.scale(z, z); dcx.drawImage(sp.img, -PFX, -PFY); dcx.restore(); }
+  function applyLook(q, L2) { Object.keys(L2).forEach(function (k) { q.look[k] = L2[k]; }); }
+  // the batch change: pick who, see them in it, confirm, see the result (the dialog the staff screen used to have)
+  var bt = { set: null, scope: 'all', pick: {} };
+  function batchTargets() { return S.staff.filter(function (q) { return bt.scope === 'all' || (bt.scope === 'pick' ? bt.pick[q.id] : q.role === bt.scope); }); }
+  function openBatch() { var tg = batchTargets(), by = {}; tg.forEach(function (q) { by[q.role] = (by[q.role] || 0) + 1; });
+    $('unT').textContent = '批量更换：' + setName(bt.set);
+    $('unB').innerHTML = '<div class="seg" role="group" aria-label="更换范围">' + [['all', '全部员工', S.staff.length]].concat(Object.keys(ROLES).map(function (r) { return [r, ROLES[r].nm, roleCount(r)]; })).concat([['pick', '选中员工', Object.keys(bt.pick).filter(function (k) { return bt.pick[k]; }).length]]).map(function (q) { return '<button class="btn' + (bt.scope === q[0] ? ' y' : ' w') + '" data-bs="' + q[0] + '" aria-pressed="' + (bt.scope === q[0]) + '">' + q[1] + ' ' + q[2] + '</button>'; }).join('') + '</div>' +
+      (bt.scope === 'pick' ? '<div class="bpk">' + S.staff.map(function (q) { return '<label><input type="checkbox" data-bp="' + q.id + '"' + (bt.pick[q.id] ? ' checked' : '') + '>' + esc(q.nm) + '<small>' + ROLES[q.role].nm + '</small></label>'; }).join('') + '</div>' : '') +
+      '<p class="ubig">' + tg.length + ' 人</p><div class="ucnt">' + Object.keys(ROLES).filter(function (r) { return by[r]; }).map(function (r) { return '<div><b>' + by[r] + '</b><span>' + ROLES[r].nm + '</span></div>'; }).join('') + '</div>' +
+      '<div class="bprev">' + tg.slice(0, 10).map(function (q) { var tl = JSON.parse(JSON.stringify(q.look)); applyLook({ look: tl }, setLook(bt.set, q.role)); return '<figure><img alt="" src="' + portrait(tl, true) + '"><figcaption>' + esc(q.nm) + '</figcaption></figure>'; }).join('') + (tg.length > 10 ? '<p class="note">还有 ' + (tg.length - 10) + ' 人</p>' : '') + '</div>' +
+      '<p class="note">' + (bt.set.indexOf('o:') === 0 ? '所有人换上同一套「' + esc(setName(bt.set)) + '」。' : '每个人换上自己职业的那一套。') + '姓名、等级、经验、属性和体力都不变。</p>';
+    $('unR').innerHTML = '<button class="btn w" id="unNo">取消</button><button class="btn y" id="unGo"' + (tg.length ? '' : ' disabled') + '>确认更换</button>';
+    var was = $('mUni').classList.contains('on'); $('mUni').classList.add('on'); if (!was) $('unNo').focus();
+    $('unNo').onclick = closeBatch; $('unGo').onclick = function () { var t2 = batchTargets(); if (!t2.length) return; t2.forEach(function (q) { applyLook(q, setLook(bt.set, q.role)); }); save(); dirtyUI(); renderDress(); note(t2.length + ' 位员工换上了' + setName(bt.set));
+      $('unT').textContent = '换装完成'; $('unB').innerHTML = '<p class="ubig">' + t2.length + ' / ' + t2.length + '</p><p class="note">员工都换好了「' + esc(setName(bt.set)) + '」。</p>'; $('unR').innerHTML = '<button class="btn y" id="unOk">返回服装间</button>'; $('unOk').onclick = closeBatch; $('unOk').focus(); }; }
+  function closeBatch() { $('mUni').classList.remove('on'); var b = document.querySelector('#dSets [data-set="batch:' + bt.set + '"]'); if (b) b.focus(); }
+  $('unB').addEventListener('click', function (e) { var b = e.target.closest('[data-bs]'); if (b) { bt.scope = b.dataset.bs; openBatch(); var nb = document.querySelector('#unB [data-bs="' + bt.scope + '"]'); if (nb) nb.focus(); } });
+  $('unB').addEventListener('change', function (e) { var c = e.target.closest('[data-bp]'); if (!c) return; bt.pick[c.dataset.bp] = c.checked; openBatch(); var nc = document.querySelector('#unB [data-bp="' + c.dataset.bp + '"]'); if (nc) nc.focus(); });
+  $('dPeople').addEventListener('click', function (e) { var b = e.target.closest('[data-who]'); if (b) { dr.who = b.dataset.who; dr.save = false; dr.del = null; dr.reset = false; renderDress(); var nb = document.querySelector('#dPeople [data-who="' + dr.who + '"]'); if (nb) nb.focus(); } });
+  $('dRole').addEventListener('click', function (e) { var b = e.target.closest('[data-rf]'); if (b) { dr.rf = b.dataset.rf; renderDress(); } });
+  $('dQ').addEventListener('input', function () { dr.q = $('dQ').value.trim(); renderDress(); });
+  $('dTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) { dr.cat = b.dataset.cat; renderDress(); var nb = document.querySelector('#dTabs [data-cat="' + dr.cat + '"]'); if (nb) nb.focus(); } });
+  $('dView').addEventListener('click', function (e) { var b = e.target.closest('[data-view],[data-zoom],[data-reset]'); if (!b) return; var p = personOf(dr.who);
+    if (b.dataset.view) { if ((b.dataset.view === 'f') !== isFront()) dr.ang += Math.PI; } else if (b.dataset.zoom) dr.z = +b.dataset.zoom;
+    else if (b.dataset.reset === 'ask') dr.reset = true; else if (b.dataset.reset === 'no') dr.reset = false; else if (b.dataset.reset === 'yes' && p && dr.who !== 'me') { p.look = defLook(p.role); dr.reset = false; save(); note(p.nm + ' 恢复了原始造型'); }
+    renderDress(); var nb = document.querySelector('#dView [data-reset="' + (dr.reset ? 'no' : 'ask') + '"]'); if (b.dataset.reset && nb) nb.focus(); });
+  $('dOpts').addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (b) { S.bossG = b.dataset.g; save(); renderDress(); return; } var p = personOf(dr.who); b = e.target.closest('[data-opt]'); if (!b || !p || dr.who === 'me') return;
+    var v = JSON.parse(b.dataset.opt), w = WARD.filter(function (x) { return x[0] === dr.cat; })[0], o = w[2].filter(function (x) { return x[0] === v; })[0], key = dr.cat + ':' + v;
+    if (o[2] && !S.own[key]) { if (S.coins < o[2]) { note('金币不够，' + o[1] + ' 要 ' + o[2] + ' 金币，还差 ' + fmt(o[2] - S.coins)); return; } spend(o[2], 'dress'); S.own[key] = 1; note('买下了 ' + o[1] + '，所有人都能穿'); }
+    p.look[dr.cat] = v; save(); renderDress(); var nb = document.querySelector('#dOpts [data-opt="' + b.dataset.opt.replace(/"/g, '\\"') + '"]'); if (nb) nb.focus(); });
+  $('dCol').addEventListener('click', function (e) { var b = e.target.closest('[data-col]'); if (!b) return; var p = personOf(dr.who); p.look[b.dataset.ck] = b.dataset.col; save(); renderDress(); var nb = document.querySelector('#dCol [data-col="' + b.dataset.col + '"]'); if (nb) nb.focus(); });
+  $('dCol').addEventListener('change', function (e) { var c = e.target.closest('input[type=color]'); if (!c) return; var p = personOf(dr.who); p.look[c.dataset.ck] = c.value; save(); renderDress(); });   // any colour; the screen maps it onto the GBA palette
+  $('dSets').addEventListener('click', function (e) { var b = e.target.closest('[data-set]'); if (!b || b.disabled) return; var p = personOf(dr.who), a = b.dataset.set, i2 = a.indexOf(':'), cmd = i2 < 0 ? a : a.slice(0, i2), id = i2 < 0 ? '' : a.slice(i2 + 1);
+    if (cmd === 'save') { dr.save = true; renderDress(); var nm = $('dSetNm'); if (nm) { nm.focus(); nm.select(); } return; }
+    if (cmd === 'saveNo') { dr.save = false; renderDress(); var sb = document.querySelector('#dSets [data-set=save]'); if (sb) sb.focus(); return; }
+    if (cmd === 'saveGo') { var nm2 = ($('dSetNm').value || '').trim() || '我的套装 ' + (S.outfits.length + 1), L2 = {}; CLOTHK.forEach(function (k) { L2[k] = p.look[k]; }); S.outfits.push({ nm: nm2.slice(0, 10), L: L2 }); dr.save = false; save(); note('存好了套装「' + nm2.slice(0, 10) + '」'); renderDress(); return; }
+    if (cmd === 'wear') { applyLook(p, setLook(id, p.role)); save(); note(p.nm + ' 换上了' + setName(id)); renderDress(); var wb = document.querySelector('#dSets [data-set="batch:' + id + '"]'); if (wb) wb.focus(); return; }
+    if (cmd === 'batch') { bt.set = id; bt.scope = p.role; openBatch(); return; }
+    if (cmd === 'del') { dr.del = id; renderDress(); var kb = document.querySelector('#dSets [data-set=delNo]'); if (kb) kb.focus(); return; }
+    if (cmd === 'delNo') { var was = dr.del; dr.del = null; renderDress(); var db = document.querySelector('#dSets [data-set="del:' + was + '"]'); if (db) db.focus(); return; }
+    if (cmd === 'delGo') { var k2 = +id.slice(2), nm3 = S.outfits[k2].nm; S.outfits.splice(k2, 1); dr.del = null; save(); note('删掉了套装「' + nm3 + '」'); renderDress(); return; } });
+  $('dSets').addEventListener('keydown', function (e) { if (e.target.id === 'dSetNm' && e.key === 'Enter') { e.preventDefault(); var g = document.querySelector('#dSets [data-set=saveGo]'); if (g) g.click(); } });
+  $('dL').onclick = function () { dr.ang -= Math.PI / 2; renderDress(); $('dL').focus(); }; $('dR').onclick = function () { dr.ang += Math.PI / 2; renderDress(); $('dR').focus(); };   /* people face 4 diagonals */
   document.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { b.closest('.modal').classList.remove('on'); askBoss(); }; });
   $('bPick').addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (!b) return; S.bossG = b.dataset.g; save(); $('mBoss').classList.remove('on'); AVA = null; note('欢迎，' + (S.bossG === 'm' ? '男' : '女') + '店长！');
     if (!S.guided) { S.guided = 1; save(); openGuide(0); } });   /* a new game: show the guide once; the style comes at Lv5, through the main quest */
@@ -3032,7 +3070,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     $('syLater').style.display = ''; $('mStyle').classList.add('on'); }
   $('syBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act=pickSty]'); if (!b) return; $('mStyle').classList.remove('on'); pickStyle(b.dataset.v); });
   $('syLater').onclick = function () { $('mStyle').classList.remove('on'); note('想好了去「任务」→「主线」选风格'); };
-  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mBuy', 'mDish', 'mAwd', 'mUni', 'mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { if (om === 'mBuy') closeBuy(); else if (om === 'mDish') closeDish(); else if (om === 'mAwd') closeAwd(); else if (om === 'mUni') closeUni(); else $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mBuy', 'mDish', 'mAwd', 'mUni', 'mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { if (om === 'mBuy') closeBuy(); else if (om === 'mDish') closeDish(); else if (om === 'mAwd') closeAwd(); else if (om === 'mUni') closeBatch(); else $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
 
   /* ================= HUD, trophies, deliveries ================= */
   function setT(id, t) { var e = $(id); if (e.textContent !== t) e.textContent = t; }
