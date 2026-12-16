@@ -253,6 +253,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v49（2026-12-16）：地板可以一块一块铺：装修里地板卡片的「单块铺」进入刷地板，在店里或露台上点、按住拖动都能铺，每块收一点钱（地板价的 1/50，最少 5），一笔可在 10 秒内撤销并退钱；「清除单块地板」免费恢复原样；单块地板存在 S.fl（"x,y" → 地板），扩建店面时露台上的跟着挪；Esc、「铺好了」都会结束并回到弹窗。
    v48（2026-12-16）：露台不再限制摆放：灶台、冰箱、洗碗台、售货机、收银台、娱乐设施、地毯都能摆在露台上；户外摆设也能摆进店里；家具可以跨在店和露台中间；只有店和露台以外的草地不能放；灶台站位和游玩位也可以在露台上；相关的「先建露台」「只能摆在露台上」提示一起去掉。
    v47（2026-12-16）：娱乐设施（装修里新的「娱乐」页）：游戏机、抓娃娃机、老虎机、电竞桌椅（带电竞椅）；机器前面留 1 格给客人玩，不能放东西；客人吃完结账后有 4 成机会去空着的机器玩一会，玩完付钱（游戏机 30、抓娃娃机 40、电竞 80，老虎机 0–160 看运气）再走（leaveOrPlay / toplay / play）；有人在玩时机器屏幕会亮、不能挪。
    v46（2026-12-13）：自动售货机（普通款和复古汽水机）：饮料只从售货机出，不用厨师做，服务员去机器拿；没摆售货机就不卖饮料（菜单饮料页有提示），新开档和旧存档都送一台（vendGive）；隔断 5 种（木格、矮挡板、玻璃、绿植、布帘，挡路，能转）；户外摆设 8 种（长椅、木花箱、树篱、鸟浴盆、篝火盆、小风车、花拱门、喷水池）；双开门 3 款：占左墙 2 格，门里 2 格都不能放东西，客人从两扇门中间进出；换双开门时门旁边没空位会自动挪到最近能放下的位置。
@@ -706,7 +707,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var s = { v: 1, side: -1, gem: 25, gba: 1, open: 0, rname: '我的小餐厅', inbox: [], msgSeen: 0, guided: 0, rm: 0, coins: 800, lv: 1, xp: 0, pop: 30, ex: 0, floor: 'fl_check', wallp: 'wp_blue', ownF: { fl_check: 1, wp_blue: 1, door_wood: 1 }, doorT: 'door_wood',
       items: [], wall: [], inv: {}, staff: [], me: { nm: '我', look: defLook('boss') }, own: {},
       dl: {}, menu: { st: ['salad'], sp: [], mn: [], sf: ['noodle'], sn: [], ds: [], dk: ['lemonade'] }, ing: { tomato: 4, lettuce: 3, egg: 3, flour: 3 },
-      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
+      garden: [], seed: 'tomato', cashLv: 1, regulars: 0, patio: 0, pw: 0, pex: 0, stv: 1, vnd: 1, fl: {}, doorW: 4, sz: 1, started: 0, tbl2: 1, gex: 0, ingR: {}, ingS: {}, sign: { n: 0, last: '' }, sty: null, chap: {}, sold: {}, cq: { sold: 0, served: 0 }, legCh: 0, pro: 0, bossG: null, doorFix: 0, dev: 0, day: null, hist: [], tasks: [], tq: { d: '', n: 0 }, del: Date.now() + 600000, last: Date.now(), st: { served: 0, earned: 0, trash: 0, harvest: 0, dishup: 0, critic: 0, angry: 0, happy: 0, okay: 0, unhappy: 0, lost: 0 }, aw: {}, awn: {}, uid: 1, tip: 0 };
     function add(t, x, y) { s.items.push({ uid: s.uid++, t: t, x: x, y: y }); }
     add('st', 1, 1); add('vend', 7, 0); add('tbl', 3, 6); add('ch', 3, 5); add('tbl', 5, 6); add('ch', 5, 5); add('tbl', 7, 6); add('ch', 7, 5); add('plant', 9, 0);
     s.wall.push({ uid: s.uid++, t: 'win', wall: 'A', p: 2 }); s.wall.push({ uid: s.uid++, t: 'clock', wall: 'B', p: 2 });
@@ -2129,6 +2130,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (hp > h) { band(P(0, hp), P(pw, hp), 6, '#a8703f', '#5e3b1e'); band(P(pw, h), P(pw, hp), 6, '#8f5d33', '#4e3018');
       for (y = h; y < hp; y++) for (x = 0; x < pw; x++) tileAt2(roadTile('deck', (x * 7 + y) % 3 ? 0 : 1), x, y);
       pline(P(0, h), P(Math.min(w, pw), h), '#8a5a32'); }
+    Object.keys(S.fl).forEach(function (k) { var q = k.split(','), fx = +q[0], fy = +q[1]; if (IT[S.fl[k]] && onLot(fx, fy)) tileAt2(floorTile(S.fl[k], (fx + fy) & 1, Math.floor(hsh(fx, fy) * 4)), fx, fy); });   // single floor tiles laid one by one
     S.items.forEach(function (q) { var kq = IT[q.t].k; if ((kq === 'stove' || (kq === 'fun' && q.t !== 'esport')) && !(dragG && dragG.o === q)) { var b = kq === 'fun' ? funSpot(q) : spotOf(q); standTile(b[0], b[1]); } });   // the chef's spot behind each stove, the player's spot in front of each machine
     for (var mk = 0; mk < DW(); mk++) tileAt2(roadTile('mat', 0), dv[0], dv[1] + mk);   // the mat inside the door, two tiles for a double door
     if (doorG) for (var mk2 = 0; mk2 < DW(); mk2++) tileAt2(roadTile(doorG.ok ? 'ok' : 'bad', 0), dv[0], dv[1] + mk2);
@@ -2318,16 +2320,18 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   cv.addEventListener('pointerdown', function (e) {
     if (e.button > 0) return; var w = world(e);
     ptr = { sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, mode: 'tap' };
-    if (dragG && dragG.newItem) { ptr.mode = 'place'; moveGhost(w); }
+    if (brushT) { ptr.mode = 'paint'; paintAt(w); }
+    else if (dragG && dragG.newItem) { ptr.mode = 'place'; moveGhost(w); }
     else if (editing && onDoor(w)) { sel = null; hideSel(); ptr.mode = 'door'; doorG = { y: door()[1], ok: true }; ptr.dy0 = door()[1]; ptr.ty0 = tileAt(w)[1]; }   /* the door follows the drag, wherever on it you grabbed */
     else if (editing) { var o = hitItem(w); if (o) { sel = o; ptr.mode = 'drag'; ptr.o = o; if (IT[o.t].k === 'wall') ptr.g = 0; else { var tl = tileAt(w); ptr.gx = Math.floor(tl[0]) - o.x; ptr.gy = Math.floor(tl[1]) - o.y; } } else { sel = null; } showSel(); }
     try { cv.setPointerCapture(e.pointerId); } catch (er) {}
   });
   cv.addEventListener('pointermove', function (e) {
     var w = world(e);
-    if (!ptr) { if (dragG && dragG.newItem) moveGhost(w); else cv.style.cursor = editing ? (onDoor(w) || hitItem(w) ? 'grab' : 'default') : (hitTrash(w) >= 0 || hitSpill(w) >= 0 || hitPlot(w) >= 0 || hitDirty(w) ? 'pointer' : 'default'); return; }
+    if (!ptr) { if (brushT) cv.style.cursor = 'crosshair'; else if (dragG && dragG.newItem) moveGhost(w); else cv.style.cursor = editing ? (onDoor(w) || hitItem(w) ? 'grab' : 'default') : (hitTrash(w) >= 0 || hitSpill(w) >= 0 || hitPlot(w) >= 0 || hitDirty(w) ? 'pointer' : 'default'); return; }
     if (!ptr.moved && Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy) > 6) ptr.moved = true;
-    if (ptr.mode === 'place') moveGhost(w);
+    if (ptr.mode === 'paint') paintAt(w);
+    else if (ptr.mode === 'place') moveGhost(w);
     else if (ptr.mode === 'door') { if (ptr.moved) { var dy = Math.max(0, Math.min(RH() - DW(), Math.round(ptr.dy0 + tileAt(w)[1] - ptr.ty0))); if (dy !== doorG.y) doorG = { y: dy, ok: doorOk(dy) }; cv.style.cursor = 'grabbing'; } }
     else if (ptr.mode === 'drag' && ptr.moved) { var o = ptr.o, t = IT[o.t];
       if (t.k === 'wall') { var wa = wallAt(w); if (wa) { var p = Math.max(0, Math.round(wa.t - t.w / 2)); dragG = { o: o, wall: wa.wall, p: p, ok: wallFits(o, wa.wall, p) }; } }
@@ -2339,6 +2343,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   });
   function endPtr(e) {
     var p = ptr; ptr = null; if (!p) return; var w = world(e);
+    if (p.mode === 'paint') { endStroke(); return; }
     if (p.mode === 'place') { if (!p.moved || e.pointerType !== 'mouse') { moveGhost(w); placeGhost(); } return; }
     if (p.mode === 'door') { var dg = doorG; doorG = null; cv.style.cursor = 'default';
       if (!p.moved) note('沿着左边的墙拖动门，可以把门挪到墙上任意一格');
@@ -2353,7 +2358,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       showSel(); return; }
     if (p.mode === 'tap' && !p.moved) tap(w);
   }
-  cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', function () { ptr = null; doorG = null; if (dragG && !dragG.newItem) dragG = null; });
+  cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', function () { if (ptr && ptr.mode === 'paint') endStroke(); ptr = null; doorG = null; if (dragG && !dragG.newItem) dragG = null; });
   cv.addEventListener('wheel', function (e) { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX, e.clientY); }, { passive: false });
   function zoomBy(k, cx, cy) {   // keep the point under the cursor where it is
     cx = cx == null ? W / 2 : cx; cy = cy == null ? H / 2 : cy; fitView();
@@ -2392,8 +2397,21 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     if (IT[o.t].k === 'wall') { o.wall = g.wall; o.p = g.p; S.wall.push(o); } else { o.x = g.x; o.y = g.y; S.items.push(o); bump(); cleanTrash(); }
     var lp = IT[o.t].k === 'wall' ? wp(o.wall, o.p + IT[o.t].w / 2, 30) : P(o.x + FW(o) / 2, o.y + FH(o) / 2, 10); fx(lp[0], lp[1]); note('摆好了：' + IT[o.t].nm);
     var more = S.inv[o.t] > 0; dragG = null; hidePlaceBar(); if (more) startPlace(o.t); else placeDone(); save(); dirtyUI(); }
-  function cancelPlace() { if (dragG && dragG.newItem) { dragG = null; hidePlaceBar(); } }
-  var placeBack = null;
+  function cancelPlace() { if (dragG && dragG.newItem) { dragG = null; hidePlaceBar(); } stopPaint(); }
+  var placeBack = null, brushT = null;   // brushT: laying single floor tiles { id ('' clears), st: this stroke's changes }
+  function tileCost(id) { return id ? Math.max(5, Math.round(IT[id].c / 50)) : 0; }
+  function startPaint(id) { cancelPlace(); brushT = { id: id, st: null }; placeBack = 'deco'; closeSheet(); sel = null; hideSel(); showPaintBar(); }
+  function showPaintBar() { if (!brushT) return; selbar.innerHTML = '<span style="align-self:center;font-weight:400;padding:0 4px">' + (brushT.id ? '单块铺「' + IT[brushT.id].nm + '」：点或拖过地板，每块 ' + tileCost(brushT.id) + ' 金币' : '清除单块地板：点或拖过要恢复的格子') + '</span><button class="btn y" data-sb="pdone">铺好了</button>';
+    selbar.classList.add('on', 'pl'); selbar.style.left = ''; selbar.style.top = ''; $('decoBar').classList.remove('on'); }
+  function stopPaint() { if (!brushT) return; brushT = null; hidePlaceBar(); }
+  function paintAt(w) { var t = tileAt(w), x = Math.floor(t[0]), y = Math.floor(t[1]), k = x + ',' + y; if (!brushT || !onLot(x, y)) return;
+    var id = brushT.id, cur = S.fl[k] || '', base = y < RH() ? S.floor : ''; if (id === base) id = ''; if (cur === id) return;   // painting the shop's own floor is the same as clearing the tile
+    var c = tileCost(id); if (S.coins < c) { if (!brushT.st || !brushT.st.short) { note('金币不够铺这一块，还差 ' + fmt(c - S.coins)); if (brushT.st) brushT.st.short = 1; } return; }
+    if (!brushT.st) brushT.st = { ch: [], paid: 0 }; brushT.st.ch.push([k, cur]); if (c) { spend(c, 'deco'); brushT.st.paid += c; }
+    if (id) S.fl[k] = id; else delete S.fl[k]; dirtyUI(); }
+  function endStroke() { var st = brushT && brushT.st; if (!brushT) return; brushT.st = null; if (!st || !st.ch.length) return; save();
+    var n = st.ch.length, paid = st.paid; offerUndo((brushT.id ? '铺了 ' + n + ' 块' + IT[brushT.id].nm : '清除了 ' + n + ' 块地板') + (paid ? '，-' + fmt(paid) + ' 金币' : ''), function () {   // a stroke can be taken back for 10 seconds, money and all
+      for (var i = st.ch.length - 1; i >= 0; i--) { var e = st.ch[i]; if (e[1]) S.fl[e[0]] = e[1]; else delete S.fl[e[0]]; } if (paid) earn(paid, 'other'); save(); dirtyUI(); }); }
   function placeDone() { var n = placeBack; placeBack = null; if (n && editing) openSheet(n); }   // placing finished or called off: back to the dialog it came from
   function cleanTrash() { var g = grid(), w = GW(), ok = function (t) { return t.x < w && t.y < GH() && g[t.x + t.y * w] < Infinity; }; trash = trash.filter(ok); spills = spills.filter(ok); }
   var selbar = document.getElementById('selbar');
@@ -2416,7 +2434,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     selbar.classList.add('on', 'pl'); selbar.style.left = ''; selbar.style.top = ''; $('decoBar').classList.remove('on'); }   /* sits where the decorating bar was */
   function hidePlaceBar() { selbar.classList.remove('on', 'pl'); if (editing) $('decoBar').classList.add('on'); }
   selbar.addEventListener('click', function (e) { var b = e.target.closest('[data-sb]'); if (!b) return; var a = b.dataset.sb;
-    if (a === 'cancel') { cancelPlace(); placeDone(); return; } if (a === 'x') { sel = null; hideSel(); return; } if (a === 'rot') { turnSel(); return; }
+    if (a === 'cancel') { cancelPlace(); placeDone(); return; } if (a === 'pdone') { stopPaint(); placeDone(); return; } if (a === 'x') { sel = null; hideSel(); return; } if (a === 'rot') { turnSel(); return; }
     var o = sel; if (!o) return; var t = IT[o.t]; if (t.k === 'cash') return;   // the boss's counter can only be moved
     if (busy(o)) { note('有客人在用、正在做菜或有人排队结账，等一下再动'); return; }
     if (t.k === 'wall') S.wall.splice(S.wall.indexOf(o), 1); else { S.items.splice(S.items.indexOf(o), 1); delete RT[o.uid]; bump(); }
@@ -2515,8 +2533,8 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       else { var list = Object.keys(IT).filter(function (k) { return (IT[k].k === tab || (tab === 'stove' && (IT[k].k === 'kit' || IT[k].k === 'vend'))) && shown(IT[k]); });
         var cu = CASHUP[S.cashLv], cupH = tab === 'cash' ? cardH({ h: '收银台升级', tag: 'Lv ' + S.cashLv + '/5', p: '在收银台付钱的客人多给 ' + Math.round(cashTip() * 100) + '% 小费，结账快 ' + Math.round(12 * (S.cashLv - 1)) + '%' + (cu ? '。升级后小费 ' + Math.round(0.06 * cu[0] * 100) + '%，结账快 ' + 12 * (cu[0] - 1) + '%' : ''), lock: cu && S.lv < cu[2],
           f: !cu ? '<span>已满级</span>' : S.lv < cu[2] ? '<span>餐厅 Lv' + cu[2] + ' 解锁</span>' : priceT(cu[1]) + btn('cashUp', '', '升级', 'y', S.coins < cu[1]) }) : '';
-        h = '<p class="note">' + (tab === 'out' ? '户外摆设店里、露台都能摆。坐露台的客人，附近每有一件户外摆设，满意度再 +2。' : tab === 'table' ? '椅子要朝着桌子。普通桌坐 1 位，双人长桌（2 × 1）坐 2 位，四人大餐桌（2 × 2）坐 4 位；结伴来的客人会一起坐一张桌。更好的桌子让客人更满意。' : tab === 'chair' ? '更好的椅子让客人更满意。' : tab === 'cash' ? '店长（你）守在收银台，客人吃完排队付钱。只能有 1 个收银台，可以拖动换位置，前后都要留路。' : tab === 'stove' ? '一个灶台配一位厨师，去「员工」雇厨师。冰箱放在灶台 2 格内，那个灶台出菜快 15%；有洗碗台，收桌子快 30%。' : tab === 'door' ? '门就是入口，客人进出时会自己开关，休息时挂「休息中」牌。买下后点「换上」；装修时拖动门可以换位置。' : tab === 'floor' || tab === 'wallp' ? '买下后点「换上」就会铺满整间店。' : '买下后点画面摆放；装修时可以拖动、收进仓库或卖出。') + '</p><div class="grid">' + list.map(function (k) { var t = IT[k], lk = !itemOpen(t), foot;
-          if (tab === 'floor' || tab === 'wallp' || tab === 'door') { var cur2 = tab === 'floor' ? S.floor : tab === 'wallp' ? S.wallp : S.doorT; foot = cur2 === k ? '<span>✓ 使用中</span>' : S.ownF[k] ? btn('use', k, '换上') : lk ? '<span>' + lockTxt(t) + '</span>' : priceT(t.c) + btn('buyF', k, '买下', 'y', S.coins < t.c); }
+        h = '<p class="note">' + (tab === 'out' ? '户外摆设店里、露台都能摆。坐露台的客人，附近每有一件户外摆设，满意度再 +2。' : tab === 'table' ? '椅子要朝着桌子。普通桌坐 1 位，双人长桌（2 × 1）坐 2 位，四人大餐桌（2 × 2）坐 4 位；结伴来的客人会一起坐一张桌。更好的桌子让客人更满意。' : tab === 'chair' ? '更好的椅子让客人更满意。' : tab === 'cash' ? '店长（你）守在收银台，客人吃完排队付钱。只能有 1 个收银台，可以拖动换位置，前后都要留路。' : tab === 'stove' ? '一个灶台配一位厨师，去「员工」雇厨师。冰箱放在灶台 2 格内，那个灶台出菜快 15%；有洗碗台，收桌子快 30%。' : tab === 'door' ? '门就是入口，客人进出时会自己开关，休息时挂「休息中」牌。买下后点「换上」；装修时拖动门可以换位置。' : tab === 'floor' ? '买下后点「换上」铺满整间店；点「单块铺」可以在店里和露台上一块一块铺，每块收一点钱，按住拖动能连着铺。' : tab === 'wallp' ? '买下后点「换上」就会铺满整间店。' : '买下后点画面摆放；装修时可以拖动、收进仓库或卖出。') + '</p><div class="grid">' + (tab === 'floor' ? cardH({ h: '清除单块地板', p: '单块铺过的格子恢复原样（店里回到整店地板，露台回到木地板），不收钱。', f: btn('brushF', '', '清除', 'w', !Object.keys(S.fl).length) }) : '') + list.map(function (k) { var t = IT[k], lk = !itemOpen(t), foot;
+          if (tab === 'floor' || tab === 'wallp' || tab === 'door') { var cur2 = tab === 'floor' ? S.floor : tab === 'wallp' ? S.wallp : S.doorT, brush = tab === 'floor' && !lk ? btn('brushF', k, '单块铺 ' + tileCost(k) + '/块', 'w', S.coins < tileCost(k)) : ''; foot = (cur2 === k ? '<span>✓ 使用中</span>' : S.ownF[k] ? btn('use', k, '换上') : lk ? '<span>' + lockTxt(t) + '</span>' : priceT(t.c) + btn('buyF', k, '买下', 'y', S.coins < t.c)) + brush; }
           else foot = t.k === 'cash' && itemsOf('cash').some(function (q) { return q.t === k; }) ? '<span>正在用</span>' : t.k === 'cash' && !itemsOf('cash').length && cashInv() ? '<span>仓库里已有 1 个</span>' : t.k === 'cash' && itemsOf('cash').length && itemOpen(t) ? priceT(t.c) + btn('swapC', k, '换上', 'y', S.coins < t.c) : lk ? '<span>' + lockTxt(t) + '</span>' : priceT(t.c) + btn('buy', k, '买', 'y', S.coins < t.c);
           return cardH({ img: icn(k), h: t.nm, tag: t.ap ? '装修 +' + t.ap : '', p: [t.k === 'stove' ? '出菜速度 ×' + (1 / t.sp).toFixed(2) + '，后面带 1 格厨师站位' : t.k === 'fun' ? '客人吃完可能来玩，每次 ' + (t.fee ? t.fee + ' 金币' : '0–160 金币看运气') + '，前面留 1 格' : '', t.cap ? '坐 ' + t.cap + ' 位' : '', t.fam === 'fridge' ? '旁边灶台出菜快 15%' : t.fam === 'sink' ? '收桌子快 30%' : '', t.sat ? '客人满意度 +' + t.sat : '', S.inv[k] ? '仓库里有 ' + S.inv[k] + ' 个' : ''].filter(Boolean).join(' · '), lock: lk, f: foot }); }).join('') + cupH + '</div>'; } }
     else if (n === 'menu') { var cat = tab, picked = S.menu[cat] || [];
@@ -2613,6 +2631,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'swapC') { var tc = IT[v], co = itemsOf('cash')[0]; if (!co || !tc || tc.k !== 'cash' || co.t === v || !itemOpen(tc) || S.coins < tc.c || busy(co)) { if (co && busy(co)) note('有客人在排队结账，等一下再换'); return; }
       var back = Math.floor(IT[co.t].c / 2), oldN = IT[co.t].nm; spend(tc.c, 'deco'); earn(back, 'other'); co.t = v; bump(); save(); dirtyUI(); renderSheet(true); note('收银台换成了「' + tc.nm + '」，旧的「' + oldN + '」卖了 ' + fmt(back) + ' 金币'); }   // one counter only: a new one takes the old one's place
     else if (a === 'place') startPlace(v);
+    else if (a === 'brushF') { if (v && !itemOpen(IT[v])) return; startPaint(v); }
     else if (a === 'buyF') { var tf = IT[v]; if (S.coins < tf.c || !itemOpen(tf)) return; spend(tf.c, 'deco'); S.ownF[v] = 1; var was = S.doorT; useLook(v); if (tf.k !== 'door' || S.doorT === v) note('换上了 ' + tf.nm); else if (was !== v) note('买下了 ' + tf.nm + '，腾出位置后到这里点「换上」'); save(); dirtyUI(); }
     else if (a === 'use') { useLook(v); save(); dirtyUI(); }
     else if (a === 'cashUp') { var cu2 = CASHUP[S.cashLv]; if (!cu2 || S.lv < cu2[2] || S.coins < cu2[1]) return; spend(cu2[1], 'deco'); S.cashLv = cu2[0]; note('收银台升到 Lv' + S.cashLv + '，小费 +' + Math.round(cashTip() * 100) + '%', true); save(); dirtyUI(); }
@@ -2701,7 +2720,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     $('syLater').style.display = ''; $('mStyle').classList.add('on'); }
   $('syBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act=pickSty]'); if (!b) return; $('mStyle').classList.remove('on'); pickStyle(b.dataset.v); });
   $('syLater').onclick = function () { $('mStyle').classList.remove('on'); note('想好了去「任务」→「主线」选风格'); };
-  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if ((dragG && dragG.newItem) || brushT) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
 
   /* ================= HUD, trophies, deliveries ================= */
   function setT(id, t) { var e = $(id); if (e.textContent !== t) e.textContent = t; }
@@ -2823,7 +2842,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   /* ================= developer mode: tap the level 7 times ================= */
   var AWG = [3, 5, 10];   // diamonds for a trophy's bronze, silver, gold
   var DEV = { spd: 1, fps: 60, show: { fps: 1, grid: 0, st: 0, path: 0, spots: 0 }, taps: [] };
-  function growRoom() { var h0 = RH(); S.ex++; var dH = RH() - h0; if (S.patio && dH) S.items.forEach(function (o) { if (o.y >= h0) o.y += dH; }); garden(); }
+  function growRoom() { var h0 = RH(); S.ex++; var dH = RH() - h0; if (S.patio && dH) { S.items.forEach(function (o) { if (o.y >= h0) o.y += dH; }); var nf = {}; Object.keys(S.fl).forEach(function (k) { var q = k.split(','), y = +q[1]; nf[q[0] + ',' + (y >= h0 ? y + dH : y)] = S.fl[k]; }); S.fl = nf; } garden(); }
   function devBtns() { $('zDev').style.display = S.dev ? '' : 'none'; if (!S.dev) { $('devP').classList.remove('on'); $('zDev').setAttribute('aria-expanded', 'false'); } $('devFps').classList.toggle('on', !!(S.dev && DEV.show.fps)); }
   function devUI() { var b = function (a, v, t, on) { return '<button class="btn w" data-dev="' + a + '" data-v="' + v + '"' + (on == null ? '' : ' aria-pressed="' + !!on + '"') + '>' + t + '</button>'; };
     $('devP').innerHTML = '<p class="note" style="margin:0 0 6px">开发者模式下 8 个风格的菜、家具和制服全部能用，主线进度不变；关掉就回到主线进度。</p><h3>数值</h3><div class="row">' + b('coins', 1000, '+1000 金币') + b('coins', 1e5, '+10 万') + b('coins', 1e6, '+100 万') + b('gem', 50, '+50 钻石') + '</div>' +
