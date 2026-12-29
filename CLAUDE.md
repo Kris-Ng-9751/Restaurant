@@ -72,6 +72,7 @@
 - 主线先是序章 3 章（`S.pro`、`PRO` / `PRONAME`：招待客人、升级菜和装修分、餐厅到 Lv5），序章做完才弹 `mStyle` 选风格，序章也算进 `chT()`；已选风格或已到 Lv5 的旧存档由 `proMig()` 跳过序章。
 - 主线：`S.sty` 当前风格，`S.chap[s]` 已完成章数（`stCh()` = 正在做的章），`CHG` 每章目标，`S.cq` 本章起点，`S.sold[s]` 各风格累计卖出；`claimChap()` 领奖并解锁下一章；每章目标由 `chapGoals()` 给出：序章 `PRO`、第一个风格 `CHG`，之后每做完一个风格，卖菜和招待数量再 ×1.5、等级目标 +6（最高 `MAXLV` = 30）；6 章做完弹 `mStyle` 选下一个。主线总章数 `chT()` 决定扩建（`expNeed()`）和员工名额（`chapCap()`，和等级取小）；旧存档由 `styleMig()` 折算 `S.legCh`。员工制服 `UNI` 在第 3 章开放。
 - 存档在 localStorage 键 `ose.restaurant.v1`。新字段先加进 `fresh()` 的默认值；`load()` 会用默认值补齐旧存档缺的字段。
+- 存档保护：`svRead()` 判断一段文字是不是本游戏的存档，`load()` 读不出来时换回最新备份（`LOADMSG` 开局提示），`fillSave()` 补齐旧字段；备份放在 `KEY + '.day1' / '.day2' / '.ver' / '.un' / '.bad'`（`bkPut / bkGet`，名字在 `BKN`），替换存档前一定先 `bkPut('un', …)`；`mSave` 窗口管导出 / 导入 / 恢复；`bootFail()` 是启动出错的页面，`frame()` 接住单帧错误后继续跑（错误照样抛到控制台，测试的 `pageerror` 能看到）。版本号 `VER` 在 `KEY` 旁边，也写进存档 `S.ver`。
 - 需要「旧存档做一次处理」时，在 `load()` 里先把字段标成特殊值（例如 `doorW = -1`），再在启动时的迁移函数里处理（参考 `doorMove()`、`doorFix()`、`bossCounter()`、`roomGrow()`、`tableGrow()`、`gardenGrow()`、`styleMig()`），不要依赖 `fresh()` 的默认值去判断是不是旧存档。
 - 任何改动都要用上一版存的档案实测一次读档。
 

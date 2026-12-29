@@ -82,6 +82,8 @@ img{image-rendering:pixelated}
 .gnav{display:flex;gap:8px;justify-content:space-between}
 .setrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:2px dashed #d0d8e8}.setrow>span:first-child{min-width:96px}
 .setrow input[type=text]{flex:1;min-width:120px;border:3px solid var(--edge);padding:5px 8px;background:#fff}
+.svs{padding:8px 0;border-bottom:2px solid #e0e8f0}.svs:last-child{border-bottom:0}.svs h3,.svq h3{margin:0 0 4px}.svs p,.svq p{margin:4px 0}.svb{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.svr{display:flex;align-items:center;gap:8px;padding:6px 0}.svr span{flex:1}.svr small{display:block;opacity:.8}.svs textarea{display:block;width:100%;box-sizing:border-box;margin:6px 0;border:2px solid #d0d8e8;padding:6px;font:inherit}.svq{padding:12px;display:block}
+#bootF{position:fixed;inset:0;z-index:999;background:#f8f8f8;color:#383838;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;overflow:auto}#bootF button{padding:8px 14px;border:3px solid #586878;background:#fff;cursor:pointer}
 .seg{display:flex}.seg button{border:3px solid var(--edge);background:#fff;padding:4px 10px;cursor:pointer;min-height:34px}.seg button+button{border-left:0}.seg button[aria-pressed=true]{background:#b8693e;color:#fff4dc}
 .gemop{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dashed #d0d8e8}.gemop span{flex:1}.gemop small{display:block;opacity:.7}
 @media(max-width:899px){:root{--topH:196px;--toastT:200px}
@@ -343,6 +345,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <div class="modal" id="mMsg" role="dialog" aria-modal="true" aria-labelledby="mgT"><div class="box" style="width:min(100%,460px)"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="mgT">消息中心</h2><button class="rb" data-close aria-label="关闭消息中心" style="margin-left:auto">×</button></div><ul class="mlist" id="mgList"></ul></div></div>
 <div class="modal" id="mGuide" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="box" style="width:min(100%,480px)"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="gdT">新手指南</h2><button class="rb" data-close aria-label="关闭新手指南" style="margin-left:auto">×</button></div><div class="gpage" id="gdPage"></div><div class="gdots" id="gdDots"></div><div class="gnav"><button class="btn" id="gdPrev">上一页</button><button class="btn y" id="gdNext" data-autofocus>下一页</button></div></div></div>
 <div class="modal" id="mSet" role="dialog" aria-modal="true" aria-labelledby="stT"><div class="box" style="width:min(100%,480px)"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="stT">设置</h2><button class="rb" data-close aria-label="关闭设置" style="margin-left:auto">×</button></div><div id="stBody"></div></div></div>
+<div class="modal" id="mSave" role="dialog" aria-modal="true" aria-labelledby="svT"><div class="box" style="width:min(100%,520px)"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="svT">存档</h2><button class="rb" data-close aria-label="关闭存档" style="margin-left:auto">×</button></div><div id="svBody"></div><input type="file" id="svIn" accept=".json,.txt,application/json,text/plain" hidden></div></div>
 <div class="modal" id="mGem" role="dialog" aria-modal="true" aria-labelledby="gmT"><div class="box" style="width:min(100%,440px)"><div style="display:flex;align-items:center;gap:8px"><h2 class="fun" id="gmT">钻石加速</h2><button class="rb" data-close aria-label="关闭钻石加速" style="margin-left:auto">×</button></div><div id="gmBody"></div></div></div>
 <div class="modal" id="mStyle" role="dialog" aria-modal="true" aria-labelledby="syT" aria-describedby="syD"><div class="box" style="width:min(100%,660px)"><h2 class="fun" id="syT">选择餐厅风格</h2><p class="note" id="syD"></p><div class="grid" id="syBody"></div><div class="gnav"><button class="btn" id="syLater">以后再选</button></div></div></div>
 <div class="modal" id="mBoss" role="dialog" aria-modal="true" aria-labelledby="bT"><div class="box" style="width:min(100%,420px);text-align:center"><h2 class="fun" id="bT">选择你的店长</h2><div class="bpick" id="bPick"></div><p class="note">之后也可以在「服装」里改。</p></div></div>
@@ -350,6 +353,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v74（2026-12-29）：存档保护：设置里多一行「存档」（自动保存时间、立即保存、管理存档）；存档窗口能下载存档文件、复制存档码、从文件或存档码导入（先给出两份存档的等级、金币再确认），自动留备份（最近一天 / 再前一天开始时、更新版本前、上次导入 / 恢复 / 重新开始前），都能换回；存档读不出来时自动换回最新的备份，坏的那份留着可下载（以前会直接变成新开档）；启动出错时显示「游戏没能打开」和备份按钮，不再是空白页；某一帧出错不再让游戏停住。
    v73（2026-12-29）：市场改版：分类页签带图，标题旁有「下次进货」倒计时，数据卡带图标；快捷采购排成一行（补充不足食材、按上架菜单备货、提示）；搜索旁加「排序」（默认 / 缺的先 / 价格从低到高 / 库存从少到多，mk2.sort）和网格 / 列表切换（mk2.view）；卡片一样大（mkCard()，食材和员工食物共用），突出图、蓝色名牌、库存、状态（充足绿、偏低橙、缺货红、菜单用不到灰）、价格和 − 数量 +1 +5（数量栏一直在，加减时卡片不跳）；加进采购单的卡片金色边框（原来缺货 / 偏低的红橙边框去掉，改看状态标签）。
    v72（2026-12-29）：换图：鲜虾、味噌、海苔、乌冬面、抹茶粉、白菜、辣酱、年糕、意面、椰浆、辣椒、芒果、罗勒、橄榄油、香肠、鸡肉、枫糖浆、香料、酸奶、鹰嘴豆改用玩家提供的像素图（IPNG 24 / 12 像素），删掉这些食材原来用代码画的 ISPR；员工食物饭团、便当、能量饮料的图标也换成玩家的图（FIMG）。现在 39 种食材全部是玩家的图。
    v71（2026-12-29）：修好底部功能栏上方的白色横条：那是鼠标停在按钮上的说明，被会左右滚动的功能栏裁掉了只剩一条边；现在说明放在单独的一层（#tTip），完整显示在按钮上方，移开、点击或触屏时不显示。
@@ -427,6 +431,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 {
 (function () {
   'use strict';
+  var VER = 'v74', VERD = '2026-12-29';   // the version shown in the settings, and written into every save (S.ver)
   var KEY = 'ose.restaurant.v1', MAX_OFF = 8 * 3600, MAXLV = 30;
 
   /* the boss (you) is drawn from the supplied sprite sheets, male (m) or female (f): an atlas of frames [x, y, w, h, feetX, feetY, figureH] plus a full-size front picture */
@@ -899,12 +904,39 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     s.staff.push({ id: 's' + s.uid++, role: 'waiter', nm: NAMES[1], look: defLook('waiter'), lv: 1, spd: 2, skl: 2, sta: 2 });
     s.bossC = 0; return s;
   }
-  function load() {
-    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.stv == null) o.stv = -1; if (o.vnd == null) o.vnd = -1; if (o.pw == null) o.pw = -1; if (o.started == null) o.started = 1; if (o.tbl2 == null) o.tbl2 = -1; if (o.gex == null) o.gex = -1; if (o.chap == null) o.legCh = -1; if (o.pro == null) o.pro = -1; if (o.trg == null) o.trg = -1; if (o.aeV == null) o.autoEat = 0;   /* v68: auto eat is off by default, also for v67 saves */ if (o.gT == null) o.gT = -1; /* saves from before placeable trophies: trophyGive() hands over the ones already won */ /* saves from before the prologue: proMig() decides whether it is already behind them */ /* saves from before styles: styleMig() credits chapters for what they already have */ /* saves from before the expandable garden: gardenGrow() keeps at least the plots they had */ /* saves from before the 2-tile and 4-tile tables: tableGrow() makes room */ /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } if (s.xp == null) s.xp = 0; }); return o; } } catch (e) {}
-    return fresh();
+  function fillSave(o) {   // an older save gets the fields it does not have yet
+    { var f = fresh(); delete o.vw; if (o.doorW == null) o.doorW = -1; if (o.sz == null) o.sz = -1; if (o.stv == null) o.stv = -1; if (o.vnd == null) o.vnd = -1; if (o.pw == null) o.pw = -1; if (o.started == null) o.started = 1; if (o.tbl2 == null) o.tbl2 = -1; if (o.gex == null) o.gex = -1; if (o.chap == null) o.legCh = -1; if (o.pro == null) o.pro = -1; if (o.trg == null) o.trg = -1; if (o.aeV == null) o.autoEat = 0;   /* v68: auto eat is off by default, also for v67 saves */ if (o.gT == null) o.gT = -1; /* saves from before placeable trophies: trophyGive() hands over the ones already won */ /* saves from before the prologue: proMig() decides whether it is already behind them */ /* saves from before styles: styleMig() credits chapters for what they already have */ /* saves from before the expandable garden: gardenGrow() keeps at least the plots they had */ /* saves from before the 2-tile and 4-tile tables: tableGrow() makes room */ /* saves from before the first-opening step are already running */ /* a save from before the room started at 10 × 10: roomGrow() moves its patio */ /* a save from before the door moved into the left wall: doorMove() picks its place */ if (o.open == null) o.open = 1; if (o.guided == null) o.guided = 1;   /* saves from before the open/closed switch keep trading, and skip the first-time guide */ for (var k in f) if (o[k] == null) o[k] = f[k]; for (k in f.st) if (o.st[k] == null) o.st[k] = 0; o.staff.forEach(function (s) { if (!s.lv) { s.lv = 1; s.spd = 2; s.skl = 2; s.sta = 2; } if (s.xp == null) s.xp = 0; }); return o; }
   }
-  var S = load();
-  function save() { if (typeof RESETTING !== 'undefined' && RESETTING) return; S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  /* ---- save protection ---- one copy per slot next to the save itself:
+     day1 / day2 = the save as it was when the game was first opened today / on the last day before, ver = before a new version touched it,
+     un = before an import, a restore or a new game replaced it, bad = the text of a save that could not be read */
+  var BKN = { day1: '最近一天开始时', day2: '再前一天开始时', ver: '更新版本前', un: '上次导入、恢复或重新开始前', bad: '读不出来的存档' }, BOOTED = 0, LOADMSG = '', SAVEBAD = 0;
+  function bkGet(k) { try { var b = JSON.parse(localStorage.getItem(KEY + '.' + k) || 'null'); return b && b.s ? b : null; } catch (e) { return null; } }
+  function bkPut(k, raw, t) { try { localStorage.setItem(KEY + '.' + k, JSON.stringify({ t: t || Date.now(), s: raw })); return true; } catch (e) { return false; } }
+  function svRead(raw) {   // the save inside a text, or null when it is not one of ours
+    try { var o = JSON.parse(raw); return o && o.v === 1 && Array.isArray(o.items) && Array.isArray(o.staff) && isFinite(o.coins) && o.lv >= 1 && o.lv <= MAXLV ? o : null; } catch (e) { return null; } }
+  function load() {
+    var raw = null; try { raw = localStorage.getItem(KEY); } catch (e) {}
+    if (!raw) return fresh();
+    var o = svRead(raw);
+    if (o) { var d = bkGet('day1'); if (!d || dayKey(d.t) !== dayKey()) { if (d) bkPut('day2', d.s, d.t); bkPut('day1', raw); }
+      if (o.ver !== VER) bkPut('ver', raw);
+      return fillSave(o); }
+    bkPut('bad', raw);
+    var c = ['day1', 'un', 'ver', 'day2'].map(function (k) { return bkGet(k); }).filter(function (b) { return b && svRead(b.s); }).sort(function (x, y) { return y.t - x.t; })[0];
+    if (c) { LOADMSG = '存档读不出来，已换回 ' + dayKey(c.t) + ' 的备份'; return fillSave(svRead(c.s)); }
+    LOADMSG = '存档读不出来，也没有备份，只能重新开始。原来的存档留在「设置 → 存档」里，可以下载'; return fresh();
+  }
+  function bootFail() {   // the game could not start with this save: never leave a blank page, and never write over the save
+    RESETTING = 1; if (document.getElementById('bootF')) return; var raw = localStorage.getItem(KEY) || '', el = document.createElement('div'); el.id = 'bootF'; el.setAttribute('role', 'alert');
+    el.innerHTML = '<h2>游戏没能打开</h2><p>存档还在，没有被改动。可以先下载存档，再换成一份备份。</p><button data-b="dl">下载存档</button>' + ['day1', 'day2', 'ver', 'un'].filter(bkGet).map(function (k) { return '<button data-b="' + k + '">换成备份：' + BKN[k] + '</button>'; }).join('') + '<button data-b="re">再试一次</button>';
+    document.body.appendChild(el);
+    el.onclick = function (e) { var b = e.target.dataset.b; if (!b) return; if (b === 'dl') { svDown(raw); return; } if (b !== 're') { var q = bkGet(b).s; bkPut('un', raw); localStorage.setItem(KEY, q); } location.reload(); }; }
+  window.addEventListener('error', function () { if (!BOOTED) bootFail(); });
+  function svDown(raw, t) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' })); a.download = '我的小餐厅存档_' + dayKey(t) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
+  var S = load(); S.ver = VER;
+  function save() { if (typeof RESETTING !== 'undefined' && RESETTING) return; S.last = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); SAVEBAD = 0; return true; } catch (e) { if (!SAVEBAD) { SAVEBAD = 1; note('存档没能保存：浏览器不让存或空间满了。到「设置 → 存档」下载一份保管', true); } return false; } }
 
   /* ================= rules ================= */
   function needXp(l) { return Math.round(30 * Math.pow(l, 1.6)); }
@@ -3252,7 +3284,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     $('syLater').style.display = ''; $('mStyle').classList.add('on'); }
   $('syBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act=pickSty]'); if (!b) return; $('mStyle').classList.remove('on'); pickStyle(b.dataset.v); });
   $('syLater').onclick = function () { $('mStyle').classList.remove('on'); note('想好了去「任务」→「主线」选风格'); };
-  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mBuy', 'mDish', 'mAwd', 'mUni', 'mStart', 'mPause', 'mGem', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { if (om === 'mBuy') closeBuy(); else if (om === 'mDish') closeDish(); else if (om === 'mAwd') closeAwd(); else if (om === 'mUni') closeBatch(); else $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { turnSel(); return; } if (e.key !== 'Escape') return; var om = ['mBuy', 'mDish', 'mAwd', 'mUni', 'mStart', 'mPause', 'mGem', 'mSave', 'mSet', 'mGuide', 'mMsg', 'mDress', 'mOff'].filter(function (id) { return $(id).classList.contains('on'); })[0]; if (om) { if (om === 'mBuy') closeBuy(); else if (om === 'mDish') closeDish(); else if (om === 'mAwd') closeAwd(); else if (om === 'mUni') closeBatch(); else $(om).classList.remove('on'); return; } if (sheet.on) closeSheet(); else if (dragG && dragG.newItem) { cancelPlace(); placeDone(); } else if (sel) { sel = null; hideSel(); } else closeSheet(); });
 
   /* ================= HUD, trophies, deliveries ================= */
   function setT(id, t) { var e = $(id); if (e.textContent !== t) e.textContent = t; }
@@ -3513,14 +3545,14 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   /* ---- settings ---- */
   var RESET = 0;
   function seg(k, opts) { return '<div class="seg">' + opts.map(function (o) { return '<button data-set="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (String(S[k]) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
-  var VER = 'v73', VERD = '2026-12-29';   // the version shown in the settings
   function renderSet() { $('stBody').innerHTML =
     '<div class="setrow"><span>餐厅名字</span><input type="text" id="stName" data-autofocus maxlength="8" value="' + esc(S.rname) + '" aria-label="餐厅名字"><button class="btn y" id="stNameOk">保存</button></div>' +
     '<div class="setrow"><span>经营面板</span>' + seg('side', [[1, '展开'], [0, '收起']]) + '</div>' +
     '<div class="setrow"><span>GBA 调色</span>' + seg('gba', [[1, '开'], [0, '关']]) + '</div>' +
     '<div class="setrow"><span>减少动画</span>' + seg('rm', [[0, '关'], [1, '开']]) + '</div>' +
+    '<div class="setrow"><span>存档</span><span class="note" id="stSv" style="flex:1;margin:0">' + svLine() + '</span><button class="btn y" id="stSave">立即保存</button><button class="btn w" id="stMan">管理存档…</button></div>' +
     '<div class="setrow"><span>开发者模式</span>' + seg('dev', [[0, '关'], [1, '开']]) + '</div>' +
-    (RESET ? '<div class="setrow" role="alert"><span>重新开始</span><p class="note" style="margin:0;flex-basis:100%">会清空这个存档：Lv' + S.lv + '、' + fmt(S.coins) + ' 金币、' + fmt(S.gem) + ' 钻石、' + S.staff.length + ' 位员工和全部装修，不能恢复。</p><button class="btn y" id="stResetNo">保留存档</button><button class="btn" id="stReset" style="background:#e04848;color:#fff">清空存档并重新开始</button></div>'
+    (RESET ? '<div class="setrow" role="alert"><span>重新开始</span><p class="note" style="margin:0;flex-basis:100%">会清空这个存档：Lv' + S.lv + '、' + fmt(S.coins) + ' 金币、' + fmt(S.gem) + ' 钻石、' + S.staff.length + ' 位员工和全部装修。现在这份会留作备份，在「管理存档」里能换回来。</p><button class="btn y" id="stResetNo">保留存档</button><button class="btn" id="stReset" style="background:#e04848;color:#fff">清空存档并重新开始</button></div>'
       : '<div class="setrow"><span>重新开始</span><button class="btn" id="stReset" style="background:#f8f8f8">重新开始游戏…</button></div>') + '<p class="note" id="stVer">版本 ' + VER + '（' + VERD + '）</p>'; }
   function openSet() { RESET = 0; renderSet(); $('mSet').classList.add('on'); }
   $('bSet').onclick = openSet;
@@ -3529,7 +3561,37 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       if (k === 'dev') { if (!S.dev) DEV.spd = 1; devBtns(); dirtyUI(); } save(); rpUI(); renderSet(); return; }
     if (b.id === 'stNameOk') { var n = $('stName').value.replace(/\s+/g, ' ').trim().slice(0, 8); if (!n) { note('名字不能是空的'); return; } S.rname = n; save(); note('餐厅改名叫「' + n + '」'); renderSet(); return; }
     if (b.id === 'stResetNo') { RESET = 0; renderSet(); $('stReset').focus(); return; }
-    if (b.id === 'stReset') { if (!RESET) { RESET = 1; renderSet(); $('stResetNo').focus(); return; } RESETTING = 1; try { localStorage.removeItem(KEY); } catch (e2) {} location.reload(); } });
+    if (b.id === 'stReset') { if (!RESET) { RESET = 1; renderSet(); $('stResetNo').focus(); return; } save(); RESETTING = 1; try { bkPut('un', localStorage.getItem(KEY)); localStorage.removeItem(KEY); } catch (e2) {} location.reload(); return; }
+    if (b.id === 'stSave') { if (save()) note('已经保存好了'); renderSet(); $('stSave').focus(); return; }
+    if (b.id === 'stMan') openSave(); });
+  /* ---- save manager ---- */
+  var SVQ = null, SVP = 0;   // the save waiting to be confirmed, and whether the paste box is open
+  function svLine() { return SAVEBAD ? '<span class="short">没能保存</span>' : '每 5 秒自动保存，上次 ' + hm(S.last || Date.now()); }
+  function svSum(o) { return 'Lv' + o.lv + ' · ' + coinT(o.coins) + ' · ' + fmt(o.gem || 0) + ' 钻石 · ' + o.staff.length + ' 位员工'; }
+  function svWhen(t) { return dayKey(t) + ' ' + hm(t).split(' ').pop(); }
+  function renderSave() { var h = '';
+    if (SVQ) h = '<section class="cd svq" role="alert"><h3>换成这个存档？</h3><p>' + SVQ.from + '：' + svSum(SVQ.o) + (SVQ.o.last ? '<br>保存于 ' + svWhen(SVQ.o.last) : '') + '</p><p>现在的：' + svSum(S) + '</p><p class="note">现在的存档会先留作备份，之后还能换回来。</p><div class="svb"><button class="btn y" id="svNo">不换</button><button class="btn w" id="svYes">换成这个存档</button></div></section>';
+    else { h = '<section class="svs"><h3>现在的存档</h3><p>' + esc(S.rname) + ' · ' + svSum(S) + '</p><div class="svb"><button class="btn y" id="svDl">下载存档文件</button><button class="btn w" id="svCp">复制存档码</button></div><p class="note">换电脑、换手机或换浏览器时，把文件或存档码带过去导入。</p></section>' +
+      '<section class="svs"><h3>导入存档</h3><div class="svb"><button class="btn w" id="svFile">选择存档文件</button><button class="btn w" id="svPst" aria-expanded="' + !!SVP + '">粘贴存档码</button></div>' + (SVP ? '<textarea id="svTx" rows="3" aria-label="存档码" placeholder="把存档码粘贴在这里"></textarea><button class="btn y" id="svRd">读取存档码</button>' : '') + '</section>' +
+      '<section class="svs"><h3>备份</h3>' + (['day1', 'day2', 'ver', 'un', 'bad'].map(function (k) { var b = bkGet(k); if (!b) return ''; var o = k !== 'bad' && svRead(b.s);
+        return '<div class="svr"><span><b>' + BKN[k] + '</b><small>' + svWhen(b.t) + (o ? ' · ' + svSum(o) : '') + '</small></span>' + (o ? '<button class="btn w" data-bk="' + k + '">换回这份</button>' : '<button class="btn w" data-bd="' + k + '">下载</button>') + '</div>'; }).join('') || '<p class="note">还没有备份。每天第一次打开游戏时会自动留一份。</p>') + '</section>'; }
+    $('svBody').innerHTML = h; }
+  function openSave() { SVQ = null; SVP = 0; save(); renderSave(); $('mSave').classList.add('on'); }
+  function svCode() { return 'OSE1:' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); }
+  function svTake(txt, from) { var code = 0; txt = String(txt).trim().replace(/^\uFEFF/, ''); if (/^OSE1:/.test(txt)) { code = 1; try { txt = decodeURIComponent(escape(atob(txt.slice(5).replace(/\s+/g, '')))); } catch (e) { txt = ''; } }
+    txt = txt.replace(/[<>]/g, ''); var o = svRead(txt); if (!o) { note(!txt && !code ? '先把存档码粘贴进来' : code ? '存档码不完整，请重新复制一次' : '这不是我的小餐厅的存档，现在的存档没有改动'); return; }
+    SVQ = { s: txt, o: o, from: from }; renderSave(); $('svNo').focus(); }
+  $('svBody').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'svDl') { save(); svDown(JSON.stringify(S)); note('存档文件已经交给浏览器下载'); }
+    else if (b.id === 'svCp') { save(); var c = svCode(), no = function () { SVP = 1; renderSave(); $('svTx').value = c; $('svTx').select(); note('浏览器不让自动复制，存档码在框里，请自己复制'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(function () { note('存档码复制好了'); }, no); else no(); }
+    else if (b.id === 'svFile') $('svIn').click();
+    else if (b.id === 'svPst') { SVP = SVP ? 0 : 1; renderSave(); $(SVP ? 'svTx' : 'svPst').focus(); }
+    else if (b.id === 'svRd') svTake($('svTx').value, '存档码');
+    else if (b.dataset.bk) { var q = bkGet(b.dataset.bk); SVQ = { s: q.s, o: svRead(q.s), from: BKN[b.dataset.bk] }; renderSave(); $('svNo').focus(); }
+    else if (b.dataset.bd) svDown(bkGet(b.dataset.bd).s, bkGet(b.dataset.bd).t);
+    else if (b.id === 'svNo') { SVQ = null; renderSave(); $('svDl').focus(); }
+    else if (b.id === 'svYes') { save(); var raw = localStorage.getItem(KEY); if (!bkPut('un', raw)) { note('没有空间留备份，先不换。请先下载现在的存档', true); return; } RESETTING = 1; try { localStorage.setItem(KEY, SVQ.s); } catch (e3) { localStorage.setItem(KEY, raw); } location.reload(); } });
+  $('svIn').onchange = function () { var f = this.files[0]; this.value = ''; if (!f) return; if (f.size > 5e6) { note('文件太大，不是我的小餐厅的存档'); return; } var r = new FileReader(); r.onload = function () { svTake(r.result, '文件「' + esc(f.name) + '」'); }; r.readAsText(f); };
   /* ---- diamonds ---- */
   var GEMOPS = [
     ['ripe', '菜园立刻成熟', '每块正在长的地 2 钻', function () { var n = 0; for (var i = 0; i < plots(); i++) if (plotState(i).s === 'grow') n++; return n ? n * 2 : 0; }, function () { S.garden.forEach(function (q, i) { if (q && plotState(i).s === 'grow') q.t0 = 0; }); return '菜园全部成熟了'; }],
@@ -3543,7 +3605,9 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     S.gem -= c; note(g[4]() + '（-' + c + ' 钻石）', true); save(); dirtyUI(); renderGem(); });
   var accSide = 0, RESETTING = 0;
   rpUI(); toolsH(); window.addEventListener('resize', function () { toolsH(); rpUI(); });
-  function frame(ts) { var dt = prev ? Math.min(0.1, (ts - prev) / 1000) : 0; prev = ts;
+  var FERR = 0;   // one bad frame must not stop the game: report it and carry on
+  function frame(ts) { try { frame1(ts); BOOTED = 1; } catch (e) { if (!BOOTED) { bootFail(); throw e; } if (!FERR) note('游戏刚才出了点错，已经继续运行；如果画面不对，请重新打开网页', true); FERR++; if (FERR < 5) setTimeout(function () { throw e; }, 0); } requestAnimationFrame(frame); }
+  function frame1(ts) { var dt = prev ? Math.min(0.1, (ts - prev) / 1000) : 0; prev = ts;
     var sp = S.dev ? DEV.spd : 1; if (dt > 0) DEV.fps = DEV.fps * 0.92 + 0.08 / dt;
     for (var k = 0; k < sp; k++) step(dt); SIMT += dt * sp;   /* developer speed-up: several ordinary steps, so nobody overshoots */
     var hold = S.started ? sp - 1 : -1; if (hold) S.garden.forEach(function (p) { if (p) p.t0 -= dt * hold * 1000; });   /* the garden grows on the clock too: faster, held while paused, held before the first opening */
@@ -3551,9 +3615,10 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     acc1 += dt * sp; accS += dt; while (acc1 >= 1) { acc1 -= 1; tick1s(); } if (accS >= 5) { accS = 0; save(); }
     if (S.dev && DEV.show.fps) setT('devFps', 'FPS ' + Math.round(DEV.fps) + ' · ' + (sp ? sp + '×' : '暂停') + ' · 客人 ' + custs.length + ' · 员工 ' + WK.length);
     accSide += dt; if (accSide >= 0.4) { accSide = 0; rpUI(); }
-    draw(); hud(); requestAnimationFrame(frame); }
+    draw(); hud(); }
   document.addEventListener('visibilitychange', function () { if (document.hidden) save(); else { var away = (Date.now() - S.last) / 1000; if (away > 60 || !S.started) offline(); prev = 0; } });
   window.addEventListener('pagehide', save);
+  if (LOADMSG) note(LOADMSG, true);
   requestAnimationFrame(frame);
   window.__resto = { wks: function () { return WK.map(function (w) { return { id: w.s.id, role: w.s.role, st: w.st, k: (w.st === 'topick' || w.st === 'serve') && w.job ? pkKind(w.job) : null }; }); }, icn: icn, dimg: function (id) { return DIMG[DM[id].i]; }, iimg: function (k) { return IIMG[k]; }, plotXY: plotXY, glOff: function () { if (GLP) GLP.c.style.display = 'none'; GLP = false; }, glOn: function () { return !!GLP; }, S: S, step: step, tick: tick1s, P: P, view: function () { return view; }, act: act, seats: function () { return seats().length; }, rate: rateEst, rebuild: rebuildStaff,
     addSpill: function (x, y) { spills.push({ x: x, y: y, jx: 0, jy: 0, s: 1, by: null }); }, spills: function () { return spills.length; },
