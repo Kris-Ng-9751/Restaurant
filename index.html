@@ -83,7 +83,7 @@ img{image-rendering:pixelated}
 .setrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:2px dashed #d0d8e8}.setrow>span:first-child{min-width:96px}
 .setrow input[type=text]{flex:1;min-width:120px;border:3px solid var(--edge);padding:5px 8px;background:#fff}
 .svs{padding:8px 0;border-bottom:2px solid #e0e8f0}.svs:last-child{border-bottom:0}.svs h3,.svq h3{margin:0 0 4px}.svs p,.svq p{margin:4px 0}.svb{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.svr{display:flex;align-items:center;gap:8px;padding:6px 0}.svr span{flex:1}.svr small{display:block;opacity:.8}.svs textarea{display:block;width:100%;box-sizing:border-box;margin:6px 0;border:2px solid #d0d8e8;padding:6px;font:inherit}.svq{padding:12px;display:block}
-#bootF{position:fixed;inset:0;z-index:999;background:#f8f8f8;color:#383838;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;overflow:auto}#bootF button{padding:8px 14px;border:3px solid #586878;background:#fff;cursor:pointer}
+#bootF{position:fixed;inset:0;z-index:999;background:#f8f8f8;color:#383838;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;overflow:auto}#bootF textarea{width:min(100%,500px)}#bootF button{padding:8px 14px;border:3px solid #586878;background:#fff;cursor:pointer}
 .seg{display:flex}.seg button{border:3px solid var(--edge);background:#fff;padding:4px 10px;cursor:pointer;min-height:34px}.seg button+button{border-left:0}.seg button[aria-pressed=true]{background:#b8693e;color:#fff4dc}
 .gemop{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dashed #d0d8e8}.gemop span{flex:1}.gemop small{display:block;opacity:.7}
 @media(max-width:899px){:root{--topH:196px;--toastT:200px}
@@ -931,9 +931,15 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     RESETTING = 1; if (document.getElementById('bootF')) return; var raw = localStorage.getItem(KEY) || '', el = document.createElement('div'); el.id = 'bootF'; el.setAttribute('role', 'alert');
     el.innerHTML = '<h2>游戏没能打开</h2><p>存档还在，没有被改动。可以先下载存档，再换成一份备份。</p><button data-b="dl">下载存档</button>' + ['day1', 'day2', 'ver', 'un'].filter(bkGet).map(function (k) { return '<button data-b="' + k + '">换成备份：' + BKN[k] + '</button>'; }).join('') + '<button data-b="re">再试一次</button>';
     document.body.appendChild(el);
-    el.onclick = function (e) { var b = e.target.dataset.b; if (!b) return; if (b === 'dl') { svDown(raw); return; } if (b !== 're') { var q = bkGet(b).s; bkPut('un', raw); localStorage.setItem(KEY, q); } location.reload(); }; }
+    el.onclick = function (e) { var b = e.target.dataset.b; if (!b) return; if (b === 'dl') { svDown(raw, 0, function (r) { if (r === 'code' && !el.querySelector('textarea')) { var ta = document.createElement('textarea'); ta.rows = 5; ta.readOnly = true; ta.setAttribute('aria-label', '存档码'); ta.value = svCode(raw); el.appendChild(ta); ta.select(); } }); return; } if (b !== 're') { var q = bkGet(b).s; bkPut('un', raw); localStorage.setItem(KEY, q); } location.reload(); }; }
   window.addEventListener('error', function () { if (!BOOTED) bootFail(); });
-  function svDown(raw, t) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' })); a.download = '我的小餐厅存档_' + dayKey(t) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
+  var CLA = window.claude && typeof window.claude.use === 'function', DLS = null;   // on claude.ai a page may not start a download by itself: it asks the viewer through this
+  if (CLA) window.claude.use('downloads').then(function (d) { DLS = d; }, function () {});
+  function svDown(raw, t, done) {   // done(state): 'ok', 'no' = the player said no, 'code' = no download here, hand over the save code instead
+    var nm = '我的小餐厅存档_' + dayKey(t) + '.json'; done = done || function () {};
+    if (CLA) { if (!DLS) { done('code'); return; } DLS.save({ filename: nm, data: raw }).then(function () { done('ok'); }, function (e) { var c = e && e.code; done(c === 'declined' || c === 'rate_limited' ? 'no' : 'code'); }); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' })); a.download = nm; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); done('ok'); }
+  function svCode(raw) { return 'OSE1:' + btoa(unescape(encodeURIComponent(raw))); }
   var S = load(); S.ver = VER;
   function save() { if (typeof RESETTING !== 'undefined' && RESETTING) return; S.last = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(S)); SAVEBAD = 0; return true; } catch (e) { if (!SAVEBAD) { SAVEBAD = 1; note('存档没能保存：浏览器不让存或空间满了。到「设置 → 存档」下载一份保管', true); } return false; } }
@@ -3577,18 +3583,19 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
         return '<div class="svr"><span><b>' + BKN[k] + '</b><small>' + svWhen(b.t) + (o ? ' · ' + svSum(o) : '') + '</small></span>' + (o ? '<button class="btn w" data-bk="' + k + '">换回这份</button>' : '<button class="btn w" data-bd="' + k + '">下载</button>') + '</div>'; }).join('') || '<p class="note">还没有备份。每天第一次打开游戏时会自动留一份。</p>') + '</section>'; }
     $('svBody').innerHTML = h; }
   function openSave() { SVQ = null; SVP = 0; save(); renderSave(); $('mSave').classList.add('on'); }
-  function svCode() { return 'OSE1:' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); }
+  function svBox(raw, t) { SVP = 1; renderSave(); $('svTx').value = svCode(raw); $('svTx').select(); note(t); }
+  function svDl(raw, t) { svDown(raw, t, function (r) { if (r === 'ok') note('存档文件已经交给浏览器下载'); else if (r === 'no') note('没有下载，存档还在游戏里'); else svBox(raw, '这里不能下载文件，存档码在框里，请自己复制保管'); }); }
   function svTake(txt, from) { var code = 0; txt = String(txt).trim().replace(/^\uFEFF/, ''); if (/^OSE1:/.test(txt)) { code = 1; try { txt = decodeURIComponent(escape(atob(txt.slice(5).replace(/\s+/g, '')))); } catch (e) { txt = ''; } }
     txt = txt.replace(/[<>]/g, ''); var o = svRead(txt); if (!o) { note(!txt && !code ? '先把存档码粘贴进来' : code ? '存档码不完整，请重新复制一次' : '这不是我的小餐厅的存档，现在的存档没有改动'); return; }
     SVQ = { s: txt, o: o, from: from }; renderSave(); $('svNo').focus(); }
   $('svBody').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'svDl') { save(); svDown(JSON.stringify(S)); note('存档文件已经交给浏览器下载'); }
-    else if (b.id === 'svCp') { save(); var c = svCode(), no = function () { SVP = 1; renderSave(); $('svTx').value = c; $('svTx').select(); note('浏览器不让自动复制，存档码在框里，请自己复制'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(function () { note('存档码复制好了'); }, no); else no(); }
+    if (b.id === 'svDl') { save(); svDl(JSON.stringify(S)); }
+    else if (b.id === 'svCp') { save(); var rw = JSON.stringify(S), c = svCode(rw), no = function () { svBox(rw, '浏览器不让自动复制，存档码在框里，请自己复制'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(function () { note('存档码复制好了'); }, no); else no(); }
     else if (b.id === 'svFile') $('svIn').click();
     else if (b.id === 'svPst') { SVP = SVP ? 0 : 1; renderSave(); $(SVP ? 'svTx' : 'svPst').focus(); }
     else if (b.id === 'svRd') svTake($('svTx').value, '存档码');
     else if (b.dataset.bk) { var q = bkGet(b.dataset.bk); SVQ = { s: q.s, o: svRead(q.s), from: BKN[b.dataset.bk] }; renderSave(); $('svNo').focus(); }
-    else if (b.dataset.bd) svDown(bkGet(b.dataset.bd).s, bkGet(b.dataset.bd).t);
+    else if (b.dataset.bd) svDl(bkGet(b.dataset.bd).s, bkGet(b.dataset.bd).t);
     else if (b.id === 'svNo') { SVQ = null; renderSave(); $('svDl').focus(); }
     else if (b.id === 'svYes') { save(); var raw = localStorage.getItem(KEY); if (!bkPut('un', raw)) { note('没有空间留备份，先不换。请先下载现在的存档', true); return; } RESETTING = 1; try { localStorage.setItem(KEY, SVQ.s); } catch (e3) { localStorage.setItem(KEY, raw); } location.reload(); } });
   $('svIn').onchange = function () { var f = this.files[0]; this.value = ''; if (!f) return; if (f.size > 5e6) { note('文件太大，不是我的小餐厅的存档'); return; } var r = new FileReader(); r.onload = function () { svTake(r.result, '文件「' + esc(f.name) + '」'); }; r.readAsText(f); };
