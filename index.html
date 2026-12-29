@@ -140,10 +140,19 @@ body:has(.modal.on) .toast{top:auto;bottom:calc(var(--toolsH,72px) + 12px);left:
 .ings{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px}.ings span{display:inline-flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums}.ings img{width:20px;height:20px}.ings i{font-style:normal;font-size:11px;margin-left:3px;padding:0 3px;color:#fff}.ings i.tr1{background:#3878c8}.ings i.tr2{background:#a050c8}.ings .no{color:#c0392b;font-weight:400}
 .rl{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.7;align-items:center}.rl span{opacity:.85}.rl b{white-space:nowrap}.rl.tot{border-top:2px solid #d0d8e8;margin-top:4px;padding-top:2px}.rl.tot span{opacity:1;font-weight:700}.wk .up,.kpi.up b,.rbox.up .big{color:#2e8b42}.wk .dn,.kpi.dn b,.rbox.dn .big{color:#c63b2f}
 .mini{width:20px;height:16px;vertical-align:-3px;margin-right:4px}.satbar{display:flex;height:9px;border-radius:0;overflow:hidden;background:#f0e2c8;margin:3px 0}.satbar .h{background:#5ac46b}.satbar .m{background:#e0c04e}.satbar .l{background:#e0473b}
-.mkq .mkqb{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.mksearch{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12px}.mksearch input{flex:1;max-width:280px;font:inherit;padding:6px 8px;border:2px solid #d0d8e8;background:#fff}
+.mksearch{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12px;flex-wrap:wrap}.mksearch select{font:inherit;padding:5px 6px;border:2px solid #d0d8e8;background:#fff}.mkgap{flex:1}.mkview{margin-left:auto}.mkview .btn{padding:3px 8px}.mkview img{width:20px;height:20px;display:block}.mkview .btn.w img{filter:invert(.55)}
+.ist.none{background:#dfe4ea;color:#55606c}.icard.incart,.irow.incart{outline:3px solid #e8b820;outline-offset:-5px;background:#fffaf0}
+.icard{min-height:250px}.icard .ipic{width:56px;height:56px;margin-top:6px}.inm{display:inline-block;background:#2f5fa8;color:#fff;padding:2px 18px;margin:2px 0 4px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
+.icard .istk img,.icard .iprice img,.irow .istk img,.irow .iprice img{width:16px;height:16px;vertical-align:-3px;margin-right:3px;image-rendering:pixelated}.ibtn .btn[disabled]{opacity:.35}
+.ilist{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}.irow{display:grid;grid-template-columns:32px minmax(70px,1fr) minmax(150px,1.4fr) 90px 90px auto;align-items:center;gap:8px;padding:6px 10px;font-size:12px}.irow p{margin:0}.irow .ipic{width:32px;height:32px;image-rendering:pixelated}.irow .inm{padding:1px 14px;justify-self:start;margin:0}.irow .ibtn{margin:0;padding:0}
+@media(max-width:700px){.irow{grid-template-columns:32px 1fr 1fr;row-gap:4px}.irow .ipic{grid-row:1/3}.irow .inm{grid-column:2/4}.irow .istk{grid-column:2/4}.irow .iprice{grid-column:2}.irow .ineed{grid-column:3}.irow .ibtn{grid-column:1/4;justify-content:flex-end}.cd.mkq .note{margin:0;padding:0;border:0}}
+.cd.mkq{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px;padding:8px 10px;margin-bottom:8px}.mkq h3{margin:0;display:flex;align-items:center;gap:4px;font-size:13px}.mkq h3 img{width:24px;height:24px;image-rendering:pixelated}.mkq .btn{width:auto;flex:none}.mkq .note{margin:0 0 0 auto;padding-left:10px;border-left:2px solid #d0d8e8}
+.mkk .kpi{padding-left:52px;position:relative}.mkk .kpi>img{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;image-rendering:pixelated}
+.mkdel{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;background:#fff;box-shadow:inset 0 0 0 2px #8098b0}.mkdel img{width:22px;height:22px;image-rendering:pixelated}
+.tab.tabi img{width:18px;height:18px;vertical-align:-4px;margin-right:4px;image-rendering:pixelated}.mksearch input{flex:1;max-width:280px;font:inherit;padding:6px 8px;border:2px solid #d0d8e8;background:#fff}
 .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding-bottom:6px}.icard{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;position:relative;text-align:center}.icard p{margin:0;font-size:12px}.icard img{width:48px;height:48px;image-rendering:pixelated}
-.icard.out{outline:3px solid #c63b2f;outline-offset:-5px}.icard.low{outline:3px solid #e0803a;outline-offset:-5px}.itier{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;padding:0 4px;background:#e8eef4}.itier.rare{background:#3878d8;color:#fff}.istk span{font-size:18px;font-weight:700}
-.ist{font-style:normal;padding:0 5px;margin-left:4px}.ist.ok{background:#5ac46b;color:#fff}.ist.low{background:#e0803a;color:#fff}.ist.out{background:#c63b2f;color:#fff}.ist.none{background:#e8eef4}.ineed{opacity:.75}
+.itier{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;padding:0 4px;background:#e8eef4}.itier.rare{background:#3878d8;color:#fff}.istk span{font-size:18px;font-weight:700}
+.ist{font-style:normal;padding:0 5px;margin-left:4px}.ist.ok{background:#5ac46b;color:#fff}.ist.low{background:#e0803a;color:#fff}.ist.out{background:#c63b2f;color:#fff}.ineed{opacity:.75}
 .itags{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:18px}.itags i{font-style:normal;font-size:11px;padding:0 4px;background:#f0e2c8}.ibtn{display:flex;gap:4px;align-items:center;margin-top:auto;padding-top:4px}.iq{min-width:22px;font-weight:700}
 .cartbar{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:8px 10px;background:#fff8dc;box-shadow:inset 0 0 0 2px #f2c14e;font-size:12px}.cartbar>span{margin-right:auto}
 #mBuy .byq{white-space:nowrap}#mBuy .byq .btn{padding:0 6px;margin:0 4px;min-height:24px}#mBuy .ubig{font-size:20px;margin:8px 0 2px}#mBuy .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}#mBuy .wk{max-height:50vh}
@@ -341,6 +350,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v73（2026-12-29）：市场改版：分类页签带图，标题旁有「下次进货」倒计时，数据卡带图标；快捷采购排成一行（补充不足食材、按上架菜单备货、提示）；搜索旁加「排序」（默认 / 缺的先 / 价格从低到高 / 库存从少到多，mk2.sort）和网格 / 列表切换（mk2.view）；卡片一样大（mkCard()，食材和员工食物共用），突出图、蓝色名牌、库存、状态（充足绿、偏低橙、缺货红、菜单用不到灰）、价格和 − 数量 +1 +5（数量栏一直在，加减时卡片不跳）；加进采购单的卡片金色边框（原来缺货 / 偏低的红橙边框去掉，改看状态标签）。
    v72（2026-12-29）：换图：鲜虾、味噌、海苔、乌冬面、抹茶粉、白菜、辣酱、年糕、意面、椰浆、辣椒、芒果、罗勒、橄榄油、香肠、鸡肉、枫糖浆、香料、酸奶、鹰嘴豆改用玩家提供的像素图（IPNG 24 / 12 像素），删掉这些食材原来用代码画的 ISPR；员工食物饭团、便当、能量饮料的图标也换成玩家的图（FIMG）。现在 39 种食材全部是玩家的图。
    v71（2026-12-29）：修好底部功能栏上方的白色横条：那是鼠标停在按钮上的说明，被会左右滚动的功能栏裁掉了只剩一条边；现在说明放在单独的一层（#tTip），完整显示在按钮上方，移开、点击或触屏时不显示。
    v70（2026-12-29）：新开档的初始摆设重排：灶台从左边角落（紧挨收银台）挪到后墙中间（4, 1），收银台还是在门旁边，两者分开；旧存档不变。
@@ -967,18 +977,26 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     var fit = ks.filter(function (k) { return FOOD[k].en >= need; }); return fit.length ? fit[0] : ks[ks.length - 1]; }
   function eat(w, k) { S.food[k]--; w.en = Math.min(100, (w.en == null ? 100 : w.en) + FOOD[k].en); w.rest = 0; var q = PP(w, 30); fx(q[0], q[1]); }
   function hasEn(q) { return q.role !== 'boss' && q.role !== 'manager'; }
-  var mk2 = { q: '', cart: {} };   // the market: search text and the purchase list (ingredient -> how many)
+  var mk2 = { q: '', cart: {}, sort: 'def', view: 'grid' };   // the market: search text and the purchase list (ingredient -> how many)
   function ingNeedMenu(k, lv) { var n = 0; menuList().forEach(function (d) { if (d.ing.indexOf(k) < 0) return; for (var L = dLv(d); L < Math.min(DMAX, dLv(d) + (lv || 1)); L++) n += ingNeed(L); }); return n; }   // what the dishes on the menu need for their next upgrade (or the next lv upgrades)
   function ingState(k) { var need = ingNeedMenu(k), have = ingHave(k); return !need ? 'none' : have >= need ? 'ok' : have * 2 >= need ? 'low' : 'out'; }
   var ISTN = { ok: '充足', low: '偏低', out: '缺货', none: '菜单用不到' };
   function cartAdd(k, q) { mk2.cart[k] = Math.max(0, (mk2.cart[k] || 0) + q); if (!mk2.cart[k]) delete mk2.cart[k]; }
   function cartSum() { var n = 0, c = 0, t = 0; Object.keys(mk2.cart).forEach(function (k) { n++; c += mk2.cart[k]; t += mk2.cart[k] * cP(k); }); return { n: n, c: c, t: t }; }
   function fillCart(lv) { var n = 0; INGS.filter(ingOpen).forEach(function (i) { var lack = ingNeedMenu(i.k, lv) - ingHave(i.k) - (mk2.cart[i.k] || 0); if (lack > 0) { cartAdd(i.k, lack); n++; } }); return n; }   // quick buying: put what is missing into the list
-  function ingCard(i) { var st = ingState(i.k), q = mk2.cart[i.k] || 0, uses = DISHES.filter(function (d) { return d.ing.indexOf(i.k) >= 0 && shown(d); }), need = ingNeedMenu(i.k);
-    return '<div class="cd icard ' + st + '"><em class="itier' + (S.ingS[i.k] || S.ingR[i.k] ? ' rare' : '') + '">' + (S.ingS[i.k] ? '有超稀有' : S.ingR[i.k] ? '有稀有' : '普通') + '</em><img alt="" src="' + IIMG[i.k] + '"><b>' + i.nm + '</b>' +
-      '<p class="istk"><span>' + (S.ing[i.k] || 0) + '</span> 个' + (S.ingR[i.k] ? ' + 稀有 ' + S.ingR[i.k] : '') + (S.ingS[i.k] ? ' + 超稀有 ' + S.ingS[i.k] : '') + ' <i class="ist ' + st + '">' + ISTN[st] + '</i></p>' + (need ? '<p class="ineed">菜单升级要 ' + need + '</p>' : '') + '<p class="iprice">' + coinT(i.p) + ' / 个</p>' +
-      '<div class="itags">' + uses.slice(0, 3).map(function (d) { return '<i>' + d.nm + '</i>'; }).join('') + (uses.length > 3 ? '<i>还有 ' + (uses.length - 3) + ' 道</i>' : '') + '</div>' +
-      '<div class="ibtn">' + (q ? btn('mkDec', i.k, '−', 'w') + '<span class="iq" aria-label="采购单里 ' + q + ' 个">' + q + '</span>' : '') + btn('mkAdd', i.k + ':1', '+1', 'w') + btn('mkAdd', i.k + ':5', '+5', 'y') + '</div></div>'; }
+  var MKICO = null;   // small market pictures: clock, crate, crates, grid, list
+  function mkIco() { if (MKICO) return MKICO; MKICO = {
+      clock: toURL(28, 28, 1, function () { circ(14, 14, 11.5, '#f2c14e', OLC); circ(14, 14, 8.5, '#fbf6e6'); line([14, 14], [14, 8], '#383838', 2); line([14, 14], [18.5, 15.5], '#383838', 2); circ(14, 14, 1.4, '#c63b2f'); }),
+      crate: toURL(28, 28, 1, function () { rr(3, 7, 22, 17, 0, '#c88a4a', OLC); rr(3, 7, 22, 4, 0, '#a86a32'); line([5, 13], [23, 13], '#8c5a2a', 1); line([5, 19], [23, 19], '#8c5a2a', 1); line([8, 11], [8, 24], '#8c5a2a', 1.4); line([20, 11], [20, 24], '#8c5a2a', 1.4); }),
+      crates: toURL(28, 28, 1, function () { rr(2, 13, 12, 12, 0, '#c88a4a', OLC); rr(14, 13, 12, 12, 0, '#b87a3a', OLC); rr(8, 2, 12, 11, 0, '#d89a5a', OLC); line([4, 19], [12, 19], '#8c5a2a', 1); line([16, 19], [24, 19], '#8c5a2a', 1); line([10, 7], [18, 7], '#8c5a2a', 1); }),
+      grid: toURL(20, 20, 1, function () { [[2, 2], [11, 2], [2, 11], [11, 11]].forEach(function (p) { rr(p[0], p[1], 7, 7, 0, '#fff', '#fff'); }); }),
+      list: toURL(20, 20, 1, function () { [3, 9, 15].forEach(function (y) { rr(2, y, 3, 3, 0, '#fff', '#fff'); rr(7, y, 11, 3, 0, '#fff', '#fff'); }); }) }; return MKICO; }
+  function mkCard(k, list) { var F = FOOD[k], i = IG[k], st = F ? null : ingState(k), q = mk2.cart[k] || 0, uses = F ? [] : DISHES.filter(function (d) { return d.ing.indexOf(k) >= 0 && shown(d); }), nm = cNm(k);   // one market card (or list row) for an ingredient or a staff food
+    var tier = F ? '' : '<em class="itier' + (S.ingS[k] || S.ingR[k] ? ' rare' : '') + '">' + (S.ingS[k] ? '有超稀有' : S.ingR[k] ? '有稀有' : '普通') + '</em>';
+    var stock = '<p class="istk"><img alt="" src="' + mkIco().crate + '"><span>' + cHave(k) + '</span> 个' + (!F && S.ingR[k] ? ' + 稀有 ' + S.ingR[k] : '') + (!F && S.ingS[k] ? ' + 超稀有 ' + S.ingS[k] : '') + (st ? '<i class="ist ' + st + '">' + ISTN[st] + '</i>' : '') + '</p>';
+    var info = F ? '<p class="ineed">体力 +' + F.en + '</p>' : list ? '<p class="ineed">用在 ' + uses.length + ' 道菜</p>' : '<div class="itags">' + uses.slice(0, 3).map(function (d) { return '<i>' + d.nm + '</i>'; }).join('') + (uses.length > 3 ? '<i>还有 ' + (uses.length - 3) + ' 道</i>' : '') + '</div>';
+    var qty = '<div class="ibtn"><button class="btn w" data-act="mkDec" data-v="' + k + '" aria-label="少买 1 个' + nm + '"' + (q ? '' : ' disabled') + '>−</button><span class="iq" aria-label="采购单里 ' + q + ' 个">' + q + '</span>' + btn('mkAdd', k + ':1', '+1', 'w') + btn('mkAdd', k + ':5', '+5', 'y') + '</div>';
+    return '<div class="cd ' + (list ? 'irow' : 'icard') + (q ? ' incart' : '') + '">' + (list ? '' : tier) + '<img class="ipic" alt="" src="' + cImg(k) + '"><b class="inm">' + nm + '</b>' + stock + '<p class="iprice"><img alt="" src="' + ICON.coin + '">' + fmt(cP(k)) + ' / 个</p>' + info + qty + '</div>'; }
   function openBuy() { var c = cartSum(); if (!c.n) return; var short = S.coins < c.t;   // the purchase confirmation: every line, the total, the stock afterwards
     $('byB').innerHTML = '<table class="wk"><thead><tr><th>东西</th><th>单价</th><th>数量</th><th>小计</th><th>买后库存</th></tr></thead><tbody>' + Object.keys(mk2.cart).map(function (k) { var q = mk2.cart[k];
         return '<tr><td><img class="mini" alt="" src="' + cImg(k) + '">' + cNm(k) + '</td><td>' + fmt(cP(k)) + '</td><td class="byq"><button class="btn w" data-by="dec:' + k + '" aria-label="少买 1 个' + cNm(k) + '">−</button>' + q + '<button class="btn w" data-by="inc:' + k + '" aria-label="多买 1 个' + cNm(k) + '">+</button></td><td>' + fmt(q * cP(k)) + '</td><td>' + (cHave(k) + q) + ' 个</td></tr>'; }).join('') + '</tbody></table>' +
@@ -2775,6 +2793,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var mkComp = false;
   $('shBody').addEventListener('compositionstart', function () { mkComp = true; }); $('shBody').addEventListener('compositionend', function (e) { mkComp = false; if (e.target.id === 'mkQ') mkSearch(e.target); });
   $('shBody').addEventListener('input', function (e) { if (e.target.id === 'mkQ' && !mkComp) mkSearch(e.target); });
+  $('shBody').addEventListener('change', function (e) { if (e.target.id !== 'mkSort') return; mk2.sort = e.target.value; renderSheet(true); var s2 = $('mkSort'); if (s2) s2.focus(); });
   function mkSearch(el) { mk2.q = el.value; renderSheet(true); var n2 = $('mkQ'); if (n2) { n2.focus(); n2.setSelectionRange(n2.value.length, n2.value.length); } }
   $('shBody').addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (!b || b.disabled) return; act(b.dataset.act, b.dataset.v); });
   function cardH(o) { return '<div class="cd' + (o.lock ? ' lock' : '') + (o.sel ? ' sel' : '') + '">' + (o.img ? '<img class="ic" alt="" src="' + o.img + '">' : '') + '<h3>' + o.h + (o.tag ? '<em>' + o.tag + '</em>' : '') + '</h3>' + (o.p ? '<p>' + o.p + '</p>' : '') + (o.x || '') + '<div class="row">' + (o.f || '') + '</div></div>'; }
@@ -2848,12 +2867,13 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   var sheetPress = false;
   $('sheet').addEventListener('pointerdown', function () { sheetPress = true; }); window.addEventListener('pointerup', function () { setTimeout(function () { sheetPress = false; }, 0); });
   function renderSheet(force) {
-    var n = sheet.on; if (!n) return; if (!force && (!uiDirty || sheetPress || (document.activeElement && document.activeElement.id === 'mkQ'))) return; uiDirty = false;
+    var n = sheet.on; if (!n) return; if (!force && (!uiDirty || sheetPress || (document.activeElement && (document.activeElement.id === 'mkQ' || document.activeElement.id === 'mkSort')))) return; uiDirty = false;
     var fe = document.activeElement, fk = fe && fe.dataset && (fe.dataset.act ? 'act:' + fe.dataset.act + ':' + fe.dataset.v : fe.dataset.tab ? 'tab:' + fe.dataset.tab : null), sy = $('shBody').scrollTop;   /* the dialog body scrolls up and down */
     var tabs = TABS[n], tab = sheet.tab[n] || tabs[0][0]; sheet.tab[n] = tab;
     $('shT').textContent = TITLE[n]; $('sheet').classList.toggle('stf', n === 'staff' || n === 'deco');
     var tdot = n === 'menu' ? function (c) { return DISHES.some(function (d) { return d.c === c && shown(d) && dishOpen(d) && dLv(d) < DMAX && canLevel(d); }); } : null;   /* a red dot on a menu tab with a dish ready to level up */
-    $('shTabs').innerHTML = tabs.map(function (t) { var dt = tdot && tdot(t[0]); return '<button class="tab' + (dt ? ' rdot' : '') + '" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === tab) + '"' + (t[0] === tab ? ' data-autofocus' : '') + '>' + t[1] + (dt ? '<span class="vh">（有菜可以升级）</span>' : '') + '</button>'; }).join('');
+    var tico = n === 'market' ? { all: mkIco().grid, veg: IIMG.basil, fruit: IIMG.strawberry, meat: IIMG.beef, sea: IIMG.fish, dairy: IIMG.milk, grain: IIMG.rice, spice: IIMG.gochu, food: FIMG.fd_bento } : null;   /* the market's tabs carry a picture */
+    $('shTabs').innerHTML = tabs.map(function (t) { var dt = tdot && tdot(t[0]); return '<button class="tab' + (dt ? ' rdot' : '') + (tico ? ' tabi' : '') + '" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === tab) + '"' + (t[0] === tab ? ' data-autofocus' : '') + '>' + (tico && tico[t[0]] ? '<img alt="" src="' + tico[t[0]] + '">' : '') + t[1] + (dt ? '<span class="vh">（有菜可以升级）</span>' : '') + '</button>'; }).join('');
     var h = '', ex = '';
     if (n === 'deco') { var dtabs = TABS.deco, tabNm = {}; dtabs.forEach(function (q) { tabNm[q[0]] = q[1]; });
       var inTab = function (k, tb) { var t = IT[k]; return !t.tro && (t.k === tb || (tb === 'stove' && (t.k === 'kit' || t.k === 'vend'))); };
@@ -2926,15 +2946,19 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
         h += cur + '<div class="gwrap"><section class="cd rbox"><h3>菜地（' + plots() + ' 块）</h3>' + map + '</section><section class="cd rbox gdet">' + det + '</section></div>' + stats + '<div class="grid">' + (e ? cardH({ h: '扩建到 ' + z1[0] + ' × ' + z1[1], lock: S.lv < e[0], p: '多 ' + (z1[0] * z1[1] - plots()) + ' 块地' + (S.lv < e[0] ? '<br>餐厅 Lv' + e[0] + ' 解锁' : ''),
               f: S.lv < e[0] ? '' : (e[1] ? priceT(e[1]) : '<span class="gemp">' + e[2] + ' 钻石</span>' + (S.gem < e[2] ? '<small class="short">还差 ' + (e[2] - S.gem) + '</small>' : '')) + btn('gardenUp', '', '扩建菜园', 'y', short) })
             : cardH({ h: '菜园已经最大', p: '10 × 10，一共 100 块地' })) + '</div>'; } }
-    else if (n === 'market') { var open = INGS.filter(ingOpen), lowN = open.filter(function (i) { var st = ingState(i.k); return st === 'low' || st === 'out'; }).length, cs = cartSum();
-      var q0 = mk2.q.trim(), list = open.filter(function (i) { return (tab === 'all' || MKC[i.k] === tab) && (!q0 || i.nm.indexOf(q0) >= 0); });
-      h = '<div class="kpis"><div class="cd kpi"><span>下次进货</span><b>' + dur(Math.max(0, (S.del - Date.now()) / 1000)) + '</b><em>每 10 分钟自动送来一批</em></div><div class="cd kpi"><span>食材种类</span><b>' + open.length + ' 种</b><em>菜园种不出的也能买</em></div>' +
-          '<div class="cd kpi' + (lowN ? ' dn' : '') + '"><span>库存不足</span><b>' + lowN + ' 种</b><em>按上架菜下一次升级算</em></div><div class="cd kpi"><span>采购单</span><b>' + cs.c + ' 个</b><em>' + (cs.n ? '合计 ' + fmt(cs.t) + ' 金币' : '还没加东西') + '</em></div></div>' +
-        (tab === 'food' ? '<p class="note">员工吃了马上回体力。在员工界面可以喂食物、全员吃，或打开「自动吃」（体力低于 30 自己拿来吃）。</p><div class="igrid">' + Object.keys(FOOD).map(function (k) { var F = FOOD[k], q = mk2.cart[k] || 0;
-          return '<div class="cd icard"><img alt="" src="' + FIMG[k] + '"><b>' + F.nm + '</b><p class="istk"><span>' + (S.food[k] || 0) + '</span> 个</p><p class="ineed">体力 +' + F.en + '</p><p class="iprice">' + coinT(F.c) + ' / 个</p><div class="ibtn">' + (q ? btn('mkDec', k, '−', 'w') + '<span class="iq" aria-label="采购单里 ' + q + ' 个">' + q + '</span>' : '') + btn('mkAdd', k + ':1', '+1', 'w') + btn('mkAdd', k + ':5', '+5', 'y') + '</div></div>'; }).join('') + '</div>' :
-        '<section class="cd rbox mkq"><h3>快捷采购</h3><div class="mkqb">' + btn('mkFill', '1', '补充不足食材（' + lowN + ' 种）', 'y', !lowN) + btn('mkFill', '2', '按上架菜单备货（够升 2 级）', 'w') + '</div><p class="note">会先放进采购单，结算时还能改数量。</p></section>' +
-        '<div class="mksearch"><label for="mkQ">搜索食材</label><input type="text" id="mkQ" data-act="mkQ" data-v="" value="' + esc(mk2.q) + '" placeholder="输入名字，比如 番茄" autocomplete="off"></div>' +
-        (list.length ? '<div class="igrid">' + list.map(ingCard).join('') + '</div>' : '<p class="note">没有找到「' + esc(q0) + '」。换个名字或者看「全部」。</p>')) +
+    else if (n === 'market') { var open = INGS.filter(ingOpen), lowN = open.filter(function (i) { var st = ingState(i.k); return st === 'low' || st === 'out'; }).length, cs = cartSum(), MI = mkIco(), left = dur(Math.max(0, (S.del - Date.now()) / 1000));
+      var q0 = mk2.q.trim(), list = tab === 'food' ? Object.keys(FOOD) : open.filter(function (i) { return (tab === 'all' || MKC[i.k] === tab) && (!q0 || i.nm.indexOf(q0) >= 0); }).map(function (i) { return i.k; });
+      var SR = { out: 0, low: 1, ok: 2, none: 3 }, key = { short: function (k) { return FOOD[k] ? 9 : SR[ingState(k)]; }, cheap: function (k) { return cP(k); }, few: function (k) { return cHave(k); } }[mk2.sort];
+      if (key) list = list.map(function (k, j) { return [k, j]; }).sort(function (a, b) { return key(a[0]) - key(b[0]) || a[1] - b[1]; }).map(function (p) { return p[0]; });
+      ex = '<span class="mkdel"><img alt="" src="' + MI.crate + '">下次进货：<b>' + left + '</b></span>';
+      h = '<div class="kpis mkk"><div class="cd kpi"><img alt="" src="' + MI.clock + '"><span>下次进货</span><b>' + left + '</b><em>每 10 分钟自动送来一批</em></div><div class="cd kpi"><img alt="" src="' + MI.crate + '"><span>食材种类</span><b>' + open.length + ' 种</b><em>菜园种不出的也能买</em></div>' +
+          '<div class="cd kpi' + (lowN ? ' dn' : '') + '"><img alt="" src="' + MI.crates + '"><span>库存不足</span><b>' + lowN + ' 种</b><em>按上架菜下一次升级算</em></div><div class="cd kpi"><img alt="" src="' + ICON.task + '"><span>采购单</span><b>' + cs.c + ' 个</b><em>' + (cs.n ? '合计 ' + fmt(cs.t) + ' 金币' : '还没加东西') + '</em></div></div>' +
+        (tab === 'food' ? '<p class="note">员工吃了马上回体力。在员工界面可以喂食物、全员吃，或打开「自动吃」（体力低于 30 自己拿来吃）。</p>' :
+        '<section class="cd mkq"><h3><img alt="" src="' + ICON.market + '">快捷采购</h3>' + btn('mkFill', '1', '补充不足食材（' + lowN + ' 种）', 'y', !lowN) + btn('mkFill', '2', '按上架菜单备货（够升 2 级）', 'w') + '<p class="note">会先放进采购单，结算时还能改数量。</p></section>') +
+        '<div class="mksearch">' + (tab === 'food' ? '<span class="mkgap"></span>' : '<label for="mkQ">搜索食材</label><input type="text" id="mkQ" data-act="mkQ" data-v="" value="' + esc(mk2.q) + '" placeholder="输入名字，比如 番茄" autocomplete="off">') +
+          '<label for="mkSort">排序</label><select id="mkSort">' + [['def', '默认'], ['short', '缺的先'], ['cheap', '价格从低到高'], ['few', '库存从少到多']].map(function (o) { return '<option value="' + o[0] + '"' + (mk2.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+          '<div class="seg mkview" role="group" aria-label="显示方式">' + [['grid', '网格'], ['list', '列表']].map(function (o) { var on = mk2.view === o[0]; return '<button class="btn' + (on ? ' y' : ' w') + '" data-act="mkView" data-v="' + o[0] + '" aria-pressed="' + on + '" aria-label="' + o[1] + '" title="' + o[1] + '"><img alt="" src="' + MI[o[0]] + '"></button>'; }).join('') + '</div></div>' +
+        (list.length ? '<div class="' + (mk2.view === 'list' ? 'ilist' : 'igrid') + '">' + list.map(function (k) { return mkCard(k, mk2.view === 'list'); }).join('') + '</div>' : '<p class="note">没有找到「' + esc(q0) + '」。换个名字或者看「全部」。</p>') +
         (cs.n ? '<div class="cartbar"><span>采购单：' + cs.n + ' 种 · ' + cs.c + ' 个 · 合计 ' + coinT(cs.t) + (S.coins < cs.t ? ' <span class="short">还差 ' + fmt(cs.t - S.coins) + '</span>' : '') + '</span>' + btn('mkClear', '', '清空', 'w') + btn('mkPay', '', '结算', 'y') + '</div>' : ''); }
     else if (n === 'staff') { var role = tab, R = ROLES[role], have = roleCount(role), cap = roleCap(role), hc = hireCost(role), byCh = chapCap(role) < R.cap(S.lv);
       var capAll = 0; Object.keys(ROLES).forEach(function (r2) { capAll += roleCap(r2); }); ex = '员工 <b>' + S.staff.length + '/' + capAll + '</b>' + (capAll > S.staff.length ? ' · 还能雇 ' + (capAll - S.staff.length) + ' 位' : '');
@@ -3084,6 +3108,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
     else if (a === 'gSel') { gd.sel = +v; }
     else if (a === 'gSort') { gd.sort = v; }
     else if (a === 'gTab') { sheet.tab.garden = v; }
+    else if (a === 'mkView') { mk2.view = v; }
     else if (a === 'mkAdd') { var p = v.split(':'); cartAdd(p[0], +p[1]); renderSheet(true); }
     else if (a === 'mkDec') { cartAdd(v, -1); renderSheet(true); }
     else if (a === 'mkClear') { mk2.cart = {}; renderSheet(true); }
@@ -3488,7 +3513,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   /* ---- settings ---- */
   var RESET = 0;
   function seg(k, opts) { return '<div class="seg">' + opts.map(function (o) { return '<button data-set="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (String(S[k]) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
-  var VER = 'v72', VERD = '2026-12-29';   // the version shown in the settings
+  var VER = 'v73', VERD = '2026-12-29';   // the version shown in the settings
   function renderSet() { $('stBody').innerHTML =
     '<div class="setrow"><span>餐厅名字</span><input type="text" id="stName" data-autofocus maxlength="8" value="' + esc(S.rname) + '" aria-label="餐厅名字"><button class="btn y" id="stNameOk">保存</button></div>' +
     '<div class="setrow"><span>经营面板</span>' + seg('side', [[1, '展开'], [0, '收起']]) + '</div>' +
