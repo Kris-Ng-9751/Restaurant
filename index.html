@@ -380,6 +380,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v78（2026-12-29）：修好客人头上耐心条的颜色（绿 / 黄 / 红）：v75 换配色时误改成了网页颜色变量，画布不认识。
    v77（2026-12-29）：新玩法：客人评价（约三分之一的客人吃完留 1–5 星，写出服务 / 菜品 / 环境分和一句话；四星以上加人气，两星以下扣人气，等太久气走的会给 1 星；报表新页「客人评价」看评分、星级分布、哪里要改）；每日目标（任务里新分类，每天 3 个，0 点换新，三个都领完再送 5 钻石，一键领取也包含）；随机事件（营业中 6–12 分钟一次，Lv3 起、新手引导结束后：旅行团、美食节、好天气是好事，下雨、停电、食材涨价是麻烦，停电可以花钱马上修好；画面里有雨和停电的暗色，左下角写还剩几秒）；风格组合（摆出 4 / 8 / 12 种同一风格的家具，客人满意度 +2 / 4 / 6，小费 +3 / 6 / 10%，装修页顶上写进度）。
    v76（2026-12-29）：各页面补齐：新开档有逐步引导（8 步小卡片：认识餐厅、摆家具、认识员工、菜单、市场、开业、菜园、领奖，真的做到了才打勾，可跳过，做完给 500 金币和 5 钻石；旧存档不出现）；采购确认写出库存和金币「买前 → 买后」，卡片写还差几个；菜单加批量上架（补满空位、全店换成售价最高的、本类全部下架），菜的详情加满意度和上架状态；员工可按等级 / 体力 / 今天做最多排序，写今天做了几件事、之前平均，能升级的有标记和红点；报表加每小时人气、每日人气、员工今天的工作量；菜地成熟会提示；点按钮后的提示马上显示，不再排在大消息后面；「减少动画」设置也管界面动画。
    v75（2026-12-29）：整个界面换新配色：天蓝标题栏、奶油底、木框、金黄主按钮，绿 / 橙 / 红只表示状态，所有窗口的标题栏统一（.mhead、.sh-top，颜色都在 :root 一处）；加 8-bit 音乐和音效（网页里直接合成，营业轻快、休息和装修舒缓，设置里分开调关 / 小 / 中 / 大）；金币、钻石滚动变化，下面短暂显示增减，人气突然变化也显示；升级弹出升级卡（钻石、人气上限、新称号、解锁的东西），替代原来的提示条；点头像看店长资料（经验、称号、下一级解锁、累计数据）；消息中心按客人 / 经营 / 任务奖励 / 系统分类，信封显示未读数（去掉小红点 .rd）；左边加「去菜园」，画面拖动不会再拖丢；经营面板加支出、净利润、各步骤订单数；待处理加员工没体力、升级食材不够。
@@ -461,7 +462,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 {
 (function () {
   'use strict';
-  var VER = 'v77', VERD = '2026-12-29';   // the version shown in the settings, and written into every save (S.ver)
+  var VER = 'v78', VERD = '2026-12-29';   // the version shown in the settings, and written into every save (S.ver)
   var KEY = 'ose.restaurant.v1', MAX_OFF = 8 * 3600, MAXLV = 30;
 
   /* the boss (you) is drawn from the supplied sprite sheets, male (m) or female (f): an atlas of frames [x, y, w, h, feetX, feetY, figureH] plus a full-size front picture */
@@ -2656,7 +2657,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
       if (c.st === 'think' || c.st === 'wait' || c.st === 'angry') { var col = c.st === 'angry' ? '#e0473b' : '#fff'; rr(s[0] - 10, s[1] - 15, 20, 15, 5, col, OLC); poly([[s[0] - 2, s[1] - 0.5], [s[0] + 2, s[1] - 0.5], [s[0], s[1] + 3]], col);
         if (c.st === 'think' && c.call) { rr(s[0] - 1, s[1] - 12, 2, 5, 0, '#e07a2e'); rr(s[0] - 1, s[1] - 5, 2, 2, 0, '#e07a2e'); }   // "!": ready to order, waiting for a waiter
         else if (c.st === 'think') { var n = RM() ? 3 : Math.floor(now * 3) % 4; for (var k2 = 0; k2 < n; k2++) circ(s[0] - 4 + k2 * 4, s[1] - 7.5, 1.2, '#555'); }
-        else if (c.st === 'wait') { dish(c.dish, s[0], s[1] - 6.5, 0.95); var f = c.pat / c.patMax; rr(s[0] - 10, s[1] + 4, 20, 2.6, 1.3, 'rgba(0,0,0,.25)'); rr(s[0] - 10, s[1] + 4, 20 * f, 2.6, 1.3, f > 0.6 ? 'var(--ok)' : f > 0.3 ? 'var(--gold)' : 'var(--bad)'); }
+        else if (c.st === 'wait') { dish(c.dish, s[0], s[1] - 6.5, 0.95); var f = c.pat / c.patMax; rr(s[0] - 10, s[1] + 4, 20, 2.6, 1.3, 'rgba(0,0,0,.25)'); rr(s[0] - 10, s[1] + 4, 20 * f, 2.6, 1.3, f > 0.6 ? '#3ccf7d' : f > 0.3 ? '#f2c14e' : '#e0473b'); }
         else { rr(s[0] - 1, s[1] - 12, 2, 6, 1, '#fff'); circ(s[0], s[1] - 4, 1.1, '#fff'); } }
       if (c.kind && c.st !== 'exit') { var kb = [s[0] + 9, s[1] - (c.st === 'wait' || c.st === 'think' ? 17 : 3)];   // badge for special guests
         circ(kb[0], kb[1], 4.2, '#fff', OLC);
