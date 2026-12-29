@@ -316,7 +316,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 .megrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.megrid div{background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);padding:5px 8px}.megrid b{display:block;font-size:20px;white-space:nowrap}.megrid span{color:var(--muted)}
 .mlist li i{flex:none;font-style:normal;color:#fff;text-shadow:none;padding:0 4px;height:18px;line-height:18px;background:var(--muted)}.mlist li i.guest{background:var(--warn)}.mlist li i.biz{background:var(--pkH)}.mlist li i.task{background:var(--ok)}
 .ordn{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}.ordn div{background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);text-align:center;padding:3px 0}.ordn b{display:block;font-size:20px;line-height:1.2}
-.tut{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(var(--toolsH,72px) + 10px);z-index:5;width:290px;background:var(--cream);padding:8px 12px 10px;box-shadow:0 0 0 3px var(--wood),0 0 0 5px var(--edge)}.tut[hidden],.tut.off{display:none}.tut.mini{display:flex;align-items:center;gap:8px;padding:4px 10px;min-height:44px}.tut.mini h3{flex:1;margin:0}.tut.mini .bar,.tut.mini p,.tut.mini [data-tut=skip]{display:none}.tut h3{margin:0 0 4px;font-size:12px}.tut p{margin:6px 0}.tutb{display:flex;gap:7px}.tutb .btn{padding:2px 9px;min-height:32px}
+.tut{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(var(--toolsH,72px) + 10px);z-index:5;width:290px;background:var(--cream);padding:8px 12px 10px;box-shadow:0 0 0 3px var(--wood),0 0 0 5px var(--edge)}.tut[hidden],.tut.off{display:none}.tut.mini:not([hidden]):not(.off){display:flex;align-items:center;gap:8px;padding:4px 10px;min-height:44px}.tut.mini h3{flex:1;margin:0}.tut.mini .bar,.tut.mini p,.tut.mini [data-tut=skip]{display:none}.tut h3{margin:0 0 4px;font-size:12px}.tut p{margin:6px 0}.tutb{display:flex;gap:7px}.tutb .btn{padding:2px 9px;min-height:32px}
 @media(max-width:899px){.tut{right:10px;left:10px;width:auto}}
 .rm *{animation:none!important;transition:none!important}.rm .hint{background:var(--gold)}
 .hint{animation:hint 1.2s steps(2) infinite}@keyframes hint{50%{background:var(--gold)}}
@@ -380,6 +380,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v79（2026-12-29）：修好手机上装修时画面下方多出的一条空白框：新手引导结束或旧存档时，单行样式把隐藏的卡片又显示了出来。
    v78（2026-12-29）：修好客人头上耐心条的颜色（绿 / 黄 / 红）：v75 换配色时误改成了网页颜色变量，画布不认识。
    v77（2026-12-29）：新玩法：客人评价（约三分之一的客人吃完留 1–5 星，写出服务 / 菜品 / 环境分和一句话；四星以上加人气，两星以下扣人气，等太久气走的会给 1 星；报表新页「客人评价」看评分、星级分布、哪里要改）；每日目标（任务里新分类，每天 3 个，0 点换新，三个都领完再送 5 钻石，一键领取也包含）；随机事件（营业中 6–12 分钟一次，Lv3 起、新手引导结束后：旅行团、美食节、好天气是好事，下雨、停电、食材涨价是麻烦，停电可以花钱马上修好；画面里有雨和停电的暗色，左下角写还剩几秒）；风格组合（摆出 4 / 8 / 12 种同一风格的家具，客人满意度 +2 / 4 / 6，小费 +3 / 6 / 10%，装修页顶上写进度）。
    v76（2026-12-29）：各页面补齐：新开档有逐步引导（8 步小卡片：认识餐厅、摆家具、认识员工、菜单、市场、开业、菜园、领奖，真的做到了才打勾，可跳过，做完给 500 金币和 5 钻石；旧存档不出现）；采购确认写出库存和金币「买前 → 买后」，卡片写还差几个；菜单加批量上架（补满空位、全店换成售价最高的、本类全部下架），菜的详情加满意度和上架状态；员工可按等级 / 体力 / 今天做最多排序，写今天做了几件事、之前平均，能升级的有标记和红点；报表加每小时人气、每日人气、员工今天的工作量；菜地成熟会提示；点按钮后的提示马上显示，不再排在大消息后面；「减少动画」设置也管界面动画。
@@ -462,7 +463,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 {
 (function () {
   'use strict';
-  var VER = 'v78', VERD = '2026-12-29';   // the version shown in the settings, and written into every save (S.ver)
+  var VER = 'v79', VERD = '2026-12-29';   // the version shown in the settings, and written into every save (S.ver)
   var KEY = 'ose.restaurant.v1', MAX_OFF = 8 * 3600, MAXLV = 30;
 
   /* the boss (you) is drawn from the supplied sprite sheets, male (m) or female (f): an atlas of frames [x, y, w, h, feetX, feetY, figureH] plus a full-size front picture */
