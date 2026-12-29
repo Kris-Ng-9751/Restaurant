@@ -94,7 +94,7 @@ img{image-rendering:pixelated}
 @media(min-width:1260px){.shopname{left:calc(max(10px,env(safe-area-inset-left)) + 312px);top:max(10px,env(safe-area-inset-top));height:62px;display:flex;align-items:center;gap:4px;padding:0 12px;font-size:12px}.shopname #hRname{font-size:12px}}
 .res{gap:0;background:#f8f8f8;padding:0}.res .rp{box-shadow:none!important;background:transparent;height:56px;min-width:0;padding:5px 8px}@media(min-width:900px){.res .rp b{font-size:20px}}@media(max-width:899px){.res .rp{padding:3px 4px}}.res .rp+.rp{border-left:2px dashed #c8d0dc!important}
 .tools{gap:4px}.tgrp{display:flex;gap:4px;flex:none}.tb{width:70px}.tb.on{background:#ffe9a0}
-@media(hover:hover){.tb[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:220px;white-space:normal;background:#f8f8f8;color:var(--ink);font-size:12px;padding:4px 8px;box-shadow:0 0 0 2px #383840;z-index:8;pointer-events:none;text-align:left}}
+.ttip{bottom:auto}
 .rb img{width:28px;height:28px}.rb[aria-pressed=true]{background:#ffe9a0}
 .rmini .mline{display:none;white-space:nowrap;margin:0 0 4px}.rmini{display:none;background:#f8f8f8;padding:8px 10px;min-width:200px;font-size:12px}.rpanel:not(.open) .rmini{display:block}.rpanel:not(.open) .rp-tog{display:none!important}
 .rmini .on{color:#3f8f4a}.rmini .off{color:#c0392b}.rmini h3{margin:0 0 4px;font-size:12px}.rmini .kv{padding:2px 0}.rmini .pend{display:flex;flex-direction:column;gap:3px;margin-top:4px}.rmini .pend button{text-align:left;font-size:12px;min-height:26px;padding:2px 6px}.rmini .cbtn{margin-top:6px;min-height:30px;padding:3px}
@@ -316,7 +316,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   <section class="card"><h3><img id="icC3" alt="">人气与装修</h3><div class="cb" id="rc3"></div></section>
 </div></aside>
 <nav class="tools" id="tools" aria-label="工具栏"></nav>
-<div class="gtip" id="gTip" role="tooltip"></div>
+<div class="gtip" id="gTip" role="tooltip"></div><div class="gtip ttip" id="tTip" aria-hidden="true"></div>
 <div class="modal" id="mSheet" role="dialog" aria-modal="true" aria-labelledby="shT"><section class="box sheet" id="sheet"><div class="sh-top"><h2 class="fun" id="shT"></h2><span id="shExtra"></span><button class="rb x" id="shX" aria-label="关闭">×</button></div><div class="tabs" id="shTabs" role="tablist"></div><div class="sh-body" id="shBody"></div></section></div>
 <div class="modal" id="mBuy" role="dialog" aria-modal="true" aria-labelledby="byT"><div class="box" style="width:min(100%,560px)"><h2 class="fun" id="byT">确认采购</h2><div id="byB"></div><div class="row" id="byR"></div></div></div>
 <div class="modal" id="mDish" role="dialog" aria-modal="true" aria-labelledby="dwT"><div class="box" style="width:min(100%,520px)"><h2 class="fun" id="dwT"></h2><div id="dwB"></div><div class="row" id="dwR"></div></div></div>
@@ -341,6 +341,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
 <script>/* 我的小餐厅 —— 独立网页版（Kris, 2026-12-10）。
    Restaurant City 式斜 45° 俯视经营：普通桌坐一位、双人/四人桌坐结伴的客人、独立灶台一灶一厨、装修摆放（商店 / 仓库 / 卖出 / 扩建，有上限）、
    分类菜单与食材升级、菜园 / 市场 / 定时进货、员工与自己的服装、奖杯。开着网页时自动营业，离开后按一半效率补发（最多 8 小时）。
+   v71（2026-12-29）：修好底部功能栏上方的白色横条：那是鼠标停在按钮上的说明，被会左右滚动的功能栏裁掉了只剩一条边；现在说明放在单独的一层（#tTip），完整显示在按钮上方，移开、点击或触屏时不显示。
    v70（2026-12-29）：新开档的初始摆设重排：灶台从左边角落（紧挨收银台）挪到后墙中间（4, 1），收银台还是在门旁边，两者分开；旧存档不变。
    v69（2026-12-23）：新开档的人气从 0 开始（原来是 30），营业后慢慢往人气上限涨；旧存档的人气不变。
    v68（2026-12-17）：员工「自动吃」默认关掉（新开档和 v67 的存档都先关，要用在员工界面打开）。
@@ -2770,7 +2771,11 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   function toolGo(t) { if (t === 'dress') { openDress('me'); return; }
     if (t === 'deco') { if (S.open) { $('mPause').classList.add('on'); return; } enterDeco(); }
     openSheet(t); }
-  $('tools').addEventListener('click', function (e) { var b = e.target.closest('[data-tool]'); if (b) toolGo(b.dataset.tool); });   /* decorating only while the shop is closed */
+  $('tools').addEventListener('click', function (e) { var b = e.target.closest('[data-tool]'); if (b) toolGo(b.dataset.tool); });
+  (function () { var tip = $('tTip'), hide = function () { tip.classList.remove('on'); };   /* the toolbar tips float above the bar on their own layer: the bar scrolls sideways, which would cut them off */
+    $('tools').addEventListener('pointerover', function (e) { var b = e.target.closest('[data-tip]'); if (!b || e.pointerType === 'touch') { hide(); return; } tip.textContent = b.dataset.tip; tip.classList.add('on');
+      var r = b.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = Math.max(6, Math.min(window.innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px'; tip.style.top = (r.top - tip.offsetHeight - 8) + 'px'; });
+    $('tools').addEventListener('pointerleave', hide); $('tools').addEventListener('click', hide); })();   /* decorating only while the shop is closed */
   var sheet = { on: null, tab: {} }, uiDirty = true;
   function dirtyUI() { uiDirty = true; }
   function toolsH() { document.documentElement.style.setProperty('--toolsH', $('tools').offsetHeight + 'px'); }   // the decorating bar and the side panel sit just above the toolbar
@@ -3505,7 +3510,7 @@ body{color:var(--ink);text-shadow:1px 1px 0 var(--pkS)}
   /* ---- settings ---- */
   var RESET = 0;
   function seg(k, opts) { return '<div class="seg">' + opts.map(function (o) { return '<button data-set="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (String(S[k]) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
-  var VER = 'v70', VERD = '2026-12-29';   // the version shown in the settings
+  var VER = 'v71', VERD = '2026-12-29';   // the version shown in the settings
   function renderSet() { $('stBody').innerHTML =
     '<div class="setrow"><span>餐厅名字</span><input type="text" id="stName" data-autofocus maxlength="8" value="' + esc(S.rname) + '" aria-label="餐厅名字"><button class="btn y" id="stNameOk">保存</button></div>' +
     '<div class="setrow"><span>经营面板</span>' + seg('side', [[1, '展开'], [0, '收起']]) + '</div>' +
