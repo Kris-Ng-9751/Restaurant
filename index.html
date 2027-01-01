@@ -2956,7 +2956,7 @@ button,input,select{font-family:inherit}
   function shopOpen(id) { return S.lv >= SHLV[id] || !!S.dev; }
   function dishSh(d) { return d.sl == null ? (d.sl = d.ing.reduce(function (a, k) { return IG[k] && IG[k].sh ? Math.max(a, SHLV[IG[k].sh]) : a; }, 0)) : d.sl; }   // the level at which every shop this dish needs sells to you
   var SHOPY = -31, SHOPD = 12, SROW = SHOPS.map(function (q, k) { return { y: SHOPY + k * SHOPD, s: q, k: k }; }), YA = -42;   // one of each, ten tiles wide, in a row across the road; the gap in the middle faces the door
-  function shopRows() { return SROW; } function streetEnd() { return Math.max(RH() + lotD() + 21, SHOPY + 6 * SHOPD + 2); } function shopDoorY(q) { return q.y + 5; }
+  function shopRows() { return SROW; } function streetEnd() { return Math.max(RH() + lotD() + 25, SHOPY + 6 * SHOPD + 2); } function shopDoorY(q) { return q.y + 5; }
   // ---- delivery. An order: new → cook → ready → go → done (or gone when nobody takes it in time)
   var DLV_LV = 10, DLLV = [10, 12, 14, 16, 18, 20, 23, 26, 30], PKT = 8, DLNEW = 75, DLFEE = 12, DLPK = [['普通纸袋', 0, 3, '不花钱', '超过 2 公里菜容易变凉，配送评价会低一点'], ['保温餐盒', 8, 4.4, '送远也不凉', '远的订单不怕凉，迟到扣分也少一半'], ['精致礼盒', 15, 4.6, '套餐最合适', '装套餐时包装满分，客人多付 8% 菜钱'], ['环保包装', 10, 4.2, '涨人气', '每送一单人气 +0.15，每满 10 单有一笔环保奖励']], DLPM = [[-1, '便宜 10%', 0.9, 1.15], [0, '原价', 1, 1], [1, '贵 10%', 1.1, 0.88], [2, '贵 20%', 1.2, 0.74]];
   var CTYPES = { bike: ['自行车', 0], ebike: ['电动车', 12], moto: ['摩托车', 16], pro: ['高级外卖车', 20] }, CHIRE = 300;   // the four vehicles: name, restaurant level needed to change to it
@@ -3444,7 +3444,7 @@ button,input,select{font-family:inherit}
   function vendMoney() { return S.started && S.str.vt && stOpen() ? Math.min(vendCap(), Math.floor((Date.now() - S.str.vt) / 3600000 * S.str.vend * 60)) : 0; }
   function vendTake() { var n = vendMoney(); if (n < 1) { note('贩卖机里还没有钱，每小时赚 ' + S.str.vend * 60 + ' 金币'); return false; } S.str.vt = Date.now(); earn(n, 'other'); note('从街边贩卖机收了 ' + fmt(n) + ' 金币'); save(); dirtyUI(); return true; }
   function stOpen() { return S.lv >= STLV[0] || !!S.dev; }
-  function crossY() { return doorRow(); } function busY() { return Math.ceil(RH() + lotD() + 1); } function stopY() { return busY() + 1.5; }   // past the parking lot
+  function crossY() { return doorRow(); } function busY() { return Math.ceil(RH() + lotD() + 5); } function stopY() { return busY() + 1.5; }   // past the parking lot
   function ownLane() { return STR.cars.filter(function (c) { return c.d > 0 && c.x > ROADX - 2.2; }); }   // the traffic on the restaurant's lane
   function yEnds() {   // where the street begins and ends for them: at least the stretch with the shops, further when more of it is on the screen
     var l = -view.ox / view.sc, r = (W - view.ox) / view.sc, t = -view.oy / view.sc, b = (H - view.oy) / view.sc, a = YA, e = streetEnd(); [ROADX + 1, FX - 4].forEach(function (x) { var y0 = Math.max(x - r / 16, t / 8 - x), y1 = Math.min(x - l / 16, b / 8 - x); if (y1 > y0) { a = Math.min(a, y0 - 7); e = Math.max(e, y1 + 7); } }); return [Math.max(-130, a), Math.min(150, e)]; }
